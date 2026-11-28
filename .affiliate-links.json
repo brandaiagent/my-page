@@ -44,7 +44,8 @@
         "실내 습도"
       ],
       "usedIn": [
-        "winter-indoor-humidity-humidifier"
+        "winter-indoor-humidity-humidifier",
+        "hygrometer-accuracy-salt-test"
       ],
       "addedAt": "2026-11-27"
     },
