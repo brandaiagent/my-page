@@ -12,7 +12,7 @@ image: /images/fake-k-beauty-sunscreen-thumb-v2.webp
 
 <figure>
 <img src="/images/how-to-spot-fake-k-beauty-sunscreen-white-sun-cream-bottles.png" alt="흰색 몸통에 주황색 글씨와 태양 모양 그래픽이 그려진 펌프형 멀티 선크림 두 병이 나란히 세워져 있는 모습" width="578" height="586">
-<figcaption>흰색 용기에 주황색 SUN 로고가 인쇄된 펌프형 선크림 제품 (사진: https://bitl.bz/eRCENf)</figcaption>
+<figcaption>흰색 용기에 주황색 SUN 로고가 인쇄된 펌프형 선크림 제품 (사진: 판매처 상품 이미지)</figcaption>
 </figure>
 
 ## 위조 화장품, 얼마나 많을까

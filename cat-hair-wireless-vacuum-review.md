@@ -12,7 +12,7 @@ image: /images/cat-hair-vacuum-guide-thumb-v3.webp
 
 <figure>
 <img src="/images/cat-hair-wireless-vacuum-review-lg-cordzero-wireless-vacuum.png" alt="하얀색 벽면 앞 거치대에 세워진 무선청소기의 정면 모습" width="682" height="650">
-<figcaption>거치대에 깔끔하게 보관된 무선청소기 (사진: https://bitl.bz/Wq9kGs)</figcaption>
+<figcaption>거치대에 깔끔하게 보관된 무선청소기 (사진: 판매처 상품 이미지)</figcaption>
 </figure>
 
 반려동물을 키우는 집에서 가장 흔하게 겪는 문제는 온 집안을 나뒹구는 털과 뿜어져 나오는 각질입니다. 일반적인 빗질 외에도 가구 틈새나 패브릭 소파에 박힌 털을 제거하려면 흡입력이 뒷받침되어야 합니다. 반려동물 가정에서는 단순히 흡입력 숫자뿐만 아니라 브러시 구조와 먼지 배출 방식이 실사용 만족도를 크게 좌우한다는 점입니다.

@@ -12,7 +12,7 @@ image: /images/coway-safety-air-purifier-thumb-v2.webp
 
 <figure>
 <img src="/images/coway-air-purifier-safety-award-coway-air-purifier-lineup.png" alt="다양한 색상의 코웨이 에어카트리지 공기청정기 제품 라인업이 전시된 공식 홍보 이미지" width="765" height="613">
-<figcaption>다양한 색상과 디자인을 갖춘 코웨이 공기청정기 제품군 (사진: https://bitl.bz/Qp0pkD)</figcaption>
+<figcaption>다양한 색상과 디자인을 갖춘 코웨이 공기청정기 제품군 (사진: 판매처 상품 이미지)</figcaption>
 </figure>
 
 ## 제품안전의 날과 수상 배경

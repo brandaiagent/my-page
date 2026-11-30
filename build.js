@@ -238,7 +238,8 @@ const TRUST = [
   { slug: 'about', nav: '소개', title: '사이트 소개', desc: `${SITE_NAME}는 어떤 사이트인지 소개합니다.`,
     body: `<h2>어떤 곳인가요</h2>${paraHtml(CONFIG.aboutParagraphs && CONFIG.aboutParagraphs.length ? CONFIG.aboutParagraphs : [SITE_DESC])}
 <h2>글은 어떻게 만드나요</h2><p>글 작성과 확인 방식은 <a href="/editorial/">편집 원칙</a>에 자세히 적어 두었습니다.</p>${HAS_AFFILIATE ? '<p>제휴 링크가 있는 글에는 맨 위에 수수료 안내가 표시됩니다. 자세한 내용은 <a href="/disclosure/">광고·제휴 정책</a>을 확인해 주세요.</p>' : ''}
-<h2>운영</h2><p>이 사이트의 운영 주체는 ${esc(SITE_NAME)}입니다.${CONTACT ? ' 문의는 <a href="/contact/">문의 페이지</a>를 이용해 주세요.' : ''}</p>` },
+${CONFIG.aboutTopics && CONFIG.aboutTopics.length ? `<h2>무엇을 다루나요</h2>${listHtml(CONFIG.aboutTopics)}` : ''}
+<h2>운영</h2>${CONFIG.operatorParagraphs && CONFIG.operatorParagraphs.length ? paraHtml(CONFIG.operatorParagraphs) : `<p>이 사이트의 운영 주체는 ${esc(SITE_NAME)}입니다.</p>`}${ADSENSE_HEAD || HAS_AFFILIATE ? `<p>사이트 운영비는 ${[ADSENSE_HEAD ? 'Google AdSense 광고' : '', HAS_AFFILIATE ? '일부 글의 제휴 링크' : ''].filter(Boolean).join('와 ')}로 충당합니다.</p>` : ''}${CONTACT ? '<p>문의는 <a href="/contact/">문의 페이지</a>를 이용해 주세요.</p>' : ''}` },
   { slug: 'editorial', nav: '편집 원칙', title: '편집 원칙', desc: `${SITE_NAME}가 글을 쓰고 확인하는 방식입니다.`,
     body: `<h2>글 작성 방식</h2><ul><li>AI 도구의 도움을 받아 초안을 만들고, 발행 전에 운영자가 내용을 확인합니다.</li>${(CONFIG.editorialPoints || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
 <h2>확인되지 않은 내용은 쓰지 않습니다</h2><p>출처를 확인하지 못한 가격, 수치, 일정, 순위, 후기는 글에 넣지 않습니다. 가격이나 재고처럼 자주 바뀌는 정보는 글을 쓴 시점의 내용이므로, 구매나 신청 전에 공식 안내에서 다시 확인해 주세요.</p>
@@ -249,18 +250,20 @@ const TRUST = [
     body: HAS_AFFILIATE
       ? `<h2>수수료 안내</h2><p>제휴 링크가 있는 글에는 맨 위에 다음과 같은 안내를 넣습니다.</p><blockquote>${esc(AFFILIATE_NOTICE)}</blockquote>
 <h2>표시 방법</h2><ul><li>안내 문구는 글 맨 위, 본문보다 먼저 보이게 넣습니다.</li><li>제휴 링크에는 광고성 링크임을 알리는 속성(sponsored, nofollow)을 붙입니다.</li></ul>
+${ADSENSE_HEAD ? '<h2>디스플레이 광고</h2><p>이 사이트에는 Google AdSense 광고가 표시됩니다. 광고는 Google이 자동으로 고르며, 운영자가 특정 광고주를 고르거나 광고 내용을 보증하지 않습니다. 광고와 본문은 구분되도록 표시합니다.</p>' : ''}
 <h2>평가의 독립성</h2><p>수수료가 있는지, 얼마인지에 따라 제품 평가나 순서를 바꾸지 않는 것을 원칙으로 합니다. 일반적으로 이용자가 제휴 링크로 구매해도 추가 비용은 없습니다.</p>
 <h2>출처</h2><p>글에 쓴 정보의 출처는 본문에 표시하며, 출처를 확인하지 못한 내용은 쓰지 않습니다.</p>`
       : `<h2>광고·제휴 현황</h2><p>현재 이 사이트에는 광고나 제휴 링크가 없습니다. 앞으로 생기면 해당 글 맨 위에 명확히 표시하고 이 페이지를 갱신합니다.</p>
 <h2>출처</h2><p>글에 쓴 정보의 출처는 본문에 표시하며, 출처를 확인하지 못한 내용은 쓰지 않습니다.</p>` },
   { slug: 'privacy', nav: '개인정보처리방침', title: '개인정보처리방침', desc: `${SITE_NAME}의 개인정보 처리 방식입니다.`,
-    body: `<h2>1. 수집하는 정보</h2><p>이 사이트에는 회원가입, 댓글, 결제 기능이 없으며 이용자가 직접 입력하는 개인정보를 수집하지 않습니다.${CONTACT ? ' 이메일로 문의하시면 보내 주신 이메일 주소와 문의 내용이 운영자에게 전달됩니다.' : ''}</p>
-<h2>2. 자동으로 처리되는 정보</h2><p>사이트를 제공하는 호스팅 서비스(Cloudflare)가 접속 기록(IP 주소, 브라우저 정보, 접속 시각 등)을 서비스 운영과 보안을 위해 처리할 수 있습니다.</p>
-<h2>3. 이용 목적과 보관</h2><p>${CONTACT ? '문의 내용은 답변과 정정 처리에만 사용하며, 처리가 끝나면 지체 없이 파기합니다.' : '이 사이트는 이용자의 개인정보를 별도로 보관하지 않습니다.'}</p>
-<h2>4. 외부 서비스와 쿠키</h2><ul><li>글꼴(Google Fonts)과 스타일·스크립트(jsDelivr)를 불러올 때 해당 서비스에 접속 정보(IP 주소 등)가 전달될 수 있습니다.</li>${HAS_AFFILIATE ? '<li>제휴 링크를 누르면 이동한 쇼핑몰·제휴 사이트가 자체 쿠키를 사용할 수 있습니다. 이는 해당 사이트의 방침을 따릅니다.</li>' : ''}${ANALYTICS ? `<li>방문 통계를 위해 ${esc(ANALYTICS)}를 사용할 수 있으며, 이 과정에서 쿠키와 접속 정보가 처리될 수 있습니다.</li>` : ''}<li>브라우저 설정에서 쿠키 저장을 거부할 수 있습니다.</li></ul>
-<h2>5. 제3자 제공</h2><p>법령에 따른 경우를 제외하고 이용자의 정보를 제3자에게 제공하지 않습니다.</p>
-<h2>6. 이용자의 권리</h2><p>${CONTACT ? `문의 내용의 열람, 정정, 삭제를 원하시면 ${mail}로 요청해 주세요.` : '개인정보 관련 요청은 사이트 운영자에게 문의해 주세요.'}</p>
-<h2>7. 방침의 변경</h2><p>내용이 바뀌면 이 페이지를 갱신합니다.</p>${dateLine}` },
+    body: `<h2>수집하는 정보</h2><p>이 사이트에는 회원가입, 댓글, 결제 기능이 없으며 이용자가 직접 입력하는 개인정보를 수집하지 않습니다.${CONTACT ? ' 이메일로 문의하시면 보내 주신 이메일 주소와 문의 내용이 운영자에게 전달됩니다.' : ''}</p>
+<h2>자동으로 처리되는 정보</h2><p>사이트를 제공하는 호스팅 서비스(Cloudflare)가 접속 기록(IP 주소, 브라우저 정보, 접속 시각 등)을 서비스 운영과 보안을 위해 처리할 수 있습니다. 방문 통계에는 Cloudflare Web Analytics를 사용하며, 이 도구는 방문자를 식별하는 쿠키 없이 페이지 조회 수 같은 집계 정보만 제공합니다.</p>
+<h2>이용 목적과 보관</h2><p>${CONTACT ? '문의 내용은 답변과 정정 처리에만 사용하며, 처리가 끝나면 지체 없이 파기합니다.' : '이 사이트는 이용자의 개인정보를 별도로 보관하지 않습니다.'}</p>
+${ADSENSE_HEAD ? `<h2>광고(Google AdSense)와 쿠키</h2><ul><li>이 사이트는 Google이 제공하는 광고 서비스인 Google AdSense를 사용합니다.</li><li>Google을 비롯한 제3자 광고 공급업체는 쿠키를 사용하여 이용자가 이 사이트나 다른 웹사이트를 이전에 방문한 기록을 바탕으로 광고를 게재합니다.</li><li>Google은 광고 쿠키를 사용하여 이용자가 이 사이트와 인터넷의 다른 사이트를 방문한 기록을 바탕으로 Google과 파트너가 이용자에게 맞는 광고를 게재할 수 있도록 합니다.</li><li>이용자는 <a href="https://adssettings.google.com/" rel="nofollow noopener" target="_blank">Google 광고 설정</a>에서 맞춤 광고를 사용 중지할 수 있습니다. 제3자 공급업체의 맞춤 광고 쿠키는 <a href="https://www.aboutads.info/choices/" rel="nofollow noopener" target="_blank">www.aboutads.info</a>에서 사용 중지할 수 있습니다.</li><li>Google이 파트너 사이트에서 정보를 사용하는 방식은 <a href="https://policies.google.com/technologies/partner-sites?hl=ko" rel="nofollow noopener" target="_blank">Google 파트너 사이트 정보 사용 안내</a>에서 확인할 수 있습니다.</li></ul>
+` : ''}<h2>그 밖의 외부 서비스와 쿠키</h2><ul><li>글꼴(Google Fonts)과 스타일·스크립트(jsDelivr)를 불러올 때 해당 서비스에 접속 정보(IP 주소 등)가 전달될 수 있습니다.</li>${HAS_AFFILIATE ? '<li>제휴 링크를 누르면 이동한 쇼핑몰·제휴 사이트가 자체 쿠키를 사용할 수 있습니다. 이는 해당 사이트의 방침을 따릅니다.</li>' : ''}${ANALYTICS ? `<li>방문 통계를 위해 ${esc(ANALYTICS)}를 사용할 수 있으며, 이 과정에서 쿠키와 접속 정보가 처리될 수 있습니다.</li>` : ''}<li>브라우저 설정에서 쿠키 저장을 거부하거나 저장된 쿠키를 삭제할 수 있습니다. 쿠키를 거부해도 사이트 이용에는 지장이 없으며, 광고가 덜 관련성 있게 표시될 수 있습니다.</li></ul>
+<h2>제3자 제공</h2><p>법령에 따른 경우를 제외하고 이용자의 정보를 제3자에게 제공하지 않습니다. 위에 적은 외부 서비스가 직접 처리하는 정보는 각 서비스의 개인정보처리방침을 따릅니다.</p>
+<h2>이용자의 권리</h2><p>${CONTACT ? `문의 내용의 열람, 정정, 삭제를 원하시면 ${mail}로 요청해 주세요.` : '개인정보 관련 요청은 사이트 운영자에게 문의해 주세요.'}</p>
+<h2>방침의 변경</h2><p>내용이 바뀌면 이 페이지를 갱신하고 시행일을 고쳐 적습니다.</p>${dateLine}` },
   { slug: 'terms', nav: '이용약관', title: '이용약관', desc: `${SITE_NAME} 이용 조건입니다.`,
     body: `<h2>1. 목적</h2><p>이 약관은 ${esc(SITE_NAME)} 사이트의 이용 조건을 정합니다.</p>
 <h2>2. 저작권</h2><p>사이트의 글과 이미지의 권리는 운영자에게 있습니다. 허락 없이 복제, 배포, 상업적으로 이용할 수 없으며, 인용할 때는 출처와 원문 링크를 표시해 주세요.</p>
@@ -435,7 +438,21 @@ const homeLd = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'Organization', '@id': SITE_URL + '/#organization', name: SITE_NAME, url: SITE_URL + '/' },
   { '@type': 'ItemList', itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE_URL}/p/${p.slug}/`, name: p.title })) }
 ] };
-const list = posts.map(p => `<li><a href="/p/${p.slug}/">${esc(p.title)}</a></li>`).join('');
+// 홈 글 목록을 HTML에 미리 그려 둡니다. (자바스크립트를 실행하지 않는 크롤러·심사자도 글 목록을 볼 수 있게)
+// index.html 의 renderGrid 와 같은 모양이며, 스크립트가 돌면 같은 내용으로 다시 그려집니다.
+const HOME_COLORS = ['#2f6b5e', '#b5562f', '#3b5ea8', '#a8456f', '#7a5a1e', '#5b4a9e'];
+const homeCats = [...new Set(posts.map(p => p.category))];
+const homeColor = {};
+homeCats.slice().sort((a, b) => catCount.get(b) - catCount.get(a)).forEach((c, i) => { homeColor[c] = HOME_COLORS[i % HOME_COLORS.length]; });
+const homeThumb = s => (!s || /^https?:\/\//.test(s)) ? s : './' + s.replace(/^\.?\//, '');
+const staticGrid = (homeCats.length > 1
+  ? '<div class="filters">' + ['전체', ...homeCats].map(c => `<button class="chip ${c === '전체' ? 'active' : ''}"${c === '전체' ? '' : ` style="--c:${homeColor[c]}"`} onclick="setFilter('${esc(c).replace(/'/g, "\\'")}')">${esc(c)}</button>`).join('') + '</div>'
+  : '') +
+  `<div class="post-grid ${posts.length > 2 ? 'has-feature' : ''}">` + posts.map(p => {
+    const t = homeThumb(getField(p.text, 'thumbnail') || getField(p.text, 'image') || getField(p.text, 'cover'));
+    const d = getField(p.text, 'description');
+    return `<a class="post-card" href="/p/${p.slug}/" style="--c:${homeColor[p.category]}"><div class="card-thumb">${t ? `<img src="${esc(t)}" alt="" loading="lazy" />` : `<span class="card-initial">${esc(p.title.charAt(0))}</span>`}</div><div class="card-body"><span class="card-tag">${esc(p.category)}</span><h2 class="card-title">${esc(p.title)}</h2>${d ? `<p class="card-desc">${esc(d)}</p>` : ''}<div class="card-footer"><span>${p.date ? formatDate(p.date) : ''}</span></div></div></a>`;
+  }).join('') + '</div>';
 const homeHead = `  ${REDIRECT_JS}
   ${ADSENSE_HEAD ? `<meta name="google-adsense-account" content="${ADSENSE_CLIENT}">` : ''}
   <meta name="description" content="${esc(SITE_DESC)}" />
@@ -450,8 +467,8 @@ const homeHead = `  ${REDIRECT_JS}
   <style>${TRUST_CSS}</style>
 </head>`;
 let home = indexSrc.replace('</head>', homeHead);
-home = home.replace('<div class="state-msg">글 목록을 조회 중입니다...</div>',
-  `<div class="state-msg">글 목록을 조회 중입니다...</div>\n      <noscript><ul>${list}</ul></noscript>`);
+if (!home.includes('<div class="state-msg">글 목록을 조회 중입니다...</div>')) console.warn('경고: index.html 에서 글 목록 자리를 찾지 못했습니다.');
+home = home.replace('<div class="state-msg">글 목록을 조회 중입니다...</div>', posts.length ? staticGrid : '<div class="state-msg">글 목록을 조회 중입니다...</div>');
 home = home.replace('</footer>', '</footer>\n  ' + trustNav());
 fs.writeFileSync(path.join(OUT, 'index.html'), home);
 
