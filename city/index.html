@@ -36,6 +36,7 @@ button:focus-visible,label:focus-within{outline:2px solid var(--acc);outline-off
 .top h1{margin:0;font:900 26px/1.05 "Noto Serif KR",serif;letter-spacing:-.5px}
 .top p{margin:4px 0 0;font-size:13px;color:var(--mute)}
 .top p b{color:var(--acc);font-weight:700}
+.top p.clock{margin-top:2px;font-size:12px}
 .note{position:fixed;right:14px;top:18px;z-index:5;font-size:12px;color:rgba(255,255,255,.62);pointer-events:none}
 .hint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:4;font-size:13px;color:#fff;padding:8px 16px;border-radius:99px;white-space:nowrap;pointer-events:none;transition:opacity .8s}
 .chips{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 14px calc(16px + env(safe-area-inset-bottom));scroll-snap-type:x proximity;scrollbar-width:none}
@@ -45,6 +46,10 @@ button:focus-visible,label:focus-within{outline:2px solid var(--acc);outline-off
 .chip b{display:block;font:700 15px/1.2 "Noto Sans KR";}
 .chip small{display:block;font-size:12px;color:var(--mute);line-height:1.3}
 .chip.lot i{background:repeating-linear-gradient(180deg,#ffb020 0 5px,#222 5px 10px);color:#ffb020}
+.chip.kakao{text-decoration:none;color:var(--ink)}
+.chip.kakao i{background:#FEE500;color:#FEE500}
+.cta.kakao{display:flex;align-items:center;justify-content:center;gap:8px;background:#FEE500;color:#191919;text-decoration:none;margin-bottom:8px}
+.sheet .ghost{background:transparent;border:1px solid var(--line);color:var(--ink);box-shadow:none}
 #tags{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
 .tag{position:absolute;left:0;top:0;display:flex;align-items:center;gap:7px;padding:6px 11px 6px 8px;border-radius:10px;font:700 13px/1 "Noto Sans KR";white-space:nowrap;pointer-events:auto;color:#fff;transition:opacity .3s}
 .tag i{width:7px;height:7px;border-radius:50%;box-shadow:0 0 8px currentColor}
@@ -104,10 +109,29 @@ button:focus-visible,label:focus-within{outline:2px solid var(--acc);outline-off
 .count span{display:block;margin-top:14px;color:#cfc9c0;font-size:15px}
 .cmt{position:fixed;left:6%;right:6%;top:30%;z-index:25;display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:20px;background:rgba(18,18,22,.86);border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.55);font-size:clamp(16px,4.4vw,30px);opacity:0;transform:translateY(24px) scale(.96);transition:opacity .35s ease,transform .45s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
 .cmt.on{opacity:1;transform:none}
+.cmt.img{padding:0;overflow:hidden;background:#0f0f0f}
+.cmt.img img{display:block;width:100%;height:auto}
 .cmt i{flex:none;width:2.4em;height:2.4em;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#1a1310;font:900 1em "Noto Sans KR";font-style:normal}
 .cmt b{display:block;font-weight:700;font-size:.9em;color:#d8d2c8}
 .cmt p{margin:.2em 0 .3em;font-weight:700;line-height:1.35}
 .cmt small{color:var(--mute);font-size:.7em}
+.srch{position:fixed;left:7%;right:7%;top:34%;z-index:25;font-size:clamp(17px,4.8vw,32px);opacity:0;transform:translateY(20px);transition:opacity .3s,transform .4s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
+.srch.on{opacity:1;transform:none}
+.srch .bar{display:flex;align-items:center;gap:.5em;padding:.7em .9em;border-radius:999px;background:#f5f1ea;color:#15130f;font-weight:700;box-shadow:0 16px 50px rgba(0,0,0,.5)}
+.srch .bar i{width:2px;height:1.1em;background:#15130f;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.srch .res{margin-top:.7em;padding:1em 1.1em;border-radius:18px;background:rgba(18,18,22,.9);border:1px solid var(--line);color:#fff;font-weight:700;text-align:center}
+.srch .res b{color:#ffb36b}
+.srch .res small{display:block;margin-top:.35em;font-size:.62em;font-weight:500;color:var(--mute)}
+.perk{position:fixed;left:7%;right:7%;top:60%;z-index:25;padding:.75em 1em .8em;border-radius:18px;background:rgba(14,14,18,.84);border:1px solid rgba(127,216,255,.35);box-shadow:0 18px 50px rgba(0,0,0,.5);font-size:clamp(15px,4.3vw,29px);color:#fff;opacity:0;transform:translateY(18px);transition:opacity .3s,transform .4s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
+.perk.on{opacity:1;transform:none}
+.perk h4{margin:0 0 .45em;font-size:.72em;font-weight:700;color:#7fd8ff;letter-spacing:.02em}
+.perk ul{margin:0;padding:0;list-style:none;display:grid;gap:.35em}
+.perk li{display:flex;align-items:center;gap:.55em;font-weight:500;opacity:.28;transition:opacity .3s}
+.perk li.on{opacity:1}
+.perk li i{flex:none;width:1.3em;height:1.3em;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.8em;font-weight:900;background:rgba(255,255,255,.12);color:#fff}
+.perk li.on i{background:#ffb36b;color:#1a1310}
+.perk b{font-weight:900;color:#ffd7a8}
 .film .top,.film .chips,.film .note,.film .hint,.film #tags,.film .in-ui,.film .filmbtn{display:none!important}
 @media(max-width:600px){.top h1{font-size:22px}.note{top:auto;right:auto;left:16px;bottom:calc(84px + env(safe-area-inset-bottom))}.hint{bottom:calc(112px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){#fade,.load{transition:none}}
@@ -118,11 +142,13 @@ button:focus-visible,label:focus-within{outline:2px solid var(--acc);outline-off
 <canvas id="c" tabindex="0" aria-label="3D 도시. 드래그해서 둘러보고 가게를 눌러 들어가세요"></canvas>
 <div id="tags"></div>
 <div id="fade"></div>
-<header class="top gl" id="vtop"><h1>짓는도시</h1><p id="stat"></p></header>
+<header class="top gl" id="vtop"><h1>짓는도시</h1><p id="stat"></p><p class="clock" id="clock"></p></header>
 <button class="filmbtn gl" id="filmbtn">촬영 모드</button>
 <div class="note" id="note">예시 가게 · 샘플 화면</div>
 <div class="cap" id="cap" aria-live="polite"></div>
 <div class="cmt" id="cmt" aria-live="polite"></div>
+<div class="srch" id="srch" aria-live="polite"></div>
+<div class="perk" id="perk" aria-live="polite"></div>
 <div class="count" id="count"><div><b id="cnum">3</b><span>지금 화면 녹화를 켜세요. 30초 동안 자동으로 촬영돼요.</span></div></div>
 <div class="hint gl" id="hint">드래그로 둘러보고, 가게를 눌러 들어가요</div>
 <nav class="chips" id="chips" aria-label="가게 목록"></nav>
@@ -137,13 +163,14 @@ button:focus-visible,label:focus-within{outline:2px solid var(--acc);outline-off
 <div class="modal" id="lot" role="dialog" aria-modal="true" aria-labelledby="lotT">
   <div class="sheet gl">
     <h3 id="lotT">이 자리에 당신의 건물이 올라갑니다</h3>
-    <p>지금 공사 중인 부지예요. 숏폼 댓글로 신청하면 골라서 직접 지어드려요.</p>
+    <p>지금 공사 중인 부지예요. 댓글이나 카카오톡으로 신청하면 골라서 직접 지어드려요.</p>
     <ol>
-      <li><span>숏폼 영상에 <b>가게 이름 · 업종 · 대표 메뉴 3개</b>를 댓글로 남겨요.</span></li>
+      <li><span><b>가게 이름 · 업종 · 대표 메뉴 3개</b>를 숏폼 댓글이나 카카오톡으로 보내요.</span></li>
       <li><span>뽑히면 건물이 올라가는 과정을 영상으로 올려요.</span></li>
       <li><span>메뉴 영상을 보내주시면 가게 안 화면에 걸어드려요.</span></li>
     </ol>
-    <button class="cta" id="lotOk">알겠어요</button>
+    <a class="cta kakao" id="kakao" href="https://open.kakao.com/o/sJvekrZi" target="_blank" rel="noopener">💬 카카오톡으로 입점 문의</a>
+    <button class="cta ghost" id="lotOk">알겠어요</button>
   </div>
 </div>
 <div class="load" id="load"><div><b>짓는도시</b><span id="lmsg">도시를 짓는 중…</span></div></div>
@@ -193,7 +220,14 @@ const SHOPS=[
   {n:'마르게리따',p:'16,000원',d:'토마토, 생모차렐라, 바질만 올린 기본 화덕 피자.'},
   {n:'페퍼로니',p:'18,000원',d:'페퍼로니를 빈틈없이 덮어 구운 피자.'},
   {n:'고르곤졸라 꿀',p:'17,000원',d:'고르곤졸라 위에 꿀을 찍어 먹는 피자.'}]}];
-const LOTS=[{id:'lot1',slot:3},{id:'lot2',slot:4}];
+/* 실제 입주 가게: 댓글 신청으로 지은 건물. photo는 메뉴 화면에 걸 사진 경로(없으면 샘플 화면) */
+SHOPS.push({id:'hodo',name:'호도냉면',en:'HODO NAENGMYEON',type:'냉면',owner:'@해피호도',slot:3,h:15,fac:2,col:'#7fd8ff',wall:'#eef2f4',no:1,style:'naengmyeon',commentImg:'menus/hodo-comment.png',
+ comment:'호도냉면 - 물냉면. 비빔냉면. 고기냉면',riseSub:'냉면',searchMiss:true,menus:[
+  {n:'물냉면',p:'가격 확인 중',d:'살얼음 띄운 시원한 육수에 쫄깃한 면.',photo:'menus/hodo-1.jpg',credit:'사진: Wikimedia Commons · CC BY 2.0'},
+  {n:'비빔냉면',p:'가격 확인 중',d:'매콤달콤한 양념에 비벼 먹는 냉면.',photo:'menus/hodo-2.jpg',credit:'사진: Wikimedia Commons · CC BY 2.0'},
+  {n:'고기냉면',p:'가격 확인 중',d:'냉면에 고기를 곁들여 든든하게.',photo:'menus/hodo-3.jpg',credit:'사진: Wikimedia Commons (KOCIS) · CC BY-SA 2.0'}]});
+SHOPS.forEach(s=>s.menus.forEach(m=>{if(m.photo){const im=new Image();im.onload=()=>m.img=im;im.src=m.photo}}));
+const LOTS=[{id:'lot2',slot:4}];
 const SLOTS=[[-41,-21,0],[-19,-21,0],[19,-21,0],[41,-21,0],[-41,21,Math.PI],[-19,21,Math.PI],[19,21,Math.PI],[41,21,Math.PI]];
 
 /* ---------- 렌더러 ---------- */
@@ -233,7 +267,7 @@ scene.fog=new THREE.FogExp2(C('#f08a55'),.0012);
 const sunL=new THREE.DirectionalLight(C('#ffb27a'),3.2);sunL.position.copy(SUN).multiplyScalar(400).add(V(0,40,0));sunL.target.position.set(0,0,0);
 sunL.castShadow=true;sunL.shadow.mapSize.set(MOB?1024:2048,MOB?1024:2048);Object.assign(sunL.shadow.camera,{left:-150,right:150,top:150,bottom:-150,near:10,far:900});sunL.shadow.camera.updateProjectionMatrix();sunL.shadow.bias=-.0004;sunL.shadow.normalBias=.25;
 scene.add(sunL,sunL.target);
-scene.add(new THREE.HemisphereLight(C('#7d8fc4'),C('#3a2a24'),1.1));
+const hemi=new THREE.HemisphereLight(C('#7d8fc4'),C('#3a2a24'),1.1);scene.add(hemi);
 
 /* ---------- 파사드 텍스처 ---------- */
 function facade(kind,sd){let s2=sd;const r=()=>(s2=(s2*48271)%2147483647)/2147483647;const W=512,H=512,cols=4,rows=8,cw=W/cols,ch=H/rows;
@@ -346,14 +380,48 @@ function mkShop(s){const g=new THREE.Group();const[x,z,r]=SLOTS[s.slot];g.positi
  add(new THREE.PlaneGeometry(w-2.4,4.4),new THREE.MeshStandardMaterial({color:C('#0a0c10'),roughness:.04,metalness:1,transparent:true,opacity:.28,envMapIntensity:1.4}),0,2.5,F+.12,false);
  for(let k=0;k<=5;k++)add(new THREE.BoxGeometry(.16,4.6,.24),metal,-(w-2.4)/2+k*(w-2.4)/5,2.5,F+.12);
  add(new THREE.BoxGeometry(w-2.2,.22,.3),metal,0,.3,F+.12);add(new THREE.BoxGeometry(w-2.2,.22,.3),metal,0,4.7,F+.12);
- add(new THREE.BoxGeometry(w,.4,2.6),metal,0,5.2,F+1.3);
+ if(s.style!=='naengmyeon')add(new THREE.BoxGeometry(w,.4,2.6),metal,0,5.2,F+1.3);
  const dlM=new THREE.MeshBasicMaterial({color:C('#ffe2b8')});dlM.color.multiplyScalar(6);
  for(let k=-3;k<=3;k++){const m=add(new THREE.CircleGeometry(.16,12),dlM,k*2.4,4.98,F+1.6,false);m.rotation.x=Math.PI/2}
  const pl=add(new THREE.PlaneGeometry(22,9),poolM,0,.32,F+3.5,false);pl.rotation.x=-Math.PI/2;
- const sg=new THREE.MeshBasicMaterial({map:signTex(s.name,s.en,s.col),transparent:true,depthWrite:false});sg.color.setScalar(2.6);
+ const sg=new THREE.MeshBasicMaterial({map:signTex(s.name,s.en,s.col),transparent:true,depthWrite:false});sg.color.setScalar(1.45); /* 간판 밝기: 높으면 빛번짐이 심해짐 */
  add(new THREE.BoxGeometry(w*.8,2.2,.3),metal,0,GF+1.5,F+.2);add(new THREE.PlaneGeometry(w*.78,w*.78*220/1024),sg,0,GF+1.5,F+.37,false);
- const ac=new THREE.MeshBasicMaterial({color:C(s.col)});ac.color.multiplyScalar(4);add(new THREE.BoxGeometry(w,.12,.12),ac,0,GF-.05,F+.08,false);
- g.traverse(o=>o.userData.pick=s);picks.push(g);s.group=g;s.top=h+4;s.door=[0,2.2,F];return g}
+ const ac=new THREE.MeshBasicMaterial({color:C(s.col)});ac.color.multiplyScalar(2);add(new THREE.BoxGeometry(w,.12,.12),ac,0,GF-.05,F+.08,false);
+ if(s.style==='naengmyeon')naengExtras(s,g,add,w,d,h,F,GF);
+ g.traverse(o=>o.userData.pick=s);picks.push(g);s.group=g;s.top=h+(s.style==='naengmyeon'?8:4);s.door=[0,2.2,F];return g}
+/* ---------- 냉면집 외관: 기와지붕 + 대형 냉면 그릇 + 세로 간판 + 줄무늬 차양 + 현수막 ---------- */
+function vSignTex(text){return tex(cv(160,640,(c,w,h)=>{c.fillStyle='#14508a';c.fillRect(0,0,w,h);c.strokeStyle='#bfe6ff';c.lineWidth=8;c.strokeRect(10,10,w-20,h-20);
+ c.fillStyle='#fff';c.font=`900 120px ${SERIF}`;c.textAlign='center';c.textBaseline='middle';const a=[...text];a.forEach((ch,i)=>c.fillText(ch,w/2,h*(i+.5)/a.length))}))}
+function stripeTex(){return tex(cv(256,32,(c,w,h)=>{for(let i=0;i<8;i++){c.fillStyle=i%2?'#f4f7fa':'#2b78bd';c.fillRect(i*32,0,32,h)}}))}
+function bannerTex(t1,t2){return tex(cv(1024,256,(c,w,h)=>{c.fillStyle='#1b5a94';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';
+ c.font=`900 112px ${SERIF}`;c.fillText(t1,w/2,h*.42);c.font=`700 42px ${SANS}`;c.fillStyle='#bfe6ff';c.fillText(t2,w/2,h*.82)}))}
+function naengExtras(s,g,add,w,d,h,F,GF){
+ /* 기와지붕(모임지붕) */
+ const giwa=new THREE.MeshStandardMaterial({color:C('#3a4047'),roughness:.75,metalness:.1,flatShading:true});
+ const rg=new THREE.ConeGeometry(1,1,4,1);rg.rotateY(Math.PI/4);const roof=add(rg,giwa,0,h+1+1.6,0);roof.scale.set((w+3)/Math.SQRT2,3.2,(d+3)/Math.SQRT2);
+ add(new THREE.BoxGeometry(w+3.2,.35,d+3.2),new THREE.MeshStandardMaterial({color:C('#e9e3d6'),roughness:.8}),0,h+1.05,0);
+ /* 지붕 앞 대형 냉면 그릇(길 쪽으로 살짝 기울임) */
+ const bowl=new THREE.Group();bowl.position.set(0,h+2.4,F-2.2);bowl.rotation.x=.42;g.add(bowl);
+ const steel=new THREE.MeshStandardMaterial({color:C('#d8dde3'),roughness:.22,metalness:1});
+ const prof=[[0,0],[1.7,0],[2.1,.25],[3.0,1.0],[3.35,1.9],[3.45,2.05],[3.3,2.05]].map(([x,y])=>new THREE.Vector2(x,y));
+ const bm=new THREE.Mesh(new THREE.LatheGeometry(prof,40),steel);bm.material.side=THREE.DoubleSide;bm.castShadow=true;bowl.add(bm);
+ const put=(geo,col,x,y,z,ry=0,em=0)=>{const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:C(col),roughness:.45,emissive:C(col),emissiveIntensity:em}));m.position.set(x,y,z);m.rotation.y=ry;bowl.add(m);return m};
+ put(new THREE.CylinderGeometry(3.15,3.15,.08,40),'#eadcb8',0,1.72,0,0,.18);           /* 육수 */
+ for(let k=0;k<9;k++){const r=.7+k*.21,m=put(new THREE.TorusGeometry(r,.07,6,48),'#857565',Math.sin(k*2.1)*.35,1.8+k*.012,Math.cos(k*1.7)*.3,0,.08);m.rotation.x=Math.PI/2} /* 메밀면 */
+ put(new THREE.CylinderGeometry(.62,.62,.22,24),'#f7f5ee',-.4,1.98,.25,0,.15);put(new THREE.CylinderGeometry(.32,.32,.24,20),'#ffc83a',-.4,2.0,.25,0,.2); /* 삶은 달걀 */
+ for(let k=0;k<6;k++)put(new THREE.BoxGeometry(1.1,.07,.13),'#4f9a3d',.9+(k%3)*.18,1.95,-.6+k*.14,.5+k*.1,.08);  /* 오이채 */
+ for(let k=0;k<3;k++)put(new THREE.BoxGeometry(.9,.06,.55),'#8b5b4c',-1.4+k*.35,1.92+k*.02,-.7+k*.25,.4+k*.3,.06); /* 편육 */
+ const rim=new THREE.Mesh(new THREE.TorusGeometry(3.42,.05,6,64),new THREE.MeshBasicMaterial({color:C('#bfe9ff')}));rim.material.color.multiplyScalar(1.6);rim.rotation.x=Math.PI/2;rim.position.y=2.06;bowl.add(rim);
+ /* 길 쪽으로 튀어나온 세로 간판 "냉면" */
+ const vm=new THREE.MeshBasicMaterial({map:vSignTex('냉면')});vm.color.setScalar(1.25);
+ add(new THREE.BoxGeometry(.36,6.6,1.7),metal,w/2-.7,GF+3.6,F+1.05);
+ for(const sx of [-1,1]){const p=add(new THREE.PlaneGeometry(1.55,6.3),vm,w/2-.7+sx*.19,GF+3.6,F+1.05,false);p.rotation.y=sx*Math.PI/2}
+ /* 1층 줄무늬 차양 */
+ const aw=add(new THREE.PlaneGeometry(w-.6,2.9),new THREE.MeshStandardMaterial({map:stripeTex(),side:THREE.DoubleSide,roughness:.85}),0,5.35,F+1.25);aw.rotation.x=-Math.PI/2+.42;
+ /* 2층 현수막 */
+ const bt=bannerTex('시원한 냉면','물냉면 · 비빔냉면 · 고기냉면');
+ add(new THREE.PlaneGeometry(w*.72,w*.72/4),new THREE.MeshStandardMaterial({map:bt,emissiveMap:bt,emissive:C('#ffffff'),emissiveIntensity:.45,roughness:.8}),0,GF+(h-GF)*.55,F+.06,false);
+}
 function lattice(){return tex(cv(64,256,(c,w,h)=>{c.clearRect(0,0,w,h);c.strokeStyle='#e8a019';c.lineWidth=6;c.strokeRect(3,0,w-6,h);c.lineWidth=4;for(let y=0;y<h;y+=64){c.beginPath();c.moveTo(3,y);c.lineTo(w-3,y+64);c.moveTo(w-3,y);c.lineTo(3,y+64);c.stroke()}}),true,true)}
 function latGeo(w,h,horiz){const g=new THREE.PlaneGeometry(w,h);const uv=g.attributes.uv;for(let i=0;i<uv.count;i++){const u=uv.getX(i),v=uv.getY(i);if(horiz)uv.setXY(i,v,u*w/(h*4));else uv.setXY(i,u,v*h/(w*4))}return g}
 const latM=new THREE.MeshStandardMaterial({map:lattice(),alphaTest:.5,side:THREE.DoubleSide,roughness:.6,metalness:.4});
@@ -364,9 +432,9 @@ function mkLot(l){const g=new THREE.Group();const[x,z,r]=SLOTS[l.slot];g.positio
  for(let f=0;f<5;f++){add(new THREE.BoxGeometry(16,.4,14),conc,0,.5+f*3.8,0);if(f<4)for(const cx of [-7.5,-2.5,2.5,7.5])for(const cz of [-6.5,0,6.5])add(new THREE.BoxGeometry(.6,3.4,.6),conc,cx,2.4+f*3.8,cz)}
  for(const cx of [-7.5,-2.5,2.5,7.5])for(const cz of [-6.5,6.5])add(new THREE.BoxGeometry(.5,2.4,.5),conc,cx,16.8,cz);
  const bt=tex(cv(1024,128,(c,w,h)=>{c.fillStyle='#101114';c.fillRect(0,0,w,h);c.fillStyle='#ffb020';for(let i=0;i<w;i+=48){c.beginPath();c.moveTo(i,0);c.lineTo(i+24,0);c.lineTo(i,24);c.closePath();c.fill()}
-  c.fillStyle='#fff';c.font=`900 52px ${SERIF}`;c.textAlign='center';c.textBaseline='middle';c.fillText('입점 신청 받는 중',w/2,h*.56);c.font=`500 20px ${SANS}`;c.fillStyle='#ffb020';c.fillText('다음은 당신의 건물',w/2,h*.88)}));
+  c.fillStyle='#fff';c.font=`900 52px ${SERIF}`;c.textAlign='center';c.textBaseline='middle';c.fillText('입점 신청 받는 중',w/2,h*.5);c.font=`700 22px ${SANS}`;c.fillStyle='#ffb020';c.fillText('다음은 당신의 건물',w/2,h*.8)}));
  const bm=new THREE.MeshStandardMaterial({map:bt,emissiveMap:bt,emissive:C('#ffffff'),emissiveIntensity:.55,roughness:.7});
- add(new THREE.BoxGeometry(19,2.6,.2),bm,0,1.3,8.6);
+ add(new THREE.BoxGeometry(19,2.6,.2),bm,0,1.65,8.6); /* 바닥판(높이 .3)에 아래가 묻히지 않게 */
  const mast=new THREE.Group();mast.position.set(6,0,-3);g.add(mast);
  for(let k=0;k<2;k++){const m=new THREE.Mesh(latGeo(1.8,52,false),latM);m.position.y=26;m.rotation.y=k*Math.PI/2;m.castShadow=true;mast.add(m)}
  const jib=new THREE.Group();jib.position.y=52;mast.add(jib);
@@ -390,19 +458,23 @@ function wrap(c,text,x,y,maxW,lh){let line='';for(const ch of text){const t=line
 function drawMenu(m,s,c,t,j){c.globalCompositeOperation='source-over';c.fillStyle='#0b0a0d';c.fillRect(0,0,SW,SH);
  const hx=s.col;const rgb=`${parseInt(hx.slice(1,3),16)},${parseInt(hx.slice(3,5),16)},${parseInt(hx.slice(5,7),16)}`;
  const g=c.createRadialGradient(SW*.5,SH*.36,10,SW*.5,SH*.36,SW*.95);g.addColorStop(0,`rgba(${rgb},.55)`);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,SW,SH);
+ if(m.img){const im=m.img,k=1.06+.06*Math.sin(t*.35+j),sc=Math.max(SW/im.width,SH/im.height)*k,w=im.width*sc,h=im.height*sc;
+  c.drawImage(im,(SW-w)/2+Math.sin(t*.2+j)*8,(SH-h)*.38,w,h);const sh=c.createLinearGradient(0,SH*.45,0,SH);sh.addColorStop(0,'rgba(0,0,0,0)');sh.addColorStop(.45,'rgba(0,0,0,.72)');sh.addColorStop(1,'rgba(0,0,0,.92)');c.fillStyle=sh;c.fillRect(0,0,SW,SH);
+  const tp=c.createLinearGradient(0,0,0,110);tp.addColorStop(0,'rgba(0,0,0,.55)');tp.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=tp;c.fillRect(0,0,SW,110)}
  c.globalCompositeOperation='lighter';
- for(let i=0;i<22;i++){const a=(i*97+j*31)%100/100,b=(i*53+j*17)%100/100,rad=10+((i*29)%40);const x=a*SW+Math.sin(t*.25+i)*26;let y=(b*SH*1.2-t*(6+(i%5)*3))%(SH*1.2);if(y<-60)y+=SH*1.2;
+ for(let i=0;i<(m.img?0:22);i++){const a=(i*97+j*31)%100/100,b=(i*53+j*17)%100/100,rad=10+((i*29)%40);const x=a*SW+Math.sin(t*.25+i)*26;let y=(b*SH*1.2-t*(6+(i%5)*3))%(SH*1.2);if(y<-60)y+=SH*1.2;
   const bg=c.createRadialGradient(x,y,0,x,y,rad);const cc=i%3?rgb:'255,214,160';bg.addColorStop(0,`rgba(${cc},.30)`);bg.addColorStop(.7,`rgba(${cc},.12)`);bg.addColorStop(1,`rgba(${cc},0)`);c.fillStyle=bg;c.beginPath();c.arc(x,y,rad,0,7);c.fill()}
  const sx=((t*70+j*200)%900)-300;const sw=c.createLinearGradient(sx,0,sx+160,SH*.3);sw.addColorStop(0,'rgba(255,255,255,0)');sw.addColorStop(.5,'rgba(255,255,255,.07)');sw.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=sw;c.fillRect(0,0,SW,SH);
  c.globalCompositeOperation='source-over';
+ c.fillStyle='#ff3b30';c.beginPath();c.arc(SW-26,88,5,0,7);c.fill();c.fillStyle='rgba(255,255,255,.85)';c.font=`700 11px ${SANS}`;c.textAlign='right';c.fillText('상영 중',SW-36,92);c.textAlign='left';
  c.fillStyle='rgba(255,255,255,.25)';c.fillRect(18,16,SW-36,3);c.fillStyle='#fff';c.fillRect(18,16,(SW-36)*((t%7)/7),3);
  c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle='#fff';c.font=`700 15px ${SANS}`;c.fillText(s.name,20,52);c.fillStyle='rgba(255,255,255,.6)';c.font=`400 12px ${SANS}`;c.fillText(s.owner,20,70);
- c.strokeStyle='rgba(255,255,255,.4)';c.lineWidth=1;const bw=62;c.strokeRect(SW-bw-20,38,bw,24);c.fillStyle='rgba(255,255,255,.8)';c.font=`500 11px ${SANS}`;c.textAlign='center';c.fillText('샘플 화면',SW-bw/2-20,54);
+ c.strokeStyle='rgba(255,255,255,.4)';c.lineWidth=1;const bw=62;c.strokeRect(SW-bw-20,38,bw,24);c.fillStyle='rgba(255,255,255,.8)';c.font=`500 11px ${SANS}`;c.textAlign='center';c.fillText(m.img?'예시 사진':'샘플 화면',SW-bw/2-20,54);
  c.textAlign='left';c.fillStyle=`rgb(${rgb})`;c.font=`700 13px ${SANS}`;c.fillText(`MENU 0${j+1}`,20,SH-226);
  let fs=40;c.font=`900 ${fs}px ${SERIF}`;while(c.measureText(m.n).width>SW-40&&fs>24){fs-=2;c.font=`900 ${fs}px ${SERIF}`}c.fillStyle='#fff';c.fillText(m.n,20,SH-180);
  c.font=`700 22px ${SANS}`;c.fillStyle='#ffd7a8';c.fillText(m.p,20,SH-146);
  c.font=`400 14px ${SANS}`;c.fillStyle='rgba(255,255,255,.75)';wrap(c,m.d,20,SH-112,SW-40,21);
- c.fillStyle='rgba(255,255,255,.18)';c.fillRect(20,SH-52,SW-40,1);c.fillStyle='rgba(255,255,255,.5)';c.font=`400 12px ${SANS}`;c.fillText('사장님 메뉴 영상이 들어갈 자리',20,SH-28)}
+ c.fillStyle='rgba(255,255,255,.18)';c.fillRect(20,SH-52,SW-40,1);c.fillStyle='rgba(255,255,255,.5)';c.font=`400 12px ${SANS}`;c.fillText(m.img&&m.credit?m.credit:'사장님 메뉴 영상이 들어갈 자리',20,SH-28)}
 
 /* ---------- 가게 내부 ---------- */
 const roomEnv=pmrem.fromScene(new RoomEnvironment(),.04).texture;
@@ -429,7 +501,7 @@ function mkInterior(s){const sc=new THREE.Scene();sc.environment=roomEnv;sc.back
  sc.add(new THREE.HemisphereLight(C('#6a5a4a'),C('#140f0c'),.6));
  const leaf=new THREE.MeshStandardMaterial({color:C('#2c4627'),roughness:.9,flatShading:true});
  for(const px of [-6.2,-5.6]){add(new THREE.CylinderGeometry(.42,.32,.8,20),new THREE.MeshStandardMaterial({color:C('#d8d4cc'),roughness:.4}),px,.4,px<-6?-3.2:7);add(new THREE.IcosahedronGeometry(.8,1),leaf,px,1.5,px<-6?-3.2:7)}
- const st=new THREE.MeshBasicMaterial({map:signTex(s.name,s.en,s.col),transparent:true,depthWrite:false});st.color.setScalar(1.8);
+ const st=new THREE.MeshBasicMaterial({map:signTex(s.name,s.en,s.col),transparent:true,depthWrite:false});st.color.setScalar(1.25);
  add(new THREE.PlaneGeometry(4.6,1),st,0,4.25,-3.85,false);
  const frames=[],cvs=[],texs=[];
  s.menus.forEach((m,i)=>{const fx=[-3.4,0,3.4][i];add(new THREE.BoxGeometry(1.86,3.2,.08),new THREE.MeshStandardMaterial({color:C('#050506'),roughness:.2,metalness:.6}),fx,2.25,-3.8);
@@ -449,9 +521,9 @@ SHOPS.forEach(mkShop);LOTS.forEach(mkLot);
 const all=[...SHOPS,...LOTS];
 const tagsEl=$('#tags');
 all.forEach(s=>{const b=document.createElement('button');b.className='tag gl';b.innerHTML=`<i style="background:${esc(s.col)};color:${esc(s.col)}"></i>`;b.append(s.lot?'공사 중':s.name);b.addEventListener('click',()=>choose(s));tagsEl.appendChild(b);s.tag=b});
-$('#chips').innerHTML=all.map((s,i)=>s.lot?`<button class="chip gl lot" data-i="${i}"><i></i><span><b>공사 부지 ${s.id.slice(-1)}</b><small>입점 신청 받는 중</small></span></button>`
+$('#chips').innerHTML=`<a class="chip gl kakao" href="https://open.kakao.com/o/sJvekrZi" target="_blank" rel="noopener"><i></i><span><b>입점 문의</b><small>카카오톡 오픈채팅</small></span></a>`+all.map((s,i)=>s.lot?`<button class="chip gl lot" data-i="${i}"><i></i><span><b>공사 부지 ${s.id.slice(-1)}</b><small>입점 신청 받는 중</small></span></button>`
  :`<button class="chip gl" data-i="${i}"><i style="background:${esc(s.col)};color:${esc(s.col)}"></i><span><b>${esc(s.name)}</b><small>${esc(s.type)} · ${esc(s.owner)}</small></span></button>`).join('');
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)choose(all[+b.dataset.i])});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip[data-i]');if(b)choose(all[+b.dataset.i])}); /* 입점 문의 칩은 링크라 제외 */
 $('#stat').innerHTML=`입점 <b>${SHOPS.length}</b>곳 · 공사 중 <b>${LOTS.length}</b>곳`;
 
 let mode='village',cur=null,fly=null,idle=0,hover=null,zoomed=false,filming=false,anim=null,cityT0=0;
@@ -477,7 +549,7 @@ function exitInside(done){if(mode!=='inside')return;fade(true);setTimeout(()=>{m
 $('#back').onclick=()=>exitInside();
 function layoutInside(snap){const a=innerWidth/innerHeight;wide=a>=1.05;document.body.classList.toggle('wide',wide);
  const vt=Math.tan(THREE.MathUtils.degToRad(cam.fov/2)),viewW=wide?11:4.2;const dist=Math.max(viewW/2/(vt*a),2.1/vt);
- inZ=-3.8+Math.min(dist,13);inXT=wide?0:[-3.4,0,3.4][fi];if(snap)inX=inXT}
+ inZ=-3.8+Math.min(dist,13)*(filming&&!wide?.78:1); /* 세로 촬영 때는 메뉴판에 더 붙어 사진이 크게 보이게 */inXT=wide?0:[-3.4,0,3.4][fi];if(snap)inX=inXT}
 function step(d){fi=clamp(fi+d,0,2);layoutInside(false)}
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
 $('#watch').onclick=()=>openReel(wide?0:fi);
@@ -515,6 +587,7 @@ async function film(){if(filming||mode!=='village'||fly)return;filming=true;docu
  try{const mn=byId('men');if(!interiors.men)mkInterior(mn);R.compile(interiors.men.sc,cam);R.compile(scene,cam)}catch(err){showErr(err)}
  for(const n of [3,2,1]){$('#cnum').textContent=n;await wait(1000)}cnt.classList.remove('on');
  /* 세로(숏폼) 화면이면 화각을 넓혀 가로 폭을 확보한다 */
+ applyTOD(18.6); /* 촬영은 항상 노을 */
  const port=innerWidth/innerHeight<1;cam.fov=port?56:40;cam.updateProjectionMatrix();
  cam.position.set(50,300,400);tgt.set(-40,50,-240);cam.lookAt(tgt);
  cityT0=T;city.scale.y=.02;all.forEach((s,i)=>{s.rise=0;s.delay=T+1.1+i*.16;s.group.scale.y=.001});
@@ -535,14 +608,22 @@ async function film(){if(filming||mode!=='village'||fly)return;filming=true;docu
  cap(`댓글에<br><em>가게 이름 + 메뉴 3개</em><small>골라서 직접 지어드려요 · ${cta}</small>`);
  await camPath([V(40.5,5,1),V(41,4.5,-2)],[V(44,26,-20),V(47,54,-24)],5);
  await wait(600);cap('');fade(true);await wait(600);capEl.style.top='';cam.fov=40;cam.updateProjectionMatrix();
- Object.assign(orb,{th:BASE_TH,tth:BASE_TH,ph:1.2,tph:1.2,r:orb.tr});tgt.set(0,8,-6);filming=false;document.body.classList.remove('film');fade(false)}
+ Object.assign(orb,{th:BASE_TH,tth:BASE_TH,ph:1.2,tph:1.2,r:orb.tr});tgt.set(0,8,-6);filming=false;document.body.classList.remove('film');applyTOD(kstHour());fade(false)}
 /* ---------- 가게별 촬영 모드: filmShop(id) ----------
    신청 댓글 → 빈 부지 → 건물이 솟아오름 → 가게 안 메뉴 → 도시 전체로 빠지며 "N번째 건물 완공".
    실행: index.html?film=<가게 id> 로 열고 촬영 모드 버튼, 또는 콘솔에서 filmShop('<id>').
    효과음용 신호: cue(이름, 길이) → window.__cue (record_film.js가 기록, sfx.py가 소리로 바꿈) */
 let cueN=0;function cue(n,d=0){window.__cue=`${++cueN}:${n}:${d}`}
-const cmtEl=$('#cmt');
-function showComment(s,on){if(on){const text=s.comment||`${s.name} / ${s.type} / ${s.menus.map(m=>m.n).join(', ')}`;
+const cmtEl=$('#cmt'),srchEl=$('#srch'),perkEl=$('#perk');
+/* 가게 안에서 보여 주는 사장님 혜택. n개까지 체크 표시, 0이면 숨김 */
+const PERKS=['3D 매장 <b>무료 입점</b>','메뉴 사진·영상 <b>24시간 상영</b>','숏폼 홍보 + <b>내 가게 전용 링크</b>'];
+function showPerks(n){if(!n){perkEl.classList.remove('on');return}
+ perkEl.innerHTML=`<h4>사장님 혜택 · 전부 무료</h4><ul>${PERKS.map((p,i)=>`<li class="${i<n?'on':''}"><i>✓</i><span>${p}</span></li>`).join('')}</ul>`;perkEl.classList.add('on')}
+/* 일반 검색창 카드(특정 서비스 화면을 흉내 내지 않음). n=입력된 글자 수, -1이면 결과 없음 표시 */
+function showSearch(name,n){const typed=n<0?name:name.slice(0,n);
+ srchEl.innerHTML=`<div class="bar">🔍<span>${esc(typed)}</span>${n<0?'':'<i></i>'}</div>`+(n<0?`<div class="res"><b>‘${esc(name)}’</b> 검색 결과가 없어요<small>가게 이름이나 동네를 다시 확인해 주세요</small></div>`:'');
+ srchEl.classList.add('on')}
+function showComment(s,on){if(on&&s.commentImg){cmtEl.classList.add('img');cmtEl.innerHTML=`<img src="${esc(s.commentImg)}" alt="입점 신청 댓글">`}else if(on){cmtEl.classList.remove('img');const text=s.comment||`${s.name} / ${s.type} / ${s.menus.map(m=>m.n).join(', ')}`;
  cmtEl.innerHTML=`<i>${esc((s.owner||'?').replace('@','').slice(0,1).toUpperCase())}</i><div><b>${esc(s.owner||'')}</b><p>${esc(text)}</p><small>입점 신청 댓글</small></div>`}
  cmtEl.classList.toggle('on',on)}
 async function filmShop(id){const s=byId(id);if(!s||s.lot||filming||mode!=='village'||fly)return;
@@ -551,39 +632,48 @@ async function filmShop(id){const s=byId(id);if(!s||s.lot||filming||mode!=='vill
  try{if(!interiors[s.id])mkInterior(s);R.compile(interiors[s.id].sc,cam)}catch(err){showErr(err)}
  /* 가게 자리에 임시 공사장을 세우고 건물은 숨긴다 */
  const tmp={id:'tmp_'+s.id,slot:s.slot};mkLot(tmp);LOTS.push(tmp);picks.splice(picks.indexOf(tmp.group),1);
- s.rise=1;s.group.scale.y=.001;s.riseDur=2.8;
+ s.rise=1;s.group.scale.y=.001;s.riseDur=2.2; /* 숏폼 템포: 장면을 내레이션 길이에 맞춰 짧게 */
  for(const n of [3,2,1]){$('#cnum').textContent=n;await wait(1000)}cnt.classList.remove('on');
+ applyTOD(18.6); /* 촬영은 항상 노을 */
  const port=innerWidth/innerHeight<1;cam.fov=port?56:40;cam.updateProjectionMatrix();
  const g=s.group,no=s.no||SHOPS.indexOf(s)+1;
  /* 가게 기준 좌표 → 월드 좌표. localToWorld는 솟아오르기 전 scale.y(0.001)까지 곱해 버려서 위치·회전만 쓴다 */
  const L=(x,y,z)=>V(x,y,z).applyAxisAngle(V(0,1,0),g.rotation.y).add(g.position);
  /* 1) 신청 댓글: 공사장 앞을 배경으로 댓글 카드 */
  cam.position.copy(L(5,9.5,29.5));tgt.copy(L(0,7,8));cam.lookAt(tgt); /* 가게 앞 32m 넘게 가면 길 건너 건물 속: local z<31 유지 */
- await wait(200);cue('comment');showComment(s,true);
- await camPath([L(2,8.5,28)],[L(0,6.5,8)],3.2);
+ await wait(150);cue('comment');showComment(s,true);
+ await camPath([L(2,8.5,28)],[L(0,6.5,8)],2.2);
  showComment(s,false);
  /* 2) 빈 부지: 가림막과 골조 */
  if(port)capEl.style.top='20%';cue('lot');cap('바로 <em>이 자리</em>에');
- await camPath([L(-2,6.8,27),L(0,6.4,22)],[L(0,4.8,8.6),L(0,5.2,8.6)],2.6);
+ await camPath([L(-2,6.8,27),L(0,6.4,22)],[L(0,4.8,8.6),L(0,5.2,8.6)],1.8);
  /* 3) 건물이 솟아오름 */
  cue('rise',s.riseDur);tmp.sink=T;s.delay=T+.35;s.rise=0;
- cap(`<em>${esc(s.name)}</em><small>${esc(s.type)} · ${esc(s.owner||'')}</small>`);
- await camPath([L(0,4,27.5),L(0,3.4,30)],[L(0,s.h*.45,2),L(0,s.h*.75,0)],3.4);
- await wait(500);
+ cap(`<em>${esc(s.name)}</em><small>${esc(s.riseSub??`${s.type} · ${s.owner||''}`)}</small>`);
+ await camPath([L(0,4,27.5),L(0,3.4,30)],[L(0,s.h*.45,2),L(0,s.h*.75+2,0)],2.7);
+ await wait(250);
  /* 4) 가게 안 메뉴 */
  cap('');capEl.style.top='';cue('enter');
  await Promise.race([new Promise(r=>enter(s,r)),wait(5000)]);if(mode!=='inside'){fly=null;forceInside(s)}
- capEl.style.top=port?'63%':'74%';cap(`대표 메뉴 <em>${s.menus.length}가지</em>`);fi=0;layoutInside(false);
- await wait(1500);cue('step');step(1);await wait(1500);cue('step');step(1);await wait(1700);
- cap('');cue('exit');await new Promise(r=>exitInside(r));capEl.style.top='';
+ capEl.style.top=port?'63%':'74%';fi=0;layoutInside(false);showPerks(1);
+ await wait(1100);cue('step');step(1);showPerks(2);await wait(1100);cue('step');step(1);showPerks(3);await wait(1300);
+ showPerks(0);cue('exit');await new Promise(r=>exitInside(r));capEl.style.top='';
  /* 5) 도시 전체로 빠지며 완공 */
  cam.position.copy(L(0,6,24));tgt.copy(L(0,9,6));cam.lookAt(tgt);
- cap(`<em>${no}번째 건물</em><br>완공`);cue('pull',5.4);
- await camPath([L(2,60,26),L(30,170,250)],[L(0,14,0),L(-10,10,-120)],5.4); /* 먼저 위로 올라 맞은편 건물 위를 넘는다 */
- await wait(500);cap('');fade(true);await wait(600);
+ if(port)capEl.style.top='18%';cap(`<em>${no}번째 건물</em><br>완공`);cue('pull',3.3); /* 가운데 간판과 겹치지 않게 위로 */
+ await camPath([L(2,60,26),L(30,170,250)],[L(0,14,0),L(-10,10,-120)],3.3); /* 먼저 위로 올라 맞은편 건물 위를 넘는다 */
+ if(s.searchMiss){ /* 6) 가게명을 검색해도 안 나옴 → 정확한 이름을 댓글로 */
+  camPath([L(36,178,262)],[L(-12,9,-125)],8.5);
+  if(port)capEl.style.top='63%';showSearch(s.name,0);cue('search');cap('검색해도 <em>안 나와요</em> 🤔');
+  for(let k=1;k<=s.name.length;k++){await wait(170);showSearch(s.name,k)}
+  await wait(350);cue('miss');showSearch(s.name,-1);await wait(1500);
+  cap('정확한 <em>가게 이름</em>을<br>댓글로!');await wait(2000);srchEl.classList.remove('on');
+  cap('입점 원하시면<br>댓글에 <em>가게 이름</em>!');await wait(3300);
+ }else await wait(500);
+ anim=null;cap('');fade(true);await wait(600);capEl.style.top='';
  /* 정리 */
  scene.remove(tmp.group);LOTS.splice(LOTS.indexOf(tmp),1);delete s.riseDur;capEl.style.top='';cam.fov=40;cam.updateProjectionMatrix();
- Object.assign(orb,{th:BASE_TH,tth:BASE_TH,ph:1.2,tph:1.2,r:orb.tr});tgt.set(0,8,-6);filming=false;document.body.classList.remove('film');fade(false)}
+ Object.assign(orb,{th:BASE_TH,tth:BASE_TH,ph:1.2,tph:1.2,r:orb.tr});tgt.set(0,8,-6);filming=false;document.body.classList.remove('film');applyTOD(kstHour());fade(false)}
 window.filmShop=filmShop;
 $('#filmbtn').onclick=()=>{const q=new URLSearchParams(location.search).get('film');const s=q&&byId(q);s&&!s.lot?filmShop(q):film()};
 /* ---------- 입력 ---------- */
@@ -626,10 +716,42 @@ function loop(){requestAnimationFrame(loop);const dR=Math.min(clock.getDelta(),.
   if(!reel.classList.contains('on'))comp.render();
  }else{
   const I=interiors[cur.id];cur.menus.forEach((m,j)=>{if(!m.video){drawMenu(m,cur,I.cvs[j].getContext('2d'),T+j*2.3,j);I.texs[j].needsUpdate=true}});
-  if(!reel.classList.contains('on')){inX+=(inXT-inX)*.08;cam.position.set(inX,1.75+Math.sin(T*.5)*.03,inZ);cam.lookAt(inX*.92,filming&&!wide?1.3:2.2,-4);comp.render()}
+  if(!reel.classList.contains('on')){const fp=filming&&!wide;inX+=(inXT-inX)*(fp?.22:.08);cam.position.set(inX,1.75+Math.sin(T*.5)*.03,inZ);cam.lookAt(fp?inX:inX*.92,fp?1.15:2.2,-4); /* 촬영 땐 빠르게 메뉴판 정중앙으로 */comp.render()}
  }
 }catch(err){showErr(err)}}
+/* ---------- 실시간 한국 시간 낮·밤 ----------
+   서울 시각(UTC+9)에 맞춰 하늘·해·조명·안개·창문 불빛·가로등을 바꾼다. 1분마다 다시 계산.
+   촬영 모드는 영상끼리 분위기를 맞추려고 노을(18.6시)로 고정. 주소에 ?time=13 처럼 주면 그 시각으로 미리보기. */
+const TOD=[ // 시각, 하늘(천정/중간/지평선), 해·달 빛 색, 해 세기, 하늘빛 세기, 안개 농도, 노출, 창문 불빛, 가로등(0~1)
+ {h:0,   zen:'#03060e',mid:'#0a1228',hor:'#1b2744',sunC:'#9fb6ff',sun:.35,hemi:.35,fog:.0016,exp:.95,win:1.7,lamp:1},
+ {h:4.8, zen:'#05091a',mid:'#121a3a',hor:'#2a3354',sunC:'#9fb6ff',sun:.35,hemi:.4, fog:.0016,exp:.95,win:1.6,lamp:1},
+ {h:6.2, zen:'#24365f',mid:'#7c78a8',hor:'#ffb08a',sunC:'#ffc59a',sun:1.6,hemi:.8, fog:.0013,exp:1,  win:.9, lamp:.6},
+ {h:8,   zen:'#2f6fd0',mid:'#7fb3ea',hor:'#c9def2',sunC:'#fff1d8',sun:3.4,hemi:1.25,fog:.00055,exp:1, win:.35,lamp:0},
+ {h:15.5,zen:'#2f6fd0',mid:'#7fb3ea',hor:'#c9def2',sunC:'#fff1d8',sun:3.5,hemi:1.3,fog:.00055,exp:1,  win:.35,lamp:0},
+ {h:17.6,zen:'#26406f',mid:'#6f6fa0',hor:'#f2a066',sunC:'#ffc07f',sun:3.2,hemi:1.15,fog:.0011,exp:1, win:.9, lamp:.5},
+ {h:18.6,zen:'#101b36',mid:'#4a4f82',hor:'#f08a55',sunC:'#ffb36b',sun:3.2,hemi:1.1,fog:.0012,exp:1,  win:1.25,lamp:1},
+ {h:19.8,zen:'#070c1e',mid:'#1d2448',hor:'#5a3a4a',sunC:'#c8a0ff',sun:.8, hemi:.55,fog:.0014,exp:.97,win:1.6,lamp:1},
+ {h:21,  zen:'#03060e',mid:'#0a1228',hor:'#1b2744',sunC:'#9fb6ff',sun:.35,hemi:.35,fog:.0016,exp:.95,win:1.7,lamp:1},
+ {h:24,  zen:'#03060e',mid:'#0a1228',hor:'#1b2744',sunC:'#9fb6ff',sun:.35,hemi:.35,fog:.0016,exp:.95,win:1.7,lamp:1}];
+const TOD_NAME=h=>h<5?'한밤':h<7?'새벽':h<11?'아침':h<16?'낮':h<17.6?'오후':h<19.6?'노을':h<21?'저녁':'밤';
+const kstHour=()=>{const q=new URLSearchParams(location.search).get('time');if(q!==null&&!isNaN(+q))return ((+q)%24+24)%24;
+ const d=new Date();return (d.getUTCHours()+9)%24+d.getUTCMinutes()/60};
+let todH=-1,envH=-99;
+function applyTOD(h){let i=0;while(i<TOD.length-2&&TOD[i+1].h<=h)i++;const A=TOD[i],B=TOD[i+1],k=clamp((h-A.h)/(B.h-A.h),0,1),L=(a,b)=>a+(b-a)*k,LC=(a,b)=>C(a).lerp(C(b),k);
+ skyU.zen.value.copy(LC(A.zen,B.zen));skyU.mid.value.copy(LC(A.mid,B.mid));skyU.hor.value.copy(LC(A.hor,B.hor));skyU.sunC.value.copy(LC(A.sunC,B.sunC));
+ /* 해(낮)·달(밤) 위치: 6시 동쪽에서 떠서 12시 남쪽 높이, 18.6시 서쪽(지금 노을 방향)으로 짐. 밤엔 달을 남쪽 하늘에 */
+ const day=clamp((h-5.6)/(18.9-5.6),0,1),el=h>5.6&&h<18.9?Math.max(.045,Math.sin(day*Math.PI)*.95):.55,az=h>5.6&&h<18.9?Math.PI*(.62-day*1.0):-.3;
+ const dir=V(Math.sin(az)*Math.cos(Math.asin(Math.min(el,.99))),el,-Math.cos(az)*Math.cos(Math.asin(Math.min(el,.99)))).normalize();
+ if(Math.abs(h-18.6)<.01)dir.copy(V(-.38,.045,-1).normalize()); /* 노을은 원래 구도 그대로 */
+ skyU.sun.value.copy(dir);sunL.position.copy(dir).multiplyScalar(400).add(V(0,40,0));sunL.color.copy(skyU.sunC.value);sunL.intensity=L(A.sun,B.sun);
+ hemi.intensity=L(A.hemi,B.hemi);scene.fog.color.copy(skyU.hor.value);scene.fog.density=L(A.fog,B.fog);R.toneMappingExposure=L(A.exp,B.exp);
+ FAC.forEach(m=>m.emissiveIntensity=L(A.win,B.win));const lp=L(A.lamp,B.lamp);lampM.color.set('#ffd8a8').multiplyScalar(.6+8.4*lp);poolM.opacity=.55*lp;
+ if(Math.abs(h-envH)>.4){envH=h;const es=new THREE.Scene();es.add(sky);const old=scene.environment;scene.environment=pmrem.fromScene(es,0.02,1,10000).texture;es.remove(sky);scene.add(sky);if(old&&old!==roomEnv)old.dispose()}
+ todH=h;const cl=$('#clock');if(cl){const hh=Math.floor(h),mm=Math.floor((h-hh)*60);cl.textContent=`서울 ${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')} · ${TOD_NAME(h)}`}}
+const tickTOD=()=>{if(!filming)applyTOD(kstHour())};tickTOD();setInterval(tickTOD,60000);
+window.applyTOD=applyTOD;
 loop();
+{const q=new URLSearchParams(location.search).get('shop'),s=q&&byId(q);if(s&&!s.lot)setTimeout(()=>{$('#hint').style.opacity=0;choose(s)},2600)} /* 가게 전용 링크 */
 setTimeout(()=>{$('#load').classList.add('off');setTimeout(()=>$('#hint').style.opacity=0,7000)},250);
 }
 </script>
