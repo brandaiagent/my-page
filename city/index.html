@@ -384,9 +384,9 @@ function mkShop(s){const g=new THREE.Group();const[x,z,r]=SLOTS[s.slot];g.positi
  const dlM=new THREE.MeshBasicMaterial({color:C('#ffe2b8')});dlM.color.multiplyScalar(6);
  for(let k=-3;k<=3;k++){const m=add(new THREE.CircleGeometry(.16,12),dlM,k*2.4,4.98,F+1.6,false);m.rotation.x=Math.PI/2}
  const pl=add(new THREE.PlaneGeometry(22,9),poolM,0,.32,F+3.5,false);pl.rotation.x=-Math.PI/2;
- const sg=new THREE.MeshBasicMaterial({map:signTex(s.name,s.en,s.col),transparent:true,depthWrite:false});sg.color.setScalar(1.45); /* 간판 밝기: 높으면 빛번짐이 심해짐 */
+ const sg=new THREE.MeshBasicMaterial({map:signTex(s.name,s.en,s.col),transparent:true,depthWrite:false});sg.color.setScalar(.9); /* 간판 밝기: 1(빛번짐 기준) 넘으면 글자가 하얗게 번짐 */
  add(new THREE.BoxGeometry(w*.8,2.2,.3),metal,0,GF+1.5,F+.2);add(new THREE.PlaneGeometry(w*.78,w*.78*220/1024),sg,0,GF+1.5,F+.37,false);
- const ac=new THREE.MeshBasicMaterial({color:C(s.col)});ac.color.multiplyScalar(2);add(new THREE.BoxGeometry(w,.12,.12),ac,0,GF-.05,F+.08,false);
+ const ac=new THREE.MeshBasicMaterial({color:C(s.col)});ac.color.multiplyScalar(1.15);add(new THREE.BoxGeometry(w,.12,.12),ac,0,GF-.05,F+.08,false);
  if(s.style==='naengmyeon')naengExtras(s,g,add,w,d,h,F,GF);
  g.traverse(o=>o.userData.pick=s);picks.push(g);s.group=g;s.top=h+(s.style==='naengmyeon'?8:4);s.door=[0,2.2,F];return g}
 /* ---------- 냉면집 외관: 기와지붕 + 대형 냉면 그릇 + 세로 간판 + 줄무늬 차양 + 현수막 ---------- */
@@ -501,7 +501,7 @@ function mkInterior(s){const sc=new THREE.Scene();sc.environment=roomEnv;sc.back
  sc.add(new THREE.HemisphereLight(C('#6a5a4a'),C('#140f0c'),.6));
  const leaf=new THREE.MeshStandardMaterial({color:C('#2c4627'),roughness:.9,flatShading:true});
  for(const px of [-6.2,-5.6]){add(new THREE.CylinderGeometry(.42,.32,.8,20),new THREE.MeshStandardMaterial({color:C('#d8d4cc'),roughness:.4}),px,.4,px<-6?-3.2:7);add(new THREE.IcosahedronGeometry(.8,1),leaf,px,1.5,px<-6?-3.2:7)}
- const st=new THREE.MeshBasicMaterial({map:signTex(s.name,s.en,s.col),transparent:true,depthWrite:false});st.color.setScalar(1.25);
+ const st=new THREE.MeshBasicMaterial({map:signTex(s.name,s.en,s.col),transparent:true,depthWrite:false});st.color.setScalar(.85);
  add(new THREE.PlaneGeometry(4.6,1),st,0,4.25,-3.85,false);
  const frames=[],cvs=[],texs=[];
  s.menus.forEach((m,i)=>{const fx=[-3.4,0,3.4][i];add(new THREE.BoxGeometry(1.86,3.2,.08),new THREE.MeshStandardMaterial({color:C('#050506'),roughness:.2,metalness:.6}),fx,2.25,-3.8);
