@@ -3,7 +3,8 @@
     { n: 'Brand AI Agent', d: '쇼핑 큐레이션', u: 'https://brandaihub.com/' },
     { n: 'Brand AI Sports', d: '스포츠', u: 'https://sports.brandaihub.com/' },
     { n: 'Brand AI Edu', d: '교육', u: 'https://edu.brandaihub.com/' },
-    { n: 'Brand AI Digital', d: '디지털', u: 'https://digital.brandaihub.com/' }
+    { n: 'Brand AI Digital', d: '디지털', u: 'https://digital.brandaihub.com/' },
+    { n: '짓는도시', d: '3D 도시', u: 'https://brandaihub.com/city/' }
   ];
   if (location.pathname.indexOf('/admin') === 0) return;
 
@@ -35,8 +36,15 @@
   var menu = document.createElement('div');
   menu.className = 'bx-menu';
 
+  // 지금 보고 있는 항목만 숨긴다: 같은 도메인 안에서는 주소 앞부분이 가장 길게 맞는 항목(예: /city/ 는 짓는도시, 나머지는 메인)
+  var here = null;
   sites.forEach(function (s) {
-    if (new URL(s.u).hostname === location.hostname) return;
+    var t = new URL(s.u);
+    if (t.hostname === location.hostname && location.pathname.indexOf(t.pathname) === 0 &&
+        (!here || t.pathname.length > new URL(here.u).pathname.length)) here = s;
+  });
+  sites.forEach(function (s) {
+    if (s === here) return;
     var a = document.createElement('a');
     a.href = s.u;
     a.innerHTML = s.n + '<small>' + s.d + '</small>';
