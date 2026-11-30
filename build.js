@@ -339,7 +339,10 @@ function postPage(p) {
     const o = { '@type': 'ImageObject', contentUrl: i.src, url: i.src, creator: { '@type': 'Organization', name: SITE_NAME } };
     if (i.alt) o.caption = i.alt;
     if (i.w && i.h) { o.width = i.w; o.height = i.h; }
-    if (i.ai) o.creditText = SITE_NAME + ' (AI 생성 이미지)';
+    o.creditText = i.ai ? SITE_NAME + ' (AI 생성 이미지)' : SITE_NAME;
+    o.copyrightNotice = '© ' + SITE_NAME;
+    o.license = SITE_URL + '/terms/';
+    o.acquireLicensePage = SITE_URL + '/contact/';
     return o;
   });
   const crumbs = { '@type': 'BreadcrumbList', itemListElement: [
