@@ -13,7 +13,6 @@
       ],
       "usedIn": [
         "humidifier-type-comparison-guide",
-        "humidifier-cleaning-citric-acid-guide",
         "winter-indoor-humidity-humidifier",
         "ultrasonic-humidifier-white-dust-air-purifier"
       ],
@@ -59,10 +58,7 @@
         "가습기 세척",
         "물때 제거"
       ],
-      "usedIn": [
-        "humidifier-cleaning-citric-acid-guide",
-        "electric-kettle-scale-citric-acid"
-      ],
+      "usedIn": [],
       "addedAt": "2026-11-27"
     }
   ]
