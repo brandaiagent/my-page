@@ -285,6 +285,7 @@ function trustPage(t) {
   <meta charset="UTF-8" />
   ${REDIRECT_JS}
   ${ADSENSE_HEAD}
+  <script src="/sites-menu.js" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${esc(t.title)} | ${SITE_NAME}</title>
   <meta name="description" content="${esc(t.desc)}" />
@@ -360,6 +361,7 @@ function postPage(p) {
   <meta charset="UTF-8" />
   ${REDIRECT_JS}
   ${ADSENSE_HEAD}
+  <script src="/sites-menu.js" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${esc(p.title)} | ${SITE_NAME}</title>
   <meta name="description" content="${esc(p.desc)}" />
