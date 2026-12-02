@@ -1,7 +1,7 @@
 ---
 title: "탄소매트 고르는 기준, 최대온도·발열속도·열선 배치 비교"
 date: 2026-11-26T21:18:41
-updated: 2026-11-27T01:35:00
+updated: 2026-12-03T10:20:00
 category: "생활가전"
 description: "한국소비자원 탄소전기매트 10개 제품 비교 결과로 정리한 최대 표면온도(39~64도), 발열속도, 온도 편차, 한 달 전기요금, 저온화상 예방 수칙입니다."
 affiliate: true
@@ -64,6 +64,8 @@ image: /images/carbon-electric-mat-buying-guide-thumb-v2.webp
 4. KC인증 여부 (제품안전정보센터, 소비자24에서 확인 가능)
 
 [추천 제품 확인하기](https://bitl.bz/sHEgD5)
+
+온풍기처럼 소비전력이 큰 난방기와 전기요금을 비교하고 싶다면 [온풍기 전기세 계산법](/p/heater-electricity-bill-calculation/)을 참고하세요.
 
 ## 자주 묻는 질문
 
