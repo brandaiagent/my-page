@@ -1,20 +1,20 @@
-# 2026-12-03 20시 발행 결과
-작성: 2026-12-03T20:52 (한국 시간)
+# 2026-12-04 09시 발행 결과
+작성: 2026-12-04T08:59 (한국 시간)
 
 ## 발행됨
-| 사이트 | 제목 | 주소 | 제휴 | 고친 점 한 줄 |
-|---|---|---|---|---|
-| 쇼핑 | 핫팩 저온화상, 70도 핫팩 2시간이면 생기는 이유 | https://brandaihub.com/p/hot-pack-low-temperature-burn/ | 없음(정보 글) | 원문 못 연 'KC 최고온도 기준' 문장 빼고 정부 자료 수치만 사용 |
-| 교육 | 2027 한국사능력검정시험 일정, 82회 2월 13일 | https://edu.brandaihub.com/p/2027-korean-history-exam-schedule/ | 없음 | 블로그에만 있는 84~86회 일정 빼고 기사로 확인된 82·83회만 |
-| 스포츠 | 2027 아시안컵 일정 연기, 12월 23일 개막과 E조 | https://sports.brandaihub.com/p/2027-asian-cup-postponed-schedule/ | 없음 | 연기 전 1월 경기 날짜는 무효로 따로 표시, FIFA 승인 남음 명시 |
-| 디지털 | 제미나이 태스크 사용법, 한국 무료 범위 정리 | https://digital.brandaihub.com/p/gemini-tasks-free-how-to-use/ | 없음 | 미국 전용 기능(전화·결제)을 한국 기능과 표로 분리 |
-
-관련 글 역링크 4개 추가(전기장판 저온화상·공무원 시험 변화·모레노 임시 감독·제미나이 요금제), 8개 주소 색인 알림 완료.
+| 사이트 | 제목 | 주소 | 고친 점 한 줄 |
+|---|---|---|---|
+| 쇼핑 (정보 글, 제휴 없음) | 굴 세척법과 보관법, '가열조리용' 굴은 85도 1분 | https://brandaihub.com/p/oyster-washing-storage-heat-cooking/ | 분량 2,000자 미만 → 포장 표시별 판단표·고르는 법 보강 |
+| 교육 (이슈, 제휴 없음) | 2027 정시 박람회 12월 11일 코엑스, 입장료·시간 | https://edu.brandaihub.com/p/2027-jeongsi-university-fair-coex/ | 제목 35자 → 31자로 줄이고, 특별관·대교협 발표 내용으로 분량 보강 |
+| 스포츠 (이슈, 제휴 없음) | KBO 보류선수 명단 뜻, 2027년 568명과 제외 의미 | https://sports.brandaihub.com/p/kbo-2027-reserve-list-meaning/ | 제목 줄임, 등록 인원과 보류 인원이 다른 이유(2016 보도)로 분량 보강 |
+| 디지털 (제휴 없음) | 나노바나나 무료 몇 장? 제미나이 사용량 한도 기준 | https://digital.brandaihub.com/p/nano-banana-free-limit-gemini/ | 블로그마다 다른 '하루 몇 장' 대신 구글 공식 도움말 기준으로 작성 |
 
 ## 링크 필요
-없음 (이번 쇼핑 글은 제휴 없는 정보 글)
+없음 (이번 회차는 4개 모두 정보 글)
 
 ## 대기 중
 없음
+
+직접 확인 요청(선택): 제미나이 앱 설정 → '사용량 한도' 화면이 한국 계정에서도 보이는지
 
 답장: https://claude.ai/code/session_015aMWXsEAiWVuTqZ8JitoDD 에서 — 1번 후보 2 선택 / 1번 링크 https://... / N번 고쳐줘
