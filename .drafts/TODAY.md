@@ -1,16 +1,18 @@
-# 2026-12-03 08시 발행 결과
-작성: 2026-12-03T10:30 (한국 시간)
+# 2026-12-03 20시 발행 결과
+작성: 2026-12-03T20:52 (한국 시간)
 
 ## 발행됨
 | 사이트 | 제목 | 주소 | 제휴 | 고친 점 한 줄 |
 |---|---|---|---|---|
-| 교육 | 2027 토익 시험일정, 접수 마감과 성적 발표일 한눈에 보기 | https://edu.brandaihub.com/p/2027-toeic-exam-schedule/ | 없음 | 큐넷 기사시험 2027 미게시라 토익(월 5.7만)으로 교체, 25회 전부 표로 |
-| 쇼핑 | 온풍기 전기세 계산법, 2kW 하루 4시간이면 한 달 얼마일까 | https://brandaihub.com/p/heater-electricity-bill-calculation/ | 없음(정보 글) | 누진 구간 넘을 때 실제 증가액 직접 계산 |
-| 스포츠 | 야구 ERA+ 뜻과 계산법, 100이 평균이고 높을수록 좋은 이유 | https://sports.brandaihub.com/p/era-plus-meaning-calculation/ | 없음 | 확인 안 된 '최상위권' 문장 삭제 |
-| 디지털 | 제미나이 학생 1년 무료, 12월 31일까지 신청 조건과 자동결제 주의점 | https://digital.brandaihub.com/p/gemini-student-free-ai-plus/ | 없음 | 기존 요금제 글에 AI Pro 29,000원 반영 |
+| 쇼핑 | 핫팩 저온화상, 70도 핫팩 2시간이면 생기는 이유 | https://brandaihub.com/p/hot-pack-low-temperature-burn/ | 없음(정보 글) | 원문 못 연 'KC 최고온도 기준' 문장 빼고 정부 자료 수치만 사용 |
+| 교육 | 2027 한국사능력검정시험 일정, 82회 2월 13일 | https://edu.brandaihub.com/p/2027-korean-history-exam-schedule/ | 없음 | 블로그에만 있는 84~86회 일정 빼고 기사로 확인된 82·83회만 |
+| 스포츠 | 2027 아시안컵 일정 연기, 12월 23일 개막과 E조 | https://sports.brandaihub.com/p/2027-asian-cup-postponed-schedule/ | 없음 | 연기 전 1월 경기 날짜는 무효로 따로 표시, FIFA 승인 남음 명시 |
+| 디지털 | 제미나이 태스크 사용법, 한국 무료 범위 정리 | https://digital.brandaihub.com/p/gemini-tasks-free-how-to-use/ | 없음 | 미국 전용 기능(전화·결제)을 한국 기능과 표로 분리 |
+
+관련 글 역링크 4개 추가(전기장판 저온화상·공무원 시험 변화·모레노 임시 감독·제미나이 요금제), 8개 주소 색인 알림 완료.
 
 ## 링크 필요
-없음 (생강청 클립용 링크 발급 완료: SSG 오뚜기 https://bitl.bz/myuFw9 · 보리보리 고흥 https://bitl.bz/FN4goK)
+없음 (이번 쇼핑 글은 제휴 없는 정보 글)
 
 ## 대기 중
 없음
