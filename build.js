@@ -488,7 +488,7 @@ const homeHead = `  ${REDIRECT_JS}
   <script type="application/ld+json">${JSON.stringify(homeLd).replace(/</g, '\\u003c')}</script>
   <style>${TRUST_CSS}</style>
 </head>`;
-let home = indexSrc.replace(/\s*<meta name="description"[^>]*>/, '').replace('</head>', homeHead);
+let home = indexSrc.replace(/\s*<meta name="description"[^>]*>/, '').replace(/\s*<meta property="og:(type|site_name|title|description|url)"[^>]*>/g, '').replace('</head>', homeHead);
 if (!home.includes('<div class="state-msg">글 목록을 조회 중입니다...</div>')) console.warn('경고: index.html 에서 글 목록 자리를 찾지 못했습니다.');
 home = home.replace('<div class="state-msg">글 목록을 조회 중입니다...</div>', posts.length ? staticGrid : '<div class="state-msg">글 목록을 조회 중입니다...</div>');
 home = home.replace('</footer>', '</footer>\n  ' + trustNav());
