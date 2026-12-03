@@ -140,6 +140,25 @@ button:focus-visible,label:focus-within{outline:2px solid var(--acc);outline-off
 .hook em{font-style:normal;color:#111;background:#ffe600;padding:0 .14em;border-radius:.12em;-webkit-text-stroke:0;text-shadow:none;box-shadow:0 .08em 0 #000,0 0 0 .05em #000}
 .hook b{display:inline-block;color:#ff2b2b;font-size:1.55em;line-height:.7;vertical-align:-.08em;-webkit-text-stroke:.035em #fff;margin-left:.04em;transform:scale(0) rotate(-30deg);transition:transform .3s cubic-bezier(.2,1.9,.4,1)}
 .hook.q b{transform:scale(1) rotate(10deg)}
+.hook .m{display:inline}
+/* 후킹 자막 스타일: a=유튜브 썸네일체(노란 큰 글씨+굵은 검정 외곽선) b=뉴스 속보체 c=깔끔한 흰 글씨+빨간 밑줄 */
+.hook.va,.hook.vb,.hook.vc{background:none;top:12%;font-size:clamp(40px,13vw,104px);letter-spacing:-.02em}
+.hook.va.on,.hook.vb.on,.hook.vc.on{transform:none}
+.hook.va{color:#ffe14d;-webkit-text-stroke:.12em #000;text-shadow:0 .08em .1em rgba(0,0,0,.55);transform:scale(1.5)}
+.hook.va small{background:none;border:0;box-shadow:none;transform:none;padding:0;margin:0;color:#fff;font-size:.48em;-webkit-text-stroke:.2em #000;paint-order:stroke fill}
+.hook.va em{background:none;box-shadow:none;padding:0;color:#ffe14d;-webkit-text-stroke:.12em #000;paint-order:stroke fill;text-shadow:inherit}
+.hook.va b{color:#ff3b30;-webkit-text-stroke:.09em #000;font-size:1.15em;vertical-align:0}
+.hook.vb{-webkit-text-stroke:0;text-shadow:none;font-size:clamp(36px,11.5vw,92px);transform:translateY(-.5em)}
+.hook.vb small{background:#e60012;color:#fff;font-size:.42em;padding:.18em .7em;border:0;border-radius:0;box-shadow:none;transform:none;margin:0;-webkit-text-stroke:0}
+.hook.vb .m{display:inline-block;background:#fff;color:#111;padding:.06em .32em .12em;box-shadow:0 .12em .3em rgba(0,0,0,.5);transform:scale(2.3);opacity:0;transition:transform .2s cubic-bezier(.2,1.6,.4,1),opacity .08s}
+.hook.vb.m2 .m{transform:none;opacity:1}
+.hook.vb em{background:none;box-shadow:none;padding:0;color:#e60012}
+.hook.vb b{color:#e60012;-webkit-text-stroke:0;font-size:1em;line-height:1;vertical-align:0}
+.hook.vc{color:#fff;-webkit-text-stroke:0;text-shadow:0 .04em 0 #000,0 0 .25em rgba(0,0,0,.95),0 0 .08em #000;transform:scale(1.12)}
+.hook.vc small{background:none;border:0;box-shadow:none;transform:none;padding:0;margin:0;font-size:.44em;color:#ffd23f;-webkit-text-stroke:0;text-shadow:inherit}
+.hook.vc em{background:linear-gradient(transparent 64%,rgba(255,59,48,.9) 64%,rgba(255,59,48,.9) 90%,transparent 90%);color:#fff;box-shadow:none;padding:0 .04em;border-radius:0;text-shadow:inherit}
+.hook.vc b{color:#fff;-webkit-text-stroke:0;font-size:1em;line-height:1;vertical-align:0}
+.hook.vb.q b,.hook.vc.q b,.hook.va.q b{transform:scale(1)}
 .edu{position:fixed;left:5%;right:5%;top:11%;z-index:25;border-radius:22px;overflow:hidden;background:#0e1416;border:2px solid rgba(127,232,220,.5);box-shadow:0 20px 60px rgba(0,0,0,.6);opacity:0;transform:translateY(-20px) scale(.95);transition:opacity .3s,transform .4s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
 .edu.on{opacity:1;transform:none}
 .edu canvas{display:block;width:100%;height:auto}
@@ -948,10 +967,11 @@ async function filmDental(){const s=byId('denhaus');if(!s||filming||mode!=='vill
  /* 0.0 후킹: 웅성거리는 주민들 정면 + 큰 질문 */
  crowd.forEach(P=>P.talk=true);cue('murmur');
  shot(L(0,2.3,8.6),L(.3,2.6,15),L(0,2.0,9.6),L(.3,2.5,15),2.7);
- hookEl.innerHTML='<small>2000년 이후 출생자</small><br>사랑니<br><em>안 난다</em><b>?</b>';hookEl.classList.add('on');
- await at(1.75);hookEl.classList.add('q');cue('slam');shake(.3,.04);
+ hookEl.className='hook v'+(new URLSearchParams(location.search).get('hook')||'b');hookEl.innerHTML='<small>2000년 이후 출생자</small><br><span class="m">사랑니 <em>안 난다</em><b>?</b></span>';hookEl.classList.add('on');
+ await at(.55);hookEl.classList.add('m2');cue('slam1');shake(.35,.07);
+ await at(1.75);hookEl.classList.add('q');cue('slam');shake(.35,.07);
  /* 2.8 00년생: 진짜야?? */
- await at(2.75);hookEl.classList.remove('on','q');crowd.forEach(P=>P.talk=false);
+ await at(2.75);hookEl.classList.remove('on','q','m2');crowd.forEach(P=>P.talk=false);
  y00.busy=true;y00.headY=0;y00.yaw=0;y00.pose='cheer';y00.jump=.45;y00.mouthOpen=1.2;
  shot(L(-.55,1.75,9.0),L(-.7,1.45,12.6),L(-.6,1.72,9.4),L(-.7,1.45,12.6),.9);capAt('62%','<em>00년생</em> : 진짜?!');
  /* 3.65 90년생: 아 억울해! */
