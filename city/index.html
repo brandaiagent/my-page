@@ -132,12 +132,14 @@ button:focus-visible,label:focus-within{outline:2px solid var(--acc);outline-off
 .perk li i{flex:none;width:1.3em;height:1.3em;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.8em;font-weight:900;background:rgba(255,255,255,.12);color:#fff}
 .perk li.on i{background:#ffb36b;color:#1a1310}
 .perk b{font-weight:900;color:#ffd7a8}
-.hook{position:fixed;left:4%;right:4%;top:13%;z-index:26;text-align:center;color:#fff;font:900 clamp(30px,9.4vw,70px)/1.2 "Noto Sans KR",sans-serif;letter-spacing:-.02em;text-shadow:0 .06em 0 #000,0 0 .4em rgba(0,0,0,.85);opacity:0;transform:scale(1.25);transition:opacity .25s,transform .35s cubic-bezier(.2,1.5,.4,1);pointer-events:none}
-.hook.on{opacity:1;transform:none}
-.hook small{display:inline-block;font-size:.55em;padding:.15em .6em;border-radius:.4em;background:#e8322a;color:#fff;text-shadow:none;margin-bottom:.3em}
-.hook em{font-style:normal;color:#ffd23f}
-.hook b{display:inline-block;color:#ff4b3e;font-size:1.3em;line-height:.8;transform:scale(0) rotate(-25deg);transition:transform .35s cubic-bezier(.2,1.8,.4,1)}
-.hook.q b{transform:scale(1) rotate(8deg)}
+.hook{position:fixed;left:0;right:0;top:11%;z-index:26;padding:.32em 3% .42em;text-align:center;color:#fff;font:900 clamp(56px,20vw,160px)/1.06 "Noto Sans KR",sans-serif;letter-spacing:-.03em;
+ background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.82) 10%,rgba(0,0,0,.82) 90%,rgba(0,0,0,0));-webkit-text-stroke:.045em #000;paint-order:stroke fill;text-shadow:0 .07em 0 #000;
+ opacity:0;transform:scale(1.9) rotate(-7deg);transition:opacity .12s,transform .32s cubic-bezier(.2,1.7,.35,1);pointer-events:none}
+.hook.on{opacity:1;transform:rotate(-2.5deg)}
+.hook small{display:inline-block;font-size:.3em;padding:.12em .55em .16em;border-radius:.35em;background:#ff2b2b;color:#fff;border:.07em solid #fff;-webkit-text-stroke:0;text-shadow:none;margin-bottom:.22em;transform:rotate(1.5deg);box-shadow:0 .12em 0 #000}
+.hook em{font-style:normal;color:#111;background:#ffe600;padding:0 .14em;border-radius:.12em;-webkit-text-stroke:0;text-shadow:none;box-shadow:0 .08em 0 #000,0 0 0 .05em #000}
+.hook b{display:inline-block;color:#ff2b2b;font-size:1.55em;line-height:.7;vertical-align:-.08em;-webkit-text-stroke:.035em #fff;margin-left:.04em;transform:scale(0) rotate(-30deg);transition:transform .3s cubic-bezier(.2,1.9,.4,1)}
+.hook.q b{transform:scale(1) rotate(10deg)}
 .edu{position:fixed;left:5%;right:5%;top:11%;z-index:25;border-radius:22px;overflow:hidden;background:#0e1416;border:2px solid rgba(127,232,220,.5);box-shadow:0 20px 60px rgba(0,0,0,.6);opacity:0;transform:translateY(-20px) scale(.95);transition:opacity .3s,transform .4s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
 .edu.on{opacity:1;transform:none}
 .edu canvas{display:block;width:100%;height:auto}
@@ -946,7 +948,7 @@ async function filmDental(){const s=byId('denhaus');if(!s||filming||mode!=='vill
  /* 0.0 후킹: 웅성거리는 주민들 정면 + 큰 질문 */
  crowd.forEach(P=>P.talk=true);cue('murmur');
  shot(L(0,2.3,8.6),L(.3,2.6,15),L(0,2.0,9.6),L(.3,2.5,15),2.7);
- hookEl.innerHTML='<small>2000년 이후 출생자</small><br>사랑니 <em>안 난다</em><b>?</b>';hookEl.classList.add('on');
+ hookEl.innerHTML='<small>2000년 이후 출생자</small><br>사랑니<br><em>안 난다</em><b>?</b>';hookEl.classList.add('on');
  await at(1.75);hookEl.classList.add('q');cue('slam');shake(.3,.04);
  /* 2.8 00년생: 진짜야?? */
  await at(2.75);hookEl.classList.remove('on','q');crowd.forEach(P=>P.talk=false);
