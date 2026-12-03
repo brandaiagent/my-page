@@ -162,11 +162,12 @@ for (const dir of SOURCE_DIRS) {
     const plain = decode(html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
     const date = getField(text, 'date');
     // 본문 이미지 목록 + 'AI 생성 이미지' 캡션이 달린 이미지 판별 (구조화 데이터용)
-    const aiSrc = new Set([...html.matchAll(/<figure>[\s\S]*?<img[^>]*src="([^"]+)"[\s\S]*?<figcaption>([^<]*)<\/figcaption>/g)]
-      .filter(m => /AI 생성/.test(m[2])).map(m => m[1]));
+    const capOf = new Map([...html.matchAll(/<figure>[\s\S]*?<img[^>]*src="([^"]+)"[\s\S]*?<figcaption>([^<]*)<\/figcaption>/g)].map(m => [m[1], decode(m[2])]));
+    const aiSrc = new Set([...capOf].filter(([, c]) => /AI\s?생성/.test(c)).map(([k]) => k));
+    const creditOf = src => { const m = (capOf.get(src) || '').match(/\(?\s*사진\s*[:：]\s*([^)]+)\)?\s*$/); return m ? m[1].trim() : ''; };
     const images = [...html.matchAll(/<img [^>]*>/g)].map(m => {
       const tag = m[0], g = k => (tag.match(new RegExp(k + '="([^"]*)"')) || [])[1] || '';
-      return { src: absUrl(g('src')), alt: decode(g('alt')), w: +g('width') || 0, h: +g('height') || 0, ai: aiSrc.has(g('src')) };
+      return { src: absUrl(g('src')), alt: decode(g('alt')), w: +g('width') || 0, h: +g('height') || 0, ai: aiSrc.has(g('src')), credit: creditOf(g('src')) };
     }).filter(i => i.src);
     posts.push({
       name, text, title, html, date, affiliate, images, faq: extractFaq(html),
@@ -298,6 +299,8 @@ function trustPage(t) {
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:image" content="${DEFAULT_OG}" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${esc(t.title)}" />
+  <meta name="twitter:description" content="${esc(t.desc)}" />
   <meta name="color-scheme" content="light dark" />
   ${fontLinks}
   ${style}
@@ -323,36 +326,50 @@ function trustPage(t) {
 }
 
 
+// frontmatter 날짜는 한국시간으로 적혀 있으므로, 시간대 표기가 없으면 +09:00 으로 해석합니다.
+function kstIso(v) {
+  const t = String(v || '').trim();
+  if (!t) return '';
+  if (/(Z|[+-]\d\d:?\d\d)$/.test(t)) { const d = new Date(t); return isNaN(d) ? '' : d.toISOString(); }
+  const m = t.match(/^(\d{4}-\d\d-\d\d)(?:[T ](\d\d:\d\d)(:\d\d)?)?$/);
+  if (!m) { const d = new Date(t); return isNaN(d) ? '' : d.toISOString(); }
+  return `${m[1]}T${m[2] || '00:00'}${m[3] || ':00'}+09:00`;
+}
+const OPERATOR = CONFIG.operatorName || '';
+const SAME_AS = Array.isArray(CONFIG.sameAs) ? CONFIG.sameAs.filter(Boolean) : [];
+const ORG_ID = SITE_URL + '/#organization';
+
 function postPage(p) {
   const url = `${SITE_URL}/p/${p.slug}/`;
   const img = absUrl(p.thumb);
   let iso = '', isoMod = '';
-  try { iso = new Date(p.date).toISOString(); } catch (e) {}
-  try { isoMod = new Date(p.updated).toISOString(); } catch (e) {}
+  iso = kstIso(p.date); isoMod = kstIso(p.updated);
   const post = {
     '@type': 'BlogPosting',
     '@id': url + '#post',
     headline: p.title, description: p.desc, inLanguage: 'ko', mainEntityOfPage: url,
-    author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL + '/' },
-    publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL + '/' }
+    author: OPERATOR ? { '@type': 'Person', name: OPERATOR, url: SITE_URL + '/about/', worksFor: { '@id': ORG_ID } } : { '@id': ORG_ID },
+    publisher: { '@id': ORG_ID },
+    isPartOf: { '@id': SITE_URL + '/#website' },
+    articleSection: p.category
   };
   if (iso) { post.datePublished = iso; post.dateModified = isoMod || iso; }
   if (img) post.image = [img];
   // 이미지별 정보: 제작 주체와 AI 생성 여부를 명시 (저작권 오해 방지)
   const imageNodes = p.images.map(i => {
-    const o = { '@type': 'ImageObject', contentUrl: i.src, url: i.src, creator: { '@type': 'Organization', name: SITE_NAME } };
+    const o = { '@type': 'ImageObject', contentUrl: i.src, url: i.src };
     if (i.alt) o.caption = i.alt;
     if (i.w && i.h) { o.width = i.w; o.height = i.h; }
-    o.creditText = i.ai ? SITE_NAME + ' (AI 생성 이미지)' : SITE_NAME;
-    o.copyrightNotice = '© ' + SITE_NAME;
-    o.license = SITE_URL + '/terms/';
-    o.acquireLicensePage = SITE_URL + '/contact/';
+    // 출처가 캡션에 적힌 사진(판매처·공식 사이트 등)은 그 출처만 밝히고, 사이트 저작권을 주장하지 않습니다.
+    // AI 생성 이미지만 사이트가 만든 것으로 표기합니다. 출처를 알 수 없는 사진은 권리 정보를 비워 둡니다.
+    if (i.ai) { o.creditText = SITE_NAME + ' (AI 생성 이미지)'; o.creator = { '@id': ORG_ID }; }
+    else if (i.credit) o.creditText = i.credit;
     return o;
   });
   const crumbs = { '@type': 'BreadcrumbList', itemListElement: [
-    { '@type': 'ListItem', position: 1, name: SITE_NAME, item: SITE_URL + '/' },
-    { '@type': 'ListItem', position: 2, name: p.title, item: url }
-  ] };
+    { '@type': 'ListItem', position: 1, name: SITE_NAME, item: SITE_URL + '/' }
+  ].concat(hasCatPage(p.category) ? [{ '@type': 'ListItem', position: 2, name: p.category, item: `${SITE_URL}/c/${catSlug(p.category)}/` }] : [])
+   .concat([{ '@type': 'ListItem', position: hasCatPage(p.category) ? 3 : 2, name: p.title, item: url }]) };
   const faqNode = p.faq.length ? [{ '@type': 'FAQPage', mainEntity: p.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : [];
   const ld = { '@context': 'https://schema.org', '@graph': [post, crumbs].concat(imageNodes, faqNode) };
   return `<!DOCTYPE html>
@@ -376,6 +393,8 @@ function postPage(p) {
   ${isoMod ? `<meta property="article:modified_time" content="${esc(isoMod)}" />` : ''}
   <meta property="og:image" content="${esc(img || DEFAULT_OG)}" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${esc(p.title)}" />
+  <meta name="twitter:description" content="${esc(p.desc)}" />
   <link rel="alternate" type="application/rss+xml" title="${esc(SITE_NAME)}" href="${SITE_URL}/feed.xml" />
   <meta name="color-scheme" content="light dark" />
   ${fontLinks}
@@ -437,7 +456,8 @@ for (const t of CAT_PAGES) {
 const homeLd = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'WebSite', '@id': SITE_URL + '/#website', url: SITE_URL + '/', name: SITE_NAME, description: SITE_DESC, inLanguage: 'ko',
     publisher: { '@id': SITE_URL + '/#organization' } },
-  { '@type': 'Organization', '@id': SITE_URL + '/#organization', name: SITE_NAME, url: SITE_URL + '/' },
+  Object.assign({ '@type': 'Organization', '@id': ORG_ID, name: SITE_NAME, url: SITE_URL + '/', logo: DEFAULT_OG },
+    SAME_AS.length ? { sameAs: SAME_AS } : {}, OPERATOR ? { founder: { '@type': 'Person', name: OPERATOR } } : {}),
   { '@type': 'ItemList', itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE_URL}/p/${p.slug}/`, name: p.title })) }
 ] };
 // 홈 글 목록을 HTML에 미리 그려 둡니다. (자바스크립트를 실행하지 않는 크롤러·심사자도 글 목록을 볼 수 있게)
@@ -468,7 +488,7 @@ const homeHead = `  ${REDIRECT_JS}
   <script type="application/ld+json">${JSON.stringify(homeLd).replace(/</g, '\\u003c')}</script>
   <style>${TRUST_CSS}</style>
 </head>`;
-let home = indexSrc.replace('</head>', homeHead);
+let home = indexSrc.replace(/\s*<meta name="description"[^>]*>/, '').replace('</head>', homeHead);
 if (!home.includes('<div class="state-msg">글 목록을 조회 중입니다...</div>')) console.warn('경고: index.html 에서 글 목록 자리를 찾지 못했습니다.');
 home = home.replace('<div class="state-msg">글 목록을 조회 중입니다...</div>', posts.length ? staticGrid : '<div class="state-msg">글 목록을 조회 중입니다...</div>');
 home = home.replace('</footer>', '</footer>\n  ' + trustNav());
@@ -478,7 +498,7 @@ fs.writeFileSync(path.join(OUT, 'index.html'), home);
 if (ADSENSE_HEAD) fs.writeFileSync(path.join(OUT, 'ads.txt'), `google.com, ${ADSENSE_CLIENT.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
 const urls = [`<url><loc>${SITE_URL}/</loc></url>`].concat(posts.map(p => {
   let last = '';
-  try { last = `<lastmod>${new Date(p.updated || p.date).toISOString().slice(0, 10)}</lastmod>`; } catch (e) {}
+  { const k = kstIso(p.updated || p.date); if (k) last = `<lastmod>${k.slice(0, 10)}</lastmod>`; }
   return `<url><loc>${SITE_URL}/p/${p.slug}/</loc>${last}</url>`;
 }), TRUST.concat(CAT_PAGES).map(t => `<url><loc>${SITE_URL}/${t.slug}/</loc></url>`));
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
@@ -507,7 +527,7 @@ const llmsLine = p => `- [${p.title.replace(/[\[\]]/g, '')}](${SITE_URL}/p/${p.s
 const llmsCats = [...catCount.keys()].map(c => `## ${c}\n\n` + posts.filter(p => p.category === c).map(llmsLine).join('\n'));
 fs.writeFileSync(path.join(OUT, 'llms.txt'),
   `# ${SITE_NAME}\n\n> ${SITE_DESC}\n\n` +
-  (CONFIG.hasAffiliate ? `${AFFILIATE_NOTICE}\n\n` : '') +
+  (CONFIG.hasAffiliate ? `일부 글에는 제휴 링크가 있으며, 해당 글 맨 위에 표시합니다. 자세한 기준: ${SITE_URL}/disclosure/\n\n` : '') +
   llmsCats.join('\n\n') + '\n\n## 사이트 안내\n\n' +
   TRUST.map(t => `- [${t.title}](${SITE_URL}/${t.slug}/)`).join('\n') + '\n');
 // posts.json: 홈 목록에 필요한 머리말(제목·날짜·카테고리·이미지)만 담습니다. (본문 제외 → 파일이 매우 작아짐)
