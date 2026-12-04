@@ -80,16 +80,12 @@ def pick(force=None):
         off = int((1 - p['sale'] / p['org']) * 100)
         if off < 15 or not re.search(r'\.(jpe?g|png)(\?|$)', p.get('photo', ''), re.I):
             continue
-        c.append((off - (8 if p['mall'] == last_mall else 0), off, p))
+        c.append((off, off, p))
     if not c:
         raise SystemExit('올릴 만한 핫딜이 없어요(할인 15% 이상·사진·중복 조건)')
-    # 몰을 돌려 가며: 가장 오래전에 올린 몰 먼저, 그 몰 안에서 할인 큰 순 상위 2개 중 하나
-    lastuse = {}
-    for x in log:
-        lastuse[x['mall']] = x.get('at', '')
-    mall = min({x[2]['mall'] for x in c}, key=lambda m: (lastuse.get(m, ''), -max(y[1] for y in c if y[2]['mall'] == m)))
-    c = sorted([x for x in c if x[2]['mall'] == mall], key=lambda x: -x[1])
-    _, off, p = random.choice(c[:2])
+    # 사장님 지시(2026-12-05): 분야·몰 상관없이 할인율이 가장 큰 '개특가' 먼저
+    c.sort(key=lambda x: -x[1])
+    _, off, p = c[0]
     short = clean(p['name'])
     if len(short) > 24:
         short = short[:23].rstrip() + '…'
