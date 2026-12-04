@@ -662,7 +662,8 @@ const urls = [`<url><loc>${SITE_URL}/</loc></url>`].concat(posts.map(p => {
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 // 검색용 크롤러는 허용, AI 학습용 크롤러는 차단
-const AI_TRAINING_BOTS = ['GPTBot', 'ClaudeBot', 'anthropic-ai', 'CCBot', 'Applebot-Extended', 'Bytespider', 'Meta-ExternalAgent', 'cohere-ai'];
+// GEO(2026-12-05 사장님 결정): AI 학습 로봇 허용해 AI 답변에 사이트가 알려지게. 과도한 수집으로 알려진 Bytespider만 차단
+const AI_TRAINING_BOTS = ['Bytespider'];
 fs.writeFileSync(path.join(OUT, 'robots.txt'),
   `User-agent: *\nAllow: /\n${AFF_LINKS.length ? 'Disallow: /go/\n' : ''}\n` + AI_TRAINING_BOTS.map(b => `User-agent: ${b}\nDisallow: /\n`).join('\n') + `\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 // /go/<이름>/ : 제휴 링크로 넘겨 주는 중간 페이지 (검색 노출·색인 안 함)
