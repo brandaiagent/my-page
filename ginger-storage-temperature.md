@@ -43,6 +43,8 @@ basis: "한국식품과학회지(KoreaScience)·비건뉴스(농촌진흥청 농
 
 핵심은 **통생강은 짧게 냉장, 오래 둘 것은 냉동이나 건조**로 나누는 것입니다. 냉장실에 통째로 몇 주씩 두는 방식이 가장 실패하기 쉽습니다.
 
+![생강 뿌리](/images/ginger-storage-temperature-p1-ginger.webp)
+
 ## 보관 전에 꼭 할 일
 
 - **흙 묻은 통생강은 씻지 않습니다.** 비건뉴스가 전한 농사로 안내에 따르면 물에 닿으면 빨리 부패할 수 있습니다. 쓰기 직전에 씻습니다.
@@ -55,6 +57,8 @@ basis: "한국식품과학회지(KoreaScience)·비건뉴스(농촌진흥청 농
 생강 일부에 곰팡이가 보이면 아깝더라도 버리는 편이 안전합니다. 농촌진흥청이 곰팡이독소를 줄이는 저장 조건을 따로 시험할 만큼, 생강 곰팡이는 품질뿐 아니라 안전 문제로 다뤄집니다.
 
 이 글에서 권하는 판단 기준은 두 가지입니다. 첫째, 한 번에 산 생강을 **일주일 안에 다 못 쓴다면 산 날 바로 절반을 다져 냉동**합니다. 냉장 기간이 길어질수록 실패하기 쉽기 때문입니다. 둘째, 생강청이나 생강차를 만들 계획이라면 보관을 고민하기보다 **바로 청으로 만드는 편**이 낫습니다. 겨울 제철 식재료 글로는 [대방어 고르는 법](/p/daebangeo-buying-guide/), [고구마 에어프라이어에 구울 때 수분 지키는 법](/p/sweet-potato-air-fryer-moisture-guide/), [귤 한 박스 받았을 때 하루 적정량](/p/tangerine-box-blood-sugar-spike/)도 이어서 볼 수 있습니다.
+
+![자른 생강](/images/ginger-storage-temperature-p2-sliced.webp)
 
 ## 자주 묻는 질문
 
@@ -89,5 +93,6 @@ basis: "한국식품과학회지(KoreaScience)·비건뉴스(농촌진흥청 농
 - [저장조건에 따른 생강의 품질변화](https://koreascience.kr/article/JAKO199811921431741.page) — 한국식품과학회지(KoreaScience), 확인일 2026-12-01
 - [“통째로 둘까, 갈아 얼릴까”…생강 보관은 상태별로](https://www.vegannews.co.kr/news/article.html?no=385469) — 비건뉴스(농촌진흥청 농사로 안내), 확인일 2026-12-01
 - [생강청 만들기 (농촌진흥청 '생강 수확 후 관리 및 이용요령' 정리)](https://www.yugacrew.com/crewletter/ginger-syrup-saenggangcheong-recipe) — 육아크루, 확인일 2026-12-01
+- 사진 일부: Pixabay (무료 이용 허가 이미지)
 
 정보 기준일: 2026-12-01.

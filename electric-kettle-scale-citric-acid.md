@@ -20,6 +20,8 @@ basis: "필립스코리아 고객지원·위키트리 자료"
 
 물때를 그냥 두면 손해도 있습니다. 필립스 고객지원은 정기적으로 석회질을 없애면 내부를 깨끗하게 유지하고, 물 끓이는 시간이 줄어 에너지를 아끼며, 포트 수명이 늘고 조기 고장 위험이 줄어든다고 설명합니다.
 
+![전기포트](/images/electric-kettle-scale-citric-acid-p1-electric.webp)
+
 ## 구연산 세척 순서
 
 ![전기포트 구연산 세척 순서를 정리한 카드](/images/electric-kettle-scale-citric-acid-01-steps.webp)

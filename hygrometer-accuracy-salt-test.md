@@ -29,6 +29,8 @@ basis: "University of Kentucky Cooperative Extension·Vaisala 자료"
 
 집 안 온도에서는 75%를 기준으로 잡아도 무리가 없다는 뜻입니다.
 
+![천일염 염전](/images/hygrometer-accuracy-salt-test-p1-salt.webp)
+
 ## 소금 테스트 하는 순서
 
 ![온습도계 오차를 확인하는 소금 테스트 순서를 정리한 체크리스트 카드](/images/hygrometer-accuracy-salt-test-01-steps.webp)
@@ -59,6 +61,8 @@ basis: "University of Kentucky Cooperative Extension·Vaisala 자료"
 - 화면이 자주 깜빡이거나 값이 갑자기 튀는 경우
 
 이 글에서 권하는 판단 기준은 두 가지입니다. 가습기를 습도 숫자에 맞춰 켜고 끈다면 오차 3%포인트 이내 기기를 쓰고, 아기 방처럼 습도를 꼼꼼히 봐야 하는 곳은 1년에 한 번쯤 소금 테스트로 다시 확인합니다. 겨울 실내 습도를 몇 %로 맞출지는 [겨울 실내 습도 40~50%, 가습기 켜고 끄는 기준](/p/winter-indoor-humidity-humidifier/)에서 이어서 볼 수 있습니다.
+
+![온습도계](/images/hygrometer-accuracy-salt-test-p2-thermometer.webp)
 
 ## 자주 묻는 질문
 
