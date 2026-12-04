@@ -102,4 +102,4 @@ LG전자 HY704RWUAB는 가습량 606ml로 13개 중 가장 많았고, 다이슨 
 ## 참고 자료
 
 - 한국소비자원, [비교공감 제2025-18호 가습기](https://www.consumer.go.kr/user/ftc/consumer/cnsmrBBS/79/selectInfoRptDetail.do?infoId=A1081112&cntntsId=00000566) (2025년 10월 30일)
-- 사진: Pixabay (무료 이용 허가 이미지)
+- 사진 일부: Pixabay (무료 이용 허가 이미지), 제품 이미지: 각 판매처 상품 페이지
