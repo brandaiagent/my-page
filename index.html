@@ -352,7 +352,26 @@ a.post-card { color: inherit; text-decoration: none; min-width: 0; }
   .card-thumb { aspect-ratio: 4 / 5; }
 }
 
-  </style>
+  /* 가독성 개선 (2026-12-04): 본문 글자색 진하게, 줄 간격·문단 간격 정리, 제목은 고딕으로 */
+#content-area { color: #27313e; line-height: 1.8; letter-spacing: -.01em; word-break: keep-all; overflow-wrap: anywhere; }
+#content-area > * + * { margin-top: 1.05em; }
+#content-area h1, #content-area h2, #content-area h3 { font-family: var(--font); font-weight: 750; letter-spacing: -.025em; line-height: 1.42; margin-top: 2.3em; word-break: keep-all; }
+#content-area h1, #content-area h2 { font-size: 1.45rem; padding-bottom: .4em; border-bottom: 2px solid var(--line); }
+#content-area h3 { font-size: 1.16rem; }
+#content-area h2 + *, #content-area h3 + * { margin-top: .8em; }
+#content-area li + li { margin-top: .4em; }
+#content-area img { margin: 26px auto; }
+.detail-title { font-family: var(--font); font-weight: 800; letter-spacing: -.035em; line-height: 1.34; word-break: keep-all; }
+@media (max-width: 640px) {
+  #content-area { font-size: 1.02rem; line-height: 1.75; }
+  #content-area h1, #content-area h2 { font-size: 1.27rem; }
+  #content-area h3 { font-size: 1.08rem; }
+  .detail-title { font-size: 1.62rem; margin-bottom: 22px; padding-bottom: 20px; }
+  .back-btn { margin: 18px 0 20px; }
+}
+.trust-box strong { font-family: var(--font) !important; font-weight: 750; }
+
+</style>
 </head>
 <body>
 
