@@ -94,7 +94,9 @@ def pick(force=None):
     hook = HOOKS[len(log) % len(HOOKS)].format(mall=p['mall'], short=short, off=off, price=won(p['sale']), org_s=strike(won(p['org'])))
     url = 'https://brandaihub.com/hotdeals/?q=' + urllib.parse.quote(kw)
     reply = f"품절되기 전에 빠르게 ㄱㄱ 🏃\n구매 링크 👉 {url}\n{now.month}/{now.day} {now.hour}시 가격이라 바뀔 수 있어요." + "\n\n팔로우해 두면 이런 핫딜 바로바로 받아봐요 🔔"
-    return {'item': p, 'off': off, 'kw': kw, 'post': {'text': hook, 'image_url': p['photo'], 'replies': [reply], 'ad': True}, 'now': now}
+    ch = {'hook': hook.split('\n')[0], 'short': short, 'org': won(p['org']), 'org_s': strike(won(p['org'])), 'sale': won(p['sale']), 'off': off,
+          'mall': p['mall'], 'url': url, 'at': f"{now.month}/{now.day} {now.hour}시"}
+    return {'item': p, 'off': off, 'kw': kw, 'ch': ch, 'post': {'text': hook, 'image_url': p['photo'], 'replies': [reply], 'ad': True}, 'now': now}
 
 
 def make_card(r):
@@ -146,8 +148,12 @@ def run(force=None):
     if out.returncode:
         raise SystemExit('게시 실패: ' + (out.stdout + out.stderr)[-300:])
     link = json.loads(out.stdout.strip().splitlines()[-1]).get('permalink', '')
+    # 텔레그램·X에도 (환경 변수에 토큰이 있을 때만)
+    sys.path.insert(0, os.path.dirname(__file__))
+    import channels
+    extra = channels.post_all({**r['ch'], 'image_url': r['post']['image_url']}, os.path.join(ROOT, rel))
     log = load(LOG, [])
-    log.append({'at': now.isoformat(), 'name': p['name'], 'mall': p['mall'], 'kw': r['kw'], 'off': r['off'], 'sale': p['sale'], 'permalink': link})
+    log.append({'at': now.isoformat(), 'name': p['name'], 'mall': p['mall'], 'kw': r['kw'], 'off': r['off'], 'sale': p['sale'], 'permalink': link, 'extra': extra})
     json.dump(log[-300:], open(LOG, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     md = os.path.join(ROOT, '.drafts/threads', now.strftime('%Y-%m-%d') + '.md')
     with open(md, 'a', encoding='utf-8') as f:
@@ -155,7 +161,7 @@ def run(force=None):
     git('add', '.drafts/threads')
     git('commit', '-qm', f"스레드 핫딜 기록 {now.strftime('%m-%d %H:%M')}\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015aMWXsEAiWVuTqZ8JitoDD")
     git('push', '-q', 'origin', 'HEAD')
-    print(f"스레드 핫딜 {now.strftime('%H')}시: {r['post']['text'].splitlines()[0]} ({p['mall']} {r['off']}% {won(p['sale'])}) — {link}")
+    print(f"스레드 핫딜 {now.strftime('%H')}시: {r['post']['text'].splitlines()[0]} ({p['mall']} {r['off']}% {won(p['sale'])}) — {link}" + ''.join(f" / {k}: {v}" for k, v in extra.items()))
 
 
 if __name__ == '__main__':
