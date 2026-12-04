@@ -18,13 +18,11 @@ LOG = os.path.join(ROOT, '.drafts/threads/hotdeal-log.json')
 PROMO = os.path.join(ROOT, 'promo.json')
 UA = {'User-Agent': 'brandaihub-threads/1.0'}
 
-HOOKS = [  # 짧게: 후킹 1줄 + 상품 + 가격(정가는 취소선)
-    "{mall} 또 사고침 ㄷㄷ\n{short}\n{org_s} → {price} ({off}%↓)",
-    "이 가격 실화냐…\n{short}\n{org_s} → {price}",
-    "{off}% 할인 떴다 🔥\n{short}\n{org_s} → {price}",
-    "장바구니 담아둔 사람 지금 확인\n{short}\n{org_s} → {price}",
-    "가격 바뀌기 전에 봐\n{short}\n{org_s} → {price} ({off}%↓)",
-    "이건 못 참지\n{short}\n{org_s} → {price}",
+HOOKS = [  # 사장님 지정 후킹(2026-12-05). 후킹 1줄 + 상품 + 가격(정가 취소선) + 댓글 안내
+    "역대급 특가 또 떴다 🔥\n{short}\n{org_s} → {price}\n댓글에 링크 달아둠 👇",
+    "{mall} 또 사고침 ㄷㄷ\n{short}\n{org_s} → {price}\n댓글에 링크 달아둠 👇",
+    "{mall} 또 버그난 듯\n{short}\n{org_s} → {price}\n댓글에 링크 달아둠 👇",
+    "이거 또 사고침 ㄷㄷ\n{short}\n{org_s} → {price}\n댓글에 링크 달아둠 👇",
 ]
 
 
