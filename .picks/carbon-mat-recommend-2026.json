@@ -4,28 +4,159 @@
   "top": 5,
   "formula": "한국소비자원 시험 수치를 항목마다 비교 대상 9개 중 가장 좋은 값 100점, 가장 나쁜 값 50점으로 바꾼 뒤 가중 평균했습니다. 온도편차·발열시간·가격·전기요금은 모두 낮을수록 높은 점수입니다. 가격은 2025년 9월 기준이라 지금 판매가와 다를 수 있습니다.",
   "criteria": [
-    {"key": "dev", "label": "고른 온도", "weight": 35, "better": "low"},
-    {"key": "heat", "label": "발열 속도", "weight": 25, "better": "low"},
-    {"key": "price", "label": "가격", "weight": 25, "better": "low"},
-    {"key": "cost", "label": "전기요금", "weight": 15, "better": "low"}
+    {
+      "key": "dev",
+      "label": "고른 온도",
+      "weight": 35,
+      "better": "low"
+    },
+    {
+      "key": "heat",
+      "label": "발열 속도",
+      "weight": 25,
+      "better": "low"
+    },
+    {
+      "key": "price",
+      "label": "가격",
+      "weight": 25,
+      "better": "low"
+    },
+    {
+      "key": "cost",
+      "label": "전기요금",
+      "weight": 15,
+      "better": "low"
+    }
   ],
   "specs": [
-    {"key": "price", "label": "가격(2025년 9월)", "unit": "원"},
-    {"key": "maxTemp", "label": "최대 표면온도", "unit": "℃"},
-    {"key": "dev", "label": "온도편차", "unit": "℃"},
-    {"key": "heat", "label": "20→35℃ 발열시간", "unit": "분"},
-    {"key": "cost", "label": "월 에너지비용", "unit": "원"}
+    {
+      "key": "price",
+      "label": "가격(2025년 9월)",
+      "unit": "원",
+      "short": "가격"
+    },
+    {
+      "key": "maxTemp",
+      "label": "최대 표면온도",
+      "unit": "℃",
+      "short": "최고"
+    },
+    {
+      "key": "dev",
+      "label": "온도편차",
+      "unit": "℃",
+      "short": "편차"
+    },
+    {
+      "key": "heat",
+      "label": "20→35℃ 발열시간",
+      "unit": "분",
+      "short": "발열"
+    },
+    {
+      "key": "cost",
+      "label": "월 에너지비용",
+      "unit": "원",
+      "short": "월 전기"
+    }
   ],
   "items": [
-    {"brand": "한일의료기", "model": "HL-S205", "price": 31900, "maxTemp": 55, "dev": 5.4, "heat": 12, "cost": 3800, "note": "얇아서 패드 권장"},
-    {"brand": "곰표한일전자", "model": "MSP-C100GY", "price": 52700, "maxTemp": 56, "dev": 7.3, "heat": 22, "cost": 3600},
-    {"brand": "듀플렉스", "model": "전기요SS", "price": 69000, "maxTemp": 64, "dev": 3.0, "heat": 16, "cost": 4300, "note": "최고 64도, 잠잘 땐 37도 이하"},
-    {"brand": "일월", "model": "IW-KM59S-SP10", "price": 69000, "maxTemp": 48, "dev": 10.5, "heat": 29, "cost": 2300},
-    {"brand": "장수돌침대", "model": "JSKH-1000SS", "price": 148000, "maxTemp": 51, "dev": 6.7, "heat": 22, "cost": 3500},
-    {"brand": "신일전자", "model": "SEB-ECOP110SW", "price": 169000, "maxTemp": 53, "dev": 1.9, "heat": 34, "cost": 3800},
-    {"brand": "보국전자", "model": "BKB-DC-221S", "price": 189000, "maxTemp": 49, "dev": 3.9, "heat": 35, "cost": 2700, "note": "머리 쪽 열선 없음"},
-    {"brand": "경동나비엔", "model": "EME510-SP", "price": 228000, "maxTemp": 51, "dev": 2.2, "heat": 25, "cost": 3200, "note": "머리 쪽 열선 없음"},
-    {"brand": "귀뚜라미", "model": "KDM-921", "price": 249000, "maxTemp": 39, "dev": 0.4, "heat": 49, "cost": 2300, "note": "머리 쪽 열선 없음"},
-    {"brand": "셀리온", "model": "SPC-DCEM-C23-S", "price": 358000, "maxTemp": 43, "dev": 5.8, "heat": 43, "cost": 2200, "discontinued": true}
+    {
+      "brand": "한일의료기",
+      "model": "HL-S205",
+      "price": 31900,
+      "maxTemp": 55,
+      "dev": 5.4,
+      "heat": 12,
+      "cost": 3800,
+      "note": "얇아서 패드 권장"
+    },
+    {
+      "brand": "곰표한일전자",
+      "model": "MSP-C100GY",
+      "price": 52700,
+      "maxTemp": 56,
+      "dev": 7.3,
+      "heat": 22,
+      "cost": 3600
+    },
+    {
+      "brand": "듀플렉스",
+      "model": "전기요SS",
+      "price": 69000,
+      "maxTemp": 64,
+      "dev": 3.0,
+      "heat": 16,
+      "cost": 4300,
+      "note": "최고 64도, 잠잘 땐 37도 이하"
+    },
+    {
+      "brand": "일월",
+      "model": "IW-KM59S-SP10",
+      "price": 69000,
+      "maxTemp": 48,
+      "dev": 10.5,
+      "heat": 29,
+      "cost": 2300
+    },
+    {
+      "brand": "장수돌침대",
+      "model": "JSKH-1000SS",
+      "price": 148000,
+      "maxTemp": 51,
+      "dev": 6.7,
+      "heat": 22,
+      "cost": 3500
+    },
+    {
+      "brand": "신일전자",
+      "model": "SEB-ECOP110SW",
+      "price": 169000,
+      "maxTemp": 53,
+      "dev": 1.9,
+      "heat": 34,
+      "cost": 3800
+    },
+    {
+      "brand": "보국전자",
+      "model": "BKB-DC-221S",
+      "price": 189000,
+      "maxTemp": 49,
+      "dev": 3.9,
+      "heat": 35,
+      "cost": 2700,
+      "note": "머리 쪽 열선 없음"
+    },
+    {
+      "brand": "경동나비엔",
+      "model": "EME510-SP",
+      "price": 228000,
+      "maxTemp": 51,
+      "dev": 2.2,
+      "heat": 25,
+      "cost": 3200,
+      "note": "머리 쪽 열선 없음"
+    },
+    {
+      "brand": "귀뚜라미",
+      "model": "KDM-921",
+      "price": 249000,
+      "maxTemp": 39,
+      "dev": 0.4,
+      "heat": 49,
+      "cost": 2300,
+      "note": "머리 쪽 열선 없음"
+    },
+    {
+      "brand": "셀리온",
+      "model": "SPC-DCEM-C23-S",
+      "price": 358000,
+      "maxTemp": 43,
+      "dev": 5.8,
+      "heat": 43,
+      "cost": 2200,
+      "discontinued": true
+    }
   ]
 }

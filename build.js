@@ -82,8 +82,17 @@ function buildPicks(slug) {
   const f1 = n => n.toFixed(1);
   const linkCell = i => i.link ? `<a href="${esc(GO_OF.get(i.link) || i.link)}">판매처 보기</a>` : '';
   const rows = ranked.map((i, k) => `<tr${k < (d.top || 5) ? ' class="pick-top"' : ''}><td>${k + 1}</td><td><strong>${esc(i.brand)}</strong><br>${esc(i.model)}${i.note ? `<br><small>${esc(i.note)}</small>` : ''}</td><td class="pick-total">${f1(i.total)}</td>${i.sub.map(s => `<td>${f1(s)}</td>`).join('')}<td>${linkCell(i)}</td></tr>`).join('');
+  const bar = (label, s) => `<div class="pk-bar"><span>${esc(label)}</span><i><b style="width:${Math.round(s)}%"></b></i><em>${Math.round(s)}</em></div>`;
+  const cards = ranked.slice(0, d.top || 5).map((i, k) => `<div class="pk-card${k === 0 ? ' pk-first' : ''}">
+<div class="pk-head"><span class="pk-rank">${k + 1}위</span>${i.image ? `<img src="${esc(i.image)}" alt="${esc(i.brand + ' ' + i.model)}" loading="lazy">` : ''}<div class="pk-name"><strong>${esc(i.brand)}</strong><span>${esc(i.model)}</span>${i.note ? `<small>${esc(i.note)}</small>` : ''}</div><div class="pk-score"><b>${f1(i.total)}</b><small>종합점수</small></div></div>
+<div class="pk-bars">${crit.map((c, n) => bar(c.label, i.sub[n])).join('')}</div>
+<div class="pk-facts">${(d.specs || []).filter(s => s.key !== 'price').map(s => `<span>${esc(s.short || s.label)} <b>${esc(Number(i[s.key]).toLocaleString("ko-KR"))}${esc(s.unit)}</b></span>`).join('')}</div>
+${i.link ? `<a class="pk-cta" href="${esc(GO_OF.get(i.link) || i.link)}">판매처에서 가격 보기 &rarr;</a>` : ''}
+</div>`).join('');
   const off = d.items.filter(i => i.discontinued).map(i => `${esc(i.brand)} ${esc(i.model)}`).join(', ');
-  const html = `<div class="table-wrap picks"><table><thead><tr><th>순위</th><th>제품</th><th>종합</th>${crit.map(c => `<th>${esc(c.label)}<br><small>${Math.round(c.weight / wsum * 100)}%</small></th>`).join('')}<th></th></tr></thead><tbody>${rows}</tbody></table></div>
+  const html = `<div class="pk-cards">${cards}</div>
+<p class="pk-sub"><strong>전체 순위표</strong> (점수가 높을수록 좋아요)</p>
+<div class="table-wrap picks"><table><thead><tr><th>순위</th><th>제품</th><th>종합</th>${crit.map(c => `<th>${esc(c.label)}<br><small>${Math.round(c.weight / wsum * 100)}%</small></th>`).join('')}<th></th></tr></thead><tbody>${rows}</tbody></table></div>
 <p class="picks-formula"><strong>점수 계산법</strong> ${esc(d.formula)} 가중치: ${crit.map(c => `${esc(c.label)} ${Math.round(c.weight / wsum * 100)}%`).join(', ')}.${off ? ` 단종 제품(${off})은 순위에서 뺐습니다.` : ''}</p>`;
   const ld = { '@type': 'ItemList', name: d.listName, itemListOrder: 'https://schema.org/ItemListOrderDescending', numberOfItems: ranked.length,
     itemListElement: ranked.map((i, k) => ({ '@type': 'ListItem', position: k + 1, item: { '@type': 'Product', name: `${i.brand} ${i.model}`, brand: { '@type': 'Brand', name: i.brand }, model: i.model,
@@ -173,7 +182,9 @@ for (const dir of SOURCE_DIRS) {
       // "182~606"처럼 범위를 뜻하는 물결표가 취소선으로 바뀌지 않게 막음 (~~두 개~~는 그대로 취소선)
       .replace(/([0-9A-Za-z가-힣%℃㎡.,)])~(?=[0-9A-Za-z가-힣(])/g, '$1\\~')
       // "**12월 11일(금)**에"처럼 괄호 뒤에 바로 한글이 붙으면 굵은 글씨가 안 먹어서 별표가 보이므로 직접 <strong>으로 바꿈
-      .replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>');
+      .replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>')
+      // ==중요한 문장== 은 형광펜 표시
+      .replace(/==([^=\n]+?)==/g, '<mark class="hl">$1</mark>');
     let imgN = 0; // 첫 이미지는 즉시 로드(LCP), 나머지는 지연 로드
     let html = marked.parse(fixed)
       .replace(/<table>/g, '<div class="table-wrap"><table>')
@@ -185,11 +196,11 @@ for (const dir of SOURCE_DIRS) {
       html = html.replace(/<a href="((?:https?:\/\/|\/go\/)[^"]*)"/g, (m, url) =>
         url.startsWith(SITE_URL) ? m : `<a href="${url}" rel="sponsored nofollow noopener" target="_blank"`);
       // 글 끝의 '추천 제품 확인하기 / 관련 링크 확인하기' 한 줄 링크는 눈에 띄는 버튼으로 바꿈 (제휴 표시 속성은 그대로 유지)
-      html = html.replace(/<p>(<a href="[^"]*" rel="sponsored nofollow noopener" target="_blank")>(추천 제품 확인하기|관련 링크 확인하기)<\/a><\/p>/g,
-        '<p class="cta-wrap">$1 class="cta-btn">$2 &rarr;</a></p>');
+      html = html.replace(/<p>(<a href="[^"]*" rel="sponsored nofollow noopener" target="_blank")>([^<]*(?:확인하기|보러 ?가기))<\/a><\/p>/g,
+        '<div class="cta-wrap">$1 class="cta-box"><span class="cta-ic" aria-hidden="true">🛒</span><span class="cta-txt"><strong>$2</strong><small>제휴 링크 · 구매 시 수수료를 받아요</small></span><span class="cta-btn">바로 가기 &rarr;</span></a></div>');
     }
     const picks = buildPicks(makeSlug(name));
-    if (picks) html = html.replace(/(<p>)?<!--\s*picks\s*-->(<\/p>)?/, picks.html.replace(/<a href="([^"]*)">/g, '<a href="$1" rel="sponsored nofollow noopener" target="_blank">'));
+    if (picks) html = html.replace(/(<p>)?<!--\s*picks\s*-->(<\/p>)?/, picks.html.replace(/<a (class="[^"]*" )?href="([^"]*)">/g, '<a $1href="$2" rel="sponsored nofollow noopener" target="_blank">'));
     const plain = decode(html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
     const date = getField(text, 'date');
     // 본문 이미지 목록 + 'AI 생성 이미지' 캡션이 달린 이미지 판별 (구조화 데이터용)
@@ -437,6 +448,32 @@ function postPage(p) {
   article .cta-btn { display: inline-block; padding: 16px 40px; background: var(--accent) !important; color: #fff !important; font-weight: 700; font-size: 1.05rem; line-height: 1.3; border-radius: 999px; text-decoration: none !important; border-bottom: 0 !important; background-image: none !important; box-shadow: 0 6px 18px rgba(0,0,0,.14); transition: transform .2s, box-shadow .2s; }
   article .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.22); color: #fff !important; }
   @media (prefers-color-scheme: dark) { article .cta-btn, article .cta-btn:hover { color: #0e0e0f !important; } }
+  mark.hl { background: linear-gradient(transparent 52%, #ffe36e 52%); color: inherit; padding: 0 2px; }
+  @media (prefers-color-scheme: dark) { mark.hl { background: linear-gradient(transparent 52%, rgba(255,214,0,.38) 52%); } }
+  .cta-wrap { margin: 36px 0 !important; text-align: left !important; }
+  article a.cta-box { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 18px; background: linear-gradient(135deg, #fff4e8, #ffe3cc) !important; border: 2px solid var(--accent) !important; text-decoration: none !important; color: #1d1d1f !important; box-shadow: 0 8px 22px rgba(0,0,0,.10); transition: transform .2s; }
+  article a.cta-box:hover { transform: translateY(-2px); }
+  .cta-ic { font-size: 1.9rem; flex: none; } .cta-txt { flex: 1; line-height: 1.4; } .cta-txt strong { display: block; font-size: 1.08rem; } .cta-txt small { color: #6b6b70; font-size: .82rem; }
+  article a.cta-box .cta-btn { flex: none; padding: 11px 18px; font-size: .95rem; box-shadow: none; }
+  @media (max-width: 520px) { article a.cta-box { flex-wrap: wrap; } article a.cta-box .cta-btn { width: 100%; text-align: center; } }
+  .sticky-cta { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 50; padding: 14px 26px; border-radius: 999px; background: var(--accent); color: #fff !important; font-weight: 800; text-decoration: none; box-shadow: 0 10px 26px rgba(0,0,0,.25); white-space: nowrap; }
+  @media (min-width: 900px) { .sticky-cta { display: none; } }
+  @media (prefers-color-scheme: dark) { .sticky-cta { color: #0e0e0f !important; } }
+  .pk-cards { display: grid; gap: 14px; margin: 18px 0 26px; }
+  .pk-card { border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; background: var(--surface); }
+  .pk-first { border: 2px solid var(--accent); box-shadow: 0 8px 22px rgba(0,0,0,.08); }
+  .pk-head { display: flex; align-items: center; gap: 12px; }
+  .pk-head img { width: 64px; height: 64px; object-fit: cover; border-radius: 12px; margin: 0 !important; }
+  .pk-rank { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-weight: 800; font-size: .95rem; }
+  .pk-name { flex: 1; line-height: 1.35; } .pk-name strong { display: block; font-size: 1.08rem; } .pk-name span { color: var(--ink-sub); font-size: .9rem; } .pk-name small { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 999px; background: #fff1c2; color: #6a4a00; font-size: .76rem; }
+  .pk-score { text-align: center; line-height: 1.1; } .pk-score b { display: block; font-size: 1.7rem; color: var(--accent); } .pk-score small { font-size: .72rem; color: var(--ink-sub); }
+  .pk-bars { margin: 14px 0 8px; display: grid; gap: 6px; }
+  .pk-bar { display: grid; grid-template-columns: 64px 1fr 28px; align-items: center; gap: 8px; font-size: .84rem; }
+  .pk-bar i { height: 9px; border-radius: 9px; background: var(--line); overflow: hidden; } .pk-bar b { display: block; height: 100%; border-radius: 9px; background: linear-gradient(90deg, #ffb36b, var(--accent)); }
+  .pk-bar em { font-style: normal; font-weight: 700; text-align: right; }
+  .pk-facts { display: flex; flex-wrap: wrap; gap: 6px; font-size: .8rem; color: var(--ink-sub); } .pk-facts span { background: var(--bg, transparent); border: 1px solid var(--line); border-radius: 8px; padding: 3px 8px; } .pk-facts b { color: var(--ink, inherit); }
+  article a.pk-cta { display: block; margin-top: 12px; text-align: center; padding: 12px; border-radius: 12px; background: var(--accent); color: #fff !important; font-weight: 800; text-decoration: none !important; border-bottom: 0 !important; background-image: none; }
+  .pk-sub { margin-bottom: 6px !important; }
   .updated-at { margin-left: 10px; color: var(--ink-sub); }
   .trust-box { font-size: .92rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: -16px 0 32px; line-height: 1.6; }
   .trust-box ul { margin: 6px 0 0; padding-left: 1.2em; } .trust-box li { margin: 2px 0; }
@@ -461,6 +498,7 @@ function postPage(p) {
       <div id="content-area">${p.html}</div>
       ${relatedHtml(p)}
     </article>
+    ${(() => { const m = p.affiliate && p.html.match(/<a href="([^"]*)" rel="sponsored nofollow noopener" target="_blank" class="cta-box">/); return m ? `<a class="sticky-cta" href="${m[1]}" rel="sponsored nofollow noopener" target="_blank">🛒 추천 제품 보러 가기</a>` : ''; })()}
   </div>
   <footer class="site-footer"><span class="f-logo">${SITE_NAME}</span><span>${esc(FOOTER_TAGLINE)}</span></footer>
   ${trustNav()}
