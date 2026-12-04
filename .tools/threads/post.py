@@ -19,7 +19,7 @@ import json, sys, time, urllib.parse, urllib.request
 
 API = "https://graph.threads.net/v1.0"
 HDR = {"Authorization": "Bearer proxy-injected"}  # 실제 값은 프록시가 넣음
-AD_LINE = "#광고"  # 공정위 추천·보증 심사지침: 본문 끝부분에 광고 표시 (댓글에만 두면 인정 안 됨, 빼지 말 것)
+AD_LINE = "광고 · 구매 시 수수료를 받아요 #핫딜"  # 공정위 추천·보증 심사지침: 본문 끝부분에 광고 표시(글자로, 빼지 말 것). 해시태그는 스레드 주제가 되므로 #광고 대신 #핫딜 (사장님 지시 2026-12-05)
 
 
 def call(method, path, **params):
