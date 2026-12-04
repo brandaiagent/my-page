@@ -340,6 +340,7 @@ function trustPage(t) {
   <title>${esc(t.title)} | ${SITE_NAME}</title>
   <meta name="description" content="${esc(t.desc)}" />
   <link rel="canonical" href="${url}" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="${SITE_NAME}" />
   <meta property="og:title" content="${esc(t.title)}" />
@@ -438,6 +439,7 @@ function postPage(p) {
   <title>${esc(p.title)} | ${SITE_NAME}</title>
   <meta name="description" content="${esc(p.desc)}" />
   <link rel="canonical" href="${url}" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="${SITE_NAME}" />
   <meta property="og:title" content="${esc(p.title)}" />
@@ -512,6 +514,7 @@ function postPage(p) {
       <h1 class="detail-title">${esc(p.title)}</h1>
       ${p.affiliate ? `<p class="affiliate-notice">${esc(p.notice)}${/영향/.test(p.notice) ? '' : ' 제휴 수익은 글의 내용과 추천 순위에 영향을 주지 않습니다.'}${/link\.coupang\.com|coupa\.ng/.test(p.html) ? ' 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.' : ''}</p>` : ''}
       ${p.type === '추천' ? `<div class="trust-box"><strong>이 글의 선정 원칙</strong><ul><li>제품 협찬, 광고비 등 어떠한 대가도 받지 않았습니다.</li><li>제휴 링크 수익은 선정과 순위에 영향을 주지 않습니다.</li>${p.basis ? `<li>선정 근거: ${esc(p.basis)}</li>` : ''}<li>직접 써 본 후기가 아니라 공개된 시험 수치를 비교한 글이며, 새 자료가 나오면 이 주소에서 고칩니다.</li></ul></div>` : ''}
+      ${p.type === '정리' ? `<div class="trust-box"><strong>이 글의 작성 원칙</strong><ul>${p.basis ? `<li>근거: ${esc(p.basis)}</li>` : ''}<li>공개된 공식 자료와 연구·시험 결과만 근거로 쓰고, 출처를 글 끝에 모두 적었습니다.</li><li>새 자료가 나오면 이 주소에서 내용을 고치고 '마지막 수정' 날짜를 바꿉니다.</li></ul></div>` : ''}
       <div id="content-area">${p.html}</div>
       ${relatedHtml(p)}
     </article>
@@ -583,6 +586,7 @@ const homeHead = `  ${REDIRECT_JS}
   ${ADSENSE_HEAD ? `<meta name="google-adsense-account" content="${ADSENSE_CLIENT}">` : ''}
   <meta name="description" content="${esc(SITE_DESC)}" />
   <link rel="canonical" href="${SITE_URL}/" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="${SITE_NAME}" />
   <meta property="og:title" content="${SITE_NAME} - ${HOME_OG_SUFFIX}" />

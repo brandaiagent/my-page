@@ -10,6 +10,8 @@ image: /images/hygrometer-accuracy-salt-test-thumb.webp
 keyword: "온습도계 오차"
 related: "습도계 정확도, 습도계 소금 테스트, 온습도계 보정, 습도계 75%, 디지털 온습도계 오차 범위"
 intent: "문제 해결형"
+type: "정리"
+basis: "University of Kentucky Cooperative Extension·Vaisala 자료"
 ---
 온습도계가 맞는지 확인하는 가장 쉬운 방법은 ==**소금에 물을 조금 섞어 죽처럼 만든 컵과 온습도계를 함께 밀봉하는 것**==입니다. 미국 켄터키대 협동지도국 자료에 따르면 포화 소금물이 든 밀폐 공간의 습도는 20도 안팎에서 약 75%로 유지되므로, 1~2시간 뒤 표시값과 75%의 차이가 곧 그 기기의 오차입니다.
 
