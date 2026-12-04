@@ -137,21 +137,27 @@ a:focus-visible, button:focus-visible, .post-card:focus-visible {
   box-shadow: 0 5px 14px rgba(16,29,48,.12);
 }
 
-/* 홈 구역: 제휴 추천 / 공식자료 정보 */
-.sec-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 26px; }
-.sec-nav a { display: block; padding: 16px 18px; border-radius: 16px; text-decoration: none; color: var(--ink); border: 1.5px solid var(--line, #e4e6e3); background: var(--surface, #fff); transition: transform .2s var(--ease), box-shadow .2s; }
-.sec-nav a:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(16,29,48,.08); }
-.sec-nav strong { display: block; font-size: 1.02rem; } .sec-nav span { font-size: .8rem; color: var(--ink-muted); }
-.sec-nav .sn-buy { border-color: #e9a46b; background: #fff6ee; } .sec-nav .sn-info { border-color: #8fb3a8; background: #f1f7f5; }
-.home-sec { margin: 0 0 70px; scroll-margin-top: 90px; }
-.sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 0 0 14px; margin: 0 0 26px; border-bottom: 2px solid var(--sc); }
-.sec-head h2 { margin: 0; font-size: 1.45rem; letter-spacing: -.03em; color: var(--ink); }
-.sec-head h2 em { font-style: normal; font-size: .9rem; color: var(--sc); margin-left: 6px; }
-.sec-head p { margin: 4px 0 0; font-size: .86rem; color: var(--ink-muted); }
-.sec-badge { font-size: .74rem; font-weight: 700; padding: 5px 11px; border-radius: 999px; color: #fff; background: var(--sc); white-space: nowrap; }
-.card-tag .pick-badge { display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 6px; background: #e8772e; color: #fff; }
-@media (prefers-color-scheme: dark) { .sec-nav .sn-buy { background: rgba(233,164,107,.12); } .sec-nav .sn-info { background: rgba(143,179,168,.12); } }
-@media (max-width: 640px) { .sec-nav a { padding: 12px 13px; } .sec-nav strong { font-size: .9rem; } .sec-nav span { display: none; } .sec-head h2 { font-size: 1.2rem; } .home-sec { margin-bottom: 50px; } }
+/* 홈 구역: 제휴 추천 / 공식자료 정보 (에디토리얼 스타일) */
+.sec-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 0 0 64px; border-top: 1px solid var(--navy); border-bottom: 1px solid var(--line); }
+.sec-nav a { display: flex; align-items: baseline; gap: 14px; padding: 20px 4px; text-decoration: none; color: var(--ink); transition: color .25s var(--ease); }
+.sec-nav a + a { border-left: 1px solid var(--line); padding-left: 24px; }
+.sec-nav a:hover { color: var(--accent-strong); }
+.sec-nav .sn-no { font-family: var(--serif); font-size: .85rem; color: var(--accent); letter-spacing: .04em; }
+.sec-nav strong { font-family: var(--serif); font-weight: 500; font-size: 1.12rem; letter-spacing: -.02em; }
+.sec-nav .sn-cnt { margin-left: auto; font-size: .78rem; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.home-sec { margin: 0 0 96px; scroll-margin-top: 90px; }
+.sec-head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 8px 24px; padding: 0 0 22px; margin: 0 0 38px; border-bottom: 1px solid var(--navy); }
+.sec-eyebrow { grid-column: 1 / -1; font-size: .72rem; font-weight: 650; letter-spacing: .18em; text-transform: uppercase; color: var(--accent-strong); }
+.sec-head h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 2rem; line-height: 1.25; letter-spacing: -.035em; color: var(--ink); }
+.sec-head p { grid-column: 1 / -1; margin: 2px 0 0; font-size: .86rem; line-height: 1.7; color: var(--ink-muted); }
+.sec-head p b { font-weight: 600; color: var(--ink); }
+.sec-count { font-family: var(--serif); font-size: .92rem; color: var(--ink-muted); white-space: nowrap; }
+.card-tag .pick-badge { font-weight: 700; letter-spacing: .12em; color: var(--accent-strong); margin-right: 8px; }
+@media (max-width: 640px) {
+  .sec-nav { margin-bottom: 44px; } .sec-nav a { flex-direction: column; gap: 2px; padding: 15px 2px; } .sec-nav a + a { padding-left: 16px; }
+  .sec-nav strong { font-size: .98rem; } .sec-nav .sn-cnt { margin-left: 0; }
+  .sec-head h2 { font-size: 1.5rem; } .home-sec { margin-bottom: 70px; } .sec-head { margin-bottom: 28px; }
+}
 
 /* Content grid */
 .post-grid {
@@ -496,7 +502,7 @@ a.post-card { color: inherit; text-decoration: none; min-width: 0; }
           <a class="post-card" href="${href}"${click} style="--c:${catColor(post.category)}">
             <div class="card-thumb">${thumb}</div>
             <div class="card-body">
-              <span class="card-tag">${post.type === '추천' ? '<span class="pick-badge">TOP 추천</span>' : ''}${escapeHtml(post.category)}</span>
+              <span class="card-tag">${post.type === '추천' ? '<span class="pick-badge">TOP PICK</span>' : ''}${escapeHtml(post.category)}</span>
               <h2 class="card-title">${escapeHtml(post.title)}</h2>
               ${post.desc ? `<p class="card-desc">${escapeHtml(post.desc)}</p>` : ''}
               <div class="card-footer">
@@ -508,12 +514,12 @@ a.post-card { color: inherit; text-decoration: none; min-width: 0; }
       const buy = visible.filter(v => v.post.affiliate).sort((a, b) => (b.post.type === '추천') - (a.post.type === '추천'));
       const info = visible.filter(v => !v.post.affiliate);
       const SECS = [
-        { id: 'buy', cls: 'sn-buy', c: '#e8772e', icon: '🛒', name: '추천·구매 가이드', sub: '제품 비교·추천 글', note: '제휴 링크가 있어요 · 구매 시 수수료를 받아요', badge: '제휴 링크 포함', list: buy },
-        { id: 'info', cls: 'sn-info', c: '#2f6b5e', icon: '📋', name: '공식자료 기반 정보', sub: '정부·공공기관 자료로 정리', note: '소비자원·식약처·공식 발표 자료로 정리한 정보 글이에요', badge: '제휴 링크 없음', list: info }
+        { id: 'buy', no: '01', en: 'Buying Guide', name: '추천·구매 가이드', note: '제휴 링크가 포함된 글입니다. 구매 시 수수료를 받지만, <b>제휴 수익은 선정과 순위에 영향을 주지 않습니다.</b>', list: buy },
+        { id: 'info', no: '02', en: 'Official Data', name: '공식자료 기반 정보', note: '한국소비자원·식약처 등 공공기관과 공식 발표 자료를 확인해 정리한 글입니다. 제휴 링크가 없습니다.', list: info }
       ].filter(x => x.list.length);
-      if (SECS.length > 1) html += '<nav class="sec-nav">' + SECS.map(x => `<a class="${x.cls}" href="#sec-${x.id}"><strong>${x.icon} ${x.name} (${x.list.length})</strong><span>${x.sub}</span></a>`).join('') + '</nav>';
+      if (SECS.length > 1) html += '<nav class="sec-nav">' + SECS.map(x => `<a href="#sec-${x.id}"><span class="sn-no">${x.no}</span><strong>${x.name}</strong><span class="sn-cnt">${x.list.length}편</span></a>`).join('') + '</nav>';
       SECS.forEach((x, n) => {
-        html += `<section class="home-sec" id="sec-${x.id}" style="--sc:${x.c}"><div class="sec-head"><div><h2>${x.icon} ${x.name}<em>${x.list.length}개</em></h2><p>${x.note}</p></div><span class="sec-badge">${x.badge}</span></div>`;
+        html += `<section class="home-sec" id="sec-${x.id}"><div class="sec-head"><span class="sec-eyebrow">${x.no} — ${x.en}</span><h2>${x.name}</h2><span class="sec-count">${x.list.length}편</span><p>${x.note}</p></div>`;
         html += `<div class="post-grid ${n === 0 && activeFilter === '전체' && x.list.length > 2 ? 'has-feature' : ''}">` + x.list.map(card).join('') + '</div></section>';
       });
       app.innerHTML = html;

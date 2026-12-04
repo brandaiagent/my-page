@@ -551,15 +551,15 @@ const staticGrid = (homeCats.length > 1
     const card = p => {
       const t = homeThumb(getField(p.text, 'thumbnail') || getField(p.text, 'image') || getField(p.text, 'cover'));
       const d = getField(p.text, 'description');
-      return `<a class="post-card" href="/p/${p.slug}/" style="--c:${homeColor[p.category]}"><div class="card-thumb">${t ? `<img src="${esc(t)}" alt="" loading="lazy" />` : `<span class="card-initial">${esc(p.title.charAt(0))}</span>`}</div><div class="card-body"><span class="card-tag">${p.type === '추천' ? '<span class="pick-badge">TOP 추천</span>' : ''}${esc(p.category)}</span><h2 class="card-title">${esc(p.title)}</h2>${d ? `<p class="card-desc">${esc(d)}</p>` : ''}<div class="card-footer"><span>${p.date ? formatDate(p.date) : ''}</span></div></div></a>`;
+      return `<a class="post-card" href="/p/${p.slug}/" style="--c:${homeColor[p.category]}"><div class="card-thumb">${t ? `<img src="${esc(t)}" alt="" loading="lazy" />` : `<span class="card-initial">${esc(p.title.charAt(0))}</span>`}</div><div class="card-body"><span class="card-tag">${p.type === '추천' ? '<span class="pick-badge">TOP PICK</span>' : ''}${esc(p.category)}</span><h2 class="card-title">${esc(p.title)}</h2>${d ? `<p class="card-desc">${esc(d)}</p>` : ''}<div class="card-footer"><span>${p.date ? formatDate(p.date) : ''}</span></div></div></a>`;
     };
     const buy = posts.filter(p => p.affiliate).sort((a, b) => (b.type === '추천') - (a.type === '추천')), info = posts.filter(p => !p.affiliate);
     const secs = [
-      { id: 'buy', cls: 'sn-buy', c: '#e8772e', icon: '🛒', name: '추천·구매 가이드', sub: '제품 비교·추천 글', note: '제휴 링크가 있어요 · 구매 시 수수료를 받아요', badge: '제휴 링크 포함', list: buy },
-      { id: 'info', cls: 'sn-info', c: '#2f6b5e', icon: '📋', name: '공식자료 기반 정보', sub: '정부·공공기관 자료로 정리', note: '소비자원·식약처·공식 발표 자료로 정리한 정보 글이에요', badge: '제휴 링크 없음', list: info }
+      { id: 'buy', no: '01', en: 'Buying Guide', name: '추천·구매 가이드', note: '제휴 링크가 포함된 글입니다. 구매 시 수수료를 받지만, <b>제휴 수익은 선정과 순위에 영향을 주지 않습니다.</b>', list: buy },
+        { id: 'info', no: '02', en: 'Official Data', name: '공식자료 기반 정보', note: '한국소비자원·식약처 등 공공기관과 공식 발표 자료를 확인해 정리한 글입니다. 제휴 링크가 없습니다.', list: info }
     ].filter(x => x.list.length);
-    return (secs.length > 1 ? '<nav class="sec-nav">' + secs.map(x => `<a class="${x.cls}" href="#sec-${x.id}"><strong>${x.icon} ${x.name} (${x.list.length})</strong><span>${x.sub}</span></a>`).join('') + '</nav>' : '') +
-      secs.map((x, n) => `<section class="home-sec" id="sec-${x.id}" style="--sc:${x.c}"><div class="sec-head"><div><h2>${x.icon} ${x.name}<em>${x.list.length}개</em></h2><p>${x.note}</p></div><span class="sec-badge">${x.badge}</span></div><div class="post-grid ${n === 0 && x.list.length > 2 ? 'has-feature' : ''}">${x.list.map(card).join('')}</div></section>`).join('');
+    return (secs.length > 1 ? '<nav class="sec-nav">' + secs.map(x => `<a href="#sec-${x.id}"><span class="sn-no">${x.no}</span><strong>${x.name}</strong><span class="sn-cnt">${x.list.length}편</span></a>`).join('') + '</nav>' : '') +
+      secs.map((x, n) => `<section class="home-sec" id="sec-${x.id}"><div class="sec-head"><span class="sec-eyebrow">${x.no} — ${x.en}</span><h2>${x.name}</h2><span class="sec-count">${x.list.length}편</span><p>${x.note}</p></div><div class="post-grid ${n === 0 && x.list.length > 2 ? 'has-feature' : ''}">${x.list.map(card).join('')}</div></section>`).join('');
   })();
 const homeHead = `  ${REDIRECT_JS}
   ${ADSENSE_HEAD ? `<meta name="google-adsense-account" content="${ADSENSE_CLIENT}">` : ''}
