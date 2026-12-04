@@ -146,6 +146,21 @@
       ],
       "addedAt": "2026-12-04",
       "note": "기존 글에 있던 링크를 목록에 등록"
+    },
+    {
+      "name": "에어메이드 AMH-9002 (G마켓)",
+      "url": "https://bitl.bz/pNZ0uH",
+      "go": "humidifier-airmade",
+      "original": "https://item.gmarket.co.kr/Item?goodscode=4628149229",
+      "keywords": [
+        "가습기"
+      ],
+      "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+      "usedIn": [
+        "humidifier-recommend-2026"
+      ],
+      "addedAt": "2026-12-04",
+      "source": "애드픽 API 발급 (후보 중 최저가 157,900원, 본체+무빙휠)"
     }
   ]
 }
