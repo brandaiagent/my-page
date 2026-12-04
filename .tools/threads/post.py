@@ -19,7 +19,7 @@ import json, sys, time, urllib.parse, urllib.request
 
 API = "https://graph.threads.net/v1.0"
 HDR = {"Authorization": "Bearer proxy-injected"}  # 실제 값은 프록시가 넣음
-AD_LINE = "[광고] 제휴 링크로 구매하면 수수료를 받습니다"
+AD_LINE = "[광고]"  # 공정위 추천·보증 심사지침: 게시물 첫 부분에 광고 표시 (빼지 말 것)
 
 
 def call(method, path, **params):
@@ -69,7 +69,7 @@ def cmd_post(path, dry):
     text = g["text"].strip()
     replies = [x.strip() for x in (g.get("replies") or ([g["reply"]] if g.get("reply") else [])) if x.strip()]
     if g.get("ad"):
-        text = f"{AD_LINE}\n\n{text}"
+        text = f"{AD_LINE} {text}"
         replies = [f"[광고] {x}" if ("http" in x) else x for x in replies]
     for t in [text] + replies:
         if len(t) > 500:
