@@ -77,7 +77,7 @@ def pick(force=None):
             continue
         if re.search(r'B급|리퍼|중고|상담', p['name']) or (force and force not in p['name']):
             continue
-        off = round((1 - p['sale'] / p['org']) * 100)
+        off = int((1 - p['sale'] / p['org']) * 100)
         if off < 15 or not re.search(r'\.(jpe?g|png)(\?|$)', p.get('photo', ''), re.I):
             continue
         c.append((off - (8 if p['mall'] == last_mall else 0), off, p))
@@ -97,8 +97,24 @@ def pick(force=None):
     now = datetime.now(KST)
     hook = HOOKS[len(log) % len(HOOKS)].format(mall=p['mall'], short=short, off=off, price=won(p['sale']), org_s=strike(won(p['org'])))
     url = 'https://brandaihub.com/hotdeals/?q=' + urllib.parse.quote(kw)
-    reply = f"구매 링크 👉 {url}\n{now.month}/{now.day} {now.hour}시 가격이라 바뀔 수 있어요." + ("\n이유몰은 임박·재고 상품 몰이라 유통기한·상태 꼭 확인!" if p['mall'] == '이유몰' else '') + "\n\n팔로우해 두면 이런 핫딜 바로바로 받아봐요 🔔"
+    reply = f"품절되기 전에 빠르게 ㄱㄱ 🏃\n구매 링크 👉 {url}\n{now.month}/{now.day} {now.hour}시 가격이라 바뀔 수 있어요." + "\n\n팔로우해 두면 이런 핫딜 바로바로 받아봐요 🔔"
     return {'item': p, 'off': off, 'kw': kw, 'post': {'text': hook, 'image_url': p['photo'], 'replies': [reply], 'ad': True}, 'now': now}
+
+
+def make_card(r):
+    import base64
+    p, now = r['item'], r['now']
+    raw = get(p['photo'])
+    mime = 'image/png' if raw[:4] == b'\x89PNG' else 'image/jpeg'
+    data = {'photo': f"data:{mime};base64," + base64.b64encode(raw).decode(), 'mall': p['mall'], 'name': clean(p['name']),
+            'off': r['off'], 'org': won(p['org']), 'sale': won(p['sale']), 'at': f"{now.month}/{now.day} {now.hour}시"}
+    rel = f"images/threads/hotdeal-{now.strftime('%Y%m%d-%H%M')}.jpg"
+    out = os.path.join(ROOT, rel)
+    html = os.path.join(ROOT, '.tools/threads/hotdeal-card.html')
+    js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});"
+          "await p.goto(process.argv[1]);await p.waitForTimeout(2500);await p.screenshot({path:process.argv[2],type:'jpeg',quality:90});await b.close()})()")
+    subprocess.run(['node', '-e', js, 'file://' + html + '#' + urllib.parse.quote(json.dumps(data)), out], check=True, capture_output=True, cwd=ROOT)
+    return rel
 
 
 def git(*a):
@@ -112,13 +128,15 @@ def run(force=None):
     keep = [x for x in promo.get('items', []) if x.get('until', '') > now.isoformat() and x['name'] != p['name']]
     keep.insert(0, {k: p[k] for k in ('name', 'photo', 'mall', 'sale', 'org', 'buyurl')} | {'pin': f"{now.month}/{now.day} {now.hour}시", 'until': (now + timedelta(days=3)).isoformat()})
     json.dump({'items': keep[:20]}, open(PROMO, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    rel = make_card(r)
+    r['post']['image_url'] = 'https://brandaihub.com/' + rel
     git('pull', '-q', '--rebase', '--autostash')
-    git('add', 'promo.json')
+    git('add', 'promo.json', rel)
     git('commit', '-qm', f"스레드 핫딜 고정: {p['name'][:40]}\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015aMWXsEAiWVuTqZ8JitoDD")
     git('push', '-q', 'origin', 'HEAD')
     for _ in range(40):  # 배포 대기(최대 약 10분)
         try:
-            if p['name'] in get('https://brandaihub.com/promo.json?t=%d' % time.time()).decode():
+            if p['name'] in get('https://brandaihub.com/promo.json?t=%d' % time.time()).decode() and get(r['post']['image_url']):
                 break
         except Exception:
             pass
@@ -145,9 +163,12 @@ def run(force=None):
 
 
 if __name__ == '__main__':
+    sys.argv = [a for a in sys.argv if a != '--card'] + (['--card'] if '--card' in sys.argv else [])
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'pick'
     if cmd == 'pick':
-        r = pick(sys.argv[2] if len(sys.argv) > 2 else None)
+        r = pick(sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] != '--card' else None)
+        if '--card' in sys.argv:
+            print('card:', make_card(r))
         print(json.dumps({'kw': r['kw'], 'post': r['post'], 'buyurl_ok': 'd41325' in r['item']['buyurl']}, ensure_ascii=False, indent=1))
     elif cmd == 'run':
         run(sys.argv[2] if len(sys.argv) > 2 else None)
