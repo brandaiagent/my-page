@@ -65,7 +65,7 @@ image: /images/carbon-electric-mat-buying-guide-thumb-v2.webp
 3. 세탁 조건: 전 제품이 '세탁 가능'이지만 횟수 5회 미만 제한, 손세탁만 허용 등 조건이 다릅니다
 4. KC인증 여부 (제품안전정보센터, 소비자24에서 확인 가능)
 
-[추천 제품 확인하기](https://bitl.bz/sHEgD5)
+[소비자원 시험 1위 한일 HL-S205 확인하기](https://bitl.bz/tDNzHe)
 
 10개 제품의 모델별 수치와 용도별 추천은 [탄소매트 추천 2026, 10개 제품 비교표](/p/carbon-mat-recommend-2026/)에 따로 모았습니다.
 

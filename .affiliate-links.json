@@ -29,13 +29,9 @@
         "탄소전기매트"
       ],
       "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
-      "usedIn": [
-        "carbon-electric-mat-buying-guide",
-        "electric-blanket-low-temperature-burn",
-        "carbon-mat-recommend-2026"
-      ],
+      "usedIn": [],
       "addedAt": "2026-11-26",
-      "go": "carbon-mat"
+      "ended": "2026-12-03 애드픽 쿠팡 캠페인 종료로 링크 작동 안 함. 쓰지 말 것"
     },
     {
       "name": "온습도계",
@@ -46,12 +42,9 @@
         "디지털 온습도계",
         "실내 습도"
       ],
-      "usedIn": [
-        "winter-indoor-humidity-humidifier",
-        "hygrometer-accuracy-salt-test"
-      ],
+      "usedIn": [],
       "addedAt": "2026-11-27",
-      "go": "hygrometer"
+      "ended": "2026-12-03 애드픽 쿠팡 캠페인 종료로 링크 작동 안 함. 쓰지 말 것"
     },
     {
       "name": "구연산",
@@ -64,7 +57,7 @@
       ],
       "usedIn": [],
       "addedAt": "2026-11-27",
-      "go": "citric-acid"
+      "ended": "2026-12-03 애드픽 쿠팡 캠페인 종료로 링크 작동 안 함. 쓰지 말 것"
     },
     {
       "name": "듀플렉스 전기요SS (SSG)",
@@ -106,7 +99,9 @@
       ],
       "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
       "usedIn": [
-        "carbon-mat-recommend-2026"
+        "carbon-electric-mat-buying-guide",
+        "carbon-mat-recommend-2026",
+        "electric-blanket-low-temperature-burn"
       ],
       "addedAt": "2026-12-04",
       "source": "애드픽 API 발급"
