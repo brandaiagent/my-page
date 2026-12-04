@@ -404,7 +404,7 @@ function postPage(p) {
     articleSection: p.category
   };
   if (iso) { post.datePublished = iso; post.dateModified = isoMod || iso; }
-  if (img) post.image = [img];
+  if (img) post.image = [img].concat(p.images.slice().sort((a, b) => (b.w || 0) - (a.w || 0)).map(i => i.src).filter(s => s && s !== img && /^https?:/.test(s))).slice(0, 4);
   // 이미지별 정보: 제작 주체와 AI 생성 여부를 명시 (저작권 오해 방지)
   const imageNodes = p.images.map(i => {
     const o = { '@type': 'ImageObject', contentUrl: i.src, url: i.src };
