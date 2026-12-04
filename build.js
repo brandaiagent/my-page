@@ -518,7 +518,7 @@ function postPage(p) {
       ${p.type === '추천' ? `<div class="trust-box"><strong>이 글의 선정 원칙</strong><ul><li>제품 협찬, 광고비 등 어떠한 대가도 받지 않았습니다.</li><li>제휴 링크 수익은 선정과 순위에 영향을 주지 않습니다.</li>${p.basis ? `<li>선정 근거: ${esc(p.basis)}</li>` : ''}<li>직접 써 본 후기가 아니라 공개된 시험 수치를 비교한 글이며, 새 자료가 나오면 이 주소에서 고칩니다.</li></ul></div>` : ''}
       ${p.type === '정리' ? `<div class="trust-box"><strong>이 글의 작성 원칙</strong><ul>${p.basis ? `<li>근거: ${esc(p.basis)}</li>` : ''}<li>공개된 공식 자료와 연구·시험 결과만 근거로 쓰고, 출처를 글 끝에 모두 적었습니다.</li><li>새 자료가 나오면 이 주소에서 내용을 고치고 '마지막 수정' 날짜를 바꿉니다.</li></ul></div>` : ''}
       <div id="content-area">${p.html}</div>
-      ${COUPANG_POST_CARD}
+      ${p.type === '추천' ? COUPANG_POST_CARD : ''}
       ${relatedHtml(p)}
     </article>
     ${(() => { const m = p.affiliate && p.html.match(/<a href="([^"]*)" rel="sponsored nofollow noopener" target="_blank" class="cta-box">/); return m ? `<a class="sticky-cta" href="${m[1]}" rel="sponsored nofollow noopener" target="_blank">추천 제품 보러 가기 <small>제휴 링크 &rarr;</small></a>` : ''; })()}
@@ -574,8 +574,7 @@ var order=CATS.map(function(c){return c[0]});all.forEach(function(p){p.c=cat(p)}
 <style>${css}</style><script>${script}</script>`;
   const hp = { slug: 'hotdeals', title: '오늘의 핫딜', desc: '11번가·알리익스프레스·CJ 더 마켓·트립닷컴 등 제휴몰에서 할인 중인 상품과 여행·티켓을 분야별로 모았습니다. 약 1시간마다 새 목록으로 바뀝니다.', body };
   fs.mkdirSync(path.join(OUT, 'hotdeals'), { recursive: true });
-  fs.writeFileSync(path.join(OUT, 'hotdeals', 'index.html'), trustPage(hp));
-  CAT_PAGES.push({ slug: 'hotdeals' });
+  fs.writeFileSync(path.join(OUT, 'hotdeals', 'index.html'), trustPage(hp).replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, follow" />')); // 애드센스 '가치 없는 콘텐츠' 대응(2026-12-05): 상품 목록 페이지는 검색 제외
   // 예전 주소(/finder/)로 들어오면 핫딜 페이지로 영구 이동
   fs.writeFileSync(path.join(OUT, '_redirects'), '/finder/ /hotdeals/ 301\n/finder /hotdeals/ 301\n');
 }
@@ -633,12 +632,10 @@ if (!home.includes('<div class="state-msg">글 목록을 조회 중입니다...<
 home = home.replace('<div class="state-msg">글 목록을 조회 중입니다...</div>', posts.length ? staticGrid : '<div class="state-msg">글 목록을 조회 중입니다...</div>');
 // 리디자인 B (2026-12-05): 쇼핑 홈 맨 위에 검색창 + 지금 핫딜 (할인 큰 순 5개 + 쿠팡 골드박스)
 const HOME_DEALS = `<section class="rd-deals" id="rd-deals"><form class="rd-search" action="/hotdeals/" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input name="q" type="search" placeholder="핫딜 상품 검색 (예: 단백질, 귤, 장갑)" aria-label="핫딜 상품 검색"></form>
-<div class="sec-head" style="margin-top:22px"><div><h2>🔥 지금 핫딜</h2><p>할인율 큰 순 · 1시간마다 갱신</p></div><a class="rd-more" href="/hotdeals/">전체보기 ›</a></div>
-<div class="rd-grid" id="rd-grid"></div>
-<p class="rd-note">핫딜은 모두 제휴 링크라 구매하면 운영자가 수수료를 받습니다. 가격은 저장된 값이라 판매처에서 확인하세요. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></section>
-<script>(function(){var g=document.getElementById('rd-grid');if(!g)return;function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}function n(v){return Number(String(v||'').replace(/[^0-9.]/g,''))||0}function w(v){return Math.round(v).toLocaleString('ko-KR')+'원'}
+</section>
+<script>(function(){var g=document.getElementById('rd-grid');function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}function n(v){return Number(String(v||'').replace(/[^0-9.]/g,''))||0}function w(v){return Math.round(v).toLocaleString('ko-KR')+'원'}
 var cp='<a class="rd-d rd-cp" href="https://link.coupang.com/a/jc7uS9d7n2" rel="sponsored nofollow noopener" target="_blank"><span class="im">쿠팡<br>골드박스</span><span class="m">쿠팡</span><span class="n">오늘의 골드박스 특가 모음</span><span class="p">보러가기</span><s style="text-decoration:none">매일 새로 열려요</s></a>';
-Promise.all([fetch('/api/hotdeals').then(function(r){var f=Number(r.headers.get('x-fetched'))||0,el=document.getElementById('rd-tm'),v=document.getElementById('rd-tmv');if(f&&el&&v){var tick=function(){var m=f+36e5-Date.now();if(m<=0){v.textContent='곧 갱신';return}var t=Math.ceil(m/1e3);v.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};tick();el.hidden=false;setInterval(tick,1e3)}return r.ok?r.json():{}}).catch(function(){return{}}),fetch('/promo.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():{}}).catch(function(){return{}})]).then(function(rs){var now=new Date().toISOString(),seen={},all=((rs[1].items||[]).filter(function(p){return !p.until||p.until>now})).concat(rs[0].items||[]);
+Promise.all([fetch('/api/hotdeals').then(function(r){var f=Number(r.headers.get('x-fetched'))||0,el=document.getElementById('rd-tm'),v=document.getElementById('rd-tmv');if(f&&el&&v){var tick=function(){var m=f+36e5-Date.now();if(m<=0){v.textContent='곧 갱신';return}var t=Math.ceil(m/1e3);v.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};tick();el.hidden=false;setInterval(tick,1e3)}return r.ok?r.json():{}}).catch(function(){return{}}),fetch('/promo.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():{}}).catch(function(){return{}})]).then(function(rs){if(!g)return;var now=new Date().toISOString(),seen={},all=((rs[1].items||[]).filter(function(p){return !p.until||p.until>now})).concat(rs[0].items||[]);
 var it=all.filter(function(p){if(seen[p.name])return false;seen[p.name]=1;var s=n(p.sale),o=n(p.org);p._off=o>s&&s>0?Math.floor((1-s/o)*100):0;return p._off>=10&&/^https:\\/\\//.test(p.photo||'')&&/^https?:\\/\\//.test(p.buyurl||'')}).sort(function(a,b){return b._off-a._off}).slice(0,5);
 if(!it.length){g.innerHTML=cp;return}
 g.innerHTML=it.map(function(p){return '<a class="rd-d" href="'+e(p.buyurl)+'" rel="sponsored nofollow noopener" target="_blank"><span class="im"><img src="'+e(p.photo)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></span><span class="m">'+e(p.mall)+'</span><span class="n">'+e(p.name)+'</span><span class="p"><em>'+p._off+'%</em>'+w(n(p.sale))+'</span><s>'+w(n(p.org))+'</s></a>'}).join('')+cp})})();</script>
