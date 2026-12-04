@@ -19,7 +19,7 @@ import json, sys, time, urllib.parse, urllib.request
 
 API = "https://graph.threads.net/v1.0"
 HDR = {"Authorization": "Bearer proxy-injected"}  # 실제 값은 프록시가 넣음
-AD_LINE = "[광고] 제휴 링크로 구매 시 수수료를 받을 수 있어요"
+AD_LINE = "[광고] 제휴 링크로 구매하면 수수료를 받습니다"
 
 
 def call(method, path, **params):

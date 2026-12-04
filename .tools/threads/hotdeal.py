@@ -1,0 +1,142 @@
+"""스레드 핫딜 홍보 1건 올리기 — life_tip_hub
+
+흐름: brandaihub.com/api/hotdeals(이미 서버에서 1시간 캐시한 애드픽 자료)에서 할인 큰 상품 1개 고르기
+ → promo.json 에 3일간 고정(핫딜 페이지 맨 위) → commit+push → 배포 확인
+ → 본문(할인율·가격) + 댓글(링크 https://brandaihub.com/hotdeals/?q=키워드) 게시 → 기록.
+
+사용법:
+  python3 .tools/threads/hotdeal.py pick         # 고를 상품·문구만 미리 보기 (게시 안 함)
+  python3 .tools/threads/hotdeal.py run          # 실제 게시
+규칙: 가격·할인율은 피드 값 그대로(지어내지 않음). 몰 이름도 실제 몰만. 쿠팡 문구는 쿠팡 상품일 때만.
+"""
+import json, os, random, re, subprocess, sys, time, urllib.parse, urllib.request
+from datetime import datetime, timedelta, timezone
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+KST = timezone(timedelta(hours=9))
+LOG = os.path.join(ROOT, '.drafts/threads/hotdeal-log.json')
+PROMO = os.path.join(ROOT, 'promo.json')
+UA = {'User-Agent': 'brandaihub-threads/1.0'}
+
+HOOKS = [
+    "{mall} 또 사고침 ㄷㄷ\n{short}\n{off}% 할인 → {price}",
+    "이 가격 실화냐…\n{short}\n정가 {org} → {price} ({off}%↓)",
+    "정가 {org}짜리가 지금 {price}\n{short} 👇",
+    "{off}% 할인 떴다 🔥\n{mall} {short}\n지금 {price}",
+    "장바구니에 담아둔 사람 지금 확인해\n{short}\n{off}% 할인 → {price}",
+    "가격 바뀌기 전에 봐야 함\n{short}\n{org} → {price} ({off}%↓)",
+    "이건 그냥 지나치기 아까움\n{mall} {short}\n{off}% 내려서 {price}",
+]
+
+
+def get(url):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+        return r.read()
+
+
+def won(n):
+    return f"{int(n):,}원"
+
+
+def clean(name):
+    n = re.sub(r'\[[^\]]*\]|\([^)]*\)|【[^】]*】', ' ', name)
+    n = re.sub(r'SSG\.COM|무료배송|특가|단독', ' ', n)
+    return re.sub(r'\s+', ' ', n).strip()
+
+
+def keyword(item, items):
+    toks = [t for t in re.split(r'[\s,/+]+', clean(item['name'])) if len(t) >= 2]
+    hay = [(p['name'] + ' ' + p['mall']).lower() for p in items]
+    for k in range(1, min(len(toks), 4) + 1):
+        ws = [t.lower() for t in toks[:k]]
+        if sum(all(w in h for w in ws) for h in hay) == 1:
+            return ' '.join(toks[:k])
+    return ' '.join(toks[:3]) or item['name'][:12]
+
+
+def load(p, d):
+    try:
+        return json.load(open(p, encoding='utf-8'))
+    except Exception:
+        return d
+
+
+def pick():
+    items = json.loads(get('https://brandaihub.com/api/hotdeals'))['items']
+    log = load(LOG, [])
+    cut = (datetime.now(KST) - timedelta(days=14)).isoformat()
+    used = {x['name'] for x in log if x.get('at', '') > cut}
+    last_mall = log[-1]['mall'] if log else ''
+    c = []
+    for p in items:
+        if not p.get('sale') or not p.get('org') or p['org'] <= p['sale'] or p['name'] in used:
+            continue
+        off = round((1 - p['sale'] / p['org']) * 100)
+        if off < 15 or not re.search(r'\.(jpe?g|png)(\?|$)', p.get('photo', ''), re.I):
+            continue
+        c.append((off - (8 if p['mall'] == last_mall else 0), off, p))
+    if not c:
+        raise SystemExit('올릴 만한 핫딜이 없어요(할인 15% 이상·사진·중복 조건)')
+    c.sort(key=lambda x: -x[0])
+    _, off, p = random.choice(c[:3])
+    short = clean(p['name'])
+    if len(short) > 34:
+        short = short[:33].rstrip() + '…'
+    kw = keyword(p, items)
+    now = datetime.now(KST)
+    hook = HOOKS[len(log) % len(HOOKS)].format(mall=p['mall'], short=short, off=off, price=won(p['sale']), org=won(p['org']))
+    url = 'https://brandaihub.com/hotdeals/?q=' + urllib.parse.quote(kw)
+    reply = f"구매 링크 👉 {url}\n{p['mall']} 판매가, {now.month}/{now.day} {now.hour}시 기준이에요. 가격·재고는 바뀔 수 있어요."
+    return {'item': p, 'off': off, 'kw': kw, 'post': {'text': hook + '\n👇', 'image_url': p['photo'], 'replies': [reply], 'ad': True}, 'now': now}
+
+
+def git(*a):
+    subprocess.run(['git', '-C', ROOT, *a], check=True, capture_output=True)
+
+
+def run():
+    r = pick()
+    p, now = r['item'], r['now']
+    promo = load(PROMO, {'items': []})
+    keep = [x for x in promo.get('items', []) if x.get('until', '') > now.isoformat() and x['name'] != p['name']]
+    keep.insert(0, {k: p[k] for k in ('name', 'photo', 'mall', 'sale', 'org', 'buyurl')} | {'pin': f"{now.month}/{now.day} {now.hour}시", 'until': (now + timedelta(days=3)).isoformat()})
+    json.dump({'items': keep[:20]}, open(PROMO, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    git('pull', '-q', '--rebase', '--autostash')
+    git('add', 'promo.json')
+    git('commit', '-qm', f"스레드 핫딜 고정: {p['name'][:40]}\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015aMWXsEAiWVuTqZ8JitoDD")
+    git('push', '-q', 'origin', 'HEAD')
+    for _ in range(40):  # 배포 대기(최대 약 10분)
+        try:
+            if p['name'] in get('https://brandaihub.com/promo.json?t=%d' % time.time()).decode():
+                break
+        except Exception:
+            pass
+        time.sleep(15)
+    else:
+        raise SystemExit('promo.json 배포 확인 실패 — 게시하지 않았어요')
+    slug = now.strftime('%Y-%m-%d') + f"-hotdeal-{now.strftime('%H%M')}"
+    jp = os.path.join(ROOT, '.drafts/threads', slug + '.json')
+    json.dump(r['post'], open(jp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    out = subprocess.run([sys.executable, os.path.join(ROOT, '.tools/threads/post.py'), 'post', jp], capture_output=True, text=True)
+    if out.returncode:
+        raise SystemExit('게시 실패: ' + (out.stdout + out.stderr)[-300:])
+    link = json.loads(out.stdout.strip().splitlines()[-1]).get('permalink', '')
+    log = load(LOG, [])
+    log.append({'at': now.isoformat(), 'name': p['name'], 'mall': p['mall'], 'kw': r['kw'], 'off': r['off'], 'sale': p['sale'], 'permalink': link})
+    json.dump(log[-300:], open(LOG, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    md = os.path.join(ROOT, '.drafts/threads', now.strftime('%Y-%m-%d') + '.md')
+    with open(md, 'a', encoding='utf-8') as f:
+        f.write(f"\n- {now.strftime('%H:%M')} [핫딜] {r['post']['text'].splitlines()[0]} — {p['mall']} {r['off']}% {won(p['sale'])} — {link}\n")
+    git('add', '.drafts/threads')
+    git('commit', '-qm', f"스레드 핫딜 기록 {now.strftime('%m-%d %H:%M')}\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015aMWXsEAiWVuTqZ8JitoDD")
+    git('push', '-q', 'origin', 'HEAD')
+    print(f"스레드 핫딜 {now.strftime('%H')}시: {r['post']['text'].splitlines()[0]} ({p['mall']} {r['off']}% {won(p['sale'])}) — {link}")
+
+
+if __name__ == '__main__':
+    cmd = sys.argv[1] if len(sys.argv) > 1 else 'pick'
+    if cmd == 'pick':
+        r = pick()
+        print(json.dumps({'kw': r['kw'], 'post': r['post'], 'buyurl_ok': 'd41325' in r['item']['buyurl']}, ensure_ascii=False, indent=1))
+    elif cmd == 'run':
+        run()
