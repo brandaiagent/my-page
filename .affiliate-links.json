@@ -148,6 +148,40 @@
    ],
    "addedAt": "2026-12-04",
    "source": "애드픽 API 발급 (후보 중 최저가 2,028,110원, 사장님 선택 ①)"
+  },
+  {
+   "name": "자연산 8~10kg급 대방어회 필렛 500g (G마켓)",
+   "url": "https://bitl.bz/kPfQst",
+   "go": "daebangeo-gmarket",
+   "original": "https://item.gmarket.co.kr/Item?goodscode=4903515752",
+   "keywords": [
+    "대방어",
+    "대방어회",
+    "방어회"
+   ],
+   "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+   "usedIn": [
+    "daebangeo-buying-guide"
+   ],
+   "addedAt": "2026-12-05",
+   "source": "애드픽 API 발급"
+  },
+  {
+   "name": "산지직송 자연산 대방어회 1kg 내외 (SSG)",
+   "url": "https://bitl.bz/qW3Jyj",
+   "go": "daebangeo-ssg",
+   "original": "http://m.ssg.com/item/itemView.ssg?itemId=1000575061701",
+   "keywords": [
+    "대방어",
+    "대방어회",
+    "방어회"
+   ],
+   "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+   "usedIn": [
+    "daebangeo-buying-guide"
+   ],
+   "addedAt": "2026-12-05",
+   "source": "애드픽 API 발급"
   }
  ]
 }
