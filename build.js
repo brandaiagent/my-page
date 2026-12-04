@@ -86,7 +86,7 @@ function buildPicks(slug) {
   const cards = ranked.slice(0, d.top || 5).map((i, k) => `<div class="pk-card${k === 0 ? ' pk-first' : ''}">
 <div class="pk-head"><span class="pk-rank">${String(k + 1).padStart(2, '0')}</span>${i.image ? `<img src="${esc(i.image)}" alt="${esc(i.brand + ' ' + i.model)}" loading="lazy">` : ''}<div class="pk-name"><strong>${esc(i.brand)}</strong><span>${esc(i.model)}</span>${i.note ? `<small>${esc(i.note)}</small>` : ''}</div><div class="pk-score"><b>${f1(i.total)}</b><small>SCORE</small></div></div>
 <div class="pk-bars">${crit.map((c, n) => bar(c.label, i.sub[n])).join('')}</div>
-<div class="pk-facts">${(d.specs || []).filter(s => s.key !== 'price').map(s => `<span>${esc(s.short || s.label)} <b>${esc(s.digits != null ? Number(i[s.key]).toFixed(s.digits) : Number(i[s.key]).toLocaleString("ko-KR"))}${esc(s.unit)}</b></span>`).join('')}</div>
+<div class="pk-facts">${(d.specs || []).filter(s => s.key !== 'price').map(s => `<span>${esc(s.short || s.label)} <b>${esc(typeof i[s.key] === "string" ? i[s.key] : s.digits != null ? Number(i[s.key]).toFixed(s.digits) : Number(i[s.key]).toLocaleString("ko-KR"))}${esc(s.unit || "")}</b></span>`).join('')}</div>
 ${i.link ? `<a class="pk-cta" href="${esc(GO_OF.get(i.link) || i.link)}">판매처에서 가격 보기 &rarr;</a>` : ''}
 </div>`).join('');
   const off = d.items.filter(i => i.discontinued).map(i => `${esc(i.brand)} ${esc(i.model)}`).join(', ');
