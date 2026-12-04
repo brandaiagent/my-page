@@ -13,6 +13,7 @@
    "image_url": "https://brandaihub.com/images/xxx.webp",   # 선택. 공개 URL 이어야 함 (JPEG/PNG 권장)
    "replies": ["댓글 1", "댓글 2"],                # 선택. 본인 댓글로 이어 쓰기(각 댓글은 바로 앞 글에 연결)
    "reply": "첫 댓글 (예전 형식, replies 와 같은 역할)",
+   "topic": "주제(선택)",
    "ad": true}                                    # 제휴 글이면 true → 본문·댓글 맨 앞에 [광고] 표시 자동 추가
 """
 import json, sys, time, urllib.parse, urllib.request
@@ -48,8 +49,10 @@ def wait_ready(cid, tries=20):
     raise SystemExit("컨테이너 준비 시간 초과")
 
 
-def publish(text, image_url=None, reply_to=None, dry=False):
+def publish(text, image_url=None, reply_to=None, dry=False, topic=None):
     p = {"text": text}
+    if topic:
+        p["topic_tag"] = topic  # 스레드 주제(카테고리). 예: "스하리 1000명 프로젝트"
     if image_url:
         p.update(media_type="IMAGE", image_url=image_url)
     else:
@@ -73,7 +76,7 @@ def cmd_post(path, dry):
     for t in [text] + replies:
         if len(t) > 500:
             raise SystemExit(f"500자를 넘는 글이 있어요: {len(t)}자")
-    r = publish(text, g.get("image_url"), dry=dry)
+    r = publish(text, g.get("image_url"), dry=dry, topic=g.get("topic"))
     out = {"post": r, "replies": []}
     prev = r.get("id")
     for x in replies:
