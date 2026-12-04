@@ -90,7 +90,8 @@ function buildPicks(slug) {
 ${i.link ? `<a class="pk-cta" href="${esc(GO_OF.get(i.link) || i.link)}">판매처에서 가격 보기 &rarr;</a>` : ''}
 </div>`).join('');
   const off = d.items.filter(i => i.discontinued).map(i => `${esc(i.brand)} ${esc(i.model)}`).join(', ');
-  const html = `<div class="pk-cards">${cards}</div>
+  const html = `<div class="pk-cards" id="picks">${cards}</div>
+<p class="pk-finder"><a href="/finder/?c=${esc(slug)}">내 예산·조건으로 다시 골라 보기 &rarr;</a></p>
 <p class="pk-sub"><strong>전체 순위표</strong> (점수가 높을수록 좋아요)</p>
 <div class="table-wrap picks"><table><thead><tr><th>순위</th><th>제품</th><th>종합</th>${crit.map(c => `<th>${esc(c.label)}<br><small>${Math.round(c.weight / wsum * 100)}%</small></th>`).join('')}<th></th></tr></thead><tbody>${rows}</tbody></table></div>
 <p class="picks-formula"><strong>점수 계산법</strong> ${esc(d.formula)} 가중치: ${crit.map(c => `${esc(c.label)} ${Math.round(c.weight / wsum * 100)}%`).join(', ')}.${off ? ` 단종 제품(${off})은 순위에서 뺐습니다.` : ''}</p>`;
@@ -546,6 +547,52 @@ for (const t of CAT_PAGES) {
   const dir = path.join(OUT, t.slug);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), trustPage(t));
+}
+
+// ---------- 추천 도우미(/finder/): .picks 시험 수치로 방문자 조건별 순위 + 애드픽 핫딜 ----------
+// 성능 수치는 한국소비자원 등 공개 시험 값만 쓰고(지어내지 않음), 핫딜은 /api/hotdeals(Pages Function, 1시간 캐시)에서 받아 가격만 보여 줍니다.
+const FINDER_CATS = fs.existsSync('.picks') ? fs.readdirSync('.picks').filter(f => f.endsWith('.json')).map(f => {
+  const slug = f.replace(/\.json$/, ''), d = JSON.parse(fs.readFileSync(path.join('.picks', f), 'utf8'));
+  const post = posts.find(p => p.slug === slug);
+  if (!post) return null;
+  return { slug, name: d.listName.replace(/\s*(추천|비교)\s*순위.*$/, ''), source: (d.listName.match(/\(([^)]*)\)/) || [])[1] || '',
+    criteria: d.criteria, specs: (d.specs || []).filter(s => s.key !== 'price'),
+    items: d.items.filter(i => !i.discontinued).map(i => Object.assign({}, i, { link: i.link ? (GO_OF.get(i.link) || i.link) : '', note: i.note || '' })) };
+}).filter(Boolean) : [];
+if (FINDER_CATS.length) {
+  const data = JSON.stringify(FINDER_CATS).replace(/</g, '\\u003c');
+  const css = `.fd-note{font-size:.88rem;color:var(--ink-sub);background:var(--bg-soft,#f5f6f8);border-radius:12px;padding:12px 14px;margin:0 0 22px}.fd-step{font-weight:700;margin:22px 0 10px}.fd-chips{display:flex;flex-wrap:wrap;gap:8px}.fd-chips button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:.92rem;cursor:pointer}.fd-chips button.on{background:var(--accent);border-color:var(--accent);color:#fff}.fd-res{margin-top:26px;display:grid;gap:14px}.fd-card{border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:start}.fd-card img{width:88px;height:88px;object-fit:contain;border-radius:10px;background:#fff}.fd-card .ph{width:88px;height:88px;border-radius:10px;background:var(--bg-soft,#f0f2f5);display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:800;color:var(--accent)}.fd-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.fd-top strong{font-size:1.02rem}.fd-score{font-weight:800;color:var(--accent);white-space:nowrap}.fd-facts{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.86rem;color:var(--ink-sub);margin:6px 0 10px}.fd-facts b{color:var(--ink)}.fd-why{font-size:.86rem;margin:0 0 10px}.fd-cta{display:inline-block;padding:9px 14px;border-radius:10px;background:var(--accent);color:#fff!important;text-decoration:none;font-weight:700;font-size:.9rem}.fd-src{display:inline-block;margin-left:10px;font-size:.86rem}.fd-empty{color:var(--ink-sub)}.hd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}.hd-item{border:1px solid var(--line);border-radius:14px;padding:10px;text-decoration:none;color:var(--ink)!important;display:flex;flex-direction:column;gap:6px}.hd-item img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:10px}.hd-item .nm{font-size:.84rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.hd-item .pr{font-weight:800}.hd-item .pr s{color:var(--ink-muted);font-weight:400;font-size:.8rem;margin-left:4px}.hd-item .ml{font-size:.76rem;color:var(--ink-muted)}@media(max-width:520px){.fd-card{grid-template-columns:64px 1fr}.fd-card img,.fd-card .ph{width:64px;height:64px}}`;
+  const script = `(function(){var C=${data};var $=function(s){return document.querySelector(s)};var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var st={c:0,b:0,p:-1};var q=new URLSearchParams(location.search).get('c');C.forEach(function(c,i){if(c.slug===q)st.c=i});
+function won(n){return Number(n).toLocaleString('ko-KR')+'원'}
+function budgets(c){var ps=c.items.map(function(i){return i.price}).sort(function(a,b){return a-b});var out=[0];[0.34,0.67].forEach(function(r){var v=ps[Math.floor((ps.length-1)*r)];var step=v>=1e6?1e5:v>=1e5?1e4:1e3;v=Math.ceil(v/step)*step;if(out.indexOf(v)<0&&v<ps[ps.length-1])out.push(v)});return out}
+function chips(el,arr,cur,fn){el.innerHTML=arr.map(function(t,i){return '<button type="button" class="'+(i===cur?'on':'')+'">'+esc(t)+'</button>'}).join('');[].forEach.call(el.children,function(b,i){b.onclick=function(){fn(i)}})}
+function draw(){var c=C[st.c];chips($('#fd-cat'),C.map(function(x){return x.name}),st.c,function(i){st.c=i;st.b=0;st.p=-1;draw()});
+var bs=budgets(c);chips($('#fd-bud'),bs.map(function(v){return v?won(v)+' 이하':'상관없음'}),st.b,function(i){st.b=i;draw()});
+chips($('#fd-pri'),['골고루'].concat(c.criteria.map(function(x){return x.label})),st.p+1,function(i){st.p=i-1;draw()});
+var cr=c.criteria,rg={};cr.forEach(function(k){var v=c.items.map(function(i){return i[k.key]});rg[k.key]=[Math.min.apply(0,v),Math.max.apply(0,v)]});
+var w=cr.map(function(k,n){return n===st.p?k.weight*3:k.weight}),ws=w.reduce(function(a,b){return a+b},0);
+var lim=bs[st.b]||Infinity;var list=c.items.filter(function(i){return i.price<=lim}).map(function(i){var sub=cr.map(function(k){var r=rg[k.key];if(r[0]===r[1])return 100;var x=k.better==='low'?(r[1]-i[k.key])/(r[1]-r[0]):(i[k.key]-r[0])/(r[1]-r[0]);return 50+50*x});var t=sub.reduce(function(a,s,n){return a+s*w[n]},0)/ws;return {i:i,sub:sub,t:t}}).sort(function(a,b){return b.t-a.t}).slice(0,3);
+if(!list.length){$('#fd-res').innerHTML='<p class="fd-empty">이 예산 안에 시험한 제품이 없어요. 예산을 넓혀 보세요.</p>';return}
+$('#fd-res').innerHTML=list.map(function(r,n){var i=r.i;var best=cr.map(function(k,m){return {l:k.label,s:r.sub[m]}}).sort(function(a,b){return b.s-a.s}).slice(0,2).map(function(x){return x.l}).join('·');
+var facts=c.specs.map(function(s){var v=i[s.key];if(v==null)return '';v=typeof v==='string'?v:(s.digits!=null?Number(v).toFixed(s.digits):Number(v).toLocaleString('ko-KR'));return '<span>'+esc(s.short||s.label)+' <b>'+esc(v)+esc(s.unit||'')+'</b></span>'}).join('');
+return '<div class="fd-card">'+(i.image?'<img src="'+esc(i.image)+'" alt="'+esc(i.brand+' '+i.model)+'" loading="lazy">':'<div class="ph">'+(n+1)+'</div>')+'<div><div class="fd-top"><strong>'+(n+1)+'. '+esc(i.brand)+' '+esc(i.model)+'</strong><span class="fd-score">'+r.t.toFixed(1)+'점</span></div><div class="fd-facts"><span>시험 당시 가격 <b>'+won(i.price)+'</b></span>'+facts+'</div><p class="fd-why">강점: '+esc(best)+(i.note?' · '+esc(i.note):'')+'</p>'+(i.link?'<a class="fd-cta" href="'+esc(i.link)+'" rel="sponsored nofollow noopener" target="_blank">판매처에서 지금 가격 보기 →</a>':'')+'<a class="fd-src" href="/p/'+esc(c.slug)+'/#picks">근거 비교표 보기</a></div></div>'}).join('');
+$('#fd-srcline').textContent='기준: '+c.source+' · 가격은 시험 당시 가격이라 지금 판매가와 다를 수 있어요.'}
+draw();
+fetch('/api/hotdeals').then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.items||!d.items.length)return;var ok=function(u){return /^https?:\\/\\//.test(u)};
+$('#hd-grid').innerHTML=d.items.filter(function(p){return ok(p.buyurl)}).slice(0,12).map(function(p){return '<a class="hd-item" href="'+esc(p.buyurl)+'" rel="sponsored nofollow noopener" target="_blank">'+(ok(p.photo)?'<img src="'+esc(p.photo)+'" alt="" loading="lazy">':'')+'<span class="nm">'+esc(p.name)+'</span><span class="pr">'+(p.sale?won(p.sale):'')+(p.org&&p.org>p.sale?'<s>'+won(p.org)+'</s>':'')+'</span><span class="ml">'+esc(p.mall)+'</span></a>'}).join('');$('#hd-sec').hidden=false}).catch(function(){})})();`;
+  const body = `<p class="fd-note">판매처 버튼은 제휴 링크예요. 이 링크로 구매하면 운영자가 수수료를 받을 수 있지만, <strong>순위는 수수료와 상관없이 공개된 시험 수치로만 계산</strong>합니다. 직접 써 본 후기가 아니라 시험 결과를 비교한 것이에요.</p>
+<p class="fd-step">1. 무엇을 찾으세요?</p><div class="fd-chips" id="fd-cat"></div>
+<p class="fd-step">2. 예산</p><div class="fd-chips" id="fd-bud"></div>
+<p class="fd-step">3. 가장 중요한 것</p><div class="fd-chips" id="fd-pri"></div>
+<div class="fd-res" id="fd-res" aria-live="polite"></div>
+<p class="fd-note" id="fd-srcline" style="margin-top:14px"></p>
+<section id="hd-sec" hidden><h2>오늘의 핫딜</h2><p class="fd-note">애드픽이 모은 할인 상품이에요(제휴 링크). 성능 시험을 거친 제품이 아니라 가격만 보여 주며, 표시 가격은 저장된 값이라 실제와 다를 수 있으니 판매처에서 확인하세요.</p><div class="hd-grid" id="hd-grid"></div></section>
+<style>${css}</style><script>${script}</script>`;
+  const fp = { slug: 'finder', title: '내 조건으로 고르는 추천 도우미', desc: `예산과 중요한 조건(소음, 전기요금, 가격 등)을 고르면 한국소비자원 시험 수치로 ${FINDER_CATS.map(c => c.name).join('·')} 순위를 바로 계산해 드립니다.`, body };
+  fs.mkdirSync(path.join(OUT, 'finder'), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'finder', 'index.html'), trustPage(fp));
+  CAT_PAGES.push({ slug: 'finder' });
 }
 
 // ---------- 메인 페이지(검색용 정보 추가) ----------
