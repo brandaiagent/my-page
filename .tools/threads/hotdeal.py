@@ -65,6 +65,8 @@ def load(p, d):
 
 def pick(force=None):
     items = json.loads(get('https://brandaihub.com/api/hotdeals'))['items']
+    names = {x['name'] for x in items}
+    items += [x for x in load(PROMO, {'items': []}).get('items', []) if force and x['name'] not in names]  # 지정 재게시용: 고정해 둔 상품도 후보
     log = load(LOG, [])
     cut = (datetime.now(KST) - timedelta(days=14)).isoformat()
     used = {x['name'] for x in log if x.get('at', '') > cut}
