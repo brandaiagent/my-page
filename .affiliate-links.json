@@ -65,6 +65,51 @@
       "usedIn": [],
       "addedAt": "2026-11-27",
       "go": "citric-acid"
+    },
+    {
+      "name": "듀플렉스 전기요SS (SSG)",
+      "url": "https://bitl.bz/N0CscY",
+      "go": "carbon-mat-duplex",
+      "original": "http://m.ssg.com/item/itemView.ssg?itemId=1000584485985",
+      "keywords": [
+        "탄소매트"
+      ],
+      "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+      "usedIn": [
+        "carbon-mat-recommend-2026"
+      ],
+      "addedAt": "2026-12-04",
+      "source": "애드픽 API 발급"
+    },
+    {
+      "name": "경동나비엔 EME510-SP (W컨셉)",
+      "url": "https://bitl.bz/lAokyb",
+      "go": "carbon-mat-navien",
+      "original": "https://www.wconcept.co.kr/Product/307641131",
+      "keywords": [
+        "탄소매트"
+      ],
+      "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+      "usedIn": [
+        "carbon-mat-recommend-2026"
+      ],
+      "addedAt": "2026-12-04",
+      "source": "애드픽 API 발급"
+    },
+    {
+      "name": "한일의료기 HL-S205 (G마켓)",
+      "url": "https://bitl.bz/tDNzHe",
+      "go": "carbon-mat-hanil",
+      "original": "https://item.gmarket.co.kr/Item?goodscode=4397151950",
+      "keywords": [
+        "탄소매트"
+      ],
+      "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+      "usedIn": [
+        "carbon-mat-recommend-2026"
+      ],
+      "addedAt": "2026-12-04",
+      "source": "애드픽 API 발급"
     }
   ]
 }

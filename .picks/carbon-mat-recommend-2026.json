@@ -70,7 +70,9 @@
       "dev": 5.4,
       "heat": 12,
       "cost": 3800,
-      "note": "얇아서 패드 권장"
+      "note": "얇아서 패드 권장",
+      "link": "https://bitl.bz/tDNzHe",
+      "image": "/images/carbon-mat-pick-hanil.webp"
     },
     {
       "brand": "곰표한일전자",
@@ -89,7 +91,9 @@
       "dev": 3.0,
       "heat": 16,
       "cost": 4300,
-      "note": "최고 64도, 잠잘 땐 37도 이하"
+      "note": "최고 64도, 잠잘 땐 37도 이하",
+      "link": "https://bitl.bz/N0CscY",
+      "image": "/images/carbon-mat-pick-duplex.webp"
     },
     {
       "brand": "일월",
@@ -136,7 +140,9 @@
       "dev": 2.2,
       "heat": 25,
       "cost": 3200,
-      "note": "머리 쪽 열선 없음"
+      "note": "머리 쪽 열선 없음",
+      "link": "https://bitl.bz/lAokyb",
+      "image": "/images/carbon-mat-pick-navien.webp"
     },
     {
       "brand": "귀뚜라미",
