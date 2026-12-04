@@ -46,7 +46,8 @@
       "key": "dev",
       "label": "온도편차",
       "unit": "℃",
-      "short": "편차"
+      "short": "편차",
+      "digits": 1
     },
     {
       "key": "heat",

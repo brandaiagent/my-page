@@ -110,6 +110,47 @@
       ],
       "addedAt": "2026-12-04",
       "source": "애드픽 API 발급"
+    },
+    {
+      "name": "무선청소기",
+      "url": "https://bitl.bz/Wq9kGs",
+      "go": "cordless-vacuum",
+      "keywords": [
+        "무선청소기",
+        "고양이 털 청소기"
+      ],
+      "usedIn": [
+        "cat-hair-wireless-vacuum-review",
+        "vacuum-cleaner-hair-problem-solution"
+      ],
+      "addedAt": "2026-12-04",
+      "note": "기존 글에 있던 링크를 목록에 등록"
+    },
+    {
+      "name": "탈모 샴푸",
+      "url": "https://bitl.bz/PNNDQ6",
+      "go": "hair-loss-shampoo",
+      "keywords": [
+        "탈모 샴푸"
+      ],
+      "usedIn": [
+        "hair-loss-shampoo-scalp-limit"
+      ],
+      "addedAt": "2026-12-04",
+      "note": "기존 글에 있던 링크를 목록에 등록"
+    },
+    {
+      "name": "로봇청소기",
+      "url": "https://bitl.bz/XL8qtk",
+      "go": "robot-vacuum",
+      "keywords": [
+        "로봇청소기"
+      ],
+      "usedIn": [
+        "robot-vacuum-subscription-cost-trap"
+      ],
+      "addedAt": "2026-12-04",
+      "note": "기존 글에 있던 링크를 목록에 등록"
     }
   ]
 }

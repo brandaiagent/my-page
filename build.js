@@ -84,9 +84,9 @@ function buildPicks(slug) {
   const rows = ranked.map((i, k) => `<tr${k < (d.top || 5) ? ' class="pick-top"' : ''}><td>${k + 1}</td><td><strong>${esc(i.brand)}</strong><br>${esc(i.model)}${i.note ? `<br><small>${esc(i.note)}</small>` : ''}</td><td class="pick-total">${f1(i.total)}</td>${i.sub.map(s => `<td>${f1(s)}</td>`).join('')}<td>${linkCell(i)}</td></tr>`).join('');
   const bar = (label, s) => `<div class="pk-bar"><span>${esc(label)}</span><i><b style="width:${Math.round(s)}%"></b></i><em>${Math.round(s)}</em></div>`;
   const cards = ranked.slice(0, d.top || 5).map((i, k) => `<div class="pk-card${k === 0 ? ' pk-first' : ''}">
-<div class="pk-head"><span class="pk-rank">${k + 1}위</span>${i.image ? `<img src="${esc(i.image)}" alt="${esc(i.brand + ' ' + i.model)}" loading="lazy">` : ''}<div class="pk-name"><strong>${esc(i.brand)}</strong><span>${esc(i.model)}</span>${i.note ? `<small>${esc(i.note)}</small>` : ''}</div><div class="pk-score"><b>${f1(i.total)}</b><small>종합점수</small></div></div>
+<div class="pk-head"><span class="pk-rank">${String(k + 1).padStart(2, '0')}</span>${i.image ? `<img src="${esc(i.image)}" alt="${esc(i.brand + ' ' + i.model)}" loading="lazy">` : ''}<div class="pk-name"><strong>${esc(i.brand)}</strong><span>${esc(i.model)}</span>${i.note ? `<small>${esc(i.note)}</small>` : ''}</div><div class="pk-score"><b>${f1(i.total)}</b><small>SCORE</small></div></div>
 <div class="pk-bars">${crit.map((c, n) => bar(c.label, i.sub[n])).join('')}</div>
-<div class="pk-facts">${(d.specs || []).filter(s => s.key !== 'price').map(s => `<span>${esc(s.short || s.label)} <b>${esc(Number(i[s.key]).toLocaleString("ko-KR"))}${esc(s.unit)}</b></span>`).join('')}</div>
+<div class="pk-facts">${(d.specs || []).filter(s => s.key !== 'price').map(s => `<span>${esc(s.short || s.label)} <b>${esc(s.digits != null ? Number(i[s.key]).toFixed(s.digits) : Number(i[s.key]).toLocaleString("ko-KR"))}${esc(s.unit)}</b></span>`).join('')}</div>
 ${i.link ? `<a class="pk-cta" href="${esc(GO_OF.get(i.link) || i.link)}">판매처에서 가격 보기 &rarr;</a>` : ''}
 </div>`).join('');
   const off = d.items.filter(i => i.discontinued).map(i => `${esc(i.brand)} ${esc(i.model)}`).join(', ');
@@ -197,7 +197,7 @@ for (const dir of SOURCE_DIRS) {
         url.startsWith(SITE_URL) ? m : `<a href="${url}" rel="sponsored nofollow noopener" target="_blank"`);
       // 글 끝의 '추천 제품 확인하기 / 관련 링크 확인하기' 한 줄 링크는 눈에 띄는 버튼으로 바꿈 (제휴 표시 속성은 그대로 유지)
       html = html.replace(/<p>(<a href="[^"]*" rel="sponsored nofollow noopener" target="_blank")>([^<]*(?:확인하기|보러 ?가기))<\/a><\/p>/g,
-        '<div class="cta-wrap">$1 class="cta-box"><span class="cta-ic" aria-hidden="true">🛒</span><span class="cta-txt"><strong>$2</strong><small>제휴 링크 · 구매 시 수수료를 받아요</small></span><span class="cta-btn">바로 가기 &rarr;</span></a></div>');
+        '<div class="cta-wrap">$1 class="cta-box"><span class="cta-txt"><em>PARTNER LINK</em><strong>$2</strong><small>제휴 링크로 구매 시 수수료를 받지만, 추천 내용과 순위에는 영향을 주지 않습니다.</small></span><span class="cta-btn">바로 가기 &rarr;</span></a></div>');
     }
     const picks = buildPicks(makeSlug(name));
     if (picks) html = html.replace(/(<p>)?<!--\s*picks\s*-->(<\/p>)?/, picks.html.replace(/<a (class="[^"]*" )?href="([^"]*)">/g, '<a $1href="$2" rel="sponsored nofollow noopener" target="_blank">'));
@@ -448,34 +448,39 @@ function postPage(p) {
   article .cta-btn { display: inline-block; padding: 16px 40px; background: var(--accent) !important; color: #fff !important; font-weight: 700; font-size: 1.05rem; line-height: 1.3; border-radius: 999px; text-decoration: none !important; border-bottom: 0 !important; background-image: none !important; box-shadow: 0 6px 18px rgba(0,0,0,.14); transition: transform .2s, box-shadow .2s; }
   article .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.22); color: #fff !important; }
   @media (prefers-color-scheme: dark) { article .cta-btn, article .cta-btn:hover { color: #0e0e0f !important; } }
-  mark.hl { background: linear-gradient(transparent 52%, #ffe36e 52%); color: inherit; padding: 0 2px; }
-  @media (prefers-color-scheme: dark) { mark.hl { background: linear-gradient(transparent 52%, rgba(255,214,0,.38) 52%); } }
-  .cta-wrap { margin: 36px 0 !important; text-align: left !important; }
-  article a.cta-box { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 18px; background: linear-gradient(135deg, #fff4e8, #ffe3cc) !important; border: 2px solid var(--accent) !important; text-decoration: none !important; color: #1d1d1f !important; box-shadow: 0 8px 22px rgba(0,0,0,.10); transition: transform .2s; }
-  article a.cta-box:hover { transform: translateY(-2px); }
-  .cta-ic { font-size: 1.9rem; flex: none; } .cta-txt { flex: 1; line-height: 1.4; } .cta-txt strong { display: block; font-size: 1.08rem; } .cta-txt small { color: #6b6b70; font-size: .82rem; }
-  article a.cta-box .cta-btn { flex: none; padding: 11px 18px; font-size: .95rem; box-shadow: none; }
-  @media (max-width: 520px) { article a.cta-box { flex-wrap: wrap; } article a.cta-box .cta-btn { width: 100%; text-align: center; } }
-  .sticky-cta { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 50; padding: 14px 26px; border-radius: 999px; background: var(--accent); color: #fff !important; font-weight: 800; text-decoration: none; box-shadow: 0 10px 26px rgba(0,0,0,.25); white-space: nowrap; }
+  mark.hl { background: linear-gradient(transparent 58%, rgba(255,224,102,.75) 58%); color: inherit; padding: 0 1px; }
+  @media (prefers-color-scheme: dark) { mark.hl { background: linear-gradient(transparent 58%, rgba(181,139,85,.45) 58%); } }
+  .cta-wrap { margin: 44px 0 !important; text-align: left !important; }
+  article a.cta-box { display: flex; align-items: center; gap: 20px; padding: 22px 24px; border-radius: 4px; background: var(--surface) !important; border: 1px solid var(--navy) !important; border-bottom: 1px solid var(--navy) !important; text-decoration: none !important; color: var(--ink) !important; background-image: none !important; transition: background .25s var(--ease); }
+  article a.cta-box:hover { background: var(--surface-soft) !important; }
+  .cta-txt { flex: 1; line-height: 1.45; } .cta-txt em { display: block; font-style: normal; font-size: .68rem; font-weight: 700; letter-spacing: .18em; color: var(--accent-strong); margin-bottom: 4px; }
+  .cta-txt strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.15rem; letter-spacing: -.02em; } .cta-txt small { display: block; margin-top: 4px; color: var(--ink-muted); font-size: .8rem; }
+  article a.cta-box .cta-btn { flex: none; padding: 13px 22px; border-radius: 2px; background: var(--navy) !important; color: #fff !important; font-size: .9rem; font-weight: 650; letter-spacing: .02em; box-shadow: none; }
+  @media (max-width: 520px) { article a.cta-box { flex-wrap: wrap; padding: 20px; } article a.cta-box .cta-btn { width: 100%; text-align: center; } }
+  @media (prefers-color-scheme: dark) { article a.cta-box { border-color: var(--line) !important; } article a.cta-box .cta-btn { background: var(--accent) !important; color: #0e0e0f !important; } }
+  .sticky-cta { position: fixed; left: 16px; right: 16px; bottom: 14px; z-index: 50; display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; border-radius: 4px; background: var(--navy); color: #fff !important; font-weight: 650; font-size: .95rem; letter-spacing: .01em; text-decoration: none; box-shadow: 0 10px 30px rgba(16,29,48,.28); }
+  .sticky-cta small { font-weight: 400; font-size: .72rem; opacity: .7; }
   @media (min-width: 900px) { .sticky-cta { display: none; } }
-  @media (prefers-color-scheme: dark) { .sticky-cta { color: #0e0e0f !important; } }
-  .pk-cards { display: grid; gap: 14px; margin: 18px 0 26px; }
-  .pk-card { border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; background: var(--surface); }
-  .pk-first { border: 2px solid var(--accent); box-shadow: 0 8px 22px rgba(0,0,0,.08); }
-  .pk-head { display: flex; align-items: center; gap: 12px; }
-  .pk-head img { width: 64px; height: 64px; object-fit: cover; border-radius: 12px; margin: 0 !important; }
-  .pk-rank { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-weight: 800; font-size: .95rem; }
-  .pk-name { flex: 1; line-height: 1.35; } .pk-name strong { display: block; font-size: 1.08rem; } .pk-name span { color: var(--ink-sub); font-size: .9rem; } .pk-name small { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 999px; background: #fff1c2; color: #6a4a00; font-size: .76rem; }
-  .pk-score { text-align: center; line-height: 1.1; } .pk-score b { display: block; font-size: 1.7rem; color: var(--accent); } .pk-score small { font-size: .72rem; color: var(--ink-sub); }
-  .pk-bars { margin: 14px 0 8px; display: grid; gap: 6px; }
-  .pk-bar { display: grid; grid-template-columns: 64px 1fr 28px; align-items: center; gap: 8px; font-size: .84rem; }
-  .pk-bar i { height: 9px; border-radius: 9px; background: var(--line); overflow: hidden; } .pk-bar b { display: block; height: 100%; border-radius: 9px; background: linear-gradient(90deg, #ffb36b, var(--accent)); }
-  .pk-bar em { font-style: normal; font-weight: 700; text-align: right; }
-  .pk-facts { display: flex; flex-wrap: wrap; gap: 6px; font-size: .8rem; color: var(--ink-sub); } .pk-facts span { background: var(--bg, transparent); border: 1px solid var(--line); border-radius: 8px; padding: 3px 8px; } .pk-facts b { color: var(--ink, inherit); }
-  article a.pk-cta { display: block; margin-top: 12px; text-align: center; padding: 12px; border-radius: 12px; background: var(--accent); color: #fff !important; font-weight: 800; text-decoration: none !important; border-bottom: 0 !important; background-image: none; }
+  .pk-cards { display: grid; gap: 0; margin: 22px 0 30px; border-top: 1px solid var(--navy); }
+  .pk-card { padding: 24px 2px; border-bottom: 1px solid var(--line); }
+  .pk-head { display: flex; align-items: center; gap: 16px; }
+  .pk-head img { width: 76px; height: 76px; object-fit: cover; border-radius: 2px; margin: 0 !important; }
+  .pk-rank { flex: none; width: 40px; font-family: var(--serif); font-size: 1.7rem; line-height: 1; color: var(--accent-strong); }
+  .pk-first .pk-rank { color: var(--navy); }
+  .pk-name { flex: 1; line-height: 1.4; } .pk-name strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.15rem; letter-spacing: -.02em; } .pk-name span { color: var(--ink-sub); font-size: .88rem; } .pk-name small { display: block; margin-top: 3px; color: var(--accent-strong); font-size: .78rem; }
+  .pk-score { text-align: right; line-height: 1.05; } .pk-score b { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.9rem; color: var(--ink); } .pk-score small { font-size: .68rem; letter-spacing: .12em; color: var(--ink-muted); }
+  .pk-bars { margin: 18px 0 10px; display: grid; gap: 7px; }
+  .pk-bar { display: grid; grid-template-columns: 70px 1fr 30px; align-items: center; gap: 10px; font-size: .8rem; color: var(--ink-sub); }
+  .pk-bar i { height: 3px; background: var(--line); overflow: hidden; } .pk-bar b { display: block; height: 100%; background: var(--accent); }
+  .pk-first .pk-bar b { background: var(--navy); }
+  .pk-bar em { font-style: normal; font-weight: 600; text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .pk-facts { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .8rem; color: var(--ink-muted); } .pk-facts b { color: var(--ink); font-weight: 600; }
+  article a.pk-cta { display: inline-block; margin-top: 14px; padding: 10px 18px; border-radius: 2px; border: 1px solid var(--navy) !important; color: var(--navy) !important; font-size: .86rem; font-weight: 650; text-decoration: none !important; background-image: none !important; transition: all .2s var(--ease); }
+  article a.pk-cta:hover { background: var(--navy) !important; color: #fff !important; }
+  @media (prefers-color-scheme: dark) { .pk-first .pk-rank, .pk-first .pk-bar b { color: var(--accent); background: var(--accent); } .pk-first .pk-rank { background: none; } article a.pk-cta { border-color: var(--accent) !important; color: var(--accent) !important; } }
   .pk-sub { margin-bottom: 6px !important; }
   .updated-at { margin-left: 10px; color: var(--ink-sub); }
-  .trust-box { font-size: .92rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: -16px 0 32px; line-height: 1.6; }
+  .trust-box { font-size: .9rem; background: transparent; border-left: 2px solid var(--navy); padding: 4px 0 4px 18px; margin: -12px 0 36px; line-height: 1.65; color: var(--ink-sub); } .trust-box strong { color: var(--ink); font-family: var(--serif); font-weight: 500; }
   .trust-box ul { margin: 6px 0 0; padding-left: 1.2em; } .trust-box li { margin: 2px 0; }
   .picks td, .picks th { text-align: center; vertical-align: middle; } .picks td:nth-child(2) { text-align: left; }
   .picks .pick-top .pick-total { font-weight: 800; color: var(--accent); } .picks small { color: var(--ink-sub); font-weight: 400; }
@@ -493,12 +498,12 @@ function postPage(p) {
     <article class="detail-container">
       <div class="detail-meta"><span class="card-tag">${hasCatPage(p.category) ? `<a href="/c/${catSlug(p.category)}/">${esc(p.category)}</a>` : esc(p.category)}</span>${p.date ? `<time datetime="${esc(iso)}">${formatDate(p.date)}</time>` : ''}${p.updated && formatDate(p.updated) !== formatDate(p.date) ? `<span class="updated-at">마지막 수정 <time datetime="${esc(isoMod)}">${formatDate(p.updated)}</time></span>` : ''}</div>
       <h1 class="detail-title">${esc(p.title)}</h1>
-      ${p.affiliate ? `<p class="affiliate-notice">${esc(p.notice)}</p>` : ''}
+      ${p.affiliate ? `<p class="affiliate-notice">${esc(p.notice)}${/영향/.test(p.notice) ? '' : ' 제휴 수익은 글의 내용과 추천 순위에 영향을 주지 않습니다.'}</p>` : ''}
       ${p.type === '추천' ? `<div class="trust-box"><strong>이 글의 선정 원칙</strong><ul><li>제품 협찬, 광고비 등 어떠한 대가도 받지 않았습니다.</li><li>제휴 링크 수익은 선정과 순위에 영향을 주지 않습니다.</li>${p.basis ? `<li>선정 근거: ${esc(p.basis)}</li>` : ''}<li>직접 써 본 후기가 아니라 공개된 시험 수치를 비교한 글이며, 새 자료가 나오면 이 주소에서 고칩니다.</li></ul></div>` : ''}
       <div id="content-area">${p.html}</div>
       ${relatedHtml(p)}
     </article>
-    ${(() => { const m = p.affiliate && p.html.match(/<a href="([^"]*)" rel="sponsored nofollow noopener" target="_blank" class="cta-box">/); return m ? `<a class="sticky-cta" href="${m[1]}" rel="sponsored nofollow noopener" target="_blank">🛒 추천 제품 보러 가기</a>` : ''; })()}
+    ${(() => { const m = p.affiliate && p.html.match(/<a href="([^"]*)" rel="sponsored nofollow noopener" target="_blank" class="cta-box">/); return m ? `<a class="sticky-cta" href="${m[1]}" rel="sponsored nofollow noopener" target="_blank">추천 제품 보러 가기 <small>제휴 링크 &rarr;</small></a>` : ''; })()}
   </div>
   <footer class="site-footer"><span class="f-logo">${SITE_NAME}</span><span>${esc(FOOTER_TAGLINE)}</span></footer>
   ${trustNav()}
