@@ -392,6 +392,134 @@ a.post-card { color: inherit; text-decoration: none; min-width: 0; }
   .sec-nav .sn-no { font-size: .72rem; }
   .sec-head h2 { font-size: 1.4rem; }
 }
+/* 리디자인 A+B (2026-12-05): 흰 배경·고딕·파란 포인트, 글 목록형. 로고는 기존 그대로 */
+:root{--bg:#fff;--surface-soft:#f2f4f6;--ink:#191f28;--ink-sub:#4e5968;--ink-muted:#8b95a1;--line:#e5e8eb;--accent:#3182f6;--accent-strong:#1b64da;--chip:#f2f4f6;--rd-gap:#f2f4f6}
+body{background:#fff;letter-spacing:-.02em}
+.logo{color:#111b2b}
+.gnb{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line)}
+.gnb-top{min-height:60px}
+.container{max-width:1080px}
+.site-footer{max-width:1080px}
+/* 홈 소개: 작게 */
+.promo-banner{padding:26px 0 18px;margin-bottom:0;border-bottom:0;min-height:0}
+.promo-banner::before,.promo-banner::after{display:none}
+.promo-banner h1{font-size:1.55rem!important;line-height:1.35;color:var(--ink);animation:none!important}
+.promo-banner p{margin-top:6px;padding-left:0;border-left:0;font-size:.92rem;line-height:1.6;max-width:none;color:var(--ink-muted);animation:none!important}
+.deal-card{display:none}
+/* 분류 탭: 밑줄형 */
+.filters{gap:20px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:0 0 6px;padding:0}
+.filters::-webkit-scrollbar{display:none}
+.chip,.chip:hover{flex:none;background:none!important;border:0!important;border-radius:0;box-shadow:none!important;padding:12px 0 11px;font-size:.98rem;font-weight:700;color:var(--ink-muted)}
+.chip:hover{color:var(--ink)}
+.chip.active{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)!important}
+/* 구역 */
+.sec-nav{display:none}
+.home-sec{margin:0;padding:26px 0 18px}
+.home-sec+.home-sec{border-top:10px solid var(--rd-gap)}
+.sec-head{display:block;border-bottom:0;padding:0;margin:0 0 14px}
+.sec-head h2{font-size:1.3rem!important;font-weight:800!important;color:var(--ink)}
+.sec-count{display:none}
+.sec-head p,.sec-head p b{margin-top:3px;font-size:.84rem;color:var(--ink-muted);font-weight:500}
+/* 카드 공통 */
+.post-card{animation:none}
+.card-thumb{background:var(--surface-soft);border-radius:12px;box-shadow:none}
+.card-thumb::after{border-color:rgba(0,0,0,.04)}
+.post-card:hover .card-thumb{transform:none;box-shadow:none}
+.post-card:hover .card-thumb img{transform:scale(1.03)}
+.card-tag{background:none!important;padding:0;border-radius:0;font-size:.78rem!important;font-weight:700;letter-spacing:0;color:var(--accent)!important;margin-bottom:4px}
+.card-tag .pick-badge{color:#f04452;letter-spacing:0;margin-right:6px}
+.card-title{color:var(--ink)!important;-webkit-line-clamp:2}
+.post-card:hover .card-title{color:var(--accent-strong)!important}
+.card-footer{border-top:0;padding-top:4px;font-size:.78rem;color:var(--ink-muted)}
+/* 글 목록: 제목 왼쪽, 작은 사진 오른쪽 */
+.post-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.post-grid>.post-card{flex-direction:row-reverse;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.post-grid>.post-card .card-thumb{flex:none;width:96px;height:96px;aspect-ratio:1;border-radius:10px}
+.post-grid>.post-card .card-body{padding:0;flex:1;min-width:0}
+.post-grid>.post-card .card-title{font-size:1.04rem!important;line-height:1.45;margin:0}
+.post-grid>.post-card .card-desc{display:none!important}
+.post-grid>.post-card .card-initial{font-size:2rem}
+/* 맨 앞 글 1개는 크게 (교육·스포츠·디지털, 쇼핑 정보 구역 제외) */
+.post-grid.has-feature>.post-card:first-child{grid-column:1/-1;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0 0 20px;border-bottom:1px solid var(--line)}
+.post-grid.has-feature>.post-card:first-child .card-thumb{width:100%;height:auto;aspect-ratio:16/9;border-radius:14px}
+.post-grid.has-feature>.post-card:first-child .card-body{padding-top:12px}
+.post-grid.has-feature>.post-card:first-child .card-tag::before{content:none}
+.post-grid.has-feature>.post-card:first-child .card-title{font-size:1.3rem!important;line-height:1.42}
+.post-grid.has-feature>.post-card:first-child .card-desc{display:-webkit-box!important;-webkit-line-clamp:2;margin:6px 0 0;font-size:.92rem;line-height:1.6;color:var(--ink-sub)}
+.post-grid.has-feature>.post-card:first-child .card-footer{margin-top:6px}
+@media(min-width:900px){.post-grid.has-feature>.post-card:first-child{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.post-grid.has-feature>.post-card:first-child .card-body{padding:0}}
+/* 쇼핑: 추천 구역은 큰 사진 카드 (휴대폰은 옆으로 넘기기) */
+#sec-buy .post-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 20px}
+#sec-buy .post-grid>.post-card,#sec-buy .post-grid.has-feature>.post-card:first-child{grid-column:auto;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;border:0}
+#sec-buy .post-grid>.post-card .card-thumb{width:100%;height:auto;aspect-ratio:16/10;border-radius:14px}
+#sec-buy .post-grid>.post-card .card-body{padding-top:10px}
+#sec-buy .post-grid>.post-card .card-title{font-size:1.02rem!important}
+#sec-buy .post-grid>.post-card .card-desc{display:none!important}
+/* 홈 핫딜 (쇼핑) */
+.rd-search{display:flex;align-items:center;gap:8px;background:var(--surface-soft);border-radius:12px;height:46px;padding:0 14px;margin:18px 0 0}
+.rd-search svg{flex:none;width:18px;height:18px;stroke:var(--ink-muted);fill:none;stroke-width:2.2}
+.rd-search input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:1rem;color:var(--ink);outline:0}
+.rd-deals{padding:2px 0 22px}
+.rd-deals .sec-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.rd-more{flex:none;font-size:.86rem;color:var(--ink-muted);text-decoration:none;font-weight:600;padding-top:4px}
+.rd-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 12px}
+.rd-d{text-decoration:none;color:var(--ink);min-width:0}
+.rd-d .im{display:block;aspect-ratio:1;border-radius:10px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.rd-d img{width:100%;height:100%;object-fit:cover;display:block}
+.rd-d .m{display:block;font-size:.72rem;color:var(--ink-muted);margin-top:7px}
+.rd-d .n{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.84rem;line-height:1.38;color:var(--ink-sub);margin-top:1px;min-height:2.3em}
+.rd-d .p{display:block;font-size:.98rem;font-weight:800;margin-top:3px}
+.rd-d .p em{font-style:normal;color:#f04452;margin-right:4px}
+.rd-d s{display:block;font-size:.74rem;color:var(--ink-muted)}
+.rd-cp .im{display:grid;place-items:center;background:#fff0f1;border-color:#ffd9dc;color:#f04452;font-weight:800;text-align:center;line-height:1.3}
+.rd-cp .p{color:var(--accent)}
+.rd-note{font-size:.74rem;line-height:1.5;color:var(--ink-muted);margin-top:14px}
+.rd-deals+#app .home-sec:first-child{border-top:10px solid var(--rd-gap)}
+/* 글 화면 */
+.back-btn{margin:16px 0 14px;font-size:.88rem;color:var(--ink-muted)}
+.detail-container{max-width:720px}
+.detail-meta{margin-bottom:10px;font-size:.84rem}
+.detail-meta .card-tag{font-size:.86rem!important}
+.detail-title{font-size:2rem;color:var(--ink);border-bottom:0;padding-bottom:0;margin-bottom:26px}
+#content-area{color:#333d4b}
+#content-area h1,#content-area h2{border-bottom:0;padding-bottom:0;color:var(--ink);font-weight:800}
+#content-area h3{color:var(--ink)}
+#content-area>p:first-child{background:#f0f6ff;border-radius:14px;padding:16px 18px;color:#26324a}
+#content-area>p:first-child::before{content:"한눈에 보기";display:block;font-size:.84rem;font-weight:800;color:var(--accent);margin-bottom:4px}
+#content-area a{color:var(--accent-strong)}
+#content-area img{border-radius:14px}
+#content-area .table-wrap{border:1px solid var(--line);border-radius:12px}
+#content-area .table-wrap table{margin:0}
+#content-area th{background:var(--surface-soft);color:var(--ink-sub);font-size:.86rem}
+#content-area td{border-color:var(--line)}
+#content-area tr:last-child td{border-bottom:0}
+#content-area blockquote{background:var(--surface-soft);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;font-family:var(--font);color:var(--ink-sub)}
+#progress{background:var(--accent)}
+@media(max-width:900px){.rd-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.rd-grid>:nth-child(n+7){display:none}}
+@media(max-width:640px){
+ .container{padding:0 16px 60px}.gnb-top{padding-left:16px;padding-right:16px;min-height:56px}
+ .promo-banner{padding:18px 0 14px}.promo-banner h1{font-size:1.3rem!important}.promo-banner p{font-size:.86rem}
+ .filters{margin-left:-16px;margin-right:-16px;padding:0 16px;gap:18px}
+ .chip,.chip:hover{font-size:.95rem;padding:11px 0 10px}
+ .home-sec{padding:22px 0 12px}
+ .home-sec+.home-sec,.rd-deals+#app .home-sec:first-child{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+ .sec-head h2{font-size:1.22rem!important}
+ .post-grid{grid-template-columns:1fr;gap:0}
+ .post-grid>.post-card{padding:14px 0;gap:14px}
+ .post-grid>.post-card:last-child{border-bottom:0}
+ .post-grid>.post-card .card-thumb{width:84px;height:84px}
+ .post-grid>.post-card .card-title{font-size:1rem!important;font-weight:700!important}
+ .post-grid.has-feature>.post-card:first-child .card-title{font-size:1.18rem!important}
+ #sec-buy .post-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none;gap:12px;margin:0 -16px;padding:0 16px 6px}
+ #sec-buy .post-grid::-webkit-scrollbar{display:none}
+ #sec-buy .post-grid>.post-card,#sec-buy .post-grid.has-feature>.post-card:first-child{flex:0 0 78%;scroll-snap-align:start}
+ .rd-deals{padding:0 0 18px}
+ .rd-grid{gap:14px 10px}
+ .rd-search{margin-top:4px}
+ .detail-title{font-size:1.5rem!important;margin-bottom:20px}
+ .back-btn{margin:12px 0 10px}
+ #content-area>p:first-child{padding:14px 16px}
+}
 </style>
 </head>
 <body>

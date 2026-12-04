@@ -631,6 +631,19 @@ const homeHead = `  ${REDIRECT_JS}
 let home = indexSrc.replace(/\s*<meta name="description"[^>]*>/, '').replace(/\s*<meta property="og:(type|site_name|title|description|url)"[^>]*>/g, '').replace('</head>', homeHead);
 if (!home.includes('<div class="state-msg">글 목록을 조회 중입니다...</div>')) console.warn('경고: index.html 에서 글 목록 자리를 찾지 못했습니다.');
 home = home.replace('<div class="state-msg">글 목록을 조회 중입니다...</div>', posts.length ? staticGrid : '<div class="state-msg">글 목록을 조회 중입니다...</div>');
+// 리디자인 B (2026-12-05): 쇼핑 홈 맨 위에 검색창 + 지금 핫딜 (할인 큰 순 5개 + 쿠팡 골드박스)
+const HOME_DEALS = `<section class="rd-deals" id="rd-deals"><form class="rd-search" action="/hotdeals/" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input name="q" type="search" placeholder="핫딜 상품 검색 (예: 단백질, 귤, 장갑)" aria-label="핫딜 상품 검색"></form>
+<div class="sec-head" style="margin-top:22px"><div><h2>🔥 지금 핫딜</h2><p>할인율 큰 순 · 1시간마다 갱신</p></div><a class="rd-more" href="/hotdeals/">전체보기 ›</a></div>
+<div class="rd-grid" id="rd-grid"></div>
+<p class="rd-note">핫딜은 모두 제휴 링크라 구매하면 운영자가 수수료를 받습니다. 가격은 저장된 값이라 판매처에서 확인하세요. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></section>
+<script>(function(){var g=document.getElementById('rd-grid');if(!g)return;function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}function n(v){return Number(String(v||'').replace(/[^0-9.]/g,''))||0}function w(v){return Math.round(v).toLocaleString('ko-KR')+'원'}
+var cp='<a class="rd-d rd-cp" href="https://link.coupang.com/a/jc7uS9d7n2" rel="sponsored nofollow noopener" target="_blank"><span class="im">쿠팡<br>골드박스</span><span class="m">쿠팡</span><span class="n">오늘의 골드박스 특가 모음</span><span class="p">보러가기</span><s style="text-decoration:none">매일 새로 열려요</s></a>';
+Promise.all([fetch('/api/hotdeals').then(function(r){return r.ok?r.json():{}}).catch(function(){return{}}),fetch('/promo.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():{}}).catch(function(){return{}})]).then(function(rs){var now=new Date().toISOString(),seen={},all=((rs[1].items||[]).filter(function(p){return !p.until||p.until>now})).concat(rs[0].items||[]);
+var it=all.filter(function(p){if(seen[p.name])return false;seen[p.name]=1;var s=n(p.sale),o=n(p.org);p._off=o>s&&s>0?Math.floor((1-s/o)*100):0;return p._off>=10&&/^https:\\/\\//.test(p.photo||'')&&/^https?:\\/\\//.test(p.buyurl||'')}).sort(function(a,b){return b._off-a._off}).slice(0,5);
+if(!it.length){g.innerHTML=cp;return}
+g.innerHTML=it.map(function(p){return '<a class="rd-d" href="'+e(p.buyurl)+'" rel="sponsored nofollow noopener" target="_blank"><span class="im"><img src="'+e(p.photo)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></span><span class="m">'+e(p.mall)+'</span><span class="n">'+e(p.name)+'</span><span class="p"><em>'+p._off+'%</em>'+w(n(p.sale))+'</span><s>'+w(n(p.org))+'</s></a>'}).join('')+cp})})();</script>
+`;
+if (fs.existsSync('functions/api/hotdeals.js')) home = home.replace('<main id="app">', HOME_DEALS + '<main id="app">');
 home = home.replace('</footer>', '</footer>\n  ' + trustNav());
 fs.writeFileSync(path.join(OUT, 'index.html'), home);
 
