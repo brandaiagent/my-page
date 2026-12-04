@@ -547,11 +547,20 @@ const homeThumb = s => (!s || /^https?:\/\//.test(s)) ? s : './' + s.replace(/^\
 const staticGrid = (homeCats.length > 1
   ? '<div class="filters">' + ['전체', ...homeCats].map(c => `<button class="chip ${c === '전체' ? 'active' : ''}"${c === '전체' ? '' : ` style="--c:${homeColor[c]}"`} onclick="setFilter('${esc(c).replace(/'/g, "\\'")}')">${esc(c)}</button>`).join('') + '</div>'
   : '') +
-  `<div class="post-grid ${posts.length > 2 ? 'has-feature' : ''}">` + posts.map(p => {
-    const t = homeThumb(getField(p.text, 'thumbnail') || getField(p.text, 'image') || getField(p.text, 'cover'));
-    const d = getField(p.text, 'description');
-    return `<a class="post-card" href="/p/${p.slug}/" style="--c:${homeColor[p.category]}"><div class="card-thumb">${t ? `<img src="${esc(t)}" alt="" loading="lazy" />` : `<span class="card-initial">${esc(p.title.charAt(0))}</span>`}</div><div class="card-body"><span class="card-tag">${esc(p.category)}</span><h2 class="card-title">${esc(p.title)}</h2>${d ? `<p class="card-desc">${esc(d)}</p>` : ''}<div class="card-footer"><span>${p.date ? formatDate(p.date) : ''}</span></div></div></a>`;
-  }).join('') + '</div>';
+  (() => {
+    const card = p => {
+      const t = homeThumb(getField(p.text, 'thumbnail') || getField(p.text, 'image') || getField(p.text, 'cover'));
+      const d = getField(p.text, 'description');
+      return `<a class="post-card" href="/p/${p.slug}/" style="--c:${homeColor[p.category]}"><div class="card-thumb">${t ? `<img src="${esc(t)}" alt="" loading="lazy" />` : `<span class="card-initial">${esc(p.title.charAt(0))}</span>`}</div><div class="card-body"><span class="card-tag">${p.type === '추천' ? '<span class="pick-badge">TOP 추천</span>' : ''}${esc(p.category)}</span><h2 class="card-title">${esc(p.title)}</h2>${d ? `<p class="card-desc">${esc(d)}</p>` : ''}<div class="card-footer"><span>${p.date ? formatDate(p.date) : ''}</span></div></div></a>`;
+    };
+    const buy = posts.filter(p => p.affiliate).sort((a, b) => (b.type === '추천') - (a.type === '추천')), info = posts.filter(p => !p.affiliate);
+    const secs = [
+      { id: 'buy', cls: 'sn-buy', c: '#e8772e', icon: '🛒', name: '추천·구매 가이드', sub: '제품 비교·추천 글', note: '제휴 링크가 있어요 · 구매 시 수수료를 받아요', badge: '제휴 링크 포함', list: buy },
+      { id: 'info', cls: 'sn-info', c: '#2f6b5e', icon: '📋', name: '공식자료 기반 정보', sub: '정부·공공기관 자료로 정리', note: '소비자원·식약처·공식 발표 자료로 정리한 정보 글이에요', badge: '제휴 링크 없음', list: info }
+    ].filter(x => x.list.length);
+    return (secs.length > 1 ? '<nav class="sec-nav">' + secs.map(x => `<a class="${x.cls}" href="#sec-${x.id}"><strong>${x.icon} ${x.name} (${x.list.length})</strong><span>${x.sub}</span></a>`).join('') + '</nav>' : '') +
+      secs.map((x, n) => `<section class="home-sec" id="sec-${x.id}" style="--sc:${x.c}"><div class="sec-head"><div><h2>${x.icon} ${x.name}<em>${x.list.length}개</em></h2><p>${x.note}</p></div><span class="sec-badge">${x.badge}</span></div><div class="post-grid ${n === 0 && x.list.length > 2 ? 'has-feature' : ''}">${x.list.map(card).join('')}</div></section>`).join('');
+  })();
 const homeHead = `  ${REDIRECT_JS}
   ${ADSENSE_HEAD ? `<meta name="google-adsense-account" content="${ADSENSE_CLIENT}">` : ''}
   <meta name="description" content="${esc(SITE_DESC)}" />
@@ -615,7 +624,7 @@ fs.writeFileSync(path.join(OUT, 'llms.txt'),
 // posts.json: 홈 목록에 필요한 머리말(제목·날짜·카테고리·이미지)만 담습니다. (본문 제외 → 파일이 매우 작아짐)
 // 홈 화면 코드는 text 안의 머리말을 읽으므로, 같은 모양의 짧은 text 를 만들어 줍니다.
 const slimText = p => {
-  const keep = getFrontmatter(p.text).split('\n').filter(l => /^(date|category|tag|image|thumbnail|cover|description):/.test(l));
+  const keep = getFrontmatter(p.text).split('\n').filter(l => /^(date|category|tag|image|thumbnail|cover|description|affiliate|type):/.test(l));
   return '---\ntitle: ' + String(p.title).replace(/[\r\n]+/g, ' ') + '\n' + keep.join('\n') + '\n---\n';
 };
 fs.writeFileSync(path.join(OUT, 'posts.json'), JSON.stringify(posts.map(p => ({ name: p.name, text: slimText(p), slug: p.slug }))));
