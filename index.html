@@ -500,7 +500,7 @@ a.post-card { color: inherit; text-decoration: none; min-width: 0; }
 
       const card = ({ post, idx }) => {
         const thumb = post.thumb
-          ? `<img src="${escapeHtml(post.thumb)}" alt="" loading="lazy" onerror="this.parentNode.innerHTML='<span class=card-initial>${escapeHtml(post.title.charAt(0))}</span>'" />`
+          ? `<img src="${escapeHtml(post.thumb)}" alt="" ${idx < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.parentNode.innerHTML='<span class=card-initial>${escapeHtml(post.title.charAt(0))}</span>'" />`
           : `<span class="card-initial">${escapeHtml(post.title.charAt(0))}</span>`;
         const href = post.slug ? `/p/${post.slug}/` : '#';
         const click = post.slug ? '' : ` onclick="viewPost(${idx}); return false;"`;

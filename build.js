@@ -561,6 +561,7 @@ const homeCats = [...new Set(posts.map(p => p.category))];
 const homeColor = {};
 homeCats.slice().sort((a, b) => catCount.get(b) - catCount.get(a)).forEach((c, i) => { homeColor[c] = HOME_COLORS[i % HOME_COLORS.length]; });
 const homeThumb = s => (!s || /^https?:\/\//.test(s)) ? s : './' + s.replace(/^\.?\//, '');
+let staticImgN = 0;
 const staticGrid = (homeCats.length > 1
   ? '<div class="filters">' + ['전체', ...homeCats].map(c => `<button class="chip ${c === '전체' ? 'active' : ''}"${c === '전체' ? '' : ` style="--c:${homeColor[c]}"`} onclick="setFilter('${esc(c).replace(/'/g, "\\'")}')">${esc(c)}</button>`).join('') + '</div>'
   : '') +
@@ -568,7 +569,7 @@ const staticGrid = (homeCats.length > 1
     const card = p => {
       const t = homeThumb(getField(p.text, 'thumbnail') || getField(p.text, 'image') || getField(p.text, 'cover'));
       const d = getField(p.text, 'description');
-      return `<a class="post-card" href="/p/${p.slug}/" style="--c:${homeColor[p.category]}"><div class="card-thumb">${t ? `<img src="${esc(t)}" alt="" loading="lazy" />` : `<span class="card-initial">${esc(p.title.charAt(0))}</span>`}</div><div class="card-body"><span class="card-tag">${p.type === '추천' ? '<span class="pick-badge">TOP PICK</span>' : ''}${esc(p.category)}</span><h2 class="card-title">${esc(p.title)}</h2>${d ? `<p class="card-desc">${esc(d)}</p>` : ''}<div class="card-footer"><span>${p.date ? formatDate(p.date) : ''}</span></div></div></a>`;
+      return `<a class="post-card" href="/p/${p.slug}/" style="--c:${homeColor[p.category]}"><div class="card-thumb">${t ? `<img src="${esc(t)}" alt="" ${(staticImgN++) < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />` : `<span class="card-initial">${esc(p.title.charAt(0))}</span>`}</div><div class="card-body"><span class="card-tag">${p.type === '추천' ? '<span class="pick-badge">TOP PICK</span>' : ''}${esc(p.category)}</span><h2 class="card-title">${esc(p.title)}</h2>${d ? `<p class="card-desc">${esc(d)}</p>` : ''}<div class="card-footer"><span>${p.date ? formatDate(p.date) : ''}</span></div></div></a>`;
     };
     const buy = posts.filter(p => p.affiliate).sort((a, b) => (b.type === '추천') - (a.type === '추천')), info = posts.filter(p => !p.affiliate);
     const secs = [
