@@ -1,137 +1,153 @@
 {
-  "_설명": "상품별 제휴 링크 목록. 사장님이 보내준 링크만 저장합니다. 점(.)으로 시작해서 사이트에는 안 올라갑니다. go 값이 있으면 사이트에서는 /go/<go값>/ 주소로 바꿔 보여주고 검색엔진이 따라가지 않게 막습니다.",
-  "links": [
-    {
-      "name": "가습기",
-      "url": "https://bitl.bz/UK0aHQ",
-      "keywords": [
-        "가습기",
-        "초음파식 가습기",
-        "가열식 가습기",
-        "복합식 가습기",
-        "기화식 가습기"
-      ],
-      "usedIn": [],
-      "addedAt": "2026-11-26",
-      "ended": "2026-12-04 시험 모델(HY704)과 다른 모델(HY706)이라 글에서 뺌. 일반 가습기 글은 허브 내부 링크로 대체"
-    },
-    {
-      "name": "듀플렉스 전기요SS (SSG)",
-      "url": "https://bitl.bz/N0CscY",
-      "go": "carbon-mat-duplex",
-      "original": "http://m.ssg.com/item/itemView.ssg?itemId=1000584485985",
-      "keywords": [
-        "탄소매트"
-      ],
-      "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
-      "usedIn": [
-        "carbon-mat-recommend-2026"
-      ],
-      "addedAt": "2026-12-04",
-      "source": "애드픽 API 발급"
-    },
-    {
-      "name": "경동나비엔 EME510-SP (W컨셉)",
-      "url": "https://bitl.bz/lAokyb",
-      "go": "carbon-mat-navien",
-      "original": "https://www.wconcept.co.kr/Product/307641131",
-      "keywords": [
-        "탄소매트"
-      ],
-      "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
-      "usedIn": [
-        "carbon-mat-recommend-2026"
-      ],
-      "addedAt": "2026-12-04",
-      "source": "애드픽 API 발급"
-    },
-    {
-      "name": "한일의료기 HL-S205 (G마켓)",
-      "url": "https://bitl.bz/tDNzHe",
-      "go": "carbon-mat-hanil",
-      "original": "https://item.gmarket.co.kr/Item?goodscode=4397151950",
-      "keywords": [
-        "탄소매트"
-      ],
-      "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
-      "usedIn": [
-        "carbon-electric-mat-buying-guide",
-        "carbon-mat-recommend-2026",
-        "electric-blanket-low-temperature-burn"
-      ],
-      "addedAt": "2026-12-04",
-      "source": "애드픽 API 발급"
-    },
-    {
-      "name": "무선청소기",
-      "url": "https://bitl.bz/Wq9kGs",
-      "go": "cordless-vacuum",
-      "keywords": [
-        "무선청소기",
-        "고양이 털 청소기"
-      ],
-      "usedIn": [
-        "cat-hair-wireless-vacuum-review",
-        "vacuum-cleaner-hair-problem-solution"
-      ],
-      "addedAt": "2026-12-04",
-      "note": "기존 글에 있던 링크를 목록에 등록"
-    },
-    {
-      "name": "탈모 샴푸",
-      "url": "https://bitl.bz/PNNDQ6",
-      "go": "hair-loss-shampoo",
-      "keywords": [
-        "탈모 샴푸"
-      ],
-      "usedIn": [
-        "hair-loss-shampoo-scalp-limit"
-      ],
-      "addedAt": "2026-12-04",
-      "note": "기존 글에 있던 링크를 목록에 등록"
-    },
-    {
-      "name": "로봇청소기",
-      "url": "https://bitl.bz/XL8qtk",
-      "go": "robot-vacuum",
-      "keywords": [
-        "로봇청소기"
-      ],
-      "usedIn": [
-        "robot-vacuum-subscription-cost-trap"
-      ],
-      "addedAt": "2026-12-04",
-      "note": "기존 글에 있던 링크를 목록에 등록"
-    },
-    {
-      "name": "에어메이드 AMH-9002 (G마켓)",
-      "url": "https://bitl.bz/pNZ0uH",
-      "go": "humidifier-airmade",
-      "original": "https://item.gmarket.co.kr/Item?goodscode=4628149229",
-      "keywords": [
-        "가습기"
-      ],
-      "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
-      "usedIn": [
-        "humidifier-recommend-2026"
-      ],
-      "addedAt": "2026-12-04",
-      "source": "애드픽 API 발급 (후보 중 최저가 157,900원, 본체+무빙휠)"
-    },
-    {
-      "name": "샤오미 미지아 가습기3 CJSJSQ02XY 해외직구 (G마켓)",
-      "url": "https://bitl.bz/EEWMas",
-      "go": "humidifier-xiaomi",
-      "original": "https://item.gmarket.co.kr/Item?goodscode=3213564523",
-      "keywords": [
-        "가습기"
-      ],
-      "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
-      "usedIn": [
-        "humidifier-recommend-2026"
-      ],
-      "addedAt": "2026-12-04",
-      "source": "애드픽 API 발급 (85,420원, 해외직구판 — 시험 모델은 국내판 CJSJSQ02XYKR)"
-    }
-  ]
+ "_설명": "상품별 제휴 링크 목록. 사장님이 보내준 링크만 저장합니다. 점(.)으로 시작해서 사이트에는 안 올라갑니다. go 값이 있으면 사이트에서는 /go/<go값>/ 주소로 바꿔 보여주고 검색엔진이 따라가지 않게 막습니다.",
+ "links": [
+  {
+   "name": "가습기",
+   "url": "https://bitl.bz/UK0aHQ",
+   "keywords": [
+    "가습기",
+    "초음파식 가습기",
+    "가열식 가습기",
+    "복합식 가습기",
+    "기화식 가습기"
+   ],
+   "usedIn": [],
+   "addedAt": "2026-11-26",
+   "ended": "2026-12-04 시험 모델(HY704)과 다른 모델(HY706)이라 글에서 뺌. 일반 가습기 글은 허브 내부 링크로 대체"
+  },
+  {
+   "name": "듀플렉스 전기요SS (SSG)",
+   "url": "https://bitl.bz/N0CscY",
+   "go": "carbon-mat-duplex",
+   "original": "http://m.ssg.com/item/itemView.ssg?itemId=1000584485985",
+   "keywords": [
+    "탄소매트"
+   ],
+   "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+   "usedIn": [
+    "carbon-mat-recommend-2026"
+   ],
+   "addedAt": "2026-12-04",
+   "source": "애드픽 API 발급"
+  },
+  {
+   "name": "경동나비엔 EME510-SP (W컨셉)",
+   "url": "https://bitl.bz/lAokyb",
+   "go": "carbon-mat-navien",
+   "original": "https://www.wconcept.co.kr/Product/307641131",
+   "keywords": [
+    "탄소매트"
+   ],
+   "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+   "usedIn": [
+    "carbon-mat-recommend-2026"
+   ],
+   "addedAt": "2026-12-04",
+   "source": "애드픽 API 발급"
+  },
+  {
+   "name": "한일의료기 HL-S205 (G마켓)",
+   "url": "https://bitl.bz/tDNzHe",
+   "go": "carbon-mat-hanil",
+   "original": "https://item.gmarket.co.kr/Item?goodscode=4397151950",
+   "keywords": [
+    "탄소매트"
+   ],
+   "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+   "usedIn": [
+    "carbon-electric-mat-buying-guide",
+    "carbon-mat-recommend-2026",
+    "electric-blanket-low-temperature-burn"
+   ],
+   "addedAt": "2026-12-04",
+   "source": "애드픽 API 발급"
+  },
+  {
+   "name": "무선청소기",
+   "url": "https://bitl.bz/Wq9kGs",
+   "go": "cordless-vacuum",
+   "keywords": [
+    "무선청소기",
+    "고양이 털 청소기"
+   ],
+   "usedIn": [
+    "cat-hair-wireless-vacuum-review",
+    "vacuum-cleaner-hair-problem-solution"
+   ],
+   "addedAt": "2026-12-04",
+   "note": "기존 글에 있던 링크를 목록에 등록"
+  },
+  {
+   "name": "탈모 샴푸",
+   "url": "https://bitl.bz/PNNDQ6",
+   "go": "hair-loss-shampoo",
+   "keywords": [
+    "탈모 샴푸"
+   ],
+   "usedIn": [
+    "hair-loss-shampoo-scalp-limit"
+   ],
+   "addedAt": "2026-12-04",
+   "note": "기존 글에 있던 링크를 목록에 등록"
+  },
+  {
+   "name": "로봇청소기",
+   "url": "https://bitl.bz/XL8qtk",
+   "go": "robot-vacuum",
+   "keywords": [
+    "로봇청소기"
+   ],
+   "usedIn": [
+    "robot-vacuum-subscription-cost-trap"
+   ],
+   "addedAt": "2026-12-04",
+   "note": "기존 글에 있던 링크를 목록에 등록"
+  },
+  {
+   "name": "에어메이드 AMH-9002 (G마켓)",
+   "url": "https://bitl.bz/pNZ0uH",
+   "go": "humidifier-airmade",
+   "original": "https://item.gmarket.co.kr/Item?goodscode=4628149229",
+   "keywords": [
+    "가습기"
+   ],
+   "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+   "usedIn": [
+    "humidifier-recommend-2026"
+   ],
+   "addedAt": "2026-12-04",
+   "source": "애드픽 API 발급 (후보 중 최저가 157,900원, 본체+무빙휠)"
+  },
+  {
+   "name": "샤오미 미지아 가습기3 CJSJSQ02XY 해외직구 (G마켓)",
+   "url": "https://bitl.bz/EEWMas",
+   "go": "humidifier-xiaomi",
+   "original": "https://item.gmarket.co.kr/Item?goodscode=3213564523",
+   "keywords": [
+    "가습기"
+   ],
+   "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+   "usedIn": [
+    "humidifier-recommend-2026"
+   ],
+   "addedAt": "2026-12-04",
+   "source": "애드픽 API 발급 (85,420원, 해외직구판 — 시험 모델은 국내판 CJSJSQ02XYKR)"
+  },
+  {
+   "name": "LG 스타일러 SC5MSR82S (롯데홈쇼핑)",
+   "url": "https://bitl.bz/Fi9B0O",
+   "go": "clothing-care-lg",
+   "original": "https://www.lotteimall.com/goods/viewGoodsDetail.lotte?goods_no=3378605164",
+   "keywords": [
+    "의류관리기",
+    "스타일러"
+   ],
+   "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+   "usedIn": [
+    "clothing-care-recommend-2026"
+   ],
+   "addedAt": "2026-12-04",
+   "source": "애드픽 API 발급 (후보 중 최저가 2,028,110원, 사장님 선택 ①)"
+  }
+ ]
 }
