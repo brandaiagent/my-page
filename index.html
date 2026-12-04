@@ -25,7 +25,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://brandaihub.com/images/og-cover-v2.jpg" />
   <meta name="color-scheme" content="only light" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
   <style>
@@ -520,6 +520,42 @@ body{background:#fff;letter-spacing:-.02em}
  .back-btn{margin:12px 0 10px}
  #content-area>p:first-child{padding:14px 16px}
 }
+/* 오늘의 추천글 + 핫딜 바로가기 (2026-12-05) */
+.rd-hot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 0;padding:14px 16px;border-radius:14px;background:#f04452;color:#fff;text-decoration:none}
+.rd-hot b{display:block;font-size:1.05rem;font-weight:800}
+.rd-hot small{display:block;font-size:.8rem;opacity:.9;margin-top:1px}
+.rd-hot .ar{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-weight:800}
+.rd-today{margin-top:24px}
+.rd-deals .rd-today .sec-head{display:block}
+.rd-pick{display:block;text-decoration:none;color:var(--ink)}
+.rd-pick .im{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--surface-soft)}
+.rd-pick img{width:100%;height:100%;object-fit:cover;display:block}
+.rd-pick .bd{position:absolute;left:10px;top:10px;background:#f04452;color:#fff;font-size:.72rem;font-weight:800;padding:4px 8px;border-radius:6px}
+.rd-pick .tg{display:block;margin-top:12px;font-size:.8rem;font-weight:700;color:var(--accent)}
+.rd-pick strong{display:block;font-size:1.22rem;font-weight:800;line-height:1.4;margin-top:2px;letter-spacing:-.03em}
+.rd-pick .ds{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.9rem;line-height:1.6;color:var(--ink-sub);margin-top:6px}
+.rd-pick .dt{display:block;font-size:.78rem;color:var(--ink-muted);margin-top:6px}
+.rd-today~.sec-head{margin-top:30px!important;padding-top:24px;border-top:10px solid var(--rd-gap)}
+@media(max-width:640px){.rd-today~.sec-head{margin-left:-16px!important;margin-right:-16px!important;padding-left:16px;padding-right:16px}}
+@media(min-width:900px){.rd-pick{display:grid;grid-template-columns:1.1fr 1fr;gap:0 28px;align-items:center}.rd-pick .im{grid-row:1/6}.rd-pick .tg{margin-top:0}}
+/* 덜 AI스럽게 (2026-12-05): 사진·버튼 모서리 각지게, 검색창 단순하게, 홈 제목은 이전 명조체를 진하게 */
+.card-thumb,.card-thumb::after,.post-grid>.post-card .card-thumb,.post-grid.has-feature>.post-card:first-child .card-thumb,#sec-buy .post-grid>.post-card .card-thumb,.rd-pick .im,.rd-d .im,.rd-hot,.rd-pick .bd,#content-area img,#content-area .table-wrap,#content-area>p:first-child{border-radius:0!important}
+.rd-search{background:#fff;border:1.5px solid var(--ink);border-radius:0;height:46px}
+.rd-search svg{stroke:var(--ink)}
+.promo-banner h1{font-family:var(--serif)!important;font-weight:700!important;letter-spacing:-.05em!important;color:var(--navy)!important}
+/* 썸네일 안 잘리게 (2026-12-05): 글 썸네일은 4:5 원본 비율 그대로 */
+.post-grid>.post-card .card-thumb{width:84px!important;height:105px!important;aspect-ratio:4/5!important}
+.post-grid.has-feature>.post-card:first-child,.rd-pick{display:grid!important;grid-template-columns:42% 1fr;gap:0 16px!important;align-items:start}
+.post-grid.has-feature>.post-card:first-child .card-thumb,.rd-pick .im{width:100%!important;height:auto!important;aspect-ratio:4/5!important;grid-row:1/8}
+.post-grid.has-feature>.post-card:first-child .card-body{padding-top:0!important}
+.post-grid.has-feature>.post-card:first-child .card-desc,.rd-pick .ds{-webkit-line-clamp:4}
+.rd-pick .tg{margin-top:0!important}
+.rd-pick strong{font-size:1.1rem!important}
+#sec-buy .post-grid>.post-card .card-thumb{width:100%!important;height:auto!important;aspect-ratio:4/5!important}
+#sec-buy .post-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#sec-buy .post-grid>.post-card .card-title{font-size:.98rem!important}
+#sec-buy .post-grid.has-feature>.post-card:first-child{display:flex!important}
+@media(max-width:640px){#sec-buy .post-grid>.post-card,#sec-buy .post-grid.has-feature>.post-card:first-child{flex:0 0 44%!important}.post-grid>.post-card .card-thumb{width:76px!important;height:95px!important}}
 </style>
 </head>
 <body>

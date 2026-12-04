@@ -643,7 +643,13 @@ var it=all.filter(function(p){if(seen[p.name])return false;seen[p.name]=1;var s=
 if(!it.length){g.innerHTML=cp;return}
 g.innerHTML=it.map(function(p){return '<a class="rd-d" href="'+e(p.buyurl)+'" rel="sponsored nofollow noopener" target="_blank"><span class="im"><img src="'+e(p.photo)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"></span><span class="m">'+e(p.mall)+'</span><span class="n">'+e(p.name)+'</span><span class="p"><em>'+p._off+'%</em>'+w(n(p.sale))+'</span><s>'+w(n(p.org))+'</s></a>'}).join('')+cp})})();</script>
 `;
-if (fs.existsSync('functions/api/hotdeals.js')) home = home.replace('<main id="app">', HOME_DEALS + '<main id="app">');
+// 오늘의 추천글(TOP PICK 글 중 날짜마다 1개씩 돌아가며) + 핫딜 바로가기 버튼 (2026-12-05)
+const PICKS = posts.filter(p => p.type === '추천').map(p => ({ u: `/p/${p.slug}/`, t: p.title, d: getField(p.text, 'description'), i: homeThumb(getField(p.text, 'thumbnail') || getField(p.text, 'image') || getField(p.text, 'cover')), c: p.category, dt: p.date ? formatDate(p.date) : '' }));
+const pickHtml = x => `<a class="rd-pick" id="rd-pick" href="${esc(x.u)}"><span class="im">${x.i ? `<img src="${esc(x.i)}" alt="" fetchpriority="high" decoding="async">` : ''}<span class="bd">TOP PICK</span></span><span class="tg">${esc(x.c)}</span><strong>${esc(x.t)}</strong>${x.d ? `<span class="ds">${esc(x.d)}</span>` : ''}<span class="dt">${esc(x.dt)}</span></a>`;
+const HOME_TOP = `<a class="rd-hot" href="/hotdeals/"><span><b>🔥 오늘의 핫딜 바로가기</b><small>식품·생활·건강 할인 모음 · 1시간마다 갱신</small></span><span class="ar" aria-hidden="true">→</span></a>` +
+  (PICKS.length ? `<section class="rd-today"><div class="sec-head"><h2>오늘의 추천글</h2><p>시험 수치로 고른 TOP PICK 글을 하루 하나씩 골라 드려요</p></div>${pickHtml(PICKS[0])}</section>
+<script>(function(){var P=${JSON.stringify(PICKS).replace(/</g, '\\u003c')};if(P.length<2)return;var d=Math.floor((Date.now()+324e5)/864e5)%P.length,x=P[d],a=document.getElementById('rd-pick');if(!a||!d)return;function e(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}a.href=x.u;a.innerHTML='<span class="im">'+(x.i?'<img src="'+e(x.i)+'" alt="" decoding="async">':'')+'<span class="bd">TOP PICK</span></span><span class="tg">'+e(x.c)+'</span><strong>'+e(x.t)+'</strong>'+(x.d?'<span class="ds">'+e(x.d)+'</span>':'')+'<span class="dt">'+e(x.dt)+'</span>'})();</script>` : '');
+if (fs.existsSync('functions/api/hotdeals.js')) home = home.replace('<main id="app">', HOME_DEALS.replace('</form>', '</form>' + HOME_TOP) + '<main id="app">');
 home = home.replace('</footer>', '</footer>\n  ' + trustNav());
 fs.writeFileSync(path.join(OUT, 'index.html'), home);
 
