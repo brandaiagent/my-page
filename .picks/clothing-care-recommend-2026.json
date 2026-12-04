@@ -4,24 +4,78 @@
   "top": 3,
   "formula": "한국소비자원 시험 수치를 항목마다 3개 제품 중 가장 좋은 값 100점, 가장 나쁜 값 50점으로 바꾼 뒤 가중 평균했습니다. 용량(최대 벌수)은 많을수록, 표준 스타일링 작동시간·소음·연간 전기요금·가격은 낮을수록 높은 점수입니다. 탈취·살균(모두 99% 이상), 표준 구김제거(모두 ★★), 안전성(모두 적합)은 세 제품이 같아 점수에 넣지 않았습니다. 제품이 3개뿐이라 작은 차이도 점수 차이가 크게 보일 수 있습니다. 가격은 2026년 2~3월 기준이라 지금 판매가와 다를 수 있습니다.",
   "criteria": [
-    {"key": "cap", "label": "용량", "weight": 20, "better": "high"},
-    {"key": "time", "label": "스타일링 속도", "weight": 20, "better": "low"},
-    {"key": "noise", "label": "조용함", "weight": 20, "better": "low"},
-    {"key": "elec", "label": "전기요금", "weight": 20, "better": "low"},
-    {"key": "price", "label": "가격", "weight": 20, "better": "low"}
+    {
+      "key": "cap",
+      "label": "용량",
+      "weight": 20,
+      "better": "high"
+    },
+    {
+      "key": "time",
+      "label": "스타일링 속도",
+      "weight": 20,
+      "better": "low"
+    },
+    {
+      "key": "noise",
+      "label": "조용함",
+      "weight": 20,
+      "better": "low"
+    },
+    {
+      "key": "elec",
+      "label": "전기요금",
+      "weight": 20,
+      "better": "low"
+    },
+    {
+      "key": "price",
+      "label": "가격",
+      "weight": 20,
+      "better": "low"
+    }
   ],
   "specs": [
-    {"key": "price", "label": "가격(2026년 2~3월)", "unit": "원", "short": "가격"},
-    {"key": "cap", "label": "최대 용량", "unit": "벌", "short": "용량"},
-    {"key": "time", "label": "표준 스타일링 작동시간", "unit": "분", "short": "작동시간"},
-    {"key": "noise", "label": "소음(이하)", "unit": "dB", "short": "소음"},
-    {"key": "elec", "label": "연간 전기요금", "unit": "원", "short": "연 전기요금"}
+    {
+      "key": "price",
+      "label": "가격(2026년 2~3월)",
+      "unit": "원",
+      "short": "가격"
+    },
+    {
+      "key": "cap",
+      "label": "최대 용량",
+      "unit": "벌",
+      "short": "용량"
+    },
+    {
+      "key": "time",
+      "label": "표준 스타일링 작동시간",
+      "unit": "분",
+      "short": "작동시간"
+    },
+    {
+      "key": "noise",
+      "label": "소음(이하)",
+      "unit": "dB",
+      "short": "소음"
+    },
+    {
+      "key": "elec",
+      "label": "연간 전기요금",
+      "unit": "원",
+      "short": "연 전기요금"
+    }
   ],
   "items": [
     {
       "brand": "LG전자",
       "model": "SC5MSR82S",
-      "price": 2360000, "cap": 5, "time": 31, "noise": 48, "elec": 7900,
+      "price": 2360000,
+      "cap": 5,
+      "time": 31,
+      "noise": 48,
+      "elec": 7900,
       "note": "표준 스타일링 31분으로 가장 빠름, 핸디스티머 내장",
       "link": "LINK_NEEDED",
       "image": "/images/clothing-care-pick-lg.webp"
@@ -29,7 +83,11 @@
     {
       "brand": "코웨이",
       "model": "FAD-02S",
-      "price": 2250000, "cap": 3, "time": 45, "noise": 44, "elec": 7600,
+      "price": 2250000,
+      "cap": 3,
+      "time": 45,
+      "noise": 44,
+      "elec": 7600,
       "note": "가장 조용(44dB 이하)·전기요금 최저, 공기청정 기능, 최대 3벌",
       "link": "LINK_NEEDED",
       "image": "/images/clothing-care-pick-coway.webp"
@@ -37,8 +95,13 @@
     {
       "brand": "삼성전자",
       "model": "DF90H24R4D",
-      "price": 2399000, "cap": 5, "time": 37, "noise": 48, "elec": 9100,
-      "note": "건조(최대용량) 1시간 7분으로 가장 빠름, 제습량 937mL 최대"
+      "price": 2399000,
+      "cap": 5,
+      "time": 37,
+      "noise": 48,
+      "elec": 9100,
+      "note": "건조(최대용량) 1시간 7분으로 가장 빠름, 제습량 937mL 최대",
+      "image": "/images/clothing-care-pick-samsung.webp"
     }
   ]
 }
