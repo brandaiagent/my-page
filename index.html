@@ -581,6 +581,12 @@ body{background:#fff;letter-spacing:-.02em}
 /* 홈 제목 크게 (2026-12-05) */
 .promo-banner h1{font-size:2.5rem!important;line-height:1.28!important}
 @media(max-width:640px){.promo-banner h1{font-size:2rem!important}}
+/* 표 글자 세로로 깨짐 수정 (2026-12-05): 숫자·단어는 안 끊기게, 넘치면 옆으로 밀어 보기 */
+#content-area .table-wrap,.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#content-area table{width:auto;min-width:100%}
+#content-area th,#content-area td{overflow-wrap:normal!important;word-break:keep-all!important;min-width:3.4em;padding:10px 10px}
+#content-area td:nth-child(2),#content-area th:nth-child(2){min-width:9em}
+#content-area td a,#content-area th{white-space:nowrap}
 </style>
 </head>
 <body>
