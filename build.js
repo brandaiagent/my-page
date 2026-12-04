@@ -510,7 +510,7 @@ function postPage(p) {
     <article class="detail-container">
       <div class="detail-meta"><span class="card-tag">${hasCatPage(p.category) ? `<a href="/c/${catSlug(p.category)}/">${esc(p.category)}</a>` : esc(p.category)}</span>${p.date ? `<time datetime="${esc(iso)}">${formatDate(p.date)}</time>` : ''}${p.updated && formatDate(p.updated) !== formatDate(p.date) ? `<span class="updated-at">마지막 수정 <time datetime="${esc(isoMod)}">${formatDate(p.updated)}</time></span>` : ''}</div>
       <h1 class="detail-title">${esc(p.title)}</h1>
-      ${p.affiliate ? `<p class="affiliate-notice">${esc(p.notice)}${/영향/.test(p.notice) ? '' : ' 제휴 수익은 글의 내용과 추천 순위에 영향을 주지 않습니다.'}</p>` : ''}
+      ${p.affiliate ? `<p class="affiliate-notice">${esc(p.notice)}${/영향/.test(p.notice) ? '' : ' 제휴 수익은 글의 내용과 추천 순위에 영향을 주지 않습니다.'}${/link\.coupang\.com|coupa\.ng/.test(p.html) ? ' 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.' : ''}</p>` : ''}
       ${p.type === '추천' ? `<div class="trust-box"><strong>이 글의 선정 원칙</strong><ul><li>제품 협찬, 광고비 등 어떠한 대가도 받지 않았습니다.</li><li>제휴 링크 수익은 선정과 순위에 영향을 주지 않습니다.</li>${p.basis ? `<li>선정 근거: ${esc(p.basis)}</li>` : ''}<li>직접 써 본 후기가 아니라 공개된 시험 수치를 비교한 글이며, 새 자료가 나오면 이 주소에서 고칩니다.</li></ul></div>` : ''}
       <div id="content-area">${p.html}</div>
       ${relatedHtml(p)}
