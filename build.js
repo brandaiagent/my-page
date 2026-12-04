@@ -321,6 +321,8 @@ if (CONTACT) {
 }
 const TRUST_CSS = `.card-tag a{color:inherit;text-decoration:none}.related{margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}.related h2{font-family:var(--serif);font-size:1.2rem;font-weight:500;margin-bottom:14px}.related ul{list-style:none}.related li+li{margin-top:8px}.related a{color:var(--ink-sub);text-decoration:none}.related a:hover{color:var(--accent)}.cat-list{list-style:none;padding:0}.cat-list li{padding:12px 0;border-bottom:1px solid var(--line)}.cat-list time{color:var(--ink-muted);font-size:.85rem;margin-left:10px}.trust-links{max-width:1180px;margin:0 auto;padding:0 32px 48px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.82rem}.trust-links a{color:var(--ink-muted);text-decoration:none}.trust-links a:hover{color:var(--ink)}@media(max-width:600px){.trust-links{padding-left:20px;padding-right:20px}}`;
 const trustNav = () => `<nav class="trust-links" aria-label="사이트 정보">${TRUST.map(t => `<a href="/${t.slug}/">${t.nav}</a>`).join('')}</nav>`;
+// 글 끝 쿠팡 골드박스 카드(사장님 파트너스 링크, 2026-12-04). 파트너스 고지 문구를 카드 안에 함께 둡니다.
+const COUPANG_POST_CARD = `<style>.cp-post{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #f0c9c9;background:linear-gradient(135deg,#fff6f4,#fff);border-radius:14px;padding:12px 14px;margin:28px 0 8px;text-decoration:none!important;color:var(--ink)!important}.cp-post:hover{box-shadow:0 6px 16px rgba(208,2,27,.10)}.cp-post .cp-l{display:flex;flex-direction:column;gap:3px}.cp-post strong{font-size:1rem}.cp-post strong span{color:#d0021b}.cp-post small{font-size:.7rem;line-height:1.35;color:var(--ink-muted)}.cp-post .cp-arrow{flex:none;width:32px;height:32px;border-radius:50%;background:#d0021b;color:#fff;display:grid;place-items:center;font-weight:800}@media (prefers-color-scheme:dark){.cp-post{background:transparent;border-color:#5a2a2a}}</style><a class="cp-post" href="https://link.coupang.com/a/jc71W0KuWW" rel="sponsored nofollow noopener" target="_blank"><span class="cp-l"><strong><span>쿠팡</span> 오늘의 골드박스 특가 보러 가기</strong><small>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</small></span><span class="cp-arrow" aria-hidden="true">→</span></a>`;
 function trustPage(t) {
   const url = `${SITE_URL}/${t.slug}/`;
   return `<!DOCTYPE html>
@@ -516,6 +518,7 @@ function postPage(p) {
       ${p.type === '추천' ? `<div class="trust-box"><strong>이 글의 선정 원칙</strong><ul><li>제품 협찬, 광고비 등 어떠한 대가도 받지 않았습니다.</li><li>제휴 링크 수익은 선정과 순위에 영향을 주지 않습니다.</li>${p.basis ? `<li>선정 근거: ${esc(p.basis)}</li>` : ''}<li>직접 써 본 후기가 아니라 공개된 시험 수치를 비교한 글이며, 새 자료가 나오면 이 주소에서 고칩니다.</li></ul></div>` : ''}
       ${p.type === '정리' ? `<div class="trust-box"><strong>이 글의 작성 원칙</strong><ul>${p.basis ? `<li>근거: ${esc(p.basis)}</li>` : ''}<li>공개된 공식 자료와 연구·시험 결과만 근거로 쓰고, 출처를 글 끝에 모두 적었습니다.</li><li>새 자료가 나오면 이 주소에서 내용을 고치고 '마지막 수정' 날짜를 바꿉니다.</li></ul></div>` : ''}
       <div id="content-area">${p.html}</div>
+      ${COUPANG_POST_CARD}
       ${relatedHtml(p)}
     </article>
     ${(() => { const m = p.affiliate && p.html.match(/<a href="([^"]*)" rel="sponsored nofollow noopener" target="_blank" class="cta-box">/); return m ? `<a class="sticky-cta" href="${m[1]}" rel="sponsored nofollow noopener" target="_blank">추천 제품 보러 가기 <small>제휴 링크 &rarr;</small></a>` : ''; })()}
