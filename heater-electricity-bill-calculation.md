@@ -1,7 +1,7 @@
 ---
 title: "온풍기 전기세 계산법, 2kW 하루 4시간이면 한 달 얼마일까"
 date: 2026-12-03T09:50:00
-updated: 2026-12-03T09:50:00
+updated: 2026-12-05T09:30:00
 category: "생활가전"
 description: "온풍기 전기세는 소비전력×사용시간으로 사용량을 구한 뒤 한전 주택용 누진 단가를 적용해 계산합니다. 2kW 온풍기를 하루 4시간 쓰면 한 달 240kWh가 늘고, 누진 구간이 바뀌어 기본요금+전력량요금만 약 6만 원 더 나올 수 있습니다."
 affiliate: false
@@ -63,6 +63,8 @@ basis: "한국전력공사 사이버지점 자료"
 전기매트를 오래 켜 둔다면 [전기장판 저온화상 주의점](/p/electric-blanket-low-temperature-burn/)도 함께 확인하세요.
 
 ![계산기와 동전](/images/heater-electricity-bill-calculation-p3-calculator.webp)
+
+한파가 이어질 때 수도계량기가 얼지 않게 하는 방법은 [수도계량기 동파 예방법](/p/water-meter-freeze-prevention-report/)에 정리했습니다.
 
 ## 자주 묻는 질문
 
