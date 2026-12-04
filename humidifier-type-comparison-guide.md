@@ -4,7 +4,7 @@ date: 2026-11-26T21:07:58
 updated: 2026-12-04T10:25:00
 category: "생활가전"
 description: "한국소비자원 가습기 13개 제품 비교 결과를 바탕으로 초음파·가열·복합·기화식의 가습량, 연간 유지관리비, 소음, 화상 주의점을 정리했습니다."
-affiliate: true
+affiliate: false
 image: /images/humidifier-type-comparison-guide-thumb-v2.webp
 ad_notice: "이 글에는 제휴 링크가 포함되어 있으며, 링크를 통한 구매나 가입 등에 따라 Brand Ai Agent가 수수료를 받습니다."
 ---
@@ -73,7 +73,7 @@ ad_notice: "이 글에는 제휴 링크가 포함되어 있으며, 링크를 통
 3. 최대 소음(dB), 특히 침실용이라면
 4. 아이·반려동물이 있다면 가열식의 고온 증기 위치
 
-[추천 제품 확인하기](https://bitl.bz/UK0aHQ)
+소비자원이 시험한 13개 가습기의 가습량·소음·연간 유지비 점수표는 [가습기 추천 TOP 5](/p/humidifier-recommend-2026/)에 정리했습니다.
 
 ## 자주 묻는 질문
 

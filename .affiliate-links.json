@@ -11,13 +11,9 @@
         "복합식 가습기",
         "기화식 가습기"
       ],
-      "usedIn": [
-        "humidifier-type-comparison-guide",
-        "winter-indoor-humidity-humidifier",
-        "ultrasonic-humidifier-white-dust-air-purifier"
-      ],
+      "usedIn": [],
       "addedAt": "2026-11-26",
-      "go": "humidifier"
+      "ended": "2026-12-04 시험 모델(HY704)과 다른 모델(HY706)이라 글에서 뺌. 일반 가습기 글은 허브 내부 링크로 대체"
     },
     {
       "name": "듀플렉스 전기요SS (SSG)",
