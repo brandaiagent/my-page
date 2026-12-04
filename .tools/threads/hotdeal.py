@@ -18,15 +18,19 @@ LOG = os.path.join(ROOT, '.drafts/threads/hotdeal-log.json')
 PROMO = os.path.join(ROOT, 'promo.json')
 UA = {'User-Agent': 'brandaihub-threads/1.0'}
 
-HOOKS = [
-    "{mall} 또 사고침 ㄷㄷ\n{short}\n{off}% 할인 → {price}",
-    "이 가격 실화냐…\n{short}\n정가 {org} → {price} ({off}%↓)",
-    "정가 {org}짜리가 지금 {price}\n{short} 👇",
-    "{off}% 할인 떴다 🔥\n{mall} {short}\n지금 {price}",
-    "장바구니에 담아둔 사람 지금 확인해\n{short}\n{off}% 할인 → {price}",
-    "가격 바뀌기 전에 봐야 함\n{short}\n{org} → {price} ({off}%↓)",
-    "이건 그냥 지나치기 아까움\n{mall} {short}\n{off}% 내려서 {price}",
+HOOKS = [  # 짧게: 후킹 1줄 + 상품 + 가격(정가는 취소선)
+    "{mall} 또 사고침 ㄷㄷ\n{short}\n{org_s} → {price} ({off}%↓)",
+    "이 가격 실화냐…\n{short}\n{org_s} → {price}",
+    "{off}% 할인 떴다 🔥\n{short}\n{org_s} → {price}",
+    "장바구니 담아둔 사람 지금 확인\n{short}\n{org_s} → {price}",
+    "가격 바뀌기 전에 봐\n{short}\n{org_s} → {price} ({off}%↓)",
+    "이건 못 참지\n{short}\n{org_s} → {price}",
 ]
+
+
+def strike(t):
+    return ''.join(ch + '\u0336' for ch in t)
+
 
 
 def get(url):
@@ -79,17 +83,22 @@ def pick(force=None):
         c.append((off - (8 if p['mall'] == last_mall else 0), off, p))
     if not c:
         raise SystemExit('올릴 만한 핫딜이 없어요(할인 15% 이상·사진·중복 조건)')
-    c.sort(key=lambda x: -x[0])
-    _, off, p = random.choice(c[:3])
+    # 몰을 돌려 가며: 가장 오래전에 올린 몰 먼저, 그 몰 안에서 할인 큰 순 상위 2개 중 하나
+    lastuse = {}
+    for x in log:
+        lastuse[x['mall']] = x.get('at', '')
+    mall = min({x[2]['mall'] for x in c}, key=lambda m: (lastuse.get(m, ''), -max(y[1] for y in c if y[2]['mall'] == m)))
+    c = sorted([x for x in c if x[2]['mall'] == mall], key=lambda x: -x[1])
+    _, off, p = random.choice(c[:2])
     short = clean(p['name'])
-    if len(short) > 34:
-        short = short[:33].rstrip() + '…'
+    if len(short) > 24:
+        short = short[:23].rstrip() + '…'
     kw = keyword(p, items)
     now = datetime.now(KST)
-    hook = HOOKS[len(log) % len(HOOKS)].format(mall=p['mall'], short=short, off=off, price=won(p['sale']), org=won(p['org']))
+    hook = HOOKS[len(log) % len(HOOKS)].format(mall=p['mall'], short=short, off=off, price=won(p['sale']), org_s=strike(won(p['org'])))
     url = 'https://brandaihub.com/hotdeals/?q=' + urllib.parse.quote(kw)
-    reply = f"구매 링크 👉 {url}\n{p['mall']} 판매가, {now.month}/{now.day} {now.hour}시 기준이에요. 가격·재고는 바뀔 수 있어요." + ("\n이유몰은 유통기한 임박·재고 상품을 싸게 파는 곳이라 유통기한과 상품 상태를 꼭 확인하세요." if p['mall'] == '이유몰' else '')
-    return {'item': p, 'off': off, 'kw': kw, 'post': {'text': hook + '\n👇', 'image_url': p['photo'], 'replies': [reply], 'ad': True}, 'now': now}
+    reply = f"구매 링크 👉 {url}\n{now.month}/{now.day} {now.hour}시 가격이라 바뀔 수 있어요." + ("\n이유몰은 임박·재고 상품 몰이라 유통기한·상태 꼭 확인!" if p['mall'] == '이유몰' else '') + "\n\n팔로우해 두면 이런 핫딜 바로바로 받아봐요 🔔"
+    return {'item': p, 'off': off, 'kw': kw, 'post': {'text': hook, 'image_url': p['photo'], 'replies': [reply], 'ad': True}, 'now': now}
 
 
 def git(*a):

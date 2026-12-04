@@ -69,7 +69,7 @@ def cmd_post(path, dry):
     text = g["text"].strip()
     replies = [x.strip() for x in (g.get("replies") or ([g["reply"]] if g.get("reply") else [])) if x.strip()]
     if g.get("ad"):
-        text = f"{text} {AD_LINE}"
+        text = f"{text}\n{AD_LINE}"
     for t in [text] + replies:
         if len(t) > 500:
             raise SystemExit(f"500자를 넘는 글이 있어요: {len(t)}자")
