@@ -6,3 +6,12 @@
 
 /go/*
   X-Robots-Tag: noindex, nofollow
+
+/images/*
+  Cache-Control: public, max-age=604800
+
+/*.webp
+  Cache-Control: public, max-age=604800
+
+/favicon*
+  Cache-Control: public, max-age=2592000
