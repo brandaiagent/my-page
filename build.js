@@ -57,7 +57,7 @@ const REDIRECT_JS = REDIRECT_HOSTS.length
   : '';
 const OUT = 'dist';
 const SOURCE_DIRS = ['.', 'posts'];
-const DEFAULT_OG = `${SITE_URL}/images/og-cover-v1.jpg`; // 대표 이미지가 없는 페이지의 공유 미리보기
+const DEFAULT_OG = `${SITE_URL}/images/og-cover-v2.jpg`; // 대표 이미지가 없는 페이지의 공유 미리보기
 const SKIP = new Set(['dist', 'node_modules', 'posts', 'build.js', 'package.json', 'package-lock.json', 'vercel.json', 'site.config.json', 'functions']);
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -327,6 +327,12 @@ function trustPage(t) {
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#101d30" />
   ${REDIRECT_JS}
   ${ADSENSE_HEAD}
   <script src="/sites-menu.js" defer></script>
@@ -419,6 +425,12 @@ function postPage(p) {
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#101d30" />
   ${REDIRECT_JS}
   ${ADSENSE_HEAD}
   <script src="/sites-menu.js" defer></script>
