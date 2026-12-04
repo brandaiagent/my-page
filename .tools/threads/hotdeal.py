@@ -93,7 +93,7 @@ def pick(force=None):
     now = datetime.now(KST)
     hook = HOOKS[len(log) % len(HOOKS)].format(mall=p['mall'], short=short, off=off, price=won(p['sale']), org_s=strike(won(p['org'])))
     url = 'https://brandaihub.com/hotdeals/?q=' + urllib.parse.quote(kw)
-    reply = f"품절되기 전에 빠르게 ㄱㄱ 🏃\n구매 링크 👉 {url}\n{now.month}/{now.day} {now.hour}시 가격이라 바뀔 수 있어요." + "\n\n팔로우해 두면 이런 핫딜 바로바로 받아봐요 🔔"
+    reply = f"품절되기 전에 빠르게 ㄱㄱ 🏃\n구매 링크 👉 {url}\n{now.month}/{now.day} {now.hour}시 가격이라 바뀔 수 있어요." + "\n\n팔로우해 두면 이런 핫딜 바로바로 받아봐요 🔔\n텔레그램 알림 👉 t.me/brandaihub_hotdeal"
     ch = {'hook': hook.split('\n')[0], 'short': short, 'org': won(p['org']), 'org_s': strike(won(p['org'])), 'sale': won(p['sale']), 'off': off,
           'mall': p['mall'], 'url': url, 'at': f"{now.month}/{now.day} {now.hour}시"}
     return {'item': p, 'off': off, 'kw': kw, 'ch': ch, 'post': {'text': hook, 'image_url': p['photo'], 'replies': [reply], 'ad': True}, 'now': now}
