@@ -61,7 +61,7 @@ def load(p, d):
         return d
 
 
-def pick():
+def pick(force=None):
     items = json.loads(get('https://brandaihub.com/api/hotdeals'))['items']
     log = load(LOG, [])
     cut = (datetime.now(KST) - timedelta(days=14)).isoformat()
@@ -70,6 +70,8 @@ def pick():
     c = []
     for p in items:
         if not p.get('sale') or not p.get('org') or p['org'] <= p['sale'] or p['name'] in used:
+            continue
+        if re.search(r'B급|리퍼|중고|상담', p['name']) or (force and force not in p['name']):
             continue
         off = round((1 - p['sale'] / p['org']) * 100)
         if off < 15 or not re.search(r'\.(jpe?g|png)(\?|$)', p.get('photo', ''), re.I):
@@ -86,7 +88,7 @@ def pick():
     now = datetime.now(KST)
     hook = HOOKS[len(log) % len(HOOKS)].format(mall=p['mall'], short=short, off=off, price=won(p['sale']), org=won(p['org']))
     url = 'https://brandaihub.com/hotdeals/?q=' + urllib.parse.quote(kw)
-    reply = f"구매 링크 👉 {url}\n{p['mall']} 판매가, {now.month}/{now.day} {now.hour}시 기준이에요. 가격·재고는 바뀔 수 있어요."
+    reply = f"구매 링크 👉 {url}\n{p['mall']} 판매가, {now.month}/{now.day} {now.hour}시 기준이에요. 가격·재고는 바뀔 수 있어요." + ("\n이유몰은 유통기한 임박·재고 상품을 싸게 파는 곳이라 유통기한과 상품 상태를 꼭 확인하세요." if p['mall'] == '이유몰' else '')
     return {'item': p, 'off': off, 'kw': kw, 'post': {'text': hook + '\n👇', 'image_url': p['photo'], 'replies': [reply], 'ad': True}, 'now': now}
 
 
@@ -94,8 +96,8 @@ def git(*a):
     subprocess.run(['git', '-C', ROOT, *a], check=True, capture_output=True)
 
 
-def run():
-    r = pick()
+def run(force=None):
+    r = pick(force)
     p, now = r['item'], r['now']
     promo = load(PROMO, {'items': []})
     keep = [x for x in promo.get('items', []) if x.get('until', '') > now.isoformat() and x['name'] != p['name']]
@@ -136,7 +138,7 @@ def run():
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'pick'
     if cmd == 'pick':
-        r = pick()
+        r = pick(sys.argv[2] if len(sys.argv) > 2 else None)
         print(json.dumps({'kw': r['kw'], 'post': r['post'], 'buyurl_ok': 'd41325' in r['item']['buyurl']}, ensure_ascii=False, indent=1))
     elif cmd == 'run':
-        run()
+        run(sys.argv[2] if len(sys.argv) > 2 else None)
