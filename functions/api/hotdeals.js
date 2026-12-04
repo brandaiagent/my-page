@@ -3,7 +3,7 @@
 // 원본 실패·빈 응답이면 마지막 정상 자료(최대 3일)를 돌려줍니다. 키가 필요 없는 공개 피드라 비밀값은 쓰지 않습니다.
 // 핫딜 피드 + 추천상품 피드 두 가지를 합칩니다(둘 다 애드픽 공개 피드, 링크는 회원 코드 귀속 구매 추적 링크).
 const FEEDS = ['https://adpick.co.kr/apis/sdk_shopping_hotdeal.php?affid=d41325&viewlist=30', 'https://adpick.co.kr/apis/sdk_shopping.php?affid=d41325&viewlist=30'];
-const KEY = 'https://brandaihub.com/__cache/hotdeals-v2';
+const KEY = 'https://brandaihub.com/__cache/hotdeals-v3';
 const FRESH_MS = 60 * 60 * 1000;
 const okUrl = u => typeof u === 'string' && /^https?:\/\//.test(u);
 const num = v => { const n = Number(String(v ?? '').replace(/[^0-9.]/g, '')); return Number.isFinite(n) ? n : 0; };
@@ -13,6 +13,8 @@ function pick(raw) {
   const out = [];
   for (const t of themes) for (const p of (t && Array.isArray(t.list) ? t.list : [])) {
     if (!okUrl(p.buyurl)) continue;
+    // 크몽(투자·부업 강의 등 재능 상품)은 사이트 성격과 맞지 않아 뺍니다.
+    if (/크몽|kmong/i.test(String(p.mall_name || p.mall || ''))) continue;
     out.push({ name: String(p.product_name || '').slice(0, 120), photo: okUrl(p.photo) ? p.photo : '', mall: String(p.mall_name || p.mall || '').slice(0, 40),
       sale: num(p.price_sale), org: num(p.price_org), buyurl: p.buyurl });
   }
