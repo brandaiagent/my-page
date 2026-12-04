@@ -93,7 +93,7 @@ def pick(force=None):
     now = datetime.now(KST)
     hook = HOOKS[len(log) % len(HOOKS)].format(mall=p['mall'], short=short, off=off, price=won(p['sale']), org_s=strike(won(p['org'])))
     url = 'https://brandaihub.com/hotdeals/?q=' + urllib.parse.quote(kw)
-    reply = f"품절되기 전에 빠르게 ㄱㄱ 🏃\n구매 링크 👉 {url}\n{now.month}/{now.day} {now.hour}시 가격이라 바뀔 수 있어요." + "\n\n팔로우해 두면 이런 핫딜 바로바로 받아봐요 🔔\n텔레그램 알림 👉 t.me/brandaihub_hotdeal"
+    reply = f"품절되기 전에 빠르게 ㄱㄱ 🏃\n구매 링크 👉 {url}\n{now.month}/{now.day} {now.hour}시 가격이라 바뀔 수 있어요." + "\n\n팔로우해 두면 이런 핫딜 바로바로 받아봐요 🔔"
     ch = {'hook': hook.split('\n')[0], 'short': short, 'org': won(p['org']), 'org_s': strike(won(p['org'])), 'sale': won(p['sale']), 'off': off,
           'mall': p['mall'], 'url': url, 'at': f"{now.month}/{now.day} {now.hour}시"}
     return {'item': p, 'off': off, 'kw': kw, 'ch': ch, 'post': {'text': hook, 'image_url': p['photo'], 'replies': [reply], 'ad': True}, 'now': now}
@@ -151,7 +151,8 @@ def run(force=None):
     # 텔레그램·X에도 (환경 변수에 토큰이 있을 때만)
     sys.path.insert(0, os.path.dirname(__file__))
     import channels
-    extra = channels.post_all({**r['ch'], 'image_url': r['post']['image_url']}, os.path.join(ROOT, rel))
+    extra = {} if True else channels.post_all(  # 텔레그램 중단(사장님 지시 2026-12-05). X 연결 시 다시 켜기
+        {**r['ch'], 'image_url': r['post']['image_url']}, os.path.join(ROOT, rel))
     log = load(LOG, [])
     log.append({'at': now.isoformat(), 'name': p['name'], 'mall': p['mall'], 'kw': r['kw'], 'off': r['off'], 'sale': p['sale'], 'permalink': link, 'extra': extra})
     json.dump(log[-300:], open(LOG, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
