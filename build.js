@@ -63,6 +63,34 @@ const SKIP = new Set(['dist', 'node_modules', 'posts', 'build.js', 'package.json
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const decode = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 
+// ---------- 제휴 링크 /go/ 주소 + 추천 허브 점수표 ----------
+// .affiliate-links.json 에 go 값이 있는 링크는 본문에서 /go/<값>/ 으로 바꾸고, robots.txt 로 검색엔진이 따라가지 않게 막습니다.
+const AFF_LINKS = (() => { try { return JSON.parse(fs.readFileSync('.affiliate-links.json', 'utf8')).links.filter(l => l.go && l.url); } catch (e) { return []; } })();
+const GO_OF = new Map(AFF_LINKS.map(l => [l.url, `/go/${l.go}/`]));
+// .picks/<글주소>.json 이 있으면 공개 수치로 점수를 계산해 본문의 <!-- picks --> 자리에 표를 넣습니다.
+// 점수: 항목마다 비교 대상 중 가장 좋은 값 100점, 가장 나쁜 값 50점으로 환산한 뒤 가중 평균. 단종 제품은 순위에서 뺍니다.
+function buildPicks(slug) {
+  const file = path.join('.picks', slug + '.json');
+  if (!fs.existsSync(file)) return null;
+  const d = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const crit = d.criteria, wsum = crit.reduce((a, c) => a + c.weight, 0);
+  const live = d.items.filter(i => !i.discontinued);
+  const range = Object.fromEntries(crit.map(c => { const v = live.map(i => i[c.key]); return [c.key, [Math.min(...v), Math.max(...v)]]; }));
+  const scoreOf = (i, c) => { const [lo, hi] = range[c.key]; if (hi === lo) return 100; const r = c.better === 'low' ? (hi - i[c.key]) / (hi - lo) : (i[c.key] - lo) / (hi - lo); return 50 + 50 * r; };
+  const ranked = live.map(i => { const sub = crit.map(c => scoreOf(i, c)); return { ...i, sub, total: sub.reduce((a, s, k) => a + s * crit[k].weight, 0) / wsum }; })
+    .sort((a, b) => b.total - a.total);
+  const f1 = n => n.toFixed(1);
+  const linkCell = i => i.link ? `<a href="${esc(GO_OF.get(i.link) || i.link)}">판매처 보기</a>` : '';
+  const rows = ranked.map((i, k) => `<tr${k < (d.top || 5) ? ' class="pick-top"' : ''}><td>${k + 1}</td><td><strong>${esc(i.brand)}</strong><br>${esc(i.model)}${i.note ? `<br><small>${esc(i.note)}</small>` : ''}</td><td class="pick-total">${f1(i.total)}</td>${i.sub.map(s => `<td>${f1(s)}</td>`).join('')}<td>${linkCell(i)}</td></tr>`).join('');
+  const off = d.items.filter(i => i.discontinued).map(i => `${esc(i.brand)} ${esc(i.model)}`).join(', ');
+  const html = `<div class="table-wrap picks"><table><thead><tr><th>순위</th><th>제품</th><th>종합</th>${crit.map(c => `<th>${esc(c.label)}<br><small>${Math.round(c.weight / wsum * 100)}%</small></th>`).join('')}<th></th></tr></thead><tbody>${rows}</tbody></table></div>
+<p class="picks-formula"><strong>점수 계산법</strong> ${esc(d.formula)} 가중치: ${crit.map(c => `${esc(c.label)} ${Math.round(c.weight / wsum * 100)}%`).join(', ')}.${off ? ` 단종 제품(${off})은 순위에서 뺐습니다.` : ''}</p>`;
+  const ld = { '@type': 'ItemList', name: d.listName, itemListOrder: 'https://schema.org/ItemListOrderDescending', numberOfItems: ranked.length,
+    itemListElement: ranked.map((i, k) => ({ '@type': 'ListItem', position: k + 1, item: { '@type': 'Product', name: `${i.brand} ${i.model}`, brand: { '@type': 'Brand', name: i.brand }, model: i.model,
+      additionalProperty: (d.specs || []).map(s => ({ '@type': 'PropertyValue', name: s.label, value: i[s.key], unitText: s.unit })) } })) };
+  return { html, ld };
+}
+
 function getFrontmatter(text) {
   const m = text.match(/^---\s*\n([\s\S]*?)\n---/);
   return m ? m[1] : '';
@@ -153,12 +181,15 @@ for (const dir of SOURCE_DIRS) {
       .replace(/<img /g, () => (imgN++ === 0 ? '<img fetchpriority="high" decoding="async" ' : '<img loading="lazy" decoding="async" '));
     if (affiliate) {
       // 바깥 링크에 '광고성 링크' 표시 + 새 탭 열기 (내 사이트 링크는 제외)
-      html = html.replace(/<a href="(https?:\/\/[^"]*)"/g, (m, url) =>
+      html = html.replace(/<a href="(https?:\/\/[^"]*)"/g, (m, url) => GO_OF.has(url) ? `<a href="${GO_OF.get(url)}"` : m);
+      html = html.replace(/<a href="((?:https?:\/\/|\/go\/)[^"]*)"/g, (m, url) =>
         url.startsWith(SITE_URL) ? m : `<a href="${url}" rel="sponsored nofollow noopener" target="_blank"`);
       // 글 끝의 '추천 제품 확인하기 / 관련 링크 확인하기' 한 줄 링크는 눈에 띄는 버튼으로 바꿈 (제휴 표시 속성은 그대로 유지)
       html = html.replace(/<p>(<a href="[^"]*" rel="sponsored nofollow noopener" target="_blank")>(추천 제품 확인하기|관련 링크 확인하기)<\/a><\/p>/g,
         '<p class="cta-wrap">$1 class="cta-btn">$2 &rarr;</a></p>');
     }
+    const picks = buildPicks(makeSlug(name));
+    if (picks) html = html.replace(/(<p>)?<!--\s*picks\s*-->(<\/p>)?/, picks.html.replace(/<a href="([^"]*)">/g, '<a href="$1" rel="sponsored nofollow noopener" target="_blank">'));
     const plain = decode(html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
     const date = getField(text, 'date');
     // 본문 이미지 목록 + 'AI 생성 이미지' 캡션이 달린 이미지 판별 (구조화 데이터용)
@@ -170,7 +201,8 @@ for (const dir of SOURCE_DIRS) {
       return { src: absUrl(g('src')), alt: decode(g('alt')), w: +g('width') || 0, h: +g('height') || 0, ai: aiSrc.has(g('src')), credit: creditOf(g('src')) };
     }).filter(i => i.src);
     posts.push({
-      name, text, title, html, date, affiliate, images, faq: extractFaq(html),
+      name, text, title, html, date, affiliate, images, faq: extractFaq(html), picksLd: picks ? picks.ld : null,
+      type: getField(text, 'type'), basis: getField(text, 'basis'),
       notice: getField(text, 'ad_notice') || AFFILIATE_NOTICE,
       updated: getField(text, 'updated') || date,
       slug: makeSlug(name),
@@ -371,7 +403,7 @@ function postPage(p) {
   ].concat(hasCatPage(p.category) ? [{ '@type': 'ListItem', position: 2, name: p.category, item: `${SITE_URL}/c/${catSlug(p.category)}/` }] : [])
    .concat([{ '@type': 'ListItem', position: hasCatPage(p.category) ? 3 : 2, name: p.title, item: url }]) };
   const faqNode = p.faq.length ? [{ '@type': 'FAQPage', mainEntity: p.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : [];
-  const ld = { '@context': 'https://schema.org', '@graph': [post, crumbs].concat(imageNodes, faqNode) };
+  const ld = { '@context': 'https://schema.org', '@graph': [post, crumbs].concat(imageNodes, faqNode, p.picksLd ? [p.picksLd] : []) };
   return `<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -405,6 +437,12 @@ function postPage(p) {
   article .cta-btn { display: inline-block; padding: 16px 40px; background: var(--accent) !important; color: #fff !important; font-weight: 700; font-size: 1.05rem; line-height: 1.3; border-radius: 999px; text-decoration: none !important; border-bottom: 0 !important; background-image: none !important; box-shadow: 0 6px 18px rgba(0,0,0,.14); transition: transform .2s, box-shadow .2s; }
   article .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.22); color: #fff !important; }
   @media (prefers-color-scheme: dark) { article .cta-btn, article .cta-btn:hover { color: #0e0e0f !important; } }
+  .updated-at { margin-left: 10px; color: var(--ink-sub); }
+  .trust-box { font-size: .92rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: -16px 0 32px; line-height: 1.6; }
+  .trust-box ul { margin: 6px 0 0; padding-left: 1.2em; } .trust-box li { margin: 2px 0; }
+  .picks td, .picks th { text-align: center; vertical-align: middle; } .picks td:nth-child(2) { text-align: left; }
+  .picks .pick-top .pick-total { font-weight: 800; color: var(--accent); } .picks small { color: var(--ink-sub); font-weight: 400; }
+  .picks-formula { font-size: .88rem; color: var(--ink-sub); line-height: 1.6; }
   .affiliate-notice { font-size: .9rem; color: var(--ink-sub); background: var(--surface); border: 1px solid var(--line); border-left: 2px solid var(--accent); padding: 12px 16px; margin: 0 0 32px; line-height: 1.6; }${TRUST_CSS}</style>
 </head>
 <body>
@@ -416,9 +454,10 @@ function postPage(p) {
   <div class="container">
     <a class="back-btn" href="/">&larr; 목록으로</a>
     <article class="detail-container">
-      <div class="detail-meta"><span class="card-tag">${hasCatPage(p.category) ? `<a href="/c/${catSlug(p.category)}/">${esc(p.category)}</a>` : esc(p.category)}</span>${p.date ? `<time datetime="${esc(iso)}">${formatDate(p.date)}</time>` : ''}</div>
+      <div class="detail-meta"><span class="card-tag">${hasCatPage(p.category) ? `<a href="/c/${catSlug(p.category)}/">${esc(p.category)}</a>` : esc(p.category)}</span>${p.date ? `<time datetime="${esc(iso)}">${formatDate(p.date)}</time>` : ''}${p.updated && formatDate(p.updated) !== formatDate(p.date) ? `<span class="updated-at">마지막 수정 <time datetime="${esc(isoMod)}">${formatDate(p.updated)}</time></span>` : ''}</div>
       <h1 class="detail-title">${esc(p.title)}</h1>
       ${p.affiliate ? `<p class="affiliate-notice">${esc(p.notice)}</p>` : ''}
+      ${p.type === '추천' ? `<div class="trust-box"><strong>이 글의 선정 원칙</strong><ul><li>제품 협찬, 광고비 등 어떠한 대가도 받지 않았습니다.</li><li>제휴 링크 수익은 선정과 순위에 영향을 주지 않습니다.</li>${p.basis ? `<li>선정 근거: ${esc(p.basis)}</li>` : ''}<li>직접 써 본 후기가 아니라 공개된 시험 수치를 비교한 글이며, 새 자료가 나오면 이 주소에서 고칩니다.</li></ul></div>` : ''}
       <div id="content-area">${p.html}</div>
       ${relatedHtml(p)}
     </article>
@@ -506,7 +545,12 @@ fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
 // 검색용 크롤러는 허용, AI 학습용 크롤러는 차단
 const AI_TRAINING_BOTS = ['GPTBot', 'ClaudeBot', 'anthropic-ai', 'CCBot', 'Applebot-Extended', 'Bytespider', 'Meta-ExternalAgent', 'cohere-ai'];
 fs.writeFileSync(path.join(OUT, 'robots.txt'),
-  `User-agent: *\nAllow: /\n\n` + AI_TRAINING_BOTS.map(b => `User-agent: ${b}\nDisallow: /\n`).join('\n') + `\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+  `User-agent: *\nAllow: /\n${AFF_LINKS.length ? 'Disallow: /go/\n' : ''}\n` + AI_TRAINING_BOTS.map(b => `User-agent: ${b}\nDisallow: /\n`).join('\n') + `\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+// /go/<이름>/ : 제휴 링크로 넘겨 주는 중간 페이지 (검색 노출·색인 안 함)
+for (const l of AFF_LINKS) {
+  const dir = path.join(OUT, 'go', l.go); fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="robots" content="noindex, nofollow"><meta http-equiv="refresh" content="0; url=${esc(l.url)}"><title>판매처로 이동 중</title><script>location.replace(${JSON.stringify(l.url)})</script></head><body><p><a href="${esc(l.url)}" rel="sponsored nofollow">판매처로 이동하기</a> (제휴 링크, 구매 시 수수료를 받습니다)</p></body></html>`);
+}
 // feed.xml: 새 글을 네이버 서치어드바이저 등 검색엔진이 빨리 알아채도록 하는 RSS 피드 (최신 30개)
 const xmlEsc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
 const rssDate = d => { const t = new Date(d); return isNaN(t) ? '' : t.toUTCString(); };
