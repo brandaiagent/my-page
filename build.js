@@ -587,7 +587,7 @@ $('#hd-grid').innerHTML=d.items.filter(function(p){return ok(p.buyurl)}).slice(0
 <p class="fd-step">3. 가장 중요한 것</p><div class="fd-chips" id="fd-pri"></div>
 <div class="fd-res" id="fd-res" aria-live="polite"></div>
 <p class="fd-note" id="fd-srcline" style="margin-top:14px"></p>
-<section id="hd-sec" hidden><h2>오늘의 핫딜</h2><p class="fd-note">애드픽이 모은 할인 상품이에요(제휴 링크). 성능 시험을 거친 제품이 아니라 가격만 보여 주며, 표시 가격은 저장된 값이라 실제와 다를 수 있으니 판매처에서 확인하세요.</p><div class="hd-grid" id="hd-grid"></div></section>
+<section id="hd-sec" hidden><h2>오늘의 핫딜</h2><p class="fd-note">애드픽이 모은 할인 상품이에요. 모두 제휴 링크라 이 링크로 구매하면 운영자가 수수료를 받습니다. 성능 시험을 거친 제품이 아니라 가격만 보여 주며, 표시 가격은 저장된 값이라 실제와 다를 수 있으니 판매처에서 확인하세요.</p><div class="hd-grid" id="hd-grid"></div></section>
 <style>${css}</style><script>${script}</script>`;
   const fp = { slug: 'finder', title: '내 조건으로 고르는 추천 도우미', desc: `예산과 중요한 조건(소음, 전기요금, 가격 등)을 고르면 한국소비자원 시험 수치로 ${FINDER_CATS.map(c => c.name).join('·')} 순위를 바로 계산해 드립니다.`, body };
   fs.mkdirSync(path.join(OUT, 'finder'), { recursive: true });
