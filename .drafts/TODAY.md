@@ -15,6 +15,7 @@
 | 스포츠 | 안세영 월드투어 파이널스 2026, 12월 9일 항저우 일정과 기록 | https://sports.brandaihub.com/p/an-seyoung-world-tour-finals-2026/ | '수시 수산티'를 '수지 수산티'로, 시즌 최다 우승 표현을 원문 기준으로 고침 |
 | 디지털 | 챗GPT 고급 음성 종료, 12월 11일부터 라이브 음성으로 바뀐다 | https://digital.brandaihub.com/p/chatgpt-advanced-standard-voice-end/ | 어두운 마이크 사진 교체, 분량 보강 2,143자 |
 | 교육 | 서울 후기고 원서 12월 7일 마감, 다자녀 형제 같은 학교 배정 조건 | https://edu.brandaihub.com/p/seoul-high-school-2027-sibling-same-school/ | 정시 일정 주제가 기존 글과 겹쳐 주제 교체 |
+| 쇼핑 (정보 글·제휴 없음) | 발열 조끼 저온화상, 패딩 겹쳐 입으면 위험한 이유와 수칙 6가지 | https://brandaihub.com/p/heated-vest-safety-rules-2026/ | 상표 보이는 배터리 사진 교체, 분량 2,000자로 보강 |
 
 ## 링크 필요
 없음 (이번 회차는 모두 제휴 링크 없는 정보 글)
