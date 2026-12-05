@@ -1,0 +1,326 @@
+{
+ "_설명": "한국소비자원 공기청정기 호환필터 비교 시험(보도자료 2026-07-28, 소비자24 비교공감 2026-12호) 붙임2 종합평가표 값(2026-12-05 대조). 가격은 2025년 5~8월 온라인 공식몰 구입가. 정품 가격: LG 89,000 / 삼성 79,000 / 위닉스 59,000 / 샤오미 42,800원.",
+ "listName": "공기청정기 호환필터 추천 순위 (한국소비자원 시험 결과 기준)",
+ "top": 5,
+ "formula": "한국소비자원 종합평가표를 숫자로 바꿔 계산했습니다. 유해가스 제거효율은 기준 충족 100점·미달 50점, 미세먼지 제거성능은 상대적 우수·보통·미흡을 3·2·1단계로, 교체주기는 권장 주기의 짧은 쪽 값(개월)을, 가격은 같은 공기청정기 정품 필터 대비 비율(%)을 썼습니다. 필터는 공기청정기 기종마다 따로 맞춰 사야 하므로, 내 공기청정기용 제품끼리 비교하는 것이 원칙입니다. 가격은 2025년 5~8월 기준이라 지금 판매가와 다를 수 있습니다.",
+ "criteria": [
+  {
+   "key": "gas",
+   "label": "유해가스 제거",
+   "weight": 40,
+   "better": "high"
+  },
+  {
+   "key": "dust",
+   "label": "미세먼지 제거",
+   "weight": 30,
+   "better": "high"
+  },
+  {
+   "key": "cycle",
+   "label": "교체주기",
+   "weight": 15,
+   "better": "high"
+  },
+  {
+   "key": "ratio",
+   "label": "정품 대비 가격",
+   "weight": 15,
+   "better": "low"
+  }
+ ],
+ "specs": [
+  {
+   "key": "device",
+   "label": "맞는 공기청정기",
+   "short": "기종"
+  },
+  {
+   "key": "gasTxt",
+   "label": "유해가스 제거효율",
+   "short": "유해가스"
+  },
+  {
+   "key": "dustTxt",
+   "label": "미세먼지 제거성능",
+   "short": "미세먼지"
+  },
+  {
+   "key": "cycleTxt",
+   "label": "권장 교체주기",
+   "short": "교체"
+  },
+  {
+   "key": "price",
+   "label": "가격(원/세트)",
+   "short": "가격",
+   "unit": "원"
+  }
+ ],
+ "items": [
+  {
+   "brand": "필터모아",
+   "model": "LG 퓨리케어 360용 (프리미엄형)",
+   "device": "LG 퓨리케어 360",
+   "gasTxt": "기준 미달",
+   "dustTxt": "상대적 우수",
+   "cycleTxt": "6~12개월",
+   "gas": 0,
+   "dust": 3,
+   "cycle": 6,
+   "ratio": 36.0,
+   "price": 32000
+  },
+  {
+   "brand": "메가필터",
+   "model": "LG 퓨리케어 360용 (스페셜)",
+   "device": "LG 퓨리케어 360",
+   "gasTxt": "기준 미달",
+   "dustTxt": "상대적 우수",
+   "cycleTxt": "3~6개월",
+   "gas": 0,
+   "dust": 3,
+   "cycle": 3,
+   "ratio": 39.9,
+   "price": 35470
+  },
+  {
+   "brand": "필터왕국",
+   "model": "LG 퓨리케어 360용 (스페셜)",
+   "device": "LG 퓨리케어 360",
+   "gasTxt": "기준 미달",
+   "dustTxt": "상대적 우수",
+   "cycleTxt": "6개월",
+   "gas": 0,
+   "dust": 3,
+   "cycle": 6,
+   "ratio": 32.9,
+   "price": 29300
+  },
+  {
+   "brand": "스타더스트필터",
+   "model": "LG 퓨리케어 360용 (프리미엄형)",
+   "device": "LG 퓨리케어 360",
+   "gasTxt": "기준 미달",
+   "dustTxt": "보통",
+   "cycleTxt": "6개월",
+   "gas": 0,
+   "dust": 2,
+   "cycle": 6,
+   "ratio": 32.5,
+   "price": 28900
+  },
+  {
+   "brand": "한국필터",
+   "model": "LG 퓨리케어 360용 (V펫/G펫 필터(헤파+탈취))",
+   "device": "LG 퓨리케어 360",
+   "gasTxt": "기준 미달",
+   "dustTxt": "상대적 우수",
+   "cycleTxt": "6~12개월",
+   "gas": 0,
+   "dust": 3,
+   "cycle": 6,
+   "ratio": 31.2,
+   "price": 27800
+  },
+  {
+   "brand": "필터포유",
+   "model": "삼성 큐브용 (CFX-H170D 프리미엄형 SET)",
+   "device": "삼성 큐브",
+   "gasTxt": "기준 미달",
+   "dustTxt": "보통",
+   "cycleTxt": "6~12개월",
+   "gas": 0,
+   "dust": 2,
+   "cycle": 6,
+   "ratio": 49.1,
+   "price": 38800
+  },
+  {
+   "brand": "하우스필터",
+   "model": "삼성 큐브용 (CFX-H170D 스페셜)",
+   "device": "삼성 큐브",
+   "gasTxt": "기준 미달",
+   "dustTxt": "보통",
+   "cycleTxt": "6개월",
+   "gas": 0,
+   "dust": 2,
+   "cycle": 6,
+   "ratio": 51.5,
+   "price": 40700
+  },
+  {
+   "brand": "인생필터",
+   "model": "삼성 큐브용 (CFX-H170D THE프리미엄형)",
+   "device": "삼성 큐브",
+   "gasTxt": "기준 미달",
+   "dustTxt": "상대적 우수",
+   "cycleTxt": "6개월",
+   "gas": 0,
+   "dust": 3,
+   "cycle": 6,
+   "ratio": 39.5,
+   "price": 31210
+  },
+  {
+   "brand": "대명필터",
+   "model": "삼성 큐브용 (CFX-H170D)",
+   "device": "삼성 큐브",
+   "gasTxt": "기준 충족",
+   "dustTxt": "상대적 우수",
+   "cycleTxt": "12개월",
+   "gas": 1,
+   "dust": 3,
+   "cycle": 12,
+   "ratio": 44.2,
+   "price": 34900
+  },
+  {
+   "brand": "필터119",
+   "model": "삼성 큐브용 (CFX-H170D 프리미엄형)",
+   "device": "삼성 큐브",
+   "gasTxt": "기준 미달",
+   "dustTxt": "상대적 우수",
+   "cycleTxt": "12개월",
+   "gas": 0,
+   "dust": 3,
+   "cycle": 12,
+   "ratio": 39.9,
+   "price": 31500
+  },
+  {
+   "brand": "에어필텍",
+   "model": "위닉스 제로4.0용 (최고급형)",
+   "device": "위닉스 제로4.0",
+   "gasTxt": "기준 미달",
+   "dustTxt": "보통",
+   "cycleTxt": "6~12개월",
+   "gas": 0,
+   "dust": 2,
+   "cycle": 6,
+   "ratio": 39.7,
+   "price": 23400
+  },
+  {
+   "brand": "더스트프로",
+   "model": "위닉스 제로4.0용 (정품형)",
+   "device": "위닉스 제로4.0",
+   "gasTxt": "기준 미달",
+   "dustTxt": "보통",
+   "cycleTxt": "6~12개월",
+   "gas": 0,
+   "dust": 2,
+   "cycle": 6,
+   "ratio": 42.2,
+   "price": 24900
+  },
+  {
+   "brand": "메이저필터",
+   "model": "위닉스 제로4.0용",
+   "device": "위닉스 제로4.0",
+   "gasTxt": "기준 충족",
+   "dustTxt": "상대적 우수",
+   "cycleTxt": "12개월",
+   "gas": 1,
+   "dust": 3,
+   "cycle": 12,
+   "ratio": 48.3,
+   "price": 28500
+  },
+  {
+   "brand": "바른필터",
+   "model": "위닉스 제로4.0용 (프리미엄)",
+   "device": "위닉스 제로4.0",
+   "gasTxt": "기준 충족",
+   "dustTxt": "상대적 미흡",
+   "cycleTxt": "6개월",
+   "gas": 1,
+   "dust": 1,
+   "cycle": 6,
+   "ratio": 55.9,
+   "price": 33000
+  },
+  {
+   "brand": "베스트필터",
+   "model": "위닉스 제로4.0용 (필터세트)",
+   "device": "위닉스 제로4.0",
+   "gasTxt": "기준 충족",
+   "dustTxt": "보통",
+   "cycleTxt": "4~6개월",
+   "gas": 1,
+   "dust": 2,
+   "cycle": 4,
+   "ratio": 54.7,
+   "price": 32300
+  },
+  {
+   "brand": "TSI",
+   "model": "샤오미 미에어용 (그레이 프리미엄)",
+   "device": "샤오미 미에어",
+   "gasTxt": "기준 미달",
+   "dustTxt": "보통",
+   "cycleTxt": "6~12개월",
+   "gas": 0,
+   "dust": 2,
+   "cycle": 6,
+   "ratio": 32.2,
+   "price": 13800,
+   "discontinued": true,
+   "note": "MIT 검출, 판매 중단"
+  },
+  {
+   "brand": "상상그램",
+   "model": "샤오미 미에어용 (그레이)",
+   "device": "샤오미 미에어",
+   "gasTxt": "기준 미달",
+   "dustTxt": "상대적 미흡",
+   "cycleTxt": "6~12개월",
+   "gas": 0,
+   "dust": 1,
+   "cycle": 6,
+   "ratio": 51.2,
+   "price": 21900
+  },
+  {
+   "brand": "세진",
+   "model": "샤오미 미에어용 (그레이필터)",
+   "device": "샤오미 미에어",
+   "gasTxt": "기준 미달",
+   "dustTxt": "보통",
+   "cycleTxt": "3개월",
+   "gas": 0,
+   "dust": 2,
+   "cycle": 3,
+   "ratio": 43.1,
+   "price": 18462,
+   "discontinued": true,
+   "note": "MIT 검출, 판매 중단"
+  },
+  {
+   "brand": "필터연구소",
+   "model": "샤오미 미에어용 (그레이 H13)",
+   "device": "샤오미 미에어",
+   "gasTxt": "기준 미달",
+   "dustTxt": "보통",
+   "cycleTxt": "6~12개월",
+   "gas": 0,
+   "dust": 2,
+   "cycle": 6,
+   "ratio": 30.4,
+   "price": 13000
+  },
+  {
+   "brand": "환경필터",
+   "model": "샤오미 미에어용 (그레이필터)",
+   "device": "샤오미 미에어",
+   "gasTxt": "기준 미달",
+   "dustTxt": "보통",
+   "cycleTxt": "6~12개월",
+   "gas": 0,
+   "dust": 2,
+   "cycle": 6,
+   "ratio": 39.4,
+   "price": 16860
+  }
+ ]
+}
