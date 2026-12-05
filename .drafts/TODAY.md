@@ -1,27 +1,20 @@
-# 2026-12-05 09시 발행 결과
-작성: 2026-12-05T09:40 (한국 시간)
+# 2026-12-05 21시 발행 결과
+작성: 2026-12-05T20:50 (한국 시간)
 
 ## 발행됨
 | 사이트 | 제목 | 주소 | 고친 점 한 줄 |
 |---|---|---|---|
-| 쇼핑 (정보 글·제휴 없음) | 수도계량기 동파 예방, 영하 10도 이틀이면 할 일 | https://brandaihub.com/p/water-meter-freeze-prevention-report/ | 원문 확인 안 된 '장기 외출 시 물 틀기' 문장 삭제, 대표 사진에서 계량기 상표 보이는 사진 교체 |
-| 교육 | 온동네 돌봄 신청, 정부24에서 초등돌봄 한 번에 찾는 법 | https://edu.brandaihub.com/p/ondongne-dolbom-gov24-apply/ | 분량 부족(1,894자) → 바뀐 이유·FAQ 보강 2,306자 |
-| 스포츠 (화제 글) | 구자욱 SSG 이적, 삼성 보상은 10억+1명 또는 15억 | https://sports.brandaihub.com/p/koo-jawook-ssg-samsung-compensation/ | 2,500자 기준 미달 → 래리 버드 룰 섹션 추가 2,639자 |
-| 디지털 | 제미나이 Gem 삭제, 12월 17일 전에 스킬로 옮기는 법 | https://digital.brandaihub.com/p/gemini-gems-to-skills-december-17/ | 영문 상표 문구 들어간 사진 교체, 개인 계정 일정은 '보도 기준'으로 표시 |
-
-## 추가 발행 (09:50)
-| 사이트 | 제목 | 주소 | 고친 점 한 줄 |
-|---|---|---|---|
-| 스포츠 | 안세영 월드투어 파이널스 2026, 12월 9일 항저우 일정과 기록 | https://sports.brandaihub.com/p/an-seyoung-world-tour-finals-2026/ | '수시 수산티'를 '수지 수산티'로, 시즌 최다 우승 표현을 원문 기준으로 고침 |
-| 디지털 | 챗GPT 고급 음성 종료, 12월 11일부터 라이브 음성으로 바뀐다 | https://digital.brandaihub.com/p/chatgpt-advanced-standard-voice-end/ | 어두운 마이크 사진 교체, 분량 보강 2,143자 |
-| 교육 | 서울 후기고 원서 12월 7일 마감, 다자녀 형제 같은 학교 배정 조건 | https://edu.brandaihub.com/p/seoul-high-school-2027-sibling-same-school/ | 정시 일정 주제가 기존 글과 겹쳐 주제 교체 |
-| 쇼핑 (정보 글·제휴 없음) | 발열 조끼 저온화상, 패딩 겹쳐 입으면 위험한 이유와 수칙 6가지 | https://brandaihub.com/p/heated-vest-safety-rules-2026/ | 상표 보이는 배터리 사진 교체, 분량 2,000자로 보강 |
+| 스포츠 | 광주 vs 서울 이랜드 승강 PO, 9일·12일 일정과 잔류 확률은 몇 %였나 | https://sports.brandaihub.com/p/k-league-relegation-playoff-2026-gwangju-seoul-eland/ | 선수·로고 없는 골대 사진으로, 역대 잔류율은 '직접 계산' 표시 |
+| 교육 | 수행평가에 챗GPT 써도 될까, 허용·금지 기준과 12월 AI 가이드 | https://edu.brandaihub.com/p/performance-assessment-ai-use-rules-2026/ | 원문 확인 안 된 학업성적관리 FAQ 문장 삭제 |
+| 디지털 | EBS AI이솦, 챗GPT·클로드·제미나이 하루 4만 토큰 무료 쓰는 법 | https://digital.brandaihub.com/p/ebs-ai-isop-free-chatgpt-claude-gemini/ | 확인 안 된 '예전 이솦 주소' 문장 삭제, 발행 시각을 실제 시각으로 고침 |
+| 쇼핑 | (건너뜀) | — | 오늘 이미 6개 발행(정보 글 3회 포함)이라 억지로 채우지 않음 |
 
 ## 링크 필요
 없음 (이번 회차는 모두 제휴 링크 없는 정보 글)
 
 ## 대기 중
-없음
+- 보습크림 허브: 링크 후보 선택 대기 (세타필 G마켓 22,350원 / SSG 28,710원 · 이니스프리 11번가 22,800원 / SSG 26,600원 / G마켓 35,340원 중 최대 5개)
+- 핫딜: 90% 이상 할인된 이유몰 건강식품을 뺄지 결정 대기
 
 답장: https://claude.ai/code/session_015aMWXsEAiWVuTqZ8JitoDD 에서 — 1번 후보 2 선택 / 1번 링크 https://... / N번 고쳐줘
 
