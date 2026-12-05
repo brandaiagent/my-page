@@ -83,7 +83,11 @@ def cmd_post(path, dry):
         if dry:
             break
         time.sleep(5)
-        rr = publish(x, reply_to=prev)
+        try:
+            rr = publish(x, reply_to=prev)
+        except SystemExit:  # 2026-12-05: 링크 댓글이 'invalid link attachment'로 한 번 실패 후 재시도에 성공한 적 있음
+            time.sleep(20)
+            rr = publish(x, reply_to=prev)
         out["replies"].append(rr)
         prev = rr["id"]
     if not dry:
