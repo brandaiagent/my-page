@@ -75,7 +75,8 @@ def pick(force=None):
     for p in items:
         if not p.get('sale') or not p.get('org') or p['org'] <= p['sale'] or p['name'] in used:
             continue
-        if re.search(r'B급|리퍼|중고|상담', p['name']) or (force and force not in p['name']):
+        # 유통기한 임박 제외(사장님 지시 2026-12-05)
+        if re.search(r'B급|리퍼|중고|상담|유통기한|소비기한|기한\s*임박|임박|유통\s*~|~\s*\d{2}[./]\d{1,2}', p['name']) or (force and force not in p['name']):
             continue
         off = int((1 - p['sale'] / p['org']) * 100)
         if off < 15 or not re.search(r'\.(jpe?g|png)(\?|$)', p.get('photo', ''), re.I):
@@ -96,7 +97,7 @@ def pick(force=None):
     reply = f"품절되기 전에 빠르게 ㄱㄱ 🏃\n구매 링크 👉 {url}\n{now.month}/{now.day} {now.hour}시 가격이라 바뀔 수 있어요." + "\n\n팔로우해 두면 이런 핫딜 바로바로 받아봐요 🔔"
     ch = {'hook': hook.split('\n')[0], 'short': short, 'org': won(p['org']), 'org_s': strike(won(p['org'])), 'sale': won(p['sale']), 'off': off,
           'mall': p['mall'], 'url': url, 'at': f"{now.month}/{now.day} {now.hour}시"}
-    return {'item': p, 'off': off, 'kw': kw, 'ch': ch, 'post': {'text': hook, 'image_url': p['photo'], 'replies': [reply], 'ad': True}, 'now': now}
+    return {'item': p, 'off': off, 'kw': kw, 'ch': ch, 'post': {'text': hook, 'image_url': p['photo'], 'replies': [reply], 'ad': True, 'topic': '핫딜, 쇼핑, 세일'}, 'now': now}
 
 
 def make_card(r):
