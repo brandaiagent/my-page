@@ -9,6 +9,13 @@
 | 스포츠 (화제 글) | 구자욱 SSG 이적, 삼성 보상은 10억+1명 또는 15억 | https://sports.brandaihub.com/p/koo-jawook-ssg-samsung-compensation/ | 2,500자 기준 미달 → 래리 버드 룰 섹션 추가 2,639자 |
 | 디지털 | 제미나이 Gem 삭제, 12월 17일 전에 스킬로 옮기는 법 | https://digital.brandaihub.com/p/gemini-gems-to-skills-december-17/ | 영문 상표 문구 들어간 사진 교체, 개인 계정 일정은 '보도 기준'으로 표시 |
 
+## 추가 발행 (09:50)
+| 사이트 | 제목 | 주소 | 고친 점 한 줄 |
+|---|---|---|---|
+| 스포츠 | 안세영 월드투어 파이널스 2026, 12월 9일 항저우 일정과 기록 | https://sports.brandaihub.com/p/an-seyoung-world-tour-finals-2026/ | '수시 수산티'를 '수지 수산티'로, 시즌 최다 우승 표현을 원문 기준으로 고침 |
+| 디지털 | 챗GPT 고급 음성 종료, 12월 11일부터 라이브 음성으로 바뀐다 | https://digital.brandaihub.com/p/chatgpt-advanced-standard-voice-end/ | 어두운 마이크 사진 교체, 분량 보강 2,143자 |
+| 교육 | 서울 후기고 원서 12월 7일 마감, 다자녀 형제 같은 학교 배정 조건 | https://edu.brandaihub.com/p/seoul-high-school-2027-sibling-same-school/ | 정시 일정 주제가 기존 글과 겹쳐 주제 교체 |
+
 ## 링크 필요
 없음 (이번 회차는 모두 제휴 링크 없는 정보 글)
 
