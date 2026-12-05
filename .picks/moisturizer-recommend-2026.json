@@ -1,0 +1,186 @@
+{
+ "_설명": "한국소비자원 보습크림 품질비교 시험평가 보도자료(2026-11-17, 비교공감 2026-19호) 붙임2 표 값(2026-12-05 KDI 경제정보센터 게재 원문 PDF와 대조). 가격은 2026년 3월 제품 공식 판매페이지 구입가. 표피 이하 수분 증가도는 8개 모두 '양호'로 같아 점수에서 뺐음.",
+ "listName": "보습크림 추천 순위 (한국소비자원 시험 결과 기준)",
+ "top": 5,
+ "formula": "한국소비자원 시험 결과를 항목마다 8개 제품 중 가장 좋은 값 100점, 가장 나쁜 값 50점으로 바꾼 뒤 가중 평균했습니다. 피부 표면 보습력과 수분 증발 감소도는 상대적 우수·양호·보통을 3·2·1단계로, 사용 만족도는 소비자 50명의 5점 척도 평균을, 가격은 1mL(또는 1g)당 가격을 썼습니다. 피부 속 수분 증가도는 8개 제품이 모두 '양호'로 같아 점수에 넣지 않았습니다. 가격은 2026년 3월 공식 판매페이지 기준이라 지금 판매가와 다를 수 있습니다.",
+ "criteria": [
+  {
+   "key": "moist",
+   "label": "피부 표면 보습력",
+   "weight": 30,
+   "better": "high"
+  },
+  {
+   "key": "tewl",
+   "label": "수분 증발 감소",
+   "weight": 30,
+   "better": "high"
+  },
+  {
+   "key": "sat",
+   "label": "사용 만족도",
+   "weight": 20,
+   "better": "high"
+  },
+  {
+   "key": "unit",
+   "label": "1mL당 가격",
+   "weight": 20,
+   "better": "low"
+  }
+ ],
+ "specs": [
+  {
+   "key": "size",
+   "label": "용량",
+   "short": "용량"
+  },
+  {
+   "key": "price",
+   "label": "가격(2026년 3월)",
+   "unit": "원",
+   "short": "가격"
+  },
+  {
+   "key": "unit",
+   "label": "1mL(g)당 가격",
+   "unit": "원",
+   "short": "단위가"
+  },
+  {
+   "key": "moistTxt",
+   "label": "피부 표면 보습력",
+   "short": "보습력"
+  },
+  {
+   "key": "tewlTxt",
+   "label": "수분 증발 감소도",
+   "short": "증발 감소"
+  },
+  {
+   "key": "sat",
+   "label": "사용 만족도(5점)",
+   "short": "만족도",
+   "digits": 1
+  }
+ ],
+ "items": [
+  {
+   "brand": "네이처리퍼블릭",
+   "model": "쉐어버터 스팀 크림(모이스트)",
+   "size": "100mL",
+   "price": 15500,
+   "unit": 155,
+   "moist": 2,
+   "tewl": 1,
+   "sat": 3.5,
+   "moistTxt": "양호",
+   "tewlTxt": "보통",
+   "absorb": 3.4,
+   "recycle": "우수"
+  },
+  {
+   "brand": "라로슈포제",
+   "model": "시카플라스트 멀티 리페어 크림 B5",
+   "size": "100mL",
+   "price": 45647,
+   "unit": 456,
+   "moist": 3,
+   "tewl": 2,
+   "sat": 3.4,
+   "moistTxt": "상대적 우수",
+   "tewlTxt": "양호",
+   "absorb": 3.3,
+   "recycle": "우수"
+  },
+  {
+   "brand": "바이오더마",
+   "model": "아토덤 크림 울트라",
+   "size": "200mL",
+   "price": 22400,
+   "unit": 112,
+   "moist": 2,
+   "tewl": 1,
+   "sat": 3.8,
+   "moistTxt": "양호",
+   "tewlTxt": "보통",
+   "absorb": 3.7,
+   "recycle": "보통"
+  },
+  {
+   "brand": "세타필",
+   "model": "모이스춰라이징 크림",
+   "size": "226g",
+   "price": 14900,
+   "unit": 66,
+   "moist": 2,
+   "tewl": 3,
+   "sat": 4.0,
+   "moistTxt": "양호",
+   "tewlTxt": "상대적 우수",
+   "absorb": 4.1,
+   "recycle": "우수",
+   "image": "/images/moisturizer-pick-cetaphil.webp"
+  },
+  {
+   "brand": "에스트라",
+   "model": "아토베리어 365크림",
+   "size": "80mL",
+   "price": 28050,
+   "unit": 351,
+   "moist": 3,
+   "tewl": 3,
+   "sat": 3.5,
+   "moistTxt": "상대적 우수",
+   "tewlTxt": "상대적 우수",
+   "absorb": 3.8,
+   "recycle": "보통",
+   "image": "/images/moisturizer-pick-aestura.webp"
+  },
+  {
+   "brand": "이니스프리",
+   "model": "그린티 세라마이드 크림",
+   "size": "80mL",
+   "price": 32417,
+   "unit": 405,
+   "moist": 3,
+   "tewl": 3,
+   "sat": 3.6,
+   "moistTxt": "상대적 우수",
+   "tewlTxt": "상대적 우수",
+   "absorb": 3.5,
+   "recycle": "보통",
+   "image": "/images/moisturizer-pick-innisfree.webp"
+  },
+  {
+   "brand": "일리윤",
+   "model": "세라마이드 아토 집중 크림",
+   "size": "230mL",
+   "price": 15300,
+   "unit": 67,
+   "moist": 2,
+   "tewl": 3,
+   "sat": 3.7,
+   "moistTxt": "양호",
+   "tewlTxt": "상대적 우수",
+   "absorb": 3.5,
+   "recycle": "보통",
+   "image": "/images/moisturizer-pick-illiyoon.webp"
+  },
+  {
+   "brand": "피지오겔",
+   "model": "데일리 모이스처 테라피 페이셜 크림",
+   "size": "150mL",
+   "price": 22900,
+   "unit": 153,
+   "moist": 2,
+   "tewl": 3,
+   "sat": 3.8,
+   "moistTxt": "양호",
+   "tewlTxt": "상대적 우수",
+   "absorb": 3.7,
+   "recycle": "우수",
+   "image": "/images/moisturizer-pick-physiogel.webp"
+  }
+ ]
+}
