@@ -95,8 +95,8 @@ ${i.link ? `<a class="pk-cta" href="${esc(GO_OF.get(i.link) || i.link)}">판매�
 <div class="table-wrap picks"><table><thead><tr><th>순위</th><th>제품</th><th>종합</th>${crit.map(c => `<th>${esc(c.label)}<br><small>${Math.round(c.weight / wsum * 100)}%</small></th>`).join('')}<th></th></tr></thead><tbody>${rows}</tbody></table></div>
 <p class="picks-formula"><strong>점수 계산법</strong> ${esc(d.formula)} 가중치: ${crit.map(c => `${esc(c.label)} ${Math.round(c.weight / wsum * 100)}%`).join(', ')}.${off ? ` 단종 제품(${off})은 순위에서 뺐습니다.` : ''}</p>`;
   const ld = { '@type': 'ItemList', name: d.listName, itemListOrder: 'https://schema.org/ItemListOrderDescending', numberOfItems: ranked.length,
-    itemListElement: ranked.map((i, k) => ({ '@type': 'ListItem', position: k + 1, item: { '@type': 'Product', name: `${i.brand} ${i.model}`, brand: { '@type': 'Brand', name: i.brand }, model: i.model,
-      additionalProperty: (d.specs || []).map(s => ({ '@type': 'PropertyValue', name: s.label, value: i[s.key], unitText: s.unit })) } })) };
+    itemListElement: ranked.map((i, k) => ({ '@type': 'ListItem', position: k + 1, item: { '@type': 'Thing', name: `${i.brand} ${i.model}` } })) };
+  // Product 로 두면 offers·review·aggregateRating 이 필수(서치콘솔 '제품 스니펫' 심각한 문제, 2026-12-05). 확인 안 된 가격·평점은 넣지 않으므로 Thing 으로 둠
   return { html, ld };
 }
 
@@ -415,7 +415,7 @@ function postPage(p) {
     // 출처가 캡션에 적힌 사진(판매처·공식 사이트 등)은 그 출처만 밝히고, 사이트 저작권을 주장하지 않습니다.
     // AI 생성 이미지만 사이트가 만든 것으로 표기합니다. 출처를 알 수 없는 사진은 권리 정보를 비워 둡니다.
     if (i.ai) { o.creditText = SITE_NAME + ' (AI 생성 이미지)'; o.creator = { '@id': ORG_ID }; }
-    else if (i.credit) o.creditText = i.credit;
+    else if (i.credit) { o.creditText = i.credit; o.creator = { '@type': 'Organization', name: i.credit }; } // creditText만 있고 creator가 없으면 서치콘솔 '이미지 메타데이터' 경고(2026-12-05)
     return o;
   });
   const crumbs = { '@type': 'BreadcrumbList', itemListElement: [
