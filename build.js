@@ -611,7 +611,7 @@ const staticGrid = (homeCats.length > 1
         { id: 'info', no: '02', en: 'Official Data', name: '공식자료 기반 정보', note: '한국소비자원·식약처 등 공공기관과 공식 발표 자료를 확인해 정리한 글입니다. 제휴 링크가 없습니다.', list: info }
     ].filter(x => x.list.length);
     return (secs.length > 1 ? '<nav class="sec-nav">' + secs.map(x => `<a href="#sec-${x.id}"><span class="sn-no">${x.no}</span><strong>${x.name}</strong><span class="sn-cnt">${x.list.length}편</span></a>`).join('') + '</nav>' : '') +
-      secs.map((x, n) => `<section class="home-sec" id="sec-${x.id}"><div class="sec-head"><span class="sec-eyebrow">${x.no} — ${x.en}</span><h2>${x.name}</h2><span class="sec-count">${x.list.length}편</span><p>${x.note}</p></div><div class="post-grid ${n === 0 && x.list.length > 2 ? 'has-feature' : ''}">${x.list.map(card).join('')}</div></section>`).join('');
+      secs.map((x, n) => `<section class="home-sec" id="sec-${x.id}"><div class="sec-head"><span class="sec-eyebrow">${x.no} — ${x.en}</span><h2>${x.name}</h2><span class="sec-count">${x.list.length}편</span><p>${x.note}</p></div><div class="post-grid ${n === 0 && x.id !== 'buy' && x.list.length > 2 ? 'has-feature' : ''}">${x.list.map(card).join('')}</div></section>`).join('');
   })();
 const homeHead = `  ${REDIRECT_JS}
   ${ADSENSE_HEAD ? `<meta name="google-adsense-account" content="${ADSENSE_CLIENT}">` : ''}

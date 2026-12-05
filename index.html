@@ -773,7 +773,7 @@ body{background:#fff;letter-spacing:-.02em}
       if (SECS.length > 1) html += '<nav class="sec-nav">' + SECS.map(x => `<a href="#sec-${x.id}"><span class="sn-no">${x.no}</span><strong>${x.name}</strong><span class="sn-cnt">${x.list.length}편</span></a>`).join('') + '</nav>';
       SECS.forEach((x, n) => {
         html += `<section class="home-sec" id="sec-${x.id}"><div class="sec-head"><span class="sec-eyebrow">${x.no} — ${x.en}</span><h2>${x.name}</h2><span class="sec-count">${x.list.length}편</span><p>${x.note}</p></div>`;
-        html += `<div class="post-grid ${n === 0 && activeFilter === '전체' && x.list.length > 2 ? 'has-feature' : ''}">` + x.list.map(card).join('') + '</div></section>';
+        html += `<div class="post-grid ${n === 0 && x.id !== 'buy' && activeFilter === '전체' && x.list.length > 2 ? 'has-feature' : ''}">` + x.list.map(card).join('') + '</div></section>';
       });
       app.innerHTML = html;
     }
