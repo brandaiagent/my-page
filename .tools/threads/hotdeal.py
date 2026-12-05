@@ -86,7 +86,15 @@ def pick(force=None):
         raise SystemExit('올릴 만한 핫딜이 없어요(할인 15% 이상·사진·중복 조건)')
     # 사장님 지시(2026-12-05): 분야·몰 상관없이 할인율이 가장 큰 '개특가' 먼저
     c.sort(key=lambda x: -x[1])
-    _, off, p = c[0]
+    # 사진이 안 열리는 상품(404 등)은 건너뜀 (2026-12-05: 같은 상품 사진 404로 3회 실패)
+    for _, off, p in c:
+        try:
+            if len(get(p['photo'])) > 1000:
+                break
+        except Exception:
+            continue
+    else:
+        raise SystemExit('올릴 만한 핫딜이 없어요(사진이 열리는 상품 없음)')
     short = clean(p['name'])
     if len(short) > 24:
         short = short[:23].rstrip() + '…'
