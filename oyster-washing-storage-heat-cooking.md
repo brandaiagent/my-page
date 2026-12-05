@@ -1,7 +1,7 @@
 ---
 title: "굴 세척법과 보관법, '가열조리용' 굴은 85도 1분"
 date: 2026-12-04T09:00:00
-updated: 2026-12-04T09:00:00
+updated: 2026-12-05T19:45:00
 category: "식품"
 description: "굴은 옅은 소금물에 살살 흔들어 짧게 헹구고, 물기를 빼 밀폐 냉장하면 됩니다. 포장에 '가열조리용'이 적힌 굴은 중심 85도에서 1분 이상 익혀야 하는 이유와 냉동 보관 기준을 정리했습니다."
 affiliate: false
@@ -64,6 +64,8 @@ basis: "해양수산부 어식백세·식품의약품안전처 자료(KDI 경제
 겨울 제철 수산물을 고를 때 기준이 궁금하다면 [대방어 고르는 법](/p/daebangeo-buying-guide/)도 함께 볼 수 있습니다. 냉장고 보관 기간이 헷갈리는 다른 식재료는 [생강 보관법](/p/ginger-storage-temperature/)에 정리했습니다.
 
 ![접시에 담긴 굴](/images/oyster-washing-storage-heat-cooking-p2-oysters.webp)
+
+가족 중 누군가 노로바이러스 증상을 보인다면 [노로바이러스 가족 감염 시 락스 희석 비율과 소독 순서](/p/norovirus-home-disinfection-bleach/)를 참고하세요.
 
 ## 자주 묻는 질문
 
