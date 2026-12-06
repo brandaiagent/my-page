@@ -121,7 +121,9 @@
    "absorb": 4.1,
    "recycle": "우수",
    "image": "/images/moisturizer-pick-cetaphil.webp",
-   "link": "https://bitl.bz/1uDP8x"
+   "link": "https://bitl.bz/1uDP8x",
+   "fit": "싸고 흡수가 빠른 크림을 찾는 분(만족도·흡수감 8개 중 최고, 1mL당 66원)",
+   "con": "피부 표면 보습력 '양호'로 '상대적 우수'보다 한 단계 낮음"
   },
   {
    "brand": "에스트라",
@@ -137,7 +139,9 @@
    "absorb": 3.8,
    "recycle": "보통",
    "image": "/images/moisturizer-pick-aestura.webp",
-   "link": "https://link.coupang.com/a/jgVJkXVmMe"
+   "link": "https://link.coupang.com/a/jgVJkXVmMe",
+   "fit": "보습 두 항목 모두 '상대적 우수'면서 이니스프리보다 조금 싼 제품을 찾는 분",
+   "con": "1mL당 351원으로 8개 중 세 번째로 비싸고, 80mL 소용량"
   },
   {
    "brand": "이니스프리",
@@ -153,7 +157,9 @@
    "absorb": 3.5,
    "recycle": "보통",
    "image": "/images/moisturizer-pick-innisfree.webp",
-   "link": "https://link.coupang.com/a/jgVG29AiLQ"
+   "link": "https://link.coupang.com/a/jgVG29AiLQ",
+   "fit": "피부 표면 보습력·수분 증발 감소 모두 '상대적 우수'를 원하는 분",
+   "con": "1mL당 405원으로 8개 중 두 번째로 비쌈"
   },
   {
    "brand": "일리윤",
@@ -169,7 +175,9 @@
    "absorb": 3.5,
    "recycle": "보통",
    "image": "/images/moisturizer-pick-illiyoon.webp",
-   "link": "https://link.coupang.com/a/jgVLoAZ2aG"
+   "link": "https://link.coupang.com/a/jgVLoAZ2aG",
+   "fit": "230mL 대용량을 싸게 쓰려는 분(1mL당 67원)",
+   "con": "피부 표면 보습력 '양호'로 '상대적 우수'보다 한 단계 낮음"
   },
   {
    "brand": "피지오겔",
@@ -185,7 +193,9 @@
    "absorb": 3.7,
    "recycle": "우수",
    "image": "/images/moisturizer-pick-physiogel.webp",
-   "link": "https://link.coupang.com/a/jgVNT6bTeC"
+   "link": "https://link.coupang.com/a/jgVNT6bTeC",
+   "fit": "사용 만족도가 높은 크림을 찾는 분(3.8점, 8개 중 공동 2위)",
+   "con": "피부 표면 보습력 '양호'로 '상대적 우수'보다 한 단계 낮음"
   }
  ]
 }

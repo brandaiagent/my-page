@@ -123,7 +123,9 @@
    "ratio": 31.2,
    "price": 27800,
    "image": "/images/air-filter-pick-hanguk.webp",
-   "link": "https://link.coupang.com/a/jgUZENRYLQ"
+   "link": "https://link.coupang.com/a/jgUZENRYLQ",
+   "fit": "LG 퓨리케어 360 사용자(LG용 5개 중 정품 대비 가장 쌈, 31.2%)",
+   "con": "유해가스 제거효율 기준 미달(LG용 5개 모두 미달)"
   },
   {
    "brand": "필터포유",
@@ -177,7 +179,9 @@
    "ratio": 44.2,
    "price": 34900,
    "link": "https://bitl.bz/WXitQR",
-   "image": "/images/air-filter-pick-daemyung.webp"
+   "image": "/images/air-filter-pick-daemyung.webp",
+   "fit": "삼성 큐브 사용자(유해가스 기준 충족, 교체주기 12개월)",
+   "con": "정품 대비 44.2%로 같은 큐브용 인생필터·필터119(39%대)보다 비쌈"
   },
   {
    "brand": "필터119",
@@ -191,7 +195,9 @@
    "cycle": 12,
    "ratio": 39.9,
    "price": 31500,
-   "link": "https://link.coupang.com/a/jgUWJjj2fk"
+   "link": "https://link.coupang.com/a/jgUWJjj2fk",
+   "fit": "삼성 큐브용을 정품 대비 39.9% 가격에 쓰려는 분(교체주기 12개월)",
+   "con": "유해가스 제거효율 기준 미달"
   },
   {
    "brand": "에어필텍",
@@ -232,7 +238,9 @@
    "ratio": 48.3,
    "price": 28500,
    "link": "https://link.coupang.com/a/jgUPyOe9M4",
-   "image": "/images/air-filter-pick-major.webp"
+   "image": "/images/air-filter-pick-major.webp",
+   "fit": "위닉스 제로4.0 사용자(유해가스 기준 충족, 교체주기 12개월)",
+   "con": "정품 대비 48.3%로 같은 위닉스용 에어필텍(39.7%)·더스트프로(42.2%)보다 비쌈"
   },
   {
    "brand": "바른필터",
@@ -259,7 +267,9 @@
    "cycle": 4,
    "ratio": 54.7,
    "price": 32300,
-   "link": "https://link.coupang.com/a/jgUUbfw7q0"
+   "link": "https://link.coupang.com/a/jgUUbfw7q0",
+   "fit": "위닉스 제로4.0에서 유해가스 기준을 충족한 필터를 찾는 분",
+   "con": "미세먼지 제거 '보통', 교체주기 4~6개월로 짧음"
   },
   {
    "brand": "TSI",

@@ -78,7 +78,9 @@
    "elec": 7900,
    "note": "표준 스타일링 31분으로 가장 빠름, 핸디스티머 내장",
    "link": "https://bitl.bz/Fi9B0O",
-   "image": "/images/clothing-care-pick-lg.webp"
+   "image": "/images/clothing-care-pick-lg.webp",
+   "fit": "빨리 끝나고(표준 스타일링 31분) 5벌까지 넣고 싶은 분",
+   "con": "소음 48dB 이하로 코웨이(44dB 이하)보다 큰 편"
   },
   {
    "brand": "코웨이",
@@ -90,7 +92,9 @@
    "elec": 7600,
    "note": "가장 조용(44dB 이하)·전기요금 최저, 공기청정 기능, 최대 3벌",
    "image": "/images/clothing-care-pick-coway.webp",
-   "link": "https://link.coupang.com/a/jgVxlSGGdM"
+   "link": "https://link.coupang.com/a/jgVxlSGGdM",
+   "fit": "조용하고 전기요금이 적은 제품을 찾는 분(연 7,600원)",
+   "con": "최대 3벌로 용량이 가장 작고, 표준 스타일링 45분으로 가장 느림"
   },
   {
    "brand": "삼성전자",
@@ -102,7 +106,9 @@
    "elec": 9100,
    "note": "건조(최대용량) 1시간 7분으로 가장 빠름, 제습량 937mL 최대",
    "image": "/images/clothing-care-pick-samsung.webp",
-   "link": "https://link.coupang.com/a/jgVzc7BlsG"
+   "link": "https://link.coupang.com/a/jgVzc7BlsG",
+   "fit": "건조 기능을 자주 쓰는 분(최대용량 건조 1시간 7분으로 가장 빠름)",
+   "con": "가격 2,399,000원, 연 전기요금 9,100원으로 셋 중 가장 많음"
   }
  ]
 }
