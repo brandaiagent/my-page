@@ -658,7 +658,7 @@ let home = indexSrc.replace(/\s*<meta name="description"[^>]*>/, '').replace(/\s
 if (!home.includes('<div class="state-msg">글 목록을 조회 중입니다...</div>')) console.warn('경고: index.html 에서 글 목록 자리를 찾지 못했습니다.');
 home = home.replace('<div class="state-msg">글 목록을 조회 중입니다...</div>', posts.length ? staticGrid : '<div class="state-msg">글 목록을 조회 중입니다...</div>');
 // 리디자인 B (2026-12-05): 쇼핑 홈 맨 위에 검색창 + 지금 핫딜 (할인 큰 순 5개 + 쿠팡 골드박스)
-const HOME_DEALS = `<section class="rd-deals" id="rd-deals"><form class="rd-search" action="/search/" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input name="q" type="search" placeholder="어떤 제품·정보를 찾으시나요? (예: 가습기, 탄소매트, 귤)" aria-label="글·제품 검색"></form>
+const HOME_DEALS = `<section class="rd-deals" id="rd-deals"><form class="rd-search" action="/search/" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input name="q" type="search" placeholder="어떤 제품·정보를 찾으시나요?" aria-label="글·제품 검색"></form>
 </section>
 <script>(function(){var g=document.getElementById('rd-grid');function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}function n(v){return Number(String(v||'').replace(/[^0-9.]/g,''))||0}function w(v){return Math.round(v).toLocaleString('ko-KR')+'원'}
 var cp='<a class="rd-d rd-cp" href="https://link.coupang.com/a/jc7uS9d7n2" rel="sponsored nofollow noopener" target="_blank"><span class="im">쿠팡<br>골드박스</span><span class="m">쿠팡</span><span class="n">오늘의 골드박스 특가 모음</span><span class="p">보러가기</span><s style="text-decoration:none">매일 새로 열려요</s></a>';
