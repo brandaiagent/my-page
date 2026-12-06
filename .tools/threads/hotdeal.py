@@ -79,7 +79,8 @@ def pick(force=None):
         if re.search(r'B급|리퍼|중고|상담|유통기한|소비기한|기한\s*임박|임박|유통\s*~|~\s*\d{2}[./]\d{1,2}', p['name']) or (force and force not in p['name']):
             continue
         off = int((1 - p['sale'] / p['org']) * 100)
-        if off < 15 or not re.search(r'\.(jpe?g|png)(\?|$)', p.get('photo', ''), re.I):
+        # 90% 이상 할인은 정가 부풀리기 의심 → 제외 (사장님 승인 2026-12-06, 이유몰 건강식품 92%·94% 사례)
+        if off < 15 or off >= 90 or not re.search(r'\.(jpe?g|png)(\?|$)', p.get('photo', ''), re.I):
             continue
         c.append((off, off, p))
     if not c:
