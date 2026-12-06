@@ -601,9 +601,9 @@ body{background:#fff;letter-spacing:-.02em}
 .hero-stats{position:relative;z-index:1;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin:30px -44px 0;padding:0;background:#efe7d8;border-top:1px solid #e2d6bf}
 .hero-stats li{padding:16px 12px 16px 44px;border-left:1px solid #e2d6bf;font-size:.9rem;font-weight:700;color:#1c1a17}
 .hero-stats li:first-child{border-left:0}
-.hero-stats li::before{content:"✓";color:#9a6b22;margin-right:8px;font-weight:800}
+.hero-stats{counter-reset:hs}.hero-stats li{counter-increment:hs}.hero-stats li::before{content:"0" counter(hs);font-family:var(--serif);font-weight:500;font-size:.95rem;color:#9a6b22;margin-right:10px;letter-spacing:.02em}
 .promo-banner+.rd-deals{padding-top:0}
-@media(max-width:640px){.promo-banner{padding:26px 20px 0!important;margin:12px 0 16px!important;border-radius:4px}.promo-banner::before{font-size:.7rem!important;margin-bottom:10px!important}.promo-banner::after{width:200px;height:200px;right:-90px;top:-70px}.promo-banner h1{font-size:1.8rem!important}.promo-banner p{font-size:.84rem!important;margin-top:8px!important}.hero-search{height:48px;margin-top:18px;padding-left:12px}.hero-search input{font-size:.95rem}.hero-search button{padding:0 12px;height:36px}.hero-stats{margin:20px -20px 0}.hero-stats li{padding:12px 4px 12px 14px;font-size:.72rem;line-height:1.4}.hero-stats li::before{display:block;margin:0 0 2px}}
+@media(max-width:640px){.promo-banner{padding:26px 20px 0!important;margin:12px 0 16px!important;border-radius:4px}.promo-banner::before{font-size:.7rem!important;margin-bottom:10px!important}.promo-banner::after{width:200px;height:200px;right:-90px;top:-70px}.promo-banner h1{font-size:1.8rem!important}.promo-banner p{font-size:.84rem!important;margin-top:8px!important}.hero-search{height:48px;margin-top:18px;padding-left:12px}.hero-search input{font-size:.95rem}.hero-search button{padding:0 12px;height:36px}.hero-stats{margin:20px -20px 0}.hero-stats li{padding:12px 4px 12px 14px;font-size:.72rem;line-height:1.4}.hero-stats li::before{display:block;margin:0 0 3px;font-size:.85rem}}
 </style>
 </head>
 <body>
