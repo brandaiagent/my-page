@@ -539,10 +539,10 @@ function postPage(p) {
       <h1 class="detail-title">${esc(p.title)}</h1>
       ${OPERATOR ? `<p class="byline">작성·책임 <a href="/about/">${esc(OPERATOR)}</a> (운영자) · AI 도구로 초안을 만들고 공개 자료와 대조해 발행 · <a href="/editorial/">편집 원칙</a></p>` : ''}
       ${p.affiliate ? `<p class="affiliate-notice">${esc(p.notice)}${/영향/.test(p.notice) ? '' : ' 제휴 수익은 글의 내용과 추천 순위에 영향을 주지 않습니다.'}${/link\.coupang\.com|coupa\.ng/.test(p.html) ? ' 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.' : ''}</p>` : ''}
-      ${p.type === '추천' ? `<details class="trust-box"><summary><strong>이 글의 선정 원칙</strong> · 협찬 없음, 공개 시험 수치로 비교</summary><ul><li>제품 협찬, 광고비 등 어떠한 대가도 받지 않았습니다.</li><li>제휴 링크 수익은 선정과 순위에 영향을 주지 않습니다.</li>${p.basis ? `<li>선정 근거: ${esc(p.basis)}</li>` : ''}<li>직접 써 본 후기가 아니라 공개된 시험 수치를 비교한 글이며, 새 자료가 나오면 이 주소에서 고칩니다.</li></ul></details>` : ''}
+      ${p.type === '추천' ? `<details class="trust-box"><summary><strong>이 글의 선정 원칙</strong> · 협찬 없음, 공개 시험 수치로 비교</summary><ul><li>제품 협찬, 광고비 등 어떠한 대가도 받지 않았습니다.</li>${p.affiliate ? '<li>제휴 링크 수익은 선정과 순위에 영향을 주지 않습니다.</li>' : '<li>이 글에는 제휴 링크가 없습니다.</li>'}${p.basis ? `<li>선정 근거: ${esc(p.basis)}</li>` : ''}<li>직접 써 본 후기가 아니라 공개된 시험 수치를 비교한 글이며, 새 자료가 나오면 이 주소에서 고칩니다.</li></ul></details>` : ''}
       ${p.type === '정리' ? `<details class="trust-box"><summary><strong>이 글의 작성 원칙</strong> · 공식 자료 기반, 출처는 글 끝에</summary><ul>${p.basis ? `<li>근거: ${esc(p.basis)}</li>` : ''}<li>공개된 공식 자료와 연구·시험 결과만 근거로 쓰고, 출처를 글 끝에 모두 적었습니다.</li><li>새 자료가 나오면 이 주소에서 내용을 고치고 '마지막 수정' 날짜를 바꿉니다.</li></ul></details>` : ''}
       <div id="content-area">${p.html}</div>
-      ${p.type === '추천' ? COUPANG_POST_CARD : ''}
+      ${p.type === '추천' && p.affiliate ? COUPANG_POST_CARD : ''}
       ${relatedHtml(p)}
     </article>
     ${(() => { const m = p.affiliate && p.html.match(/<a href="([^"]*)" rel="sponsored nofollow noopener" target="_blank" class="cta-box">/); return m ? `<a class="sticky-cta" href="${m[1]}" rel="sponsored nofollow noopener" target="_blank">추천 제품 보러 가기 <small>제휴 링크 &rarr;</small></a>` : ''; })()}
