@@ -667,9 +667,21 @@ const AI_TRAINING_BOTS = ['Bytespider'];
 fs.writeFileSync(path.join(OUT, 'robots.txt'),
   `User-agent: *\nAllow: /\n${AFF_LINKS.length ? 'Disallow: /go/\n' : ''}\n` + AI_TRAINING_BOTS.map(b => `User-agent: ${b}\nDisallow: /\n`).join('\n') + `\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 // /go/<이름>/ : 제휴 링크로 넘겨 주는 중간 페이지 (검색 노출·색인 안 함)
+// 2026-12-07 사장님 지시("애매하면 안전하게"): 바로 넘기지 않고, 제휴 고지·구매 전 확인 사항을 보여 준 뒤 이동(3초 자동, 정지 가능)
+const mallOf = l => /coupang\.com|coupa\.ng/.test(l.url) ? '쿠팡' : /toss\.shopping|toss\.im/.test(l.url) ? '토스쇼핑' : ((l.name.match(/\(([^()]+)\)\s*$/) || [])[1] || '판매처');
+const progOf = l => /coupang\.com|coupa\.ng/.test(l.url) ? '쿠팡 파트너스' : /toss\.shopping|toss\.im/.test(l.url) ? '토스쇼핑 쉐어링크' : '애드픽(쇼핑메이트)';
 for (const l of AFF_LINKS) {
   const dir = path.join(OUT, 'go', l.go); fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'index.html'), `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="robots" content="noindex, nofollow"><meta http-equiv="refresh" content="0; url=${esc(l.url)}"><title>판매처로 이동 중</title><script>location.replace(${JSON.stringify(l.url)})</script></head><body><p><a href="${esc(l.url)}" rel="sponsored nofollow">판매처로 이동하기</a> (제휴 링크, 구매 시 수수료를 받습니다)</p></body></html>`);
+  const mall = mallOf(l), notice = l.notice || '본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.';
+  fs.writeFileSync(path.join(dir, 'index.html'), `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>${esc(mall)}(으)로 이동 중 | ${esc(SITE_NAME)}</title>
+<style>body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#222;background:#fff}.w{max-width:520px;margin:0 auto;padding:36px 20px 120px;text-align:center}.m{color:#666;font-size:15px}.bar{height:6px;background:#e6e6e6;border-radius:3px;margin:22px auto;width:60%;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#2f6fec;transition:width 3s linear}h1{font-size:24px;margin:10px 0 18px}.n{color:#2f6fec;font-weight:700;font-size:17px;margin:0 0 12px}.d{font-size:15px;line-height:1.6;margin:0 0 18px}.box{background:#f4f4f5;text-align:left;padding:16px 18px;border-radius:8px;font-size:14px;line-height:1.6;color:#444}.box p{margin:0 0 10px}.box p:last-child{margin:0}.btns{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:14px 16px;background:#fff;border-top:1px solid #eee;max-width:520px;margin:0 auto}.btns a,.btns button{flex:1;font-size:17px;font-weight:700;padding:15px 0;border-radius:8px;text-decoration:none;text-align:center;cursor:pointer}.btns button{background:#fff;color:#2f6fec;border:1.5px solid #2f6fec}.btns a{flex:1.6;background:#2f6fec;color:#fff;border:0}</style></head><body><div class="w">
+<div class="m">${esc(mall)}</div><div class="bar"><i id="b"></i></div><h1 id="t">쇼핑몰 이동 중</h1>
+<p class="n">잠깐! ${esc(SITE_NAME)}에서 알려 드립니다</p>
+<p class="d"><strong>${esc(notice)}</strong><br>이 링크는 ${esc(progOf(l))} 제휴 링크이며, 구매자에게 추가로 드는 비용은 없습니다.</p>
+<div class="box"><p>· ${esc(SITE_NAME)} 글과 쇼핑몰의 상품정보·가격은 다를 수 있으니 구매 전 반드시 확인해 주세요.</p><p>· 용량·구성(묶음 수)이 글에서 비교한 시험 제품과 다를 수 있으니 상품정보를 확인해 주세요.</p><p>· 배송비·설치비 등 추가 비용은 구매 조건에 따라 생길 수 있습니다.</p><p>· 주문·결제·배송·교환·환불 등 판매와 관련한 책임은 해당 쇼핑몰에 있습니다.</p></div>
+<noscript><p><a href="${esc(l.url)}" rel="sponsored nofollow">${esc(mall)}(으)로 이동하기</a></p></noscript></div>
+<div class="btns"><button type="button" id="s">이동 정지</button><a id="g" href="${esc(l.url)}" rel="sponsored nofollow">화면 이동</a></div>
+<script>var u=${JSON.stringify(l.url)},t=setTimeout(function(){location.replace(u)},3000);requestAnimationFrame(function(){document.getElementById('b').style.width='100%'});document.getElementById('s').onclick=function(){clearTimeout(t);var b=document.getElementById('b');b.style.transition='none';b.style.width=getComputedStyle(b).width;document.getElementById('t').textContent='이동을 멈췄어요';this.disabled=true;this.textContent='멈춤'};</script></body></html>`);
 }
 // feed.xml: 새 글을 네이버 서치어드바이저 등 검색엔진이 빨리 알아채도록 하는 RSS 피드 (최신 30개)
 const xmlEsc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
