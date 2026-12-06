@@ -129,6 +129,8 @@
 
 ## 6. 사장님 답을 기다리는 것 (재개하면 먼저 물어보기)
 
+> 2026-12-07 새 세션(session_01PHERfPz1J93WAnvQr3taWk)에서 1~3 모두 처리함: 바디워시 Hmall(go: bodywash-flower-milk)·보습크림 SSG 453g(go: moisturizer-cetaphil) 링크 발급·두 허브 발행, 핫딜은 할인율 90% 이상 제외(hotdeal.py). 쇼핑 사이트 전체 42편 → 애드센스 재신청 가능.
+
 1. **바디워시 추천 허브** 초안 `.drafts/bodywash-recommend-2026.md` (+ `.picks/bodywash-recommend-2026.json`, 이미지 준비됨, `[1위 꽃을든남자 우유 바디샤워 보러 가기](LINK_NEEDED)` 2곳).
    애드픽 후보(최대 5개 골라 주면 발급):
    1) Hmall 꽃을든남자 1000ml 17,200원(같은 모델) 2) SSG VBTM 꽃을든남자 18,340원(제품명 접두어 확인 필요) 3) 롯데홈쇼핑 VTM 28,140원(접두어 확인 필요) 4) Hmall 도브 1L 8,010원 5) SSG 도브 1000ml 13,170원 6) G마켓 도브 1000ml×3 17,010원 7) 보리보리 도브 1L 1+1 14,900원
