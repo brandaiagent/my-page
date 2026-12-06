@@ -28,4 +28,4 @@
 | 교육 | 학교 방문 사전예약 의무화, 학부모가 학교 갈 때 달라지는 것 | https://edu.brandaihub.com/p/school-visit-reservation-mandatory-2026/ |
 | 스포츠 | MLS 추춘제 전환, 2027년 일정과 5개 디비전·손흥민 LAFC 변화 | https://sports.brandaihub.com/p/mls-2027-fall-spring-season-divisions/ |
 | 디지털 | 정부 AI 에이전트 장터 개시, 일반인이 쓸 수 있는 것과 여행 AI | https://digital.brandaihub.com/p/ai-agent-marketplace-travel-ai-nori/ |
-- 매트 글 링크 후보(선택 대기): 1 도담도담 미니 논슬립 폴더매트 120x160x4cm 보리보리 66,410원 / 2 미라벨 2단 폴더매트 120x200 롯데홈쇼핑 89,900원 / 3 카라즈 원플립 50x200x4cm SSG 85,000원 / 4 카라즈 원플립 항균 140x250x4cm G마켓 159,200원
+- 매트 글: 사장님 제공 쿠팡 파트너스 링크 4개 연결 완료(프리2·파크론·도담도담 아리·알집), 애드픽 후보는 사용 안 함
