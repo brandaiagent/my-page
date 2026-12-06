@@ -93,7 +93,7 @@
 > **2026-12-07 재개 (새 세션 session_01PHERfPz1J93WAnvQr3taWk)**: 위 옛 trigger 들은 새 세션에서 조회되지 않음. 사장님 선택으로 아래를 새로 만듦.
 > | trigger_id | 이름 | 시각(KST) | 상태 |
 > |---|---|---|---|
-> | trig_01YN865KeJr4P4cMuirzNpkw | 블로그 자동 발행 | 08:37, 20:37 | ✅ |
+> | trig_01YN865KeJr4P4cMuirzNpkw | 블로그 자동 발행 (2026-12-07 하루 4회로 변경, 사이트당 최대 4개) | 08:37, 12:37, 16:37, 20:37 | ✅ |
 > | trig_01X3QGr4otg1SNsbZdPiLMVa | 추천 허브 제작 1개 | 14:17 | ✅ |
 > | trig_018n7LhUv88pkMPZFN7SvqcZ | 발행 알림 | 09:41, 21:41 | ✅ |
 > | trig_01AYXqunME73WDz9t8m9AGbE | 스레드 핫딜 | 12:41 | ⏸ (사장님이 스레드 직접 올림) |
