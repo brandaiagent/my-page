@@ -673,7 +673,16 @@ const pickHtml = x => `<a class="rd-pick" id="rd-pick" href="${esc(x.u)}"><span 
 const HOME_TOP = `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap"><a class="rd-st" href="/hotdeals/"><span class="stp" aria-hidden="true">오늘<br>특가</span><span class="tx"><b>오늘의 <em>핫딜</em></b><span class="ct"><span>식품</span> · <span>생활·주방</span> · <span>건강</span> · <span>가전·디지털</span> · <span>스포츠·레저</span> · <span>여행·티켓</span> · <span>명품·패션</span> · <span>기타</span></span><span class="tm" id="rd-tm" hidden>다음 갱신까지 <i id="rd-tmv"></i></span></span><span class="ar" aria-hidden="true">→</span></a>` +
   (PICKS.length ? `<section class="rd-today"><div class="sec-head"><h2>오늘의 추천글</h2><p>시험 수치로 고른 TOP PICK 글을 하루 하나씩 골라 드려요</p></div>${pickHtml(PICKS[0])}</section>
 <script>(function(){var P=${JSON.stringify(PICKS).replace(/</g, '\\u003c')};if(P.length<2)return;var d=Math.floor((Date.now()+324e5)/864e5)%P.length,x=P[d],a=document.getElementById('rd-pick');if(!a||!d)return;function e(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}a.href=x.u;a.innerHTML='<span class="im">'+(x.i?'<img src="'+e(x.i)+'" alt="" decoding="async">':'')+'<span class="bd">TOP PICK</span></span><span class="tg">'+e(x.c)+'</span><strong>'+e(x.t)+'</strong>'+(x.d?'<span class="ds">'+e(x.d)+'</span>':'')+'<span class="dt">'+e(x.dt)+'</span>'})();</script>` : '');
-if (fs.existsSync('functions/api/hotdeals.js')) home = home.replace('<main id="app">', HOME_DEALS.replace('</form>', '</form>' + HOME_TOP) + '<main id="app">');
+// 홈 첫 화면(2026-12-07 v2): 검색창은 남색 패널 안으로, 숫자는 실제 글 수·최근 수정일로 채움
+{
+  const nPick = posts.filter(p => p.type === '추천').length;
+  const lastUp = posts.map(p => p.updated || p.date).sort().pop() || '';
+  const heroExtra = `<form class="hero-search" action="/search/" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input name="q" type="search" placeholder="찾는 제품·정보 검색" aria-label="글·제품 검색"><button type="submit">검색</button></form>
+<div class="hero-stats"><div><b>${nPick}</b><span>시험 비교 TOP 5</span></div><div><b>${posts.length}</b><span>공식 자료 기반 글</span></div><div><b>${lastUp ? formatDate(lastUp).slice(5) : '-'}</b><span>최근 업데이트</span></div></div>`;
+  if (!home.includes('<!--hero-extra-->')) console.warn('경고: index.html 에서 홈 첫 화면 자리(hero-extra)를 찾지 못했습니다.');
+  home = home.replace('<!--hero-extra-->', heroExtra);
+}
+if (fs.existsSync('functions/api/hotdeals.js')) home = home.replace('<main id="app">', HOME_DEALS.replace(/<form class="rd-search"[\s\S]*?<\/form>/, HOME_TOP) + '<main id="app">');
 home = home.replace('</footer>', '</footer>\n  ' + trustNav());
 fs.writeFileSync(path.join(OUT, 'index.html'), home);
 
