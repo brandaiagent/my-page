@@ -1,210 +1,213 @@
 {
-  "_설명": "한국소비자원 비교공감 제2025-18호 가습기 원문 '비교해보기' 표 값(2026-12-04 대조). 가격은 2025년 4월 온라인 구입가. 가습량 범위 제품(스테나·에어매이드)은 낮은 값 사용. 연간 유지비 = 연간 전기요금 + 연간 필터 교체비용.",
-  "listName": "가습기 추천 순위 (한국소비자원 시험 수치 기준)",
-  "top": 5,
-  "formula": "한국소비자원 시험 수치를 항목마다 13개 제품 중 가장 좋은 값 100점, 가장 나쁜 값 50점으로 바꾼 뒤 가중 평균했습니다. 가습량은 많을수록, 소음·연간 유지비(전기요금+필터)·가격은 낮을수록 높은 점수입니다. 가습량이 시간에 따라 늘어나는 제품은 낮은 값을 썼고, 가열식의 물 끓을 때 일시 소음은 점수에 넣지 않고 표에 따로 적었습니다. 가격은 2025년 4월 기준이라 지금 판매가와 다를 수 있습니다.",
-  "criteria": [
-    {
-      "key": "amt",
-      "label": "가습량",
-      "weight": 30,
-      "better": "high"
-    },
-    {
-      "key": "noise",
-      "label": "조용함",
-      "weight": 25,
-      "better": "low"
-    },
-    {
-      "key": "cost",
-      "label": "유지비",
-      "weight": 25,
-      "better": "low"
-    },
-    {
-      "key": "price",
-      "label": "가격",
-      "weight": 20,
-      "better": "low"
-    }
-  ],
-  "specs": [
-    {
-      "key": "type",
-      "label": "가습 방식",
-      "short": "방식"
-    },
-    {
-      "key": "price",
-      "label": "가격(2025년 4월)",
-      "unit": "원",
-      "short": "가격"
-    },
-    {
-      "key": "amt",
-      "label": "1시간 가습량",
-      "unit": "ml",
-      "short": "가습량"
-    },
-    {
-      "key": "noise",
-      "label": "소음",
-      "unit": "dB",
-      "short": "소음"
-    },
-    {
-      "key": "cost",
-      "label": "연간 유지비",
-      "unit": "원",
-      "short": "연 유지비"
-    }
-  ],
-  "items": [
-    {
-      "brand": "듀플렉스",
-      "model": "DP-P590SH",
-      "type": "초음파",
-      "price": 98000,
-      "amt": 216,
-      "noise": 39,
-      "elec": 5700,
-      "cost": 5700
-    },
-    {
-      "brand": "신일전자",
-      "model": "SUH-CLR4L",
-      "type": "초음파",
-      "price": 79900,
-      "amt": 217,
-      "noise": 37,
-      "elec": 5210,
-      "cost": 5210,
-      "note": "13개 중 가장 조용함(37dB)"
-    },
-    {
-      "brand": "미로",
-      "model": "MH7000",
-      "type": "초음파",
-      "price": 259000,
-      "amt": 267,
-      "noise": 39,
-      "elec": 6420,
-      "cost": 6420,
-      "note": "초음파식 중 가습량 최대"
-    },
-    {
-      "brand": "쿠쿠전자",
-      "model": "CH-GS301FW",
-      "type": "초음파",
-      "price": 99000,
-      "amt": 198,
-      "noise": 43,
-      "elec": 4640,
-      "cost": 4640,
-      "note": "연간 전기요금 최저 수준"
-    },
-    {
-      "brand": "한일전기",
-      "model": "GHSP-3300RR",
-      "type": "가열",
-      "price": 209000,
-      "amt": 450,
-      "noise": 43,
-      "elec": 87730,
-      "cost": 87730,
-      "note": "물 끓을 때 최대 55dB"
-    },
-    {
-      "brand": "르젠",
-      "model": "LZHD-H85",
-      "type": "가열",
-      "price": 259000,
-      "amt": 499,
-      "noise": 39,
-      "elec": 91070,
-      "cost": 91070,
-      "note": "물 끓을 때 최대 52dB"
-    },
-    {
-      "brand": "스테나",
-      "model": "STN100A",
-      "type": "가열",
-      "price": 398000,
-      "amt": 338,
-      "noise": 45,
-      "elec": 72750,
-      "cost": 72750,
-      "note": "가습량 338~415ml(시간 따라 증가), 물 끓을 때 최대 55dB"
-    },
-    {
-      "brand": "한경희생활과학",
-      "model": "HAAN-HD100A",
-      "type": "복합",
-      "price": 129000,
-      "amt": 182,
-      "noise": 38,
-      "elec": 15780,
-      "cost": 15780,
-      "note": "가습량 13개 중 최소"
-    },
-    {
-      "brand": "에어매이드",
-      "model": "AMH-9002",
-      "type": "복합",
-      "price": 169000,
-      "amt": 457,
-      "noise": 38,
-      "elec": 38820,
-      "cost": 38820,
-      "note": "가습량 457~500ml(시간 따라 증가), 수조 9L",
-      "link": "https://bitl.bz/pNZ0uH",
-      "image": "/images/humidifier-pick-airmade.webp"
-    },
-    {
-      "brand": "LG전자",
-      "model": "HY704RWUAB",
-      "type": "복합",
-      "price": 1490000,
-      "amt": 606,
-      "noise": 44,
-      "elec": 88590,
-      "cost": 189290,
-      "note": "가습량 최대, 공기청정 겸용, 물 끓을 때 최대 59dB"
-    },
-    {
-      "brand": "다이슨",
-      "model": "PH05",
-      "type": "기화",
-      "price": 1190000,
-      "amt": 307,
-      "noise": 62,
-      "elec": 9330,
-      "cost": 108330,
-      "note": "공기청정 겸용, 소음은 공기청정 동시 작동 기준"
-    },
-    {
-      "brand": "오아",
-      "model": "OHM-077IV",
-      "type": "기화",
-      "price": 118000,
-      "amt": 234,
-      "noise": 46,
-      "elec": 5330,
-      "cost": 5330
-    },
-    {
-      "brand": "샤오미",
-      "model": "CJSJSQ02XYKR",
-      "type": "기화",
-      "price": 118000,
-      "amt": 433,
-      "noise": 48,
-      "elec": 1470,
-      "cost": 27270,
-      "note": "전기요금 최저(연 1,470원), 가습 필터 연 25,800원 · 링크는 해외직구판(CJSJSQ02XY), 국내 정식판과 A/S 다를 수 있음",
-      "link": "https://bitl.bz/EEWMas",
-      "image": "/images/humidifier-pick-xiaomi.webp"
-    }
-  ]
+ "_설명": "한국소비자원 비교공감 제2025-18호 가습기 원문 '비교해보기' 표 값(2026-12-04 대조). 가격은 2025년 4월 온라인 구입가. 가습량 범위 제품(스테나·에어매이드)은 낮은 값 사용. 연간 유지비 = 연간 전기요금 + 연간 필터 교체비용.",
+ "listName": "가습기 추천 순위 (한국소비자원 시험 수치 기준)",
+ "top": 5,
+ "formula": "한국소비자원 시험 수치를 항목마다 13개 제품 중 가장 좋은 값 100점, 가장 나쁜 값 50점으로 바꾼 뒤 가중 평균했습니다. 가습량은 많을수록, 소음·연간 유지비(전기요금+필터)·가격은 낮을수록 높은 점수입니다. 가습량이 시간에 따라 늘어나는 제품은 낮은 값을 썼고, 가열식의 물 끓을 때 일시 소음은 점수에 넣지 않고 표에 따로 적었습니다. 가격은 2025년 4월 기준이라 지금 판매가와 다를 수 있습니다.",
+ "criteria": [
+  {
+   "key": "amt",
+   "label": "가습량",
+   "weight": 30,
+   "better": "high"
+  },
+  {
+   "key": "noise",
+   "label": "조용함",
+   "weight": 25,
+   "better": "low"
+  },
+  {
+   "key": "cost",
+   "label": "유지비",
+   "weight": 25,
+   "better": "low"
+  },
+  {
+   "key": "price",
+   "label": "가격",
+   "weight": 20,
+   "better": "low"
+  }
+ ],
+ "specs": [
+  {
+   "key": "type",
+   "label": "가습 방식",
+   "short": "방식"
+  },
+  {
+   "key": "price",
+   "label": "가격(2025년 4월)",
+   "unit": "원",
+   "short": "가격"
+  },
+  {
+   "key": "amt",
+   "label": "1시간 가습량",
+   "unit": "ml",
+   "short": "가습량"
+  },
+  {
+   "key": "noise",
+   "label": "소음",
+   "unit": "dB",
+   "short": "소음"
+  },
+  {
+   "key": "cost",
+   "label": "연간 유지비",
+   "unit": "원",
+   "short": "연 유지비"
+  }
+ ],
+ "items": [
+  {
+   "brand": "듀플렉스",
+   "model": "DP-P590SH",
+   "type": "초음파",
+   "price": 98000,
+   "amt": 216,
+   "noise": 39,
+   "elec": 5700,
+   "cost": 5700
+  },
+  {
+   "brand": "신일전자",
+   "model": "SUH-CLR4L",
+   "type": "초음파",
+   "price": 79900,
+   "amt": 217,
+   "noise": 37,
+   "elec": 5210,
+   "cost": 5210,
+   "note": "13개 중 가장 조용함(37dB)",
+   "link": "https://link.coupang.com/a/jgVDuKAtiu"
+  },
+  {
+   "brand": "미로",
+   "model": "MH7000",
+   "type": "초음파",
+   "price": 259000,
+   "amt": 267,
+   "noise": 39,
+   "elec": 6420,
+   "cost": 6420,
+   "note": "초음파식 중 가습량 최대",
+   "link": "https://link.coupang.com/a/jgVFhXN6S4"
+  },
+  {
+   "brand": "쿠쿠전자",
+   "model": "CH-GS301FW",
+   "type": "초음파",
+   "price": 99000,
+   "amt": 198,
+   "noise": 43,
+   "elec": 4640,
+   "cost": 4640,
+   "note": "연간 전기요금 최저 수준"
+  },
+  {
+   "brand": "한일전기",
+   "model": "GHSP-3300RR",
+   "type": "가열",
+   "price": 209000,
+   "amt": 450,
+   "noise": 43,
+   "elec": 87730,
+   "cost": 87730,
+   "note": "물 끓을 때 최대 55dB"
+  },
+  {
+   "brand": "르젠",
+   "model": "LZHD-H85",
+   "type": "가열",
+   "price": 259000,
+   "amt": 499,
+   "noise": 39,
+   "elec": 91070,
+   "cost": 91070,
+   "note": "물 끓을 때 최대 52dB",
+   "link": "https://link.coupang.com/a/jgVBQdzza0"
+  },
+  {
+   "brand": "스테나",
+   "model": "STN100A",
+   "type": "가열",
+   "price": 398000,
+   "amt": 338,
+   "noise": 45,
+   "elec": 72750,
+   "cost": 72750,
+   "note": "가습량 338~415ml(시간 따라 증가), 물 끓을 때 최대 55dB"
+  },
+  {
+   "brand": "한경희생활과학",
+   "model": "HAAN-HD100A",
+   "type": "복합",
+   "price": 129000,
+   "amt": 182,
+   "noise": 38,
+   "elec": 15780,
+   "cost": 15780,
+   "note": "가습량 13개 중 최소"
+  },
+  {
+   "brand": "에어매이드",
+   "model": "AMH-9002",
+   "type": "복합",
+   "price": 169000,
+   "amt": 457,
+   "noise": 38,
+   "elec": 38820,
+   "cost": 38820,
+   "note": "가습량 457~500ml(시간 따라 증가), 수조 9L",
+   "link": "https://bitl.bz/pNZ0uH",
+   "image": "/images/humidifier-pick-airmade.webp"
+  },
+  {
+   "brand": "LG전자",
+   "model": "HY704RWUAB",
+   "type": "복합",
+   "price": 1490000,
+   "amt": 606,
+   "noise": 44,
+   "elec": 88590,
+   "cost": 189290,
+   "note": "가습량 최대, 공기청정 겸용, 물 끓을 때 최대 59dB"
+  },
+  {
+   "brand": "다이슨",
+   "model": "PH05",
+   "type": "기화",
+   "price": 1190000,
+   "amt": 307,
+   "noise": 62,
+   "elec": 9330,
+   "cost": 108330,
+   "note": "공기청정 겸용, 소음은 공기청정 동시 작동 기준"
+  },
+  {
+   "brand": "오아",
+   "model": "OHM-077IV",
+   "type": "기화",
+   "price": 118000,
+   "amt": 234,
+   "noise": 46,
+   "elec": 5330,
+   "cost": 5330
+  },
+  {
+   "brand": "샤오미",
+   "model": "CJSJSQ02XYKR",
+   "type": "기화",
+   "price": 118000,
+   "amt": 433,
+   "noise": 48,
+   "elec": 1470,
+   "cost": 27270,
+   "note": "전기요금 최저(연 1,470원), 가습 필터 연 25,800원 · 링크는 해외직구판(CJSJSQ02XY), 국내 정식판과 A/S 다를 수 있음",
+   "link": "https://bitl.bz/EEWMas",
+   "image": "/images/humidifier-pick-xiaomi.webp"
+  }
+ ]
 }

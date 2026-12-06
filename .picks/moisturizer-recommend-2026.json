@@ -136,7 +136,8 @@
    "tewlTxt": "상대적 우수",
    "absorb": 3.8,
    "recycle": "보통",
-   "image": "/images/moisturizer-pick-aestura.webp"
+   "image": "/images/moisturizer-pick-aestura.webp",
+   "link": "https://link.coupang.com/a/jgVJkXVmMe"
   },
   {
    "brand": "이니스프리",
@@ -151,7 +152,8 @@
    "tewlTxt": "상대적 우수",
    "absorb": 3.5,
    "recycle": "보통",
-   "image": "/images/moisturizer-pick-innisfree.webp"
+   "image": "/images/moisturizer-pick-innisfree.webp",
+   "link": "https://link.coupang.com/a/jgVG29AiLQ"
   },
   {
    "brand": "일리윤",
@@ -166,7 +168,8 @@
    "tewlTxt": "상대적 우수",
    "absorb": 3.5,
    "recycle": "보통",
-   "image": "/images/moisturizer-pick-illiyoon.webp"
+   "image": "/images/moisturizer-pick-illiyoon.webp",
+   "link": "https://link.coupang.com/a/jgVLoAZ2aG"
   },
   {
    "brand": "피지오겔",
@@ -181,7 +184,8 @@
    "tewlTxt": "상대적 우수",
    "absorb": 3.7,
    "recycle": "우수",
-   "image": "/images/moisturizer-pick-physiogel.webp"
+   "image": "/images/moisturizer-pick-physiogel.webp",
+   "link": "https://link.coupang.com/a/jgVNT6bTeC"
   }
  ]
 }
