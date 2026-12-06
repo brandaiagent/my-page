@@ -587,6 +587,16 @@ body{background:#fff;letter-spacing:-.02em}
 #content-area th,#content-area td{overflow-wrap:normal!important;word-break:keep-all!important;min-width:3.4em;padding:10px 10px}
 #content-area td:nth-child(2),#content-area th:nth-child(2){min-width:9em}
 #content-area td a,#content-area th{white-space:nowrap}
+/* 홈 첫 화면 디자인 (2026-12-07): 남색 패널 + 금색 소제목 + 신뢰 배지 */
+.promo-banner{background:linear-gradient(140deg,#101d30 0%,#1b2d48 100%)!important;color:#fff;padding:44px 40px 38px!important;margin:24px 0 18px!important;border:0!important;border-radius:4px;overflow:hidden}
+.promo-banner::before{content:"OFFICIAL DATA · NO SPONSORSHIP"!important;display:block!important;color:#d9b77e!important;font-size:.72rem!important;font-weight:700!important;letter-spacing:.2em!important;margin-bottom:18px!important}
+.promo-banner::after{content:""!important;display:block!important;position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(217,183,126,.25);background:repeating-radial-gradient(circle,transparent 0 26px,rgba(217,183,126,.08) 27px 28px);box-shadow:none;z-index:0;opacity:1!important}
+.promo-banner h1{color:#fff!important;font-size:2.6rem!important;line-height:1.25!important}
+.promo-banner p{color:rgba(255,255,255,.72)!important;font-size:.98rem!important;line-height:1.7!important;margin-top:14px!important;max-width:560px!important;border:0!important;padding:0!important}
+.hero-trust{position:relative;z-index:1;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0}
+.hero-trust li{font-size:.8rem;font-weight:600;color:#fff;border:1px solid rgba(217,183,126,.55);padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.04)}
+.hero-trust li::before{content:"✓";color:#d9b77e;margin-right:6px;font-weight:800}
+@media(max-width:640px){.promo-banner{padding:30px 22px 26px!important;margin:14px 0 14px!important}.promo-banner h1{font-size:1.95rem!important}.promo-banner p{font-size:.88rem!important}.promo-banner::after{width:180px;height:180px;right:-70px;top:-50px}.hero-trust li{font-size:.74rem;padding:5px 10px}}
 </style>
 </head>
 <body>
@@ -601,6 +611,7 @@ body{background:#fff;letter-spacing:-.02em}
     <section class="promo-banner" id="promo-section">
       <h1>오래 쓸 물건을,<br>합리적인 가격에.</h1>
       <p>Brand Ai Agent가 가격 대비 만족도가 높은 제품만 골라 정리합니다.</p>
+      <ul class="hero-trust" aria-label="이 사이트의 원칙"><li>공식 시험·자료 근거</li><li>제품 협찬 없음</li><li>출처·계산식 공개</li></ul>
       <a class="deal-card" href="/hotdeals/"><span class="dk-l"><span class="dk-eyebrow">HOT DEALS · 1시간마다 새로</span><strong class="dk-title">오늘의 핫딜</strong><span class="dk-sub">식품 · 생활 · 건강 · 명품 할인 모음</span></span><span class="dk-arrow" aria-hidden="true">→</span></a>
     </section>
 
