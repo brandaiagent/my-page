@@ -16,7 +16,7 @@ from datetime import datetime, timedelta, timezone
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 KST = timezone(timedelta(hours=9))
 LOG = os.path.join(ROOT, '.drafts/threads/info-log.json')
-TRAILER = "\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015aMWXsEAiWVuTqZ8JitoDD"
+TRAILER = "\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01PHERfPz1J93WAnvQr3taWk"
 
 
 def git(*a):

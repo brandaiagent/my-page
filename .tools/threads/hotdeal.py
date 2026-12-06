@@ -140,7 +140,7 @@ def run(force=None):
     r['post']['image_url'] = 'https://brandaihub.com/' + rel
     git('pull', '-q', '--rebase', '--autostash')
     git('add', 'promo.json', rel)
-    git('commit', '-qm', f"스레드 핫딜 고정: {p['name'][:40]}\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015aMWXsEAiWVuTqZ8JitoDD")
+    git('commit', '-qm', f"스레드 핫딜 고정: {p['name'][:40]}\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01PHERfPz1J93WAnvQr3taWk")
     git('push', '-q', 'origin', 'HEAD')
     for _ in range(40):  # 배포 대기(최대 약 10분)
         try:
@@ -170,7 +170,7 @@ def run(force=None):
     with open(md, 'a', encoding='utf-8') as f:
         f.write(f"\n- {now.strftime('%H:%M')} [핫딜] {r['post']['text'].splitlines()[0]} — {p['mall']} {r['off']}% {won(p['sale'])} — {link}\n")
     git('add', '.drafts/threads')
-    git('commit', '-qm', f"스레드 핫딜 기록 {now.strftime('%m-%d %H:%M')}\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015aMWXsEAiWVuTqZ8JitoDD")
+    git('commit', '-qm', f"스레드 핫딜 기록 {now.strftime('%m-%d %H:%M')}\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01PHERfPz1J93WAnvQr3taWk")
     git('push', '-q', 'origin', 'HEAD')
     print(f"스레드 핫딜 {now.strftime('%H')}시: {r['post']['text'].splitlines()[0]} ({p['mall']} {r['off']}% {won(p['sale'])}) — {link}" + ''.join(f" / {k}: {v}" for k, v in extra.items()))
 
