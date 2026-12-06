@@ -82,7 +82,9 @@
    "cost": 5210,
    "note": "13개 중 가장 조용함(37dB)",
    "link": "https://link.coupang.com/a/jgVDuKAtiu",
-   "image": "/images/humidifier-pick-shinil.webp"
+   "image": "/images/humidifier-pick-shinil.webp",
+   "fit": "침실·작은 방에 싸고 조용한 제품을 찾는 분",
+   "con": "가습량 1시간 217ml로 TOP 5 중 가장 적음"
   },
   {
    "brand": "미로",
@@ -95,7 +97,9 @@
    "cost": 6420,
    "note": "초음파식 중 가습량 최대",
    "link": "https://link.coupang.com/a/jgVFhXN6S4",
-   "image": "/images/humidifier-pick-miro.webp"
+   "image": "/images/humidifier-pick-miro.webp",
+   "fit": "초음파식인데 가습량이 많은 제품을 찾는 분",
+   "con": "가격 259,000원으로 시험한 초음파식 4개 중 가장 비쌈"
   },
   {
    "brand": "쿠쿠전자",
@@ -130,7 +134,9 @@
    "cost": 91070,
    "note": "물 끓을 때 최대 52dB",
    "link": "https://link.coupang.com/a/jgVBQdzza0",
-   "image": "/images/humidifier-pick-lezen.webp"
+   "image": "/images/humidifier-pick-lezen.webp",
+   "fit": "넓은 공간의 습도를 빨리 올려야 하는 분",
+   "con": "연간 전기요금 91,070원으로 13개 중 가장 많음, 물 끓을 때 최대 52dB"
   },
   {
    "brand": "스테나",
@@ -165,7 +171,9 @@
    "cost": 38820,
    "note": "가습량 457~500ml(시간 따라 증가), 수조 9L",
    "link": "https://bitl.bz/pNZ0uH",
-   "image": "/images/humidifier-pick-airmade.webp"
+   "image": "/images/humidifier-pick-airmade.webp",
+   "fit": "넓은 방에서 가습량과 조용함을 둘 다 원하는 분",
+   "con": "연간 유지비 38,820원으로 초음파식(연 4천~6천 원대)의 6배 이상"
   },
   {
    "brand": "LG전자",
@@ -210,7 +218,9 @@
    "cost": 27270,
    "note": "전기요금 최저(연 1,470원), 가습 필터 연 25,800원 · 링크는 해외직구판(CJSJSQ02XY), 국내 정식판과 A/S 다를 수 있음",
    "link": "https://bitl.bz/EEWMas",
-   "image": "/images/humidifier-pick-xiaomi.webp"
+   "image": "/images/humidifier-pick-xiaomi.webp",
+   "fit": "넓은 공간을 적은 전기요금으로 가습하려는 분",
+   "con": "소음 48dB로 TOP 5 중 가장 큼, 가습 필터값 연 25,800원 별도"
   }
  ]
 }

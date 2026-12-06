@@ -87,6 +87,7 @@ function buildPicks(slug) {
 <div class="pk-head"><span class="pk-rank">${String(k + 1).padStart(2, '0')}</span>${i.image ? `<img src="${esc(i.image)}" alt="${esc(i.brand + ' ' + i.model)}" loading="lazy">` : ''}<div class="pk-name"><strong>${esc(i.brand)}</strong><span>${esc(i.model)}</span>${i.note ? `<small>${esc(i.note)}</small>` : ''}</div><div class="pk-score"><b>${f1(i.total)}</b><small>SCORE</small></div></div>
 <div class="pk-bars">${crit.map((c, n) => bar(c.label, i.sub[n])).join('')}</div>
 <div class="pk-facts">${(d.specs || []).filter(s => s.key !== 'price').map(s => `<span>${esc(s.short || s.label)} <b>${esc(typeof i[s.key] === "string" ? i[s.key] : s.digits != null ? Number(i[s.key]).toFixed(s.digits) : Number(i[s.key]).toLocaleString("ko-KR"))}${esc(s.unit || "")}</b></span>`).join('')}</div>
+${i.fit || i.con ? `<div class="pk-fit">${i.fit ? `<p><b>이런 분께</b> ${esc(i.fit)}</p>` : ''}${i.con ? `<p><b>아쉬운 점</b> ${esc(i.con)}</p>` : ''}</div>` : ''}
 ${i.link ? `<a class="pk-cta" href="${esc(GO_OF.get(i.link) || i.link)}">판매처에서 가격 보기 &rarr;</a>` : ''}
 </div>`).join('');
   const off = d.items.filter(i => i.discontinued).map(i => `${esc(i.brand)} ${esc(i.model)}`).join(', ');
@@ -490,6 +491,7 @@ function postPage(p) {
   .pk-bar i { height: 3px; background: var(--line); overflow: hidden; } .pk-bar b { display: block; height: 100%; background: var(--accent); }
   .pk-first .pk-bar b { background: var(--navy); }
   .pk-bar em { font-style: normal; font-weight: 600; text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .pk-fit { margin-top: 10px; font-size: .84rem; line-height: 1.55; color: var(--ink-sub); } .pk-fit p { margin: 2px 0; } .pk-fit b { color: var(--ink); font-weight: 600; margin-right: 4px; }
   .pk-facts { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .8rem; color: var(--ink-muted); } .pk-facts b { color: var(--ink); font-weight: 600; }
   article a.pk-cta { display: inline-block; margin-top: 14px; padding: 10px 18px; border-radius: 2px; border: 1px solid var(--navy) !important; color: var(--navy) !important; font-size: .86rem; font-weight: 650; text-decoration: none !important; background-image: none !important; transition: all .2s var(--ease); }
   article a.pk-cta:hover { background: var(--navy) !important; color: #fff !important; }

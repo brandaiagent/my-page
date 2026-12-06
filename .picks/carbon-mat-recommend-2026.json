@@ -73,7 +73,9 @@
    "cost": 3800,
    "note": "얇아서 패드 권장",
    "link": "https://bitl.bz/tDNzHe",
-   "image": "/images/carbon-mat-pick-hanil.webp"
+   "image": "/images/carbon-mat-pick-hanil.webp",
+   "fit": "값이 싸고 빨리 데워지는 매트를 찾는 분",
+   "con": "온도편차 5.4도로 고른 온도는 중간 이하, 얇아서 패드를 깔기를 권장"
   },
   {
    "brand": "곰표한일전자",
@@ -84,7 +86,9 @@
    "heat": 22,
    "cost": 3600,
    "link": "https://link.coupang.com/a/jgVuO05YIe",
-   "image": "/images/carbon-mat-pick-gompyo.webp"
+   "image": "/images/carbon-mat-pick-gompyo.webp",
+   "fit": "5만 원대로 싸게 사려는 분",
+   "con": "온도편차 7.3도로 판매 중인 9개 중 두 번째로 고르지 않음"
   },
   {
    "brand": "듀플렉스",
@@ -96,7 +100,9 @@
    "cost": 4300,
    "note": "최고 64도, 잠잘 땐 37도 이하",
    "link": "https://bitl.bz/N0CscY",
-   "image": "/images/carbon-mat-pick-duplex.webp"
+   "image": "/images/carbon-mat-pick-duplex.webp",
+   "fit": "뜨끈한 바닥을 좋아하는 분",
+   "con": "최대 표면온도 64도로 10개 중 가장 높아 저온화상 주의, 월 전기요금 4,300원으로 판매 중인 9개 중 가장 많음"
   },
   {
    "brand": "일월",
@@ -125,7 +131,9 @@
    "heat": 34,
    "cost": 3800,
    "link": "https://link.coupang.com/a/jgVsGyyu5I",
-   "image": "/images/carbon-mat-pick-shinil.webp"
+   "image": "/images/carbon-mat-pick-shinil.webp",
+   "fit": "온도가 고르게 퍼지는 매트를 찾는 분(편차 1.9도)",
+   "con": "20도에서 35도까지 34분으로 TOP 5 중 가장 느리게 데워짐"
   },
   {
    "brand": "보국전자",
@@ -147,7 +155,9 @@
    "cost": 3200,
    "note": "머리 쪽 열선 없음",
    "link": "https://bitl.bz/lAokyb",
-   "image": "/images/carbon-mat-pick-navien.webp"
+   "image": "/images/carbon-mat-pick-navien.webp",
+   "fit": "온도가 고르고 머리 쪽이 뜨겁지 않은 매트를 찾는 분",
+   "con": "가격 228,000원으로 TOP 5 중 가장 비쌈"
   },
   {
    "brand": "귀뚜라미",
