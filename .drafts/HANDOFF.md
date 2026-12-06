@@ -89,6 +89,18 @@
 | trig_016pYpQdFSqPM4Q8jvLmqFBd | 추천 허브 제작 1개 | 14:17 | ⏸ 정지 |
 | trig_01U65u9XrkWGbgx6oPv7qFXF | 12/10 실적 점검·5번째 사이트 결정(1회) | 12/10 10:00 | ✅ 켜짐 |
 
+
+> **2026-12-07 재개 (새 세션 session_01PHERfPz1J93WAnvQr3taWk)**: 위 옛 trigger 들은 새 세션에서 조회되지 않음. 사장님 선택으로 아래를 새로 만듦.
+> | trigger_id | 이름 | 시각(KST) | 상태 |
+> |---|---|---|---|
+> | trig_01YN865KeJr4P4cMuirzNpkw | 블로그 자동 발행 | 08:37, 20:37 | ✅ |
+> | trig_01X3QGr4otg1SNsbZdPiLMVa | 추천 허브 제작 1개 | 14:17 | ✅ |
+> | trig_018n7LhUv88pkMPZFN7SvqcZ | 발행 알림 | 09:41, 21:41 | ✅ |
+> | trig_01AYXqunME73WDz9t8m9AGbE | 스레드 핫딜 | 12:41 | ⏸ (사장님이 스레드 직접 올림) |
+> | trig_016q2eQx76T9N3yP8SwmrkAV | 스레드 정보글 | 21:13 | ⏸ (사장님이 스레드 직접 올림) |
+> - 쇼핑 정보 글 하루 3개 작업은 새로 만들지 않음(사장님 선택).
+> - Pixabay 키 없음 → 사장님이 환경 변수 PIXABAY_KEY 로 넣기로 안내함. 들어오기 전엔 사진 필요한 글은 초안 보관.
+
 - 각 작업의 전체 지시문은 `list_triggers` 로 볼 수 있다(지시문 안에 단계·보고 형식이 다 있음).
 - 블로그 자동 발행 회차에서: 쇼핑은 그날 정보 글 3개가 이미 나갔으면 건너뛴다(§2 하루 몫).
 - 다른 세션에서 재개하면 trigger 가 여전히 옛 세션으로 발사된다. 새 세션에서 받으려면 `update_trigger` 로는 대상 세션을 못 바꾸니, 사장님께 확인 후 새 세션에서 같은 지시문으로 다시 만들고 옛 것은 정지 유지.
@@ -96,6 +108,7 @@
 ---
 
 ## 4. 스레드 (@life_tip_hub)
+- **2026-12-07 사장님: "쓰레드는 내가 올릴게" → 자동 게시 중단(트리거 정지 유지, 토큰 요청 안 함).**
 - 하루 합계 **2개**(사장님 지시 "쓰레드 속도 줄이자 하루 2개"): 핫딜 12:41 + 정보글 21:13.
 - 핫딜: `python3 .tools/threads/hotdeal.py run` (스크립트가 다 함). 광고 표시 "광고 · 구매 시 수수료를 받아요"(본문 끝), topic_tag "핫딜, 쇼핑, 세일", #광고 해시태그 금지. 가격 손대지 말 것.
 - 정보글: `{"slug","text","replies"}` JSON 을 손으로 써서 `python3 .tools/threads/info.py run <json>`. 규칙은 `.tools/threads/MASTER.md`. 소재는 이미 발행된 정리 글 중 `.drafts/threads/info-log.json` 에 없는 것.
