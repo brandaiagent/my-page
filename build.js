@@ -230,10 +230,25 @@ const catSlug = c => 'cat-' + crypto.createHash('sha1').update(String(c).normali
 const catCount = new Map();
 posts.forEach(p => catCount.set(p.category, (catCount.get(p.category) || 0) + 1));
 const hasCatPage = c => (catCount.get(c) || 0) >= 2;
+// 관련 글(2026-12-07 보강): 같은 카테고리 최신 3개 → 주제어(keyword·related·제목 단어)를 많이 겹치는 글 우선 4개.
+// 추천(TOP 5) 허브와 정보 글이 서로 이어지게 해서 '정보 → 비교 → 구매' 동선과 주제 묶음을 만듭니다.
+const STOP = new Set(['추천', '비교', '방법', '정리', '확인', '기준', '이유', '2026년', '2025년', 'top', '5', '소비자원', '시험', '점수표', '제품', '고르는', '가지', '주의']);
+const topicWords = x => new Set((getField(x.text, 'keyword') + ' ' + getField(x.text, 'related') + ' ' + x.title)
+  .toLowerCase().replace(/[^0-9a-z가-힣\s]/g, ' ').split(/\s+/).map(w => w.replace(/(으로|에서|하는|하기|이란|란|의|은|는|이|가|을|를|과|와|도)$/, ''))
+  .filter(w => w.length >= 2 && !STOP.has(w)));
+const relatedOf = p => {
+  const mine = topicWords(p);
+  return posts.filter(x => x !== p).map(x => {
+    let sc = 0; for (const w of topicWords(x)) if (mine.has(w)) sc += 2;
+    if (x.category === p.category) sc += 1;
+    if (sc >= 2 && x.type === '추천' && p.type !== '추천') sc += 2;
+    return { x, sc };
+  }).filter(o => o.sc > 0).sort((a, b) => b.sc - a.sc || (new Date(b.x.updated) - new Date(a.x.updated))).slice(0, 4).map(o => o.x);
+};
 const relatedHtml = p => {
-  const rel = posts.filter(x => x !== p && x.category === p.category).slice(0, 3);
+  const rel = relatedOf(p);
   if (!rel.length) return '';
-  return `<section class="related"><h2>관련 글</h2><ul>${rel.map(x => `<li><a href="/p/${x.slug}/">${esc(x.title)}</a></li>`).join('')}</ul></section>`;
+  return `<section class="related"><h2>이어서 보면 좋은 글</h2><ul>${rel.map(x => `<li>${x.type === '추천' ? '<span class="rel-tag">비교·추천</span>' : ''}<a href="/p/${x.slug}/">${esc(x.title)}</a></li>`).join('')}</ul></section>`;
 };
 
 // ---------- dist 준비 + 정적 파일 복사 ----------
@@ -320,7 +335,7 @@ if (CONTACT) {
   TRUST.push({ slug: 'contact', nav: '문의', title: '문의', desc: `${SITE_NAME}에 문의하는 방법입니다.`,
     body: `<p>정정 요청, 제안, 제휴·광고 문의는 아래 이메일로 보내 주세요. 확인 후 순차적으로 답변드립니다.</p><p>${mail}</p><p>주민등록번호, 비밀번호 같은 민감한 정보는 보내지 마세요. 문의 정보 처리는 <a href="/privacy/">개인정보처리방침</a>을 따릅니다.</p>` });
 }
-const TRUST_CSS = `.card-tag a{color:inherit;text-decoration:none}.related{margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}.related h2{font-family:var(--serif);font-size:1.2rem;font-weight:500;margin-bottom:14px}.related ul{list-style:none}.related li+li{margin-top:8px}.related a{color:var(--ink-sub);text-decoration:none}.related a:hover{color:var(--accent)}.cat-list{list-style:none;padding:0}.cat-list li{padding:12px 0;border-bottom:1px solid var(--line)}.cat-list time{color:var(--ink-muted);font-size:.85rem;margin-left:10px}.trust-links{max-width:1180px;margin:0 auto;padding:0 32px 48px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.82rem}.trust-links a{color:var(--ink-muted);text-decoration:none}.trust-links a:hover{color:var(--ink)}@media(max-width:600px){.trust-links{padding-left:20px;padding-right:20px}}`;
+const TRUST_CSS = `.gnb-search{display:grid;place-items:center;width:44px;height:44px;color:var(--ink)}.gnb-search svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.cat-intro{color:var(--ink-sub);line-height:1.7;margin-bottom:20px}.card-tag a{color:inherit;text-decoration:none}.related{margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}.related h2{font-family:var(--serif);font-size:1.2rem;font-weight:500;margin-bottom:14px}.related ul{list-style:none}.related li+li{margin-top:8px}.related a{color:var(--ink-sub);text-decoration:none}.related a:hover{color:var(--accent)}.cat-list{list-style:none;padding:0}.cat-list li{padding:12px 0;border-bottom:1px solid var(--line)}.cat-list time{color:var(--ink-muted);font-size:.85rem;margin-left:10px}.trust-links{max-width:1180px;margin:0 auto;padding:0 32px 48px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.82rem}.trust-links a{color:var(--ink-muted);text-decoration:none}.trust-links a:hover{color:var(--ink)}@media(max-width:600px){.trust-links{padding-left:20px;padding-right:20px}}`;
 const trustNav = () => `<nav class="trust-links" aria-label="사이트 정보">${TRUST.map(t => `<a href="/${t.slug}/">${t.nav}</a>`).join('')}</nav>`;
 // 글 끝 쿠팡 골드박스 카드(사장님 파트너스 링크, 2026-12-04). 파트너스 고지 문구를 카드 안에 함께 둡니다.
 const COUPANG_POST_CARD = `<style>.cp-post{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #f0c9c9;background:linear-gradient(135deg,#fff6f4,#fff);border-radius:14px;padding:12px 14px;margin:28px 0 8px;text-decoration:none!important;color:var(--ink)!important}.cp-post:hover{box-shadow:0 6px 16px rgba(208,2,27,.10)}.cp-post .cp-l{display:flex;flex-direction:column;gap:3px}.cp-post strong{font-size:1rem}.cp-post strong span{color:#d0021b}.cp-post small{font-size:.7rem;line-height:1.35;color:var(--ink-muted)}.cp-post .cp-arrow{flex:none;width:32px;height:32px;border-radius:50%;background:#d0021b;color:#fff;display:grid;place-items:center;font-weight:800}</style><a class="cp-post" href="https://link.coupang.com/a/jc71W0KuWW" rel="sponsored nofollow noopener" target="_blank"><span class="cp-l"><strong><span>쿠팡</span> 오늘의 골드박스 특가 보러 가기</strong><small>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</small></span><span class="cp-arrow" aria-hidden="true">→</span></a>`;
@@ -363,6 +378,7 @@ function trustPage(t) {
   <header class="gnb">
     <div class="gnb-top">
       <a class="logo" href="/">${SITE_NAME}</a>
+      <a class="gnb-search" href="/search/" aria-label="글 검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
     </div>
   </header>
   <div class="container">
@@ -499,26 +515,32 @@ function postPage(p) {
   .pk-sub { margin-bottom: 6px !important; }
   .updated-at { margin-left: 10px; color: var(--ink-sub); }
   .trust-box { font-size: .9rem; background: transparent; border-left: 2px solid var(--navy); padding: 4px 0 4px 18px; margin: -12px 0 36px; line-height: 1.65; color: var(--ink-sub); } .trust-box strong { color: var(--ink); font-family: var(--serif); font-weight: 500; }
+  .trust-box summary { cursor: pointer; padding: 6px 0; } .trust-box summary::marker { color: var(--ink-muted); }
   .trust-box ul { margin: 6px 0 0; padding-left: 1.2em; } .trust-box li { margin: 2px 0; }
   .picks td, .picks th { text-align: center; vertical-align: middle; } .picks td:nth-child(2) { text-align: left; }
   .picks .pick-top .pick-total { font-weight: 800; color: var(--accent); } .picks small { color: var(--ink-sub); font-weight: 400; }
   .picks-formula { font-size: .88rem; color: var(--ink-sub); line-height: 1.6; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .85rem; color: var(--ink-muted); margin-bottom: 8px; } .crumbs a { color: var(--ink-sub); text-decoration: none; padding: 6px 0; } .crumbs a:hover { color: var(--accent); }
+  .byline { font-size: .84rem; color: var(--ink-muted); margin: -10px 0 26px; line-height: 1.6; } .byline a { color: var(--ink-sub); }
+  .rel-tag { display: inline-block; font-size: .7rem; font-weight: 700; color: var(--accent-strong); border: 1px solid currentColor; border-radius: 2px; padding: 0 5px; margin-right: 8px; vertical-align: 2px; }
   .affiliate-notice { font-size: .9rem; color: var(--ink-sub); background: var(--surface); border: 1px solid var(--line); border-left: 2px solid var(--accent); padding: 12px 16px; margin: 0 0 32px; line-height: 1.6; }${TRUST_CSS}</style>
 </head>
 <body>
   <header class="gnb">
     <div class="gnb-top">
       <a class="logo" href="/">${SITE_NAME}</a>
+      <a class="gnb-search" href="/search/" aria-label="글 검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
     </div>
   </header>
   <div class="container">
-    <a class="back-btn" href="/">&larr; 목록으로</a>
+    <nav class="crumbs" aria-label="현재 위치"><a href="/">홈</a>${hasCatPage(p.category) ? `<span aria-hidden="true">›</span><a href="/c/${catSlug(p.category)}/">${esc(p.category)}</a>` : ''}</nav>
     <article class="detail-container">
       <div class="detail-meta"><span class="card-tag">${hasCatPage(p.category) ? `<a href="/c/${catSlug(p.category)}/">${esc(p.category)}</a>` : esc(p.category)}</span>${p.date ? `<time datetime="${esc(iso)}">${formatDate(p.date)}</time>` : ''}${p.updated && formatDate(p.updated) !== formatDate(p.date) ? `<span class="updated-at">마지막 수정 <time datetime="${esc(isoMod)}">${formatDate(p.updated)}</time></span>` : ''}</div>
       <h1 class="detail-title">${esc(p.title)}</h1>
+      ${OPERATOR ? `<p class="byline">작성·책임 <a href="/about/">${esc(OPERATOR)}</a> (운영자) · AI 도구로 초안을 만들고 공개 자료와 대조해 발행 · <a href="/editorial/">편집 원칙</a></p>` : ''}
       ${p.affiliate ? `<p class="affiliate-notice">${esc(p.notice)}${/영향/.test(p.notice) ? '' : ' 제휴 수익은 글의 내용과 추천 순위에 영향을 주지 않습니다.'}${/link\.coupang\.com|coupa\.ng/.test(p.html) ? ' 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.' : ''}</p>` : ''}
-      ${p.type === '추천' ? `<div class="trust-box"><strong>이 글의 선정 원칙</strong><ul><li>제품 협찬, 광고비 등 어떠한 대가도 받지 않았습니다.</li><li>제휴 링크 수익은 선정과 순위에 영향을 주지 않습니다.</li>${p.basis ? `<li>선정 근거: ${esc(p.basis)}</li>` : ''}<li>직접 써 본 후기가 아니라 공개된 시험 수치를 비교한 글이며, 새 자료가 나오면 이 주소에서 고칩니다.</li></ul></div>` : ''}
-      ${p.type === '정리' ? `<div class="trust-box"><strong>이 글의 작성 원칙</strong><ul>${p.basis ? `<li>근거: ${esc(p.basis)}</li>` : ''}<li>공개된 공식 자료와 연구·시험 결과만 근거로 쓰고, 출처를 글 끝에 모두 적었습니다.</li><li>새 자료가 나오면 이 주소에서 내용을 고치고 '마지막 수정' 날짜를 바꿉니다.</li></ul></div>` : ''}
+      ${p.type === '추천' ? `<details class="trust-box"><summary><strong>이 글의 선정 원칙</strong> · 협찬 없음, 공개 시험 수치로 비교</summary><ul><li>제품 협찬, 광고비 등 어떠한 대가도 받지 않았습니다.</li><li>제휴 링크 수익은 선정과 순위에 영향을 주지 않습니다.</li>${p.basis ? `<li>선정 근거: ${esc(p.basis)}</li>` : ''}<li>직접 써 본 후기가 아니라 공개된 시험 수치를 비교한 글이며, 새 자료가 나오면 이 주소에서 고칩니다.</li></ul></details>` : ''}
+      ${p.type === '정리' ? `<details class="trust-box"><summary><strong>이 글의 작성 원칙</strong> · 공식 자료 기반, 출처는 글 끝에</summary><ul>${p.basis ? `<li>근거: ${esc(p.basis)}</li>` : ''}<li>공개된 공식 자료와 연구·시험 결과만 근거로 쓰고, 출처를 글 끝에 모두 적었습니다.</li><li>새 자료가 나오면 이 주소에서 내용을 고치고 '마지막 수정' 날짜를 바꿉니다.</li></ul></details>` : ''}
       <div id="content-area">${p.html}</div>
       ${p.type === '추천' ? COUPANG_POST_CARD : ''}
       ${relatedHtml(p)}
@@ -543,9 +565,12 @@ for (const t of TRUST) {
   fs.writeFileSync(path.join(dir, 'index.html'), trustPage(t));
 }
 
+const CAT_INTRO = CONFIG.categoryIntros || {};
+const catLast = c => posts.filter(p => p.category === c).map(p => p.updated || p.date).sort().pop() || '';
 const CAT_PAGES = [...catCount.keys()].filter(hasCatPage).map(c => ({
-  slug: 'c/' + catSlug(c), title: c, desc: `${SITE_NAME}의 '${c}' 카테고리 글 모음입니다.`,
-  body: `<ul class="cat-list">${posts.filter(p => p.category === c).map(p => `<li><a href="/p/${p.slug}/">${esc(p.title)}</a>${p.date ? `<time>${formatDate(p.date)}</time>` : ''}</li>`).join('')}</ul>`
+  slug: 'c/' + catSlug(c), title: CAT_INTRO[c] ? `${c} 정보 모음` : c, last: catLast(c),
+  desc: CAT_INTRO[c] ? `${CAT_INTRO[c]} 글 ${catCount.get(c)}편.` : `${SITE_NAME}의 '${c}' 카테고리 글 모음입니다.`,
+  body: (CAT_INTRO[c] ? `<p class="cat-intro">${esc(CAT_INTRO[c])} 글 ${catCount.get(c)}편 · 최근 수정 ${formatDate(catLast(c))}</p>` : '') + `<ul class="cat-list">${posts.filter(p => p.category === c).map(p => `<li><a href="/p/${p.slug}/">${esc(p.title)}</a>${p.date ? `<time>${formatDate(p.date)}</time>` : ''}</li>`).join('')}</ul>`
 }));
 for (const t of CAT_PAGES) {
   const dir = path.join(OUT, t.slug);
@@ -633,7 +658,7 @@ let home = indexSrc.replace(/\s*<meta name="description"[^>]*>/, '').replace(/\s
 if (!home.includes('<div class="state-msg">글 목록을 조회 중입니다...</div>')) console.warn('경고: index.html 에서 글 목록 자리를 찾지 못했습니다.');
 home = home.replace('<div class="state-msg">글 목록을 조회 중입니다...</div>', posts.length ? staticGrid : '<div class="state-msg">글 목록을 조회 중입니다...</div>');
 // 리디자인 B (2026-12-05): 쇼핑 홈 맨 위에 검색창 + 지금 핫딜 (할인 큰 순 5개 + 쿠팡 골드박스)
-const HOME_DEALS = `<section class="rd-deals" id="rd-deals"><form class="rd-search" action="/hotdeals/" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input name="q" type="search" placeholder="핫딜 상품 검색 (예: 단백질, 귤, 장갑)" aria-label="핫딜 상품 검색"></form>
+const HOME_DEALS = `<section class="rd-deals" id="rd-deals"><form class="rd-search" action="/search/" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input name="q" type="search" placeholder="어떤 제품·정보를 찾으시나요? (예: 가습기, 탄소매트, 귤)" aria-label="글·제품 검색"></form>
 </section>
 <script>(function(){var g=document.getElementById('rd-grid');function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}function n(v){return Number(String(v||'').replace(/[^0-9.]/g,''))||0}function w(v){return Math.round(v).toLocaleString('ko-KR')+'원'}
 var cp='<a class="rd-d rd-cp" href="https://link.coupang.com/a/jc7uS9d7n2" rel="sponsored nofollow noopener" target="_blank"><span class="im">쿠팡<br>골드박스</span><span class="m">쿠팡</span><span class="n">오늘의 골드박스 특가 모음</span><span class="p">보러가기</span><s style="text-decoration:none">매일 새로 열려요</s></a>';
@@ -660,7 +685,7 @@ const urls = [`<url><loc>${SITE_URL}/</loc></url>`].concat(posts.map(p => {
   let last = '';
   { const k = kstIso(p.updated || p.date); if (k) last = `<lastmod>${k.slice(0, 10)}</lastmod>`; }
   return `<url><loc>${SITE_URL}/p/${p.slug}/</loc>${last}</url>`;
-}), TRUST.concat(CAT_PAGES).map(t => `<url><loc>${SITE_URL}/${t.slug}/</loc></url>`));
+}), TRUST.concat(CAT_PAGES).map(t => `<url><loc>${SITE_URL}/${t.slug}/</loc>${t.last && kstIso(t.last) ? `<lastmod>${kstIso(t.last).slice(0, 10)}</lastmod>` : ''}</url>`));
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 // 검색용 크롤러는 허용, AI 학습용 크롤러는 차단
@@ -716,5 +741,32 @@ const slimText = p => {
 };
 fs.writeFileSync(path.join(OUT, 'posts.json'), JSON.stringify(posts.map(p => ({ name: p.name, text: slimText(p), slug: p.slug }))));
 
+// ---------- 글 검색(/search/) — 2026-12-07 추가 ----------
+// 제목·설명·주제어·카테고리·비교표 제품명(브랜드+모델)을 브라우저에서 찾습니다. 결과가 없으면 지어내지 않고 '없음'과 핫딜 검색을 안내합니다.
+{
+  const prodOf = slug => { try { return JSON.parse(fs.readFileSync(path.join('.picks', slug + '.json'), 'utf8')).items.map(i => `${i.brand} ${i.model}`).join(' '); } catch (e) { return ''; } };
+  const idx = posts.map(p => ({ u: `/p/${p.slug}/`, t: p.title, d: p.desc, c: p.category, y: p.type === '추천' ? 1 : 0, m: formatDate(p.updated || p.date),
+    k: [getField(p.text, 'keyword'), getField(p.text, 'related'), prodOf(p.slug)].join(' ') }));
+  fs.writeFileSync(path.join(OUT, 'search.json'), JSON.stringify(idx));
+  const eg = ['가습기 추천', '탄소매트 전기요금', '삼성 큐브 필터', '바디워시 비교', '전기포트 세척'];
+  const body = `<form class="sr-form" role="search" onsubmit="return false"><input id="sr-q" type="search" placeholder="어떤 제품·정보를 찾으시나요?" aria-label="글 검색" autocomplete="off"></form>
+<p class="sr-eg">예: ${eg.map(e => `<button type="button" class="sr-chip">${esc(e)}</button>`).join('')}</p>
+<p class="sr-info" id="sr-info" aria-live="polite"></p><ul class="sr-list" id="sr-list"></ul>
+<p class="sr-deal" id="sr-deal" hidden></p>
+<style>.sr-form input{width:100%;font-size:1.05rem;padding:14px 16px;border:1px solid var(--navy);border-radius:2px;background:var(--surface)}.sr-eg{margin:12px 0 4px;font-size:.85rem;color:var(--ink-muted)}.sr-chip{font:inherit;font-size:.82rem;margin:4px 6px 0 0;padding:8px 12px;border:1px solid var(--line);background:none;border-radius:999px;cursor:pointer;color:var(--ink-sub)}.sr-info{font-size:.88rem;color:var(--ink-muted)}.sr-list{list-style:none;padding:0}.sr-list li{padding:14px 0;border-bottom:1px solid var(--line)}.sr-list a{font-weight:600;text-decoration:none;color:var(--ink)}.sr-list small{display:block;color:var(--ink-muted);margin-top:4px;line-height:1.5}.sr-list em{font-style:normal;font-size:.72rem;font-weight:700;color:var(--accent-strong);margin-right:6px}</style>
+<script>(function(){var I=[],q=document.getElementById('sr-q'),L=document.getElementById('sr-list'),N=document.getElementById('sr-info'),H=document.getElementById('sr-deal');
+function e(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function run(){var v=q.value.trim().toLowerCase();try{history.replaceState(null,'',v?'?q='+encodeURIComponent(q.value.trim()):location.pathname)}catch(x){}
+if(!v){L.innerHTML='';N.textContent='글 '+I.length+'편에서 찾습니다.';H.hidden=true;return}
+var ws=v.split(/\\s+/),r=I.map(function(p){var t=p.t.toLowerCase(),all=(p.t+' '+p.d+' '+p.c+' '+p.k).toLowerCase(),sc=0;for(var i=0;i<ws.length;i++){var w=ws[i];if(all.indexOf(w)<0)return null;sc+=t.indexOf(w)>-1?3:1}return{p:p,s:sc+p.y}}).filter(Boolean).sort(function(a,b){return b.s-a.s});
+N.textContent=r.length?'“'+q.value.trim()+'” 관련 글 '+r.length+'편':'“'+q.value.trim()+'”에 맞는 글이 아직 없습니다. 단어를 줄이거나 다른 말로 찾아보세요.';
+L.innerHTML=r.map(function(o){var p=o.p;return '<li>'+(p.y?'<em>비교·추천</em>':'')+'<a href="'+p.u+'">'+e(p.t)+'</a><small>'+e(p.c)+' · 수정 '+e(p.m)+' — '+e(p.d)+'</small></li>'}).join('');
+H.hidden=false;H.innerHTML='<a href="/hotdeals/?q='+encodeURIComponent(q.value.trim())+'">“'+e(q.value.trim())+'” 할인 상품은 오늘의 핫딜에서 찾기 &rarr;</a> <small>(제휴 링크)</small>'}
+q.addEventListener('input',run);[].forEach.call(document.querySelectorAll('.sr-chip'),function(b){b.onclick=function(){q.value=b.textContent;run()}});
+fetch('/search.json').then(function(r){return r.json()}).then(function(d){I=d;try{var q0=new URLSearchParams(location.search).get('q');if(q0)q.value=q0}catch(x){}run()}).catch(function(){N.textContent='검색 목록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'})})();</script>`;
+  fs.mkdirSync(path.join(OUT, 'search'), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'search', 'index.html'), trustPage({ slug: 'search', title: '글 검색', desc: `${SITE_NAME}의 생활가전·생활 정보 글을 제목·제품명으로 찾습니다.`, body })
+    .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, follow" />')); // 검색 결과 페이지는 색인하지 않음(구글 권장)
+}
 console.log(`빌드 완료: 글 ${posts.length}개, 신뢰 페이지 ${TRUST.length}개, 카테고리 페이지 ${CAT_PAGES.length}개 → ${OUT}/ (sitemap.xml, robots.txt, posts.json 포함)`);
 if (!CONTACT) console.log('주의: site.config.json의 contactEmail이 비어 있어 문의 페이지를 만들지 않았습니다.');

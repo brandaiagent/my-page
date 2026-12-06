@@ -12,7 +12,7 @@ basis: "직썰·지디넷코리아 자료"
 공기청정기는 같은 이름이라도 ==탈취 성능과 1년 유지비가 제품마다 크게 다릅니다==. 한국소비자원이 8개 브랜드를 비교시험한 결과를 보면 연간 에너지·필터 비용이 제품 간 최대 2배 차이 났습니다. 아래에 방 크기에 맞는 표준사용면적 고르는 법, 소음과 필터 교체 비용 확인법을 정리했습니다. 최근 코웨이가 받은 제품안전 대통령표창이 무엇을 평가한 상인지도 끝에 짧게 덧붙였습니다.
 
 <figure>
-<img src="/images/coway-air-purifier-safety-award-coway-air-purifier-lineup.png" alt="다양한 색상의 코웨이 에어카트리지 공기청정기 제품 라인업이 전시된 공식 홍보 이미지" width="765" height="613">
+<img src="/images/coway-air-purifier-safety-award-coway-air-purifier-lineup.webp" alt="다양한 색상의 코웨이 에어카트리지 공기청정기 제품 라인업이 전시된 공식 홍보 이미지" width="765" height="613">
 <figcaption>다양한 색상과 디자인을 갖춘 코웨이 공기청정기 제품군 (사진: 판매처 상품 이미지)</figcaption>
 </figure>
 

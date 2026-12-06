@@ -13,7 +13,7 @@ basis: "남도일보·뉴시스·아주경제·한국경제·뉴스투데이·�
 2026년 11월 18일 기준, 토익을 비롯한 각종 공인 시험과 자격증 시험장에서 인공지능(AI) 안경을 활용한 부정행위가 잇따라 적발되면서 교육계와 시험 주관 기관에 큰 파장이 일고 있습니다. 남동뉴스 11월 18일 보도와 한국경제 11월 18일 보도에 따르면, 과거의 단순한 커닝 방식을 넘어 AI 안경과 초소형 카메라 등 첨단 기술을 동원한 부정행위가 수면 위로 드러나며 아날로그 방식 중심의 시험장 보안이 한계에 부딪혔다는 지적이 이어지고 있습니다.
 
 <figure>
-<img src="/images/toeic-ai-glasses-cheating-reality-student-wearing-ai-glasses.png" alt="학생이 시험장에서 AI 안경을 착용하고 문제를 푸는 모습을 묘사한 일러스트" width="1119" height="650">
+<img src="/images/toeic-ai-glasses-cheating-reality-student-wearing-ai-glasses.webp" alt="학생이 시험장에서 AI 안경을 착용하고 문제를 푸는 모습을 묘사한 일러스트" width="1119" height="650">
 <figcaption>시험장에서 AI 안경을 이용한 부정행위가 적발되어 논란이 되고 있습니다. (사진: 판매처 상품 이미지)</figcaption>
 </figure>
 

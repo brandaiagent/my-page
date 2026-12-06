@@ -14,7 +14,7 @@ basis: "동아일보·위키트리·소방방재신문·프라임경제 자료"
 여름철 장마 기간에만 실내 건조가 주목받는 것이 아니며, 추운 계절에도 가정 내 주요 세탁 환경으로 완전히 자리 잡았습니다. 동아일보와 뉴스프라임 등의 11월 18일 및 19일 보도에 따르면 한국P&G 다우니 등은 겨울철 실내건조 공략을 위해 코튼 앤 프레시 비누, 프레시 클린, 플로럴 블로썸 등 세 가지 향으로 구성된 제품군을 선보였습니다. 이러한 제품들은 건조기 사용 후에도 햇볕에 말린 듯한 보송한 향기를 오래 유지하도록 돕는 역할을 합니다.
 
 <figure>
-<img src="/images/winter-laundry-dehumidifier-tips-winter-laundry-dehumidifier-setup.png" alt="실내에 빨래 건조대 여러 개를 펼쳐놓고 제습기를 함께 가동하는 겨울철 실내 건조 풍경" width="949" height="584">
+<img src="/images/winter-laundry-dehumidifier-tips-winter-laundry-dehumidifier-setup.webp" alt="실내에 빨래 건조대 여러 개를 펼쳐놓고 제습기를 함께 가동하는 겨울철 실내 건조 풍경" width="949" height="584">
 <figcaption>겨울철 실내 빨래 건조와 제습기 병행 사용 모습 (사진: AI생성)</figcaption>
 </figure>
 

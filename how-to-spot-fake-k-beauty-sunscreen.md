@@ -12,7 +12,7 @@ basis: "코스인코리아닷컴·코스모닝·택스타임스 자료"
 요즘 K뷰티 위조 화장품은 용기와 포장은 물론 ==제조번호(LOT 번호)까지 똑같이 찍어 낼 만큼== 정교해서, 겉모습만으로 진짜와 가짜를 가리기가 매우 어렵습니다(코스인코리아 보도). 그래서 선크림처럼 매일 피부에 바르는 제품은 ==어디서 사느냐==가 가장 확실한 구별법입니다. 브랜드 공식몰이나 공식 지정 판매처에서 사고, 오픈마켓에서는 판매자가 누구인지 꼭 확인하세요. 아래에 가품이 팔리는 방식과 확인·신고 방법을 정리했습니다.
 
 <figure>
-<img src="/images/how-to-spot-fake-k-beauty-sunscreen-white-sun-cream-bottles.png" alt="흰색 몸통에 주황색 글씨와 태양 모양 그래픽이 그려진 펌프형 멀티 선크림 두 병이 나란히 세워져 있는 모습" width="578" height="586">
+<img src="/images/how-to-spot-fake-k-beauty-sunscreen-white-sun-cream-bottles.webp" alt="흰색 몸통에 주황색 글씨와 태양 모양 그래픽이 그려진 펌프형 멀티 선크림 두 병이 나란히 세워져 있는 모습" width="578" height="586">
 <figcaption>흰색 용기에 주황색 SUN 로고가 인쇄된 펌프형 선크림 제품 (사진: 판매처 상품 이미지)</figcaption>
 </figure>
 

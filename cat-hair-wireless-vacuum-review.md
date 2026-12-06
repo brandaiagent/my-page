@@ -3,7 +3,7 @@ title: "고양이 털 많은 집, 무선청소기 고를 때 꼭 볼 기준"
 date: 2026-11-13T18:01:34
 updated: 2026-12-04T10:25:00
 category: "생활가전"
-description: "고양이 털이 많은 집에서 무선청소기를 고를 때 확인할 브러시 구조, 먼지통·필터 관리, 장단점과 관리 요령을 정리했습니다."
+description: "고양이 털이 많은 집에서 무선청소기를 고를 때 확인할 브러시 구조, 흡입력 단위(W·AW·Pa) 읽는 법, 모드별 사용 시간과 소음, 먼지통·필터 관리 요령을 정리했습니다."
 affiliate: true
 ad_notice: "이 글에는 제휴 링크가 포함되어 있으며, 링크를 통한 구매나 가입 등에 따라 Brand Ai Agent가 수수료를 받습니다."
 image: /images/cat-hair-vacuum-guide-thumb-v3.webp
