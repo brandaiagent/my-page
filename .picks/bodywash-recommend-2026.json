@@ -1,0 +1,235 @@
+{
+ "_설명": "한국소비자원 바디워시 품질비교 시험평가 보도자료(2025-10-14, 비교공감 2025-17호) 붙임 표 값(2026-12-06 KDI 경제교육·정보센터 게재 원문 PDF와 대조). 가격은 2025년 4월 브랜드 공식 판매사이트 구매가. 피지 세정력은 10개 모두 '우수', 중금속·보존제·용기 내구성·생분해도·내용량은 모두 적합·양호로 같아 점수에서 뺐음.",
+ "listName": "바디워시 추천 순위 (한국소비자원 시험 결과 기준)",
+ "top": 5,
+ "formula": "한국소비자원 시험 결과를 항목마다 10개 제품 중 가장 좋은 값 100점, 가장 나쁜 값 50점으로 바꾼 뒤 같은 비중으로 평균했습니다. 미세먼지 세정력은 상대적 우수·양호를 3·2단계로, 촉촉한 느낌과 전반적 만족도는 전문가 평가단 33명의 5점 척도 평균을, 가격은 100mL당 가격을 썼습니다. 피지 세정력은 10개 모두 '우수'로 같아 점수에 넣지 않았습니다. 가격은 2025년 4월 공식 판매사이트 기준이라 지금 판매가와 다를 수 있습니다.",
+ "criteria": [
+  {
+   "key": "dust",
+   "label": "미세먼지 세정력",
+   "weight": 25,
+   "better": "high"
+  },
+  {
+   "key": "moist",
+   "label": "촉촉한 느낌",
+   "weight": 25,
+   "better": "high"
+  },
+  {
+   "key": "sat",
+   "label": "전반적 만족도",
+   "weight": 25,
+   "better": "high"
+  },
+  {
+   "key": "unit",
+   "label": "100mL당 가격",
+   "weight": 25,
+   "better": "low"
+  }
+ ],
+ "specs": [
+  {
+   "key": "size",
+   "label": "용량",
+   "short": "용량"
+  },
+  {
+   "key": "price",
+   "label": "가격(2025년 4월)",
+   "unit": "원",
+   "short": "가격"
+  },
+  {
+   "key": "unit",
+   "label": "100mL당 가격",
+   "unit": "원",
+   "short": "단위가"
+  },
+  {
+   "key": "dustTxt",
+   "label": "미세먼지 세정력",
+   "short": "미세먼지"
+  },
+  {
+   "key": "moist",
+   "label": "촉촉한 느낌(5점)",
+   "short": "촉촉함",
+   "digits": 1
+  },
+  {
+   "key": "sat",
+   "label": "전반적 만족도(5점)",
+   "short": "만족도",
+   "digits": 1
+  }
+ ],
+ "items": [
+  {
+   "brand": "꽃을든남자",
+   "model": "우유 바디샤워",
+   "size": "1,000mL",
+   "price": 10900,
+   "unit": 1090,
+   "dust": 3,
+   "dustTxt": "상대적 우수",
+   "rinse": 4.3,
+   "moist": 3.5,
+   "sat": 3.7,
+   "recycle": "어려움",
+   "pcr": "-",
+   "foam": 3.9,
+   "scent": 3.2,
+   "image": "/images/bodywash-pick-flower.webp"
+  },
+  {
+   "brand": "뉴트로지나",
+   "model": "데일리 바디 워시",
+   "size": "950mL",
+   "price": 13200,
+   "unit": 1389,
+   "dust": 2,
+   "dustTxt": "양호",
+   "rinse": 3.7,
+   "moist": 3.7,
+   "sat": 3.5,
+   "recycle": "보통",
+   "pcr": "-",
+   "foam": 3.8,
+   "scent": 2.8
+  },
+  {
+   "brand": "더바디샵",
+   "model": "샤워 젤 핑크 그레이프후룻",
+   "size": "750mL",
+   "price": 37000,
+   "unit": 4933,
+   "dust": 3,
+   "dustTxt": "상대적 우수",
+   "rinse": 4.0,
+   "moist": 3.4,
+   "sat": 3.6,
+   "recycle": "보통",
+   "pcr": "사용",
+   "foam": 4.1,
+   "scent": 3.1,
+   "image": "/images/bodywash-pick-bodyshop.webp"
+  },
+  {
+   "brand": "도브",
+   "model": "뷰티 너리싱 바디워시",
+   "size": "1,000g",
+   "price": 7450,
+   "unit": 764,
+   "dust": 3,
+   "dustTxt": "상대적 우수",
+   "rinse": 4.0,
+   "moist": 3.5,
+   "sat": 3.6,
+   "recycle": "보통",
+   "pcr": "-",
+   "foam": 3.7,
+   "scent": 3.1,
+   "image": "/images/bodywash-pick-dove.webp"
+  },
+  {
+   "brand": "록시땅",
+   "model": "버베나 샤워 젤",
+   "size": "500mL",
+   "price": 49500,
+   "unit": 9900,
+   "dust": 3,
+   "dustTxt": "상대적 우수",
+   "rinse": 4.0,
+   "moist": 3.5,
+   "sat": 3.3,
+   "recycle": "어려움",
+   "pcr": "-",
+   "foam": 3.9,
+   "scent": 2.7
+  },
+  {
+   "brand": "비욘드",
+   "model": "딥 모이스처 크리미 바디 워시",
+   "size": "1,000mL",
+   "price": 38610,
+   "unit": 3861,
+   "dust": 3,
+   "dustTxt": "상대적 우수",
+   "rinse": 4.1,
+   "moist": 3.0,
+   "sat": 3.2,
+   "recycle": "어려움",
+   "pcr": "사용",
+   "foam": 3.8,
+   "scent": 2.7
+  },
+  {
+   "brand": "온더바디",
+   "model": "더내추럴 모이스처 바디워시 올리브향",
+   "size": "865mL",
+   "price": 6450,
+   "unit": 746,
+   "dust": 2,
+   "dustTxt": "양호",
+   "rinse": 3.8,
+   "moist": 3.5,
+   "sat": 3.7,
+   "recycle": "어려움",
+   "pcr": "-",
+   "foam": 4.0,
+   "scent": 3.4
+  },
+  {
+   "brand": "일리윤",
+   "model": "프레쉬 모이스춰 바디워시",
+   "size": "500mL",
+   "price": 9900,
+   "unit": 1980,
+   "dust": 3,
+   "dustTxt": "상대적 우수",
+   "rinse": 4.0,
+   "moist": 3.4,
+   "sat": 3.7,
+   "recycle": "어려움",
+   "pcr": "사용",
+   "foam": 4.1,
+   "scent": 3.2,
+   "image": "/images/bodywash-pick-illiyoon.webp"
+  },
+  {
+   "brand": "쿤달",
+   "model": "허니 앤드 마카다미아 퓨어 바디워시 베이비파우더",
+   "size": "1,058mL",
+   "price": 20250,
+   "unit": 1914,
+   "dust": 2,
+   "dustTxt": "양호",
+   "rinse": 4.0,
+   "moist": 3.8,
+   "sat": 3.8,
+   "recycle": "어려움",
+   "pcr": "-",
+   "foam": 4.3,
+   "scent": 3.6,
+   "image": "/images/bodywash-pick-kundal.webp"
+  },
+  {
+   "brand": "해피바스",
+   "model": "정말 촉촉한 바디워시",
+   "size": "900g",
+   "price": 6900,
+   "unit": 777,
+   "dust": 2,
+   "dustTxt": "양호",
+   "rinse": 3.7,
+   "moist": 3.2,
+   "sat": 3.1,
+   "recycle": "어려움",
+   "pcr": "-",
+   "foam": 3.4,
+   "scent": 2.9
+  }
+ ]
+}
