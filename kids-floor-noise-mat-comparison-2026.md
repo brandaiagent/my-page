@@ -85,6 +85,14 @@ basis: "한국소비자원 층간소음 저감 어린이 매트 8개 제품 시�
 
 겉감에 항균 효과를 표시·광고한 5개 제품은 모두 균 감소율 99.9%였고, 곰팡이 저항성을 표시한 2개 제품도 표시와 같았습니다. 그런데 프리2 폴더매트는 구입 시기가 다른 2개를 시험했더니 1개는 99.9%, 1개는 99.9% 미만이었습니다. 업체는 특정 기간에 생산된 항균 미흡 제품 147개를 2025년 12월 31일까지 무상 교환했습니다.
 
+## 판매처 링크가 있는 4개 제품 한눈에 보기
+
+소비자원 시험 8개 중 판매 중이고 모델을 특정할 수 있는 4개입니다. 소비자원이 제품별 소음 수치를 공개한 것은 '품질 우수'·'가성비'로 꼽은 2개뿐이라, 점수를 지어 붙이지 않고 확인된 결과만 카드로 정리했습니다. 단종된 리빙코디, 유해물질 기준을 넘었던 고려화학매트, 보도에 모델명이 없는 롤베이비·리코코 제품은 넣지 않았습니다.
+
+<div class="pk-cards" id="picks"><div class="pk-card pk-first"><div class="pk-head"><img src="/images/kids-mat-pick-parklon.webp" alt="파크론 빅 베어베베 논슬립 폴더매트" loading="lazy"><div class="pk-name"><strong>파크론</strong><span>빅 베어베베 논슬립 폴더매트</span><small>소비자원 구매가이드 '품질 우수' 제품</small></div></div><div class="pk-facts"><span>경량 충격음 <b>-16dB</b></span><span>0.4m 중량 <b>-5dB</b></span><span>1m 중량 <b>-1dB</b></span><span>내구성 <b>★★★</b></span><span>유해물질 <b>적합</b></span><span>가격 <b>269,000원*</b></span></div><div class="pk-fit"><p><b>이런 분께</b> 아이가 클 때까지 오래 깔아 둘 매트를 찾는 분, 넓은 거실을 덮을 분</p><p><b>아쉬운 점</b> 가격이 공개된 2개 중 더 비쌌고(26만 9천 원, 도담도담보다 10만 4천 원 비쌈), 1m 높이 큰 충격은 1dB만 줄었습니다</p></div><a class="pk-cta" href="/go/kids-mat-parklon/" rel="sponsored nofollow">쿠팡에서 가격 보기 &rarr;</a></div><div class="pk-card"><div class="pk-head"><div class="pk-name"><strong>도담도담</strong><span>아리 5단 폴더매트</span><small>소비자원 구매가이드 '가성비' 제품</small></div></div><div class="pk-facts"><span>경량 충격음 <b>-17dB</b></span><span>0.4m 중량 <b>-5dB</b></span><span>1m 중량 <b>-2dB</b></span><span>내구성 <b>★★★</b></span><span>유해물질 <b>적합</b></span><span>가격 <b>165,000원*</b></span></div><div class="pk-fit"><p><b>이런 분께</b> 내구성 최상위 등급을 원하면서 가격은 낮추고 싶은 분</p><p><b>아쉬운 점</b> 제조연월·사용연령 등 표시사항 일부가 빠져 있었습니다(업체가 개선 완료)</p></div><a class="pk-cta" href="/go/kids-mat-dodam/" rel="sponsored nofollow">쿠팡에서 가격 보기 &rarr;</a></div><div class="pk-card"><div class="pk-head"><div class="pk-name"><strong>크림하우스</strong><span>프리2 폴더매트</span><small>겉감 찢어짐·바닥 미끄럼 방지 8개 중 가장 우수</small></div></div><div class="pk-facts"><span>소음 저감 <b>8개 모두 비슷</b></span><span>내구성 <b>양호</b></span><span>유해물질 <b>적합</b></span><span>항균 <b>99.9%(일부 생산분 미흡)</b></span></div><div class="pk-fit"><p><b>이런 분께</b> 아이가 매트 위에서 많이 뛰어 매트가 밀리거나 겉감이 찢어질까 걱정인 분</p><p><b>아쉬운 점</b> 내구성은 '양호'로 우수 3개보다 한 단계 낮았고, 특정 기간 생산분의 항균 효과가 미흡했습니다(업체가 무상 교환)</p></div><a class="pk-cta" href="/go/kids-mat-creamhouse/" rel="sponsored nofollow">쿠팡에서 가격 보기 &rarr;</a></div><div class="pk-card"><div class="pk-head"><img src="/images/kids-mat-pick-alzip.webp" alt="알집매트 알집 더블 제로매트" loading="lazy"><div class="pk-name"><strong>알집매트</strong><span>알집 더블 제로매트</span><small>기본 품질·안전 기준 모두 충족</small></div></div><div class="pk-facts"><span>소음 저감 <b>8개 모두 비슷</b></span><span>내구성 <b>양호</b></span><span>유해물질 <b>적합</b></span></div><div class="pk-fit"><p><b>이런 분께</b> 익숙한 브랜드로, 기본 품질·안전 기준을 통과한 제품을 찾는 분</p><p><b>아쉬운 점</b> 내구성은 '양호'였고, 표시사항 일부가 빠져 있었습니다(업체가 개선 완료)</p></div><a class="pk-cta" href="/go/kids-mat-alzip/" rel="sponsored nofollow">쿠팡에서 가격 보기 &rarr;</a></div></div>
+
+\* 가격은 소비자원 2025년 4~6월 온라인 공식몰 구입가로, 지금 판매가와 다를 수 있습니다. 같은 브랜드라도 이름이 다른 모델은 시험 제품이 아니니 상품명과 4cm 두께 옵션을 확인하세요. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+
 ## 우리 집에 맞는 매트 고르는 기준
 
 소비자원은 구입할 때 사용 공간·크기·두께를 함께 보고, 겉감 품질·내구성·가격을 비교하라고 조언했습니다. 이를 시험 결과에 맞춰 상황별로 풀면 이렇습니다.
@@ -95,18 +103,6 @@ basis: "한국소비자원 층간소음 저감 어린이 매트 8개 제품 시�
 4. **어떤 제품이든 확인할 것**: 제품에 제조연월·사용연령·KC 표시가 제대로 붙어 있는지 보세요. 이번 시험에서 8개 중 3개가 표시를 빠뜨리거나 잘못 적었습니다.
 
 > 같은 두께·모양이면 소음 차이는 없었습니다. 비싼 제품을 고를 이유는 소음이 아니라 내구성·미끄럼·마감에서 찾아야 합니다.
-
-### 시험 제품 판매처 바로 가기
-
-단종된 리빙코디 제품, 유해물질 기준을 넘었던 고려화학매트 제품, 보도에 모델명이 나오지 않은 2개 제품은 링크하지 않았습니다. 같은 브랜드라도 이름이 다른 모델은 시험 제품이 아니니, 상품명과 4cm 두께 옵션을 확인하세요. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
-
-[크림하우스 프리2 폴더매트 확인하기](https://link.coupang.com/a/jg5gAIoBeS)
-
-[파크론 빅 베어베베 논슬립 폴더매트 확인하기](https://link.coupang.com/a/jg5kajtJE4)
-
-[도담도담 아리 5단 폴더매트 확인하기](https://link.coupang.com/a/jg5mJXZByS)
-
-[알집매트 알집 더블 제로매트 확인하기](https://link.coupang.com/a/jg5oxXyGLA)
 
 ## 쓰는 동안 챙길 것
 
@@ -146,6 +142,7 @@ basis: "한국소비자원 층간소음 저감 어린이 매트 8개 제품 시�
 - [소비자원, '어린이 매트' 층간소음 진짜 줄여주나 확인해보니](https://www.nocutnews.co.kr/news/6447276) — 노컷뉴스, 2025-12-24 보도(한국소비자원 시험평가 결과), 확인일 2026-12-07
 - [층간소음 저감 어린이 매트서 '유해물질' 검출…"회수조치 권고"](https://www.edaily.co.kr/News/Read?newsId=03585046642401800) — 이데일리, 2025-12-24 보도, 확인일 2026-12-07
 - [층간소음 매트 성능 '비슷'…고려화학매트, 유해물질 기준 초과](https://www.newsis.com/view/NISX20251223_0003452254) — 뉴시스, 2025-12-24 보도, 확인일 2026-12-07
-- 사진: Pixabay (무료 이용 허가 이미지, 특정 제품 사진 아님), 판매처 링크: 쿠팡 상품 페이지
+- [층간소음 저감 어린이 매트 구매·선택 가이드(2025.12)](https://www.nocutnews.co.kr/news/6447276) — 한국소비자원 제작(노컷뉴스·이데일리 게재 이미지), 파크론·도담도담 제품별 소음 저감량·가격, 확인일 2026-12-07
+- 사진: Pixabay (무료 이용 허가 이미지, 특정 제품 사진 아님), 제품 이미지: 파크론·알집매트 공식몰 상품 페이지, 판매처 링크: 쿠팡 상품 페이지
 
 정보 기준일: 2026-12-07. 시험은 2025년에 판매된 제품 기준이며, 이후 겉감·표시사항이 바뀐 제품이 있습니다. 구매 전 상품 페이지에서 모델명·제조연월·KC 표시를 다시 확인하세요.
