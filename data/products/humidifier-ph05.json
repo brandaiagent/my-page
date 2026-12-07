@@ -29,6 +29,14 @@
    "affiliate_url": "",
    "source_type": "public_test",
    "last_checked_at": "2025-04"
+  },
+  {
+   "merchant": "G마켓",
+   "price": 844600,
+   "currency": "KRW",
+   "affiliate_url": "https://bitl.bz/jyK95W",
+   "source_type": "affiliate_feed",
+   "last_checked_at": "2026-12-08"
   }
  ],
  "price_history": [
@@ -37,6 +45,12 @@
    "observed_price": 1190000,
    "observed_at": "2025-04",
    "source": "https://www.consumer.go.kr/user/ftc/consumer/cnsmrBBS/79/selectInfoRptDetail.do?infoId=A1081112&cntntsId=00000566"
+  },
+  {
+   "merchant": "G마켓",
+   "observed_price": 844600,
+   "observed_at": "2026-12-08",
+   "source": "애드픽 상품검색 (2026-12-08 07:34 KST)"
   }
  ],
  "sources": [
@@ -55,5 +69,13 @@
  ],
  "verification_status": "verified",
  "created_at": "2026-12-07",
- "updated_at": "2026-12-07"
+ "updated_at": "2026-12-08",
+ "affiliate": {
+  "label": "다이슨 PH05 (G마켓)",
+  "url": "https://bitl.bz/jyK95W",
+  "go": "humidifier-dyson-ph05",
+  "merchant": "G마켓",
+  "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+  "added_at": "2026-12-08"
+ }
 }
