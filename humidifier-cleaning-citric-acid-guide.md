@@ -72,6 +72,8 @@ LG전자는 구연산이 없다면 식초를 물과 1:10 비율로 섞어도 비
 
 ![세척용 수세미](/images/humidifier-cleaning-citric-acid-guide-p2-cleaning.webp)
 
+> **새 가습기를 고른다면:** 필터비가 드는 제품과 들지 않는 제품을 [가습기 13개 비교](/compare/humidifier/)에서 1년 유지비로 나란히 볼 수 있습니다.
+
 ## 자주 묻는 질문
 
 **가습기는 얼마나 자주 세척해야 하나요?**

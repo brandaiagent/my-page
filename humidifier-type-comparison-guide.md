@@ -90,6 +90,8 @@ basis: "한국소비자원 가습기 비교시험(경향신문·뉴스1 보도),
 
 ![아기방](/images/humidifier-type-comparison-guide-p2-baby.webp)
 
+> **방식을 정했다면:** 소비자원이 시험한 13개 제품을 방식별로 걸러 보는 [가습기 13개 비교](/compare/humidifier/)와 [가습기 전기요금 계산기](/tools/humidifier-electricity/)에서 실제 수치를 확인할 수 있습니다.
+
 ## 자주 묻는 질문
 
 **가습기는 어떤 방식이 제일 좋나요?**

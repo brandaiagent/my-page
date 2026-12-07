@@ -682,6 +682,8 @@ const HOME_TOP = `<link rel="stylesheet" href="https://fonts.googleapis.com/css2
 }
 if (fs.existsSync('functions/api/hotdeals.js')) home = home.replace('<main id="app">', HOME_DEALS.replace(/<form class="rd-search"[\s\S]*?<\/form>/, HOME_TOP) + '<main id="app">');
 home = home.replace('</footer>', '</footer>\n  ' + trustNav());
+// BRANDAI HUB 2.0 진입 영역(기존 메인 유지, 위에 덧붙이기만)
+if (fs.existsSync('data/categories.json')) home = home.replace(/(<a class="rd-st"[\s\S]*?<\/a>)/, (m) => m + `<style>.pf-entry{margin:12px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.pf-entry a{display:block;background:#101d30;color:#fff;border-radius:14px;padding:14px 16px;text-decoration:none}.pf-entry b{display:block;font-size:1rem}.pf-entry span{font-size:.8rem;color:#cbd5e1}@media(max-width:600px){.pf-entry{gap:8px}.pf-entry a{padding:12px}}</style><nav class="pf-entry" aria-label="비교·계산기"><a href="/compare/humidifier/"><b>가습기 13개 비교</b><span>소비자원 시험값 · 2~5개 골라 비교</span></a><a href="/tools/humidifier-electricity/"><b>전기요금 계산기</b><span>내 사용 시간으로 다시 계산</span></a></nav>`);
 fs.writeFileSync(path.join(OUT, 'index.html'), home);
 
 // ---------- sitemap / robots / posts.json ----------
