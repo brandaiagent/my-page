@@ -36,7 +36,7 @@
 - [ ] fip-meaning-calculation.md — 2438자
 
 ## 디지털 (brand-ai-digital)
-- [ ] gemini-student-free-ai-plus.md — 2007자
+- [x] gemini-student-free-ai-plus.md — 2007자 ✅ 2026-12-07 3,571자
 - [ ] claude-plans-free-pro-max-ultra.md — 2205자
 - [ ] chatgpt-training-off-memory-temporary-chat.md — 2223자
 - [ ] nano-banana-free-limit-gemini.md — 2322자

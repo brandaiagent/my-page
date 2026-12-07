@@ -35,3 +35,11 @@
 |---|---|---|---|
 | 교육 | 대학생 AI 구독료 지원, 2027년 3월부터 정부·대학이 낸다 | https://edu.brandaihub.com/p/university-student-ai-subscription-support-2027/ | 없음 |
 | 디지털 | AI 비서가 건 전화, 소비자원은 사건 정보 안 알려준다 | https://digital.brandaihub.com/p/ai-assistant-call-kca-guideline/ | 없음 |
+
+## 2026-12-07 12:37 회차 (늦게 시작, 14:08~15:40)
+| 분야 | 구분 | 제목 | 주소 | 제휴 |
+|---|---|---|---|---|
+| 스포츠 | 새 글 | 2026 일구상 수상자, 대상 김도영·최고타자 구자욱·최고투수 곽빈 | https://sports.brandaihub.com/p/kbo-ilgu-award-2026-winners/ | 없음 |
+| 교육 | 속보 갱신 | 학교 방문 사전예약 의무화 (12/7 정부 방안 반영) | https://edu.brandaihub.com/p/school-visit-reservation-mandatory-2026/ | 없음 |
+| 쇼핑 | 보강 | 생강 보관법 (2124→3712자) | https://brandaihub.com/p/ginger-storage-temperature/ | 없음 |
+| 디지털 | 보강 | 제미나이 학생 1년 무료 (2007→3571자) | https://digital.brandaihub.com/p/gemini-student-free-ai-plus/ | 없음 |
