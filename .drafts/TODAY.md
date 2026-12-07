@@ -51,3 +51,10 @@
 | 분야 | 제목 | 주소 | 제휴 |
 |---|---|---|---|
 | 스포츠 | 전상현 KIA 4년 56억 비FA 다년계약, 연평균 14억과 FA 차이 | https://sports.brandaihub.com/p/jeon-sanghyun-kia-56-multi-year-contract/ | 없음 |
+
+## 2026-12-07 16:37 보강 회차 (늦게 시작, 19:08~20:05)
+| 분야 | 구분 | 글 | 주소 |
+|---|---|---|---|
+| 쇼핑 | 보강 | 온풍기 전기세 계산 | https://brandaihub.com/p/heater-electricity-bill-calculation/ |
+| 스포츠 | 보강 | WAR 뜻 | https://sports.brandaihub.com/p/war-meaning-baseball/ |
+| 스포츠 | 속보 갱신 | FA 현황표(김태군 3년 25억) | https://sports.brandaihub.com/p/kbo-fa-grade-compensation-rules/ |
