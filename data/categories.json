@@ -1,0 +1,63 @@
+[
+ {
+  "id": "humidifier",
+  "name": "가습기",
+  "slug": "humidifier",
+  "parent_id": null,
+  "intro": "한국소비자원이 2025년 시험한 가습기 13개를 같은 기준으로 비교합니다. 가습량·소음·전기요금·필터비는 모두 소비자원 측정값입니다.",
+  "assumption": "연간 전기요금은 1kWh 160원, 하루 8시간, 6개월 사용 기준. 필터비는 소비자원이 밝힌 교체 주기로 계산한 1년 비용. 괄호 안 소음은 물을 끓이는 처음 몇 분의 최대 소음.",
+  "fields": [
+   [
+    "humidifier_type",
+    "방식",
+    ""
+   ],
+   [
+    "humidification_ml_h",
+    "1시간 가습량",
+    "ml"
+   ],
+   [
+    "noise_db",
+    "소음",
+    "dB"
+   ],
+   [
+    "noise_peak_db",
+    "가열 초기 최대 소음",
+    "dB"
+   ],
+   [
+    "annual_electricity_krw",
+    "연간 전기요금",
+    "원"
+   ],
+   [
+    "annual_filter_krw",
+    "연간 필터비",
+    "원"
+   ],
+   [
+    "tank_l",
+    "물통",
+    "L"
+   ],
+   [
+    "power_w",
+    "정격 전력",
+    "W"
+   ],
+   [
+    "weight_kg",
+    "무게",
+    "kg"
+   ]
+  ],
+  "guides": [
+   "humidifier-type-comparison-guide",
+   "humidifier-recommend-2026",
+   "humidifier-cleaning-citric-acid-guide",
+   "ultrasonic-humidifier-white-dust-air-purifier"
+  ]
+ }
+]

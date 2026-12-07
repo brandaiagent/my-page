@@ -56,3 +56,74 @@ collections:
       - label: 본문
         name: body
         widget: markdown
+
+  # BRANDAI HUB 2.0 상품 데이터 (data/products/*.json) — 저장하면 /products/<slug>/ 와 /compare/<분류>/ 에 반영
+  - name: products
+    label: 상품
+    label_singular: 상품
+    folder: data/products
+    extension: json
+    format: json
+    create: true
+    identifier_field: name
+    slug: "{{fields.slug}}"
+    summary: "{{name}} · {{verification_status}}"
+    fields:
+      - {label: "주소 이름(slug, 영어 소문자·하이픈, 만든 뒤 바꾸지 마세요)", name: slug, widget: string}
+      - {label: "id(주소 이름과 같게)", name: id, widget: string}
+      - {label: 상품명, name: name, widget: string}
+      - {label: 브랜드, name: brand, widget: string}
+      - {label: 모델명, name: model, widget: string}
+      - {label: 분류, name: category_id, widget: select, options: [humidifier]}
+      - {label: 설명, name: description, widget: text}
+      - {label: 이미지 주소(시험한 그 모델 사진만), name: image_url, widget: string, required: false}
+      - label: 사양·시험값
+        name: specifications
+        widget: object
+        fields:
+          - {label: 방식, name: humidifier_type, widget: select, options: [초음파식, 가열식, 복합식, 기화식]}
+          - {label: 공기청정 겸용, name: air_purifier_combo, widget: boolean, default: false}
+          - {label: "1시간 가습량(ml, 범위는 338~415처럼)", name: humidification_ml_h, widget: string}
+          - {label: "소음(dB)", name: noise_db, widget: number, value_type: float}
+          - {label: "가열 초기 최대 소음(dB)", name: noise_peak_db, widget: number, value_type: float, required: false}
+          - {label: "연간 전기요금(원)", name: annual_electricity_krw, widget: number, value_type: int}
+          - {label: "연간 필터비(원, 없으면 0)", name: annual_filter_krw, widget: number, value_type: int, default: 0}
+          - {label: 안전성 기준 적합, name: safety_pass, widget: boolean, default: true}
+          - {label: "물통(L)", name: tank_l, widget: number, value_type: float, required: false}
+          - {label: "정격 전력(W)", name: power_w, widget: number, value_type: float, required: false}
+          - {label: "무게(kg)", name: weight_kg, widget: number, value_type: float, required: false}
+      - {label: 참고 메모, name: notes, widget: list, required: false}
+      - {label: 제조사 공식 페이지, name: official_url, widget: string, required: false}
+      - label: 판매처·가격
+        name: offers
+        widget: list
+        fields:
+          - {label: 판매처, name: merchant, widget: string}
+          - {label: "가격(원)", name: price, widget: number, value_type: int}
+          - {label: 통화, name: currency, widget: hidden, default: KRW}
+          - {label: "제휴 링크(사장님이 고른 것만)", name: affiliate_url, widget: string, required: false}
+          - {label: 출처 종류, name: source_type, widget: select, options: [public_test, maker, affiliate_feed, manual]}
+          - {label: "가격 확인일(예: 2026-12-07)", name: last_checked_at, widget: string}
+      - label: 가격 기록
+        name: price_history
+        widget: list
+        required: false
+        fields:
+          - {label: 판매처, name: merchant, widget: string}
+          - {label: "가격(원)", name: observed_price, widget: number, value_type: int}
+          - {label: 확인일, name: observed_at, widget: string}
+          - {label: 출처 주소, name: source, widget: string}
+      - label: 출처
+        name: sources
+        widget: list
+        fields:
+          - {label: 자료 이름, name: title, widget: string}
+          - {label: 주소, name: source_url, widget: string}
+          - {label: 종류, name: source_type, widget: select, options: [public_test, maker, manual_doc, affiliate_feed]}
+          - {label: 발표일, name: published, widget: string, required: false}
+          - {label: 확인일, name: checked_at, widget: string}
+          - {label: 검증 상태, name: verification_status, widget: select, options: [verified, partially_verified, unverified, expired]}
+      - {label: "관련 글 주소 이름", name: related_posts, widget: list, required: false}
+      - {label: 검증 상태, name: verification_status, widget: select, options: [verified, partially_verified, unverified, expired], default: unverified}
+      - {label: 등록일, name: created_at, widget: string}
+      - {label: 수정일, name: updated_at, widget: string}

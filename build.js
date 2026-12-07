@@ -58,7 +58,7 @@ const REDIRECT_JS = REDIRECT_HOSTS.length
 const OUT = 'dist';
 const SOURCE_DIRS = ['.', 'posts'];
 const DEFAULT_OG = `${SITE_URL}/images/og-cover-v2.jpg`; // 대표 이미지가 없는 페이지의 공유 미리보기
-const SKIP = new Set(['dist', 'node_modules', 'posts', 'build.js', 'package.json', 'package-lock.json', 'vercel.json', 'site.config.json', 'functions']);
+const SKIP = new Set(['dist', 'node_modules', 'posts', 'build.js', 'package.json', 'package-lock.json', 'vercel.json', 'site.config.json', 'functions', 'data', 'platform.js']);
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const decode = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
@@ -693,6 +693,8 @@ const urls = [`<url><loc>${SITE_URL}/</loc></url>`].concat(posts.map(p => {
   { const k = kstIso(p.updated || p.date); if (k) last = `<lastmod>${k.slice(0, 10)}</lastmod>`; }
   return `<url><loc>${SITE_URL}/p/${p.slug}/</loc>${last}</url>`;
 }), TRUST.concat(CAT_PAGES).map(t => `<url><loc>${SITE_URL}/${t.slug}/</loc>${t.last && kstIso(t.last) ? `<lastmod>${kstIso(t.last).slice(0, 10)}</lastmod>` : ''}</url>`));
+// BRANDAI HUB 2.0 새 경로(/products/ /compare/ /tools/) — 기존 주소는 그대로 두고 덧붙이기만 합니다.
+if (fs.existsSync('platform.js')) for (const u of require('./platform.js')({ OUT, SITE_URL, SITE_NAME, esc, trustPage, posts })) urls.push(`<url><loc>${u}</loc></url>`);
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 // 검색용 크롤러는 허용, AI 학습용 크롤러는 차단

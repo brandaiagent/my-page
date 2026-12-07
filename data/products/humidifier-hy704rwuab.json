@@ -1,0 +1,57 @@
+{
+ "id": "humidifier-hy704rwuab",
+ "slug": "humidifier-hy704rwuab",
+ "name": "LG전자 HY704RWUAB",
+ "brand": "LG전자",
+ "model": "HY704RWUAB",
+ "category_id": "humidifier",
+ "description": "LG전자 HY704RWUAB은 한국소비자원이 2025년 비교시험한 가습기 13개 중 하나인 복합식 가습기입니다. 공기청정 겸용입니다.",
+ "image_url": "",
+ "specifications": {
+  "humidifier_type": "복합식",
+  "air_purifier_combo": true,
+  "humidification_ml_h": "606",
+  "noise_db": 44,
+  "noise_peak_db": 59,
+  "annual_electricity_krw": 88590,
+  "annual_filter_krw": 100700,
+  "safety_pass": true
+ },
+ "notes": [],
+ "official_url": "",
+ "offers": [
+  {
+   "merchant": "소비자원 시험 구입가(온라인)",
+   "price": 1490000,
+   "currency": "KRW",
+   "affiliate_url": "",
+   "source_type": "public_test",
+   "last_checked_at": "2025-04"
+  }
+ ],
+ "price_history": [
+  {
+   "merchant": "소비자원 시험 구입가(온라인)",
+   "observed_price": 1490000,
+   "observed_at": "2025-04",
+   "source": "https://www.consumer.go.kr/user/ftc/consumer/cnsmrBBS/79/selectInfoRptDetail.do?infoId=A1081112&cntntsId=00000566"
+  }
+ ],
+ "sources": [
+  {
+   "source_url": "https://www.consumer.go.kr/user/ftc/consumer/cnsmrBBS/79/selectInfoRptDetail.do?infoId=A1081112&cntntsId=00000566",
+   "source_type": "public_test",
+   "title": "한국소비자원 비교공감 제2025-18호 가습기",
+   "published": "2025-10-30",
+   "checked_at": "2026-12-07",
+   "verification_status": "verified"
+  }
+ ],
+ "related_posts": [
+  "humidifier-recommend-2026",
+  "humidifier-type-comparison-guide"
+ ],
+ "verification_status": "verified",
+ "created_at": "2026-12-07",
+ "updated_at": "2026-12-07"
+}
