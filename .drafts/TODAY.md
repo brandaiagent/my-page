@@ -29,3 +29,9 @@
 | 스포츠 | MLS 추춘제 전환, 2027년 일정과 5개 디비전·손흥민 LAFC 변화 | https://sports.brandaihub.com/p/mls-2027-fall-spring-season-divisions/ |
 | 디지털 | 정부 AI 에이전트 장터 개시, 일반인이 쓸 수 있는 것과 여행 AI | https://digital.brandaihub.com/p/ai-agent-marketplace-travel-ai-nori/ |
 - 매트 글: 사장님 제공 쿠팡 파트너스 링크 4개 연결 완료(프리2·파크론·도담도담 아리·알집), 애드픽 후보는 사용 안 함
+
+## 2026-12-07 속보 (11:07 확인)
+| 분야 | 제목 | 주소 | 제휴 |
+|---|---|---|---|
+| 교육 | 대학생 AI 구독료 지원, 2027년 3월부터 정부·대학이 낸다 | https://edu.brandaihub.com/p/university-student-ai-subscription-support-2027/ | 없음 |
+| 디지털 | AI 비서가 건 전화, 소비자원은 사건 정보 안 알려준다 | https://digital.brandaihub.com/p/ai-assistant-call-kca-guideline/ | 없음 |
