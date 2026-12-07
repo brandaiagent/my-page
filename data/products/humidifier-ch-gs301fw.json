@@ -27,6 +27,14 @@
    "affiliate_url": "",
    "source_type": "public_test",
    "last_checked_at": "2025-04"
+  },
+  {
+   "merchant": "11번가",
+   "price": 86000,
+   "currency": "KRW",
+   "affiliate_url": "https://bitl.bz/oLRRBl",
+   "source_type": "affiliate_feed",
+   "last_checked_at": "2026-12-08"
   }
  ],
  "price_history": [
@@ -35,6 +43,12 @@
    "observed_price": 99000,
    "observed_at": "2025-04",
    "source": "https://www.consumer.go.kr/user/ftc/consumer/cnsmrBBS/79/selectInfoRptDetail.do?infoId=A1081112&cntntsId=00000566"
+  },
+  {
+   "merchant": "11번가",
+   "observed_price": 86000,
+   "observed_at": "2026-12-08",
+   "source": "애드픽 상품검색 (2026-12-08 07:29 KST)"
   }
  ],
  "sources": [
@@ -53,5 +67,13 @@
  ],
  "verification_status": "verified",
  "created_at": "2026-12-07",
- "updated_at": "2026-12-07"
+ "updated_at": "2026-12-08",
+ "affiliate": {
+  "label": "쿠쿠 CH-GS301FW (11번가)",
+  "url": "https://bitl.bz/oLRRBl",
+  "go": "humidifier-cuckoo-gs301",
+  "merchant": "11번가",
+  "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+  "added_at": "2026-12-08"
+ }
 }
