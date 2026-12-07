@@ -43,3 +43,6 @@
 | 교육 | 속보 갱신 | 학교 방문 사전예약 의무화 (12/7 정부 방안 반영) | https://edu.brandaihub.com/p/school-visit-reservation-mandatory-2026/ | 없음 |
 | 쇼핑 | 보강 | 생강 보관법 (2124→3712자) | https://brandaihub.com/p/ginger-storage-temperature/ | 없음 |
 | 디지털 | 보강 | 제미나이 학생 1년 무료 (2007→3571자) | https://digital.brandaihub.com/p/gemini-student-free-ai-plus/ | 없음 |
+
+## 2026-12-07 14:17 추천 허브 회차
+- 건너뜀: 쇼핑 오늘 새 글 3개로 애드센스 승인 전 하루 한도(3개) 참. 허브는 내일 이후 회차로 미룸(후보 목록 변경 없음).
