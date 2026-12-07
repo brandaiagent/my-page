@@ -11,9 +11,9 @@
 - [ ] my-page / sns-live-commerce-refund-checklist.md — 3513자
 - [ ] my-page / hot-pack-low-temperature-burn.md — 3393자
 - [x] my-page / heated-vest-safety-rules-2026.md — 2751자 ✅ 2026-12-07 3,644자
-- [ ] brand-ai-sports / an-seyoung-world-tour-finals-2026.md — 3357자
+- [x] brand-ai-sports / an-seyoung-world-tour-finals-2026.md — 3357자 ✅ 2026-12-07 4,599자
 - [x] brand-ai-sports / war-meaning-baseball.md — 2715자 ✅ 2026-12-07 4,292자
-- [ ] brand-ai-digital / claude-code-pro-plan-usage-tips.md — 3162자
+- [x] brand-ai-digital / claude-code-pro-plan-usage-tips.md — 3162자 ✅ 2026-12-07 4,590자
 - [ ] brand-ai-edu / 2027-korean-history-exam-schedule.md — 3979자
 
 ## 쇼핑 (my-page)

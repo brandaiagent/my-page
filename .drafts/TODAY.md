@@ -58,3 +58,6 @@
 | 쇼핑 | 보강 | 온풍기 전기세 계산 | https://brandaihub.com/p/heater-electricity-bill-calculation/ |
 | 스포츠 | 보강 | WAR 뜻 | https://sports.brandaihub.com/p/war-meaning-baseball/ |
 | 스포츠 | 속보 갱신 | FA 현황표(김태군 3년 25억) | https://sports.brandaihub.com/p/kbo-fa-grade-compensation-rules/ |
+
+### 20:37 회차 완료
+교육 새 글 1 / 쇼핑·스포츠·디지털 보강 각 1. 남은 할 일: 교육 school-visit-reservation 글 카톡 카드 추가, 12/8 쇼핑 모션데스크 비교글.
