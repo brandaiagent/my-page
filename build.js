@@ -291,7 +291,7 @@ const HAS_AFFILIATE = CONFIG.hasAffiliate !== false;
 const ANALYTICS = (CONFIG.analytics || '').trim(); // 예: "Microsoft Clarity" (쓰지 않으면 비워 둠)
 const listHtml = arr => '<ul>' + (arr || []).map(t => `<li>${esc(t)}</li>`).join('') + '</ul>';
 const paraHtml = arr => (arr || []).map(t => `<p>${esc(t)}</p>`).join('');
-const mail = CONTACT ? `<a href="mailto:${esc(CONTACT)}">${esc(CONTACT)}</a>` : '';
+const mail = CONTACT ? `<!--email_off--><a href="mailto:${esc(CONTACT)}">${esc(CONTACT)}</a><!--/email_off-->` : '';
 const dateLine = POLICY_DATE ? `<p>시행일: ${esc(POLICY_DATE)}</p>` : '';
 
 const TRUST = [

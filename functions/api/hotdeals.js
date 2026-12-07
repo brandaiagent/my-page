@@ -31,7 +31,7 @@ export async function onRequestGet() {
   const cache = caches.default;
   const hit = await cache.match(KEY);
   const age = hit ? Date.now() - Number(hit.headers.get('x-fetched') || 0) : Infinity;
-  const send = (body, fetched) => new Response(body, { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=600', 'x-fetched': String(fetched) } });
+  const send = (body, fetched) => new Response(body, { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=600', 'x-fetched': String(fetched), 'x-robots-tag': 'noindex' } });
   if (hit && age < FRESH_MS) return send(await hit.text(), hit.headers.get('x-fetched'));
   try {
     const res = await Promise.all(FEEDS.map(u => fetch(u, { headers: { 'user-agent': 'brandaihub-hotdeal-cache/1.0' }, cf: { cacheTtl: 0 } }).then(r => r.ok ? r.json() : null).catch(() => null)));

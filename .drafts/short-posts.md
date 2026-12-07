@@ -4,6 +4,18 @@
 
 보강 방법: 주소·제목 핵심 유지, 직접 연 공식 자료로 표·계산 예시·FAQ·최신 정보 추가, updated·정보 기준일 갱신, 2,800자 이상 목표.
 
+## ★ 우선 보강: 구글 "크롤링됨-색인 안 됨" 글 (서치콘솔 2026-12-07 확인, 이 목록부터 먼저)
+
+- [ ] my-page / norovirus-home-disinfection-bleach.md — 3216자
+- [ ] my-page / heater-electricity-bill-calculation.md — 2731자
+- [ ] my-page / sns-live-commerce-refund-checklist.md — 3513자
+- [ ] my-page / hot-pack-low-temperature-burn.md — 3393자
+- [ ] my-page / heated-vest-safety-rules-2026.md — 2751자
+- [ ] brand-ai-sports / an-seyoung-world-tour-finals-2026.md — 3357자
+- [ ] brand-ai-sports / war-meaning-baseball.md — 2715자
+- [ ] brand-ai-digital / claude-code-pro-plan-usage-tips.md — 3162자
+- [ ] brand-ai-edu / 2027-korean-history-exam-schedule.md — 3979자
+
 ## 쇼핑 (my-page)
 - [x] ginger-storage-temperature.md — 2124자 ✅ 2026-12-07 3,712자
 - [ ] goose-down-padding-real-check.md — 2233자
