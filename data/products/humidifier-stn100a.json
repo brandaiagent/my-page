@@ -1,0 +1,57 @@
+{
+ "id": "humidifier-stn100a",
+ "slug": "humidifier-stn100a",
+ "name": "스테나 STN100A",
+ "brand": "스테나",
+ "model": "STN100A",
+ "category_id": "humidifier",
+ "description": "스테나 STN100A은 한국소비자원이 2025년 비교시험한 가습기 13개 중 하나인 가열식 가습기입니다.",
+ "image_url": "",
+ "specifications": {
+  "humidifier_type": "가열식",
+  "air_purifier_combo": false,
+  "humidification_ml_h": "338~415",
+  "noise_db": 45,
+  "noise_peak_db": 55,
+  "annual_electricity_krw": 72750,
+  "annual_filter_krw": 0,
+  "safety_pass": true
+ },
+ "notes": [],
+ "official_url": "",
+ "offers": [
+  {
+   "merchant": "소비자원 시험 구입가(온라인)",
+   "price": 398000,
+   "currency": "KRW",
+   "affiliate_url": "",
+   "source_type": "public_test",
+   "last_checked_at": "2025-04"
+  }
+ ],
+ "price_history": [
+  {
+   "merchant": "소비자원 시험 구입가(온라인)",
+   "observed_price": 398000,
+   "observed_at": "2025-04",
+   "source": "https://www.consumer.go.kr/user/ftc/consumer/cnsmrBBS/79/selectInfoRptDetail.do?infoId=A1081112&cntntsId=00000566"
+  }
+ ],
+ "sources": [
+  {
+   "source_url": "https://www.consumer.go.kr/user/ftc/consumer/cnsmrBBS/79/selectInfoRptDetail.do?infoId=A1081112&cntntsId=00000566",
+   "source_type": "public_test",
+   "title": "한국소비자원 비교공감 제2025-18호 가습기",
+   "published": "2025-10-30",
+   "checked_at": "2026-12-07",
+   "verification_status": "verified"
+  }
+ ],
+ "related_posts": [
+  "humidifier-recommend-2026",
+  "humidifier-type-comparison-guide"
+ ],
+ "verification_status": "verified",
+ "created_at": "2026-12-07",
+ "updated_at": "2026-12-07"
+}

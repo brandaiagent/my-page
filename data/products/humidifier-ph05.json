@@ -1,0 +1,59 @@
+{
+ "id": "humidifier-ph05",
+ "slug": "humidifier-ph05",
+ "name": "다이슨 PH05",
+ "brand": "다이슨",
+ "model": "PH05",
+ "category_id": "humidifier",
+ "description": "다이슨 PH05은 한국소비자원이 2025년 비교시험한 가습기 13개 중 하나인 기화식 가습기입니다. 공기청정 겸용입니다.",
+ "image_url": "",
+ "specifications": {
+  "humidifier_type": "기화식",
+  "air_purifier_combo": true,
+  "humidification_ml_h": "307",
+  "noise_db": 62,
+  "noise_peak_db": null,
+  "annual_electricity_krw": 9330,
+  "annual_filter_krw": 99000,
+  "safety_pass": true
+ },
+ "notes": [
+  "다이슨 PH05의 소음·전기요금은 가습과 공기청정을 함께 켠 상태에서 잰 값입니다."
+ ],
+ "official_url": "",
+ "offers": [
+  {
+   "merchant": "소비자원 시험 구입가(온라인)",
+   "price": 1190000,
+   "currency": "KRW",
+   "affiliate_url": "",
+   "source_type": "public_test",
+   "last_checked_at": "2025-04"
+  }
+ ],
+ "price_history": [
+  {
+   "merchant": "소비자원 시험 구입가(온라인)",
+   "observed_price": 1190000,
+   "observed_at": "2025-04",
+   "source": "https://www.consumer.go.kr/user/ftc/consumer/cnsmrBBS/79/selectInfoRptDetail.do?infoId=A1081112&cntntsId=00000566"
+  }
+ ],
+ "sources": [
+  {
+   "source_url": "https://www.consumer.go.kr/user/ftc/consumer/cnsmrBBS/79/selectInfoRptDetail.do?infoId=A1081112&cntntsId=00000566",
+   "source_type": "public_test",
+   "title": "한국소비자원 비교공감 제2025-18호 가습기",
+   "published": "2025-10-30",
+   "checked_at": "2026-12-07",
+   "verification_status": "verified"
+  }
+ ],
+ "related_posts": [
+  "humidifier-recommend-2026",
+  "humidifier-type-comparison-guide"
+ ],
+ "verification_status": "verified",
+ "created_at": "2026-12-07",
+ "updated_at": "2026-12-07"
+}
