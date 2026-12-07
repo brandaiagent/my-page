@@ -1,0 +1,42 @@
+{
+ "id": "moisturizer-innisfree-green-tea-ceramide",
+ "slug": "moisturizer-innisfree-green-tea-ceramide",
+ "name": "이니스프리 그린티 세라마이드 크림",
+ "brand": "이니스프리",
+ "model": "80mL",
+ "category_id": "moisturizer",
+ "description": "이니스프리 그린티 세라마이드 크림(80mL)은 한국소비자원이 2026년 품질을 비교한 보습크림 8개 중 하나입니다.",
+ "image_url": "",
+ "specifications": {
+  "volume": "80mL",
+  "surface_moisture": "우수",
+  "evaporation_reduction": "우수",
+  "satisfaction_score": 3.6,
+  "price_per_ml_krw": 405,
+  "safety_pass": true
+ },
+ "notes": [
+  "1mL(g)당 가격은 2026년 3월 공식 판매페이지 구입가 기준입니다.",
+  "피부 속 수분 증가도는 8개 모두 '양호'로 같았습니다."
+ ],
+ "official_url": "",
+ "offers": [],
+ "price_history": [],
+ "sources": [
+  {
+   "source_url": "https://eiec.kdi.re.kr/policy/materialView.do?num=289654",
+   "source_type": "public_test",
+   "title": "한국소비자원 보습크림 품질비교 결과 보도자료",
+   "published": "2026-11-17",
+   "checked_at": "2026-12-05",
+   "verification_status": "verified"
+  }
+ ],
+ "related_posts": [
+  "moisturizer-recommend-2026",
+  "bodywash-recommend-2026"
+ ],
+ "verification_status": "verified",
+ "created_at": "2026-12-07",
+ "updated_at": "2026-12-07"
+}

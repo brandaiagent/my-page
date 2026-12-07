@@ -7,57 +7,390 @@
   "intro": "한국소비자원이 2025년 시험한 가습기 13개를 같은 기준으로 비교합니다. 가습량·소음·전기요금·필터비는 모두 소비자원 측정값입니다.",
   "assumption": "연간 전기요금은 1kWh 160원, 하루 8시간, 6개월 사용 기준. 필터비는 소비자원이 밝힌 교체 주기로 계산한 1년 비용. 괄호 안 소음은 물을 끓이는 처음 몇 분의 최대 소음.",
   "fields": [
-   [
-    "humidifier_type",
-    "방식",
-    ""
-   ],
-   [
-    "humidification_ml_h",
-    "1시간 가습량",
-    "ml"
-   ],
-   [
-    "noise_db",
-    "소음",
-    "dB"
-   ],
-   [
-    "noise_peak_db",
-    "가열 초기 최대 소음",
-    "dB"
-   ],
-   [
-    "annual_electricity_krw",
-    "연간 전기요금",
-    "원"
-   ],
-   [
-    "annual_filter_krw",
-    "연간 필터비",
-    "원"
-   ],
-   [
-    "tank_l",
-    "물통",
-    "L"
-   ],
-   [
-    "power_w",
-    "정격 전력",
-    "W"
-   ],
-   [
-    "weight_kg",
-    "무게",
-    "kg"
-   ]
+   {
+    "k": "humidifier_type",
+    "l": "방식",
+    "card": 1
+   },
+   {
+    "k": "humidification_ml_h",
+    "l": "1시간 가습량",
+    "u": "ml",
+    "dir": "high",
+    "w": [
+     "많은",
+     "적은"
+    ],
+    "card": 1
+   },
+   {
+    "k": "noise_db",
+    "l": "소음",
+    "u": "dB",
+    "dir": "low",
+    "w": [
+     "조용한",
+     "시끄러운"
+    ],
+    "card": 1
+   },
+   {
+    "k": "noise_peak_db",
+    "l": "가열 초기 최대 소음",
+    "u": "dB"
+   },
+   {
+    "k": "annual_electricity_krw",
+    "l": "연간 전기요금",
+    "u": "원",
+    "dir": "low",
+    "w": [
+     "적게 드는",
+     "많이 드는"
+    ],
+    "card": 1
+   },
+   {
+    "k": "annual_filter_krw",
+    "l": "연간 필터비",
+    "u": "원",
+    "zero": "없음",
+    "card": 1
+   },
+   {
+    "k": "annual_total_krw",
+    "l": "1년 유지비",
+    "u": "원",
+    "dir": "low",
+    "w": [
+     "적게 드는",
+     "많이 드는"
+    ],
+    "card": 1,
+    "hero": 1
+   },
+   {
+    "k": "tank_l",
+    "l": "물통",
+    "u": "L"
+   },
+   {
+    "k": "power_w",
+    "l": "정격 전력",
+    "u": "W"
+   },
+   {
+    "k": "weight_kg",
+    "l": "무게",
+    "u": "kg"
+   }
   ],
   "guides": [
    "humidifier-type-comparison-guide",
    "humidifier-recommend-2026",
    "humidifier-cleaning-citric-acid-guide",
    "ultrasonic-humidifier-white-dust-air-purifier"
+  ],
+  "type_key": "humidifier_type",
+  "unit_word": "가습기",
+  "derived": {
+   "annual_total_krw": [
+    "annual_electricity_krw",
+    "annual_filter_krw"
+   ]
+  },
+  "tool": "/tools/humidifier-electricity/"
+ },
+ {
+  "id": "carbon_mat",
+  "name": "탄소매트",
+  "slug": "carbon-mat",
+  "parent_id": null,
+  "unit_word": "탄소매트",
+  "intro": "한국소비자원이 2025년 시험한 1인용·세탁 가능 탄소전기매트 10개를 온도편차·발열 속도·전기요금으로 비교합니다. 10개 모두 전자파·누설전류 등 안전성 기준에 맞았습니다.",
+  "assumption": "주변 온도 20도, 최고 설정 기준. 월 전기요금은 최고 온도로 하루 8시간, 30일 쓴 기준. 가격은 2025년 9월 온라인 구입가.",
+  "fields": [
+   {
+    "k": "temp_deviation_c",
+    "l": "온도편차",
+    "u": "도",
+    "dir": "low",
+    "w": [
+     "고르게 따뜻한",
+     "온도 차이가 큰"
+    ],
+    "card": 1,
+    "hero": 1
+   },
+   {
+    "k": "heatup_min",
+    "l": "20→35도 도달",
+    "u": "분",
+    "dir": "low",
+    "w": [
+     "빨리 데워지는",
+     "늦게 데워지는"
+    ],
+    "card": 1
+   },
+   {
+    "k": "max_surface_temp_c",
+    "l": "최대 표면온도",
+    "u": "도",
+    "card": 1
+   },
+   {
+    "k": "monthly_electricity_krw",
+    "l": "월 전기요금",
+    "u": "원",
+    "dir": "low",
+    "w": [
+     "적게 드는",
+     "많이 드는"
+    ],
+    "card": 1
+   },
+   {
+    "k": "no_head_heater",
+    "l": "머리 쪽 열선",
+    "bool": [
+     "없음",
+     "있음"
+    ]
+   }
+  ],
+  "guides": [
+   "carbon-mat-recommend-2026",
+   "carbon-electric-mat-buying-guide",
+   "electric-blanket-low-temperature-burn"
+  ]
+ },
+ {
+  "id": "bodywash",
+  "name": "바디워시",
+  "slug": "bodywash",
+  "parent_id": null,
+  "unit_word": "바디워시",
+  "intro": "한국소비자원이 2025년 품질을 비교한 바디워시 10개를 미세먼지 세정력, 촉촉함, 전문가 만족도, 100mL당 가격으로 비교합니다. 중금속은 모든 제품에서 검출되지 않았습니다.",
+  "assumption": "사용감은 전문가 33명이 5점 척도로 평가. '우수'는 소비자원 표기 '상대적 우수'. 100mL당 가격은 2025년 4월 브랜드 공식 판매사이트 구매가 기준.",
+  "fields": [
+   {
+    "k": "volume",
+    "l": "용량",
+    "card": 1
+   },
+   {
+    "k": "dust_cleansing",
+    "l": "미세먼지 세정력",
+    "grade": 1,
+    "dir": "high",
+    "w": [
+     "뛰어난",
+     "낮은"
+    ],
+    "card": 1
+   },
+   {
+    "k": "moist_score",
+    "l": "촉촉한 느낌",
+    "u": "점",
+    "dir": "high",
+    "w": [
+     "높은",
+     "낮은"
+    ],
+    "card": 1
+   },
+   {
+    "k": "satisfaction_score",
+    "l": "전반적 만족도",
+    "u": "점",
+    "dir": "high",
+    "w": [
+     "높은",
+     "낮은"
+    ],
+    "card": 1,
+    "hero": 1
+   },
+   {
+    "k": "price_per_100ml_krw",
+    "l": "100mL당 가격",
+    "u": "원",
+    "dir": "low",
+    "w": [
+     "저렴한",
+     "비싼"
+    ],
+    "card": 1
+   }
+  ],
+  "guides": [
+   "bodywash-recommend-2026",
+   "moisturizer-recommend-2026"
+  ]
+ },
+ {
+  "id": "moisturizer",
+  "name": "보습크림",
+  "slug": "moisturizer",
+  "parent_id": null,
+  "unit_word": "보습크림",
+  "intro": "한국소비자원이 2026년 품질을 비교한 보습크림 8개를 피부 표면 보습력, 수분 증발 감소, 소비자 만족도, 1mL당 가격으로 비교합니다. 중금속·보존제 안전성은 모두 기준에 맞았습니다.",
+  "assumption": "보습력은 20~59세 여성 22명 팔 안쪽에서 측정, 만족도는 20~50대 50명 평가. '우수'는 소비자원 표기 '상대적 우수'. 1mL(g)당 가격은 2026년 3월 공식 판매페이지 구입가 기준.",
+  "fields": [
+   {
+    "k": "volume",
+    "l": "용량",
+    "card": 1
+   },
+   {
+    "k": "surface_moisture",
+    "l": "피부 표면 보습력",
+    "grade": 1,
+    "dir": "high",
+    "w": [
+     "뛰어난",
+     "낮은"
+    ],
+    "card": 1
+   },
+   {
+    "k": "evaporation_reduction",
+    "l": "수분 증발 감소",
+    "grade": 1,
+    "dir": "high",
+    "w": [
+     "뛰어난",
+     "낮은"
+    ],
+    "card": 1
+   },
+   {
+    "k": "satisfaction_score",
+    "l": "사용 만족도",
+    "u": "점",
+    "dir": "high",
+    "w": [
+     "높은",
+     "낮은"
+    ],
+    "card": 1,
+    "hero": 1
+   },
+   {
+    "k": "price_per_ml_krw",
+    "l": "1mL당 가격",
+    "u": "원",
+    "dir": "low",
+    "w": [
+     "저렴한",
+     "비싼"
+    ],
+    "card": 1
+   }
+  ],
+  "guides": [
+   "moisturizer-recommend-2026",
+   "bodywash-recommend-2026"
+  ]
+ },
+ {
+  "id": "clothing_care",
+  "name": "의류관리기",
+  "slug": "clothing-care",
+  "parent_id": null,
+  "unit_word": "의류관리기",
+  "intro": "한국소비자원이 2026년 시험한 의류관리기 3개를 용량, 스타일링 시간, 소음, 전기요금, 건조·제습 성능으로 비교합니다. 탈취·살균은 세 제품 모두 99% 이상, 안전성은 모두 적합했습니다.",
+  "assumption": "가격은 2026년 2~3월 각 회사 온라인몰 구입가. 소음은 '이하' 표기 값.",
+  "fields": [
+   {
+    "k": "capacity_garments",
+    "l": "최대 용량",
+    "u": "벌",
+    "dir": "high",
+    "w": [
+     "많은",
+     "적은"
+    ],
+    "card": 1
+   },
+   {
+    "k": "styling_min",
+    "l": "표준 스타일링 시간",
+    "u": "분",
+    "dir": "low",
+    "w": [
+     "빠른",
+     "느린"
+    ],
+    "card": 1
+   },
+   {
+    "k": "noise_db",
+    "l": "소음",
+    "u": "dB 이하",
+    "dir": "low",
+    "w": [
+     "조용한",
+     "시끄러운"
+    ],
+    "card": 1
+   },
+   {
+    "k": "annual_electricity_krw",
+    "l": "연간 전기요금",
+    "u": "원",
+    "dir": "low",
+    "w": [
+     "적게 드는",
+     "많이 드는"
+    ],
+    "card": 1,
+    "hero": 1
+   },
+   {
+    "k": "dry_min_full",
+    "l": "건조 시간(최대 용량)",
+    "u": "분",
+    "dir": "low",
+    "w": [
+     "빠른",
+     "느린"
+    ]
+   },
+   {
+    "k": "dry_min_one",
+    "l": "건조 시간(1벌)",
+    "u": "분",
+    "dir": "low",
+    "w": [
+     "빠른",
+     "느린"
+    ]
+   },
+   {
+    "k": "dehumid_ml_2h",
+    "l": "제습량(2시간)",
+    "u": "mL",
+    "dir": "high",
+    "w": [
+     "많은",
+     "적은"
+    ]
+   },
+   {
+    "k": "air_purifier",
+    "l": "공기청정"
+   },
+   {
+    "k": "deodorize",
+    "l": "탈취·살균"
+   }
+  ],
+  "guides": [
+   "clothing-care-recommend-2026",
+   "winter-laundry-dehumidifier-tips"
   ]
  }
 ]

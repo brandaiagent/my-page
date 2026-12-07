@@ -57,14 +57,15 @@ collections:
         name: body
         widget: markdown
 
-  # BRANDAI HUB 2.0 상품 데이터 (data/products/*.json) — 저장하면 /products/<slug>/ 와 /compare/<분류>/ 에 반영
-  - name: products
-    label: 상품
-    label_singular: 상품
+  # BRANDAI HUB 2.0 상품 데이터 (data/products/*.json) — 분류마다 메뉴 하나. 저장하면 /products/<slug>/ 와 /compare/<분류>/ 에 반영
+  - name: products_humidifier
+    label: "상품: 가습기"
+    label_singular: "가습기"
     folder: data/products
     extension: json
     format: json
     create: true
+    filter: {field: category_id, value: humidifier}
     identifier_field: name
     slug: "{{fields.slug}}"
     summary: "{{name}} · {{verification_status}}"
@@ -74,29 +75,298 @@ collections:
       - {label: 상품명, name: name, widget: string}
       - {label: 브랜드, name: brand, widget: string}
       - {label: 모델명, name: model, widget: string}
-      - {label: 분류, name: category_id, widget: select, options: [humidifier]}
+      - {label: 분류, name: category_id, widget: hidden, default: humidifier}
       - {label: 설명, name: description, widget: text}
       - {label: 이미지 주소(시험한 그 모델 사진만), name: image_url, widget: string, required: false}
       - label: 사양·시험값
         name: specifications
         widget: object
         fields:
-          - {label: 방식, name: humidifier_type, widget: select, options: [초음파식, 가열식, 복합식, 기화식]}
+          - {label: "방식", name: humidifier_type, widget: select, options: [초음파식, 가열식, 복합식, 기화식], required: false}
+          - {label: "1시간 가습량 (ml)", name: humidification_ml_h, widget: string, required: false}
+          - {label: "소음 (dB)", name: noise_db, widget: number, value_type: float, required: false}
+          - {label: "가열 초기 최대 소음 (dB)", name: noise_peak_db, widget: number, value_type: float, required: false}
+          - {label: "연간 전기요금 (원)", name: annual_electricity_krw, widget: number, value_type: float, required: false}
+          - {label: "연간 필터비 (원)", name: annual_filter_krw, widget: number, value_type: float, required: false}
+          - {label: "물통 (L)", name: tank_l, widget: number, value_type: float, required: false}
+          - {label: "정격 전력 (W)", name: power_w, widget: number, value_type: float, required: false}
+          - {label: "무게 (kg)", name: weight_kg, widget: number, value_type: float, required: false}
           - {label: 공기청정 겸용, name: air_purifier_combo, widget: boolean, default: false}
-          - {label: "1시간 가습량(ml, 범위는 338~415처럼)", name: humidification_ml_h, widget: string}
-          - {label: "소음(dB)", name: noise_db, widget: number, value_type: float}
-          - {label: "가열 초기 최대 소음(dB)", name: noise_peak_db, widget: number, value_type: float, required: false}
-          - {label: "연간 전기요금(원)", name: annual_electricity_krw, widget: number, value_type: int}
-          - {label: "연간 필터비(원, 없으면 0)", name: annual_filter_krw, widget: number, value_type: int, default: 0}
           - {label: 안전성 기준 적합, name: safety_pass, widget: boolean, default: true}
-          - {label: "물통(L)", name: tank_l, widget: number, value_type: float, required: false}
-          - {label: "정격 전력(W)", name: power_w, widget: number, value_type: float, required: false}
-          - {label: "무게(kg)", name: weight_kg, widget: number, value_type: float, required: false}
       - {label: 참고 메모, name: notes, widget: list, required: false}
       - {label: 제조사 공식 페이지, name: official_url, widget: string, required: false}
       - label: 판매처·가격
         name: offers
         widget: list
+        required: false
+        fields:
+          - {label: 판매처, name: merchant, widget: string}
+          - {label: "가격(원)", name: price, widget: number, value_type: int}
+          - {label: 통화, name: currency, widget: hidden, default: KRW}
+          - {label: "제휴 링크(사장님이 고른 것만)", name: affiliate_url, widget: string, required: false}
+          - {label: 출처 종류, name: source_type, widget: select, options: [public_test, maker, affiliate_feed, manual]}
+          - {label: "가격 확인일(예: 2026-12-07)", name: last_checked_at, widget: string}
+      - label: 가격 기록
+        name: price_history
+        widget: list
+        required: false
+        fields:
+          - {label: 판매처, name: merchant, widget: string}
+          - {label: "가격(원)", name: observed_price, widget: number, value_type: int}
+          - {label: 확인일, name: observed_at, widget: string}
+          - {label: 출처 주소, name: source, widget: string}
+      - label: 출처
+        name: sources
+        widget: list
+        fields:
+          - {label: 자료 이름, name: title, widget: string}
+          - {label: 주소, name: source_url, widget: string}
+          - {label: 종류, name: source_type, widget: select, options: [public_test, maker, manual_doc, affiliate_feed]}
+          - {label: 발표일, name: published, widget: string, required: false}
+          - {label: 확인일, name: checked_at, widget: string}
+          - {label: 검증 상태, name: verification_status, widget: select, options: [verified, partially_verified, unverified, expired]}
+      - {label: "관련 글 주소 이름", name: related_posts, widget: list, required: false}
+      - {label: 검증 상태, name: verification_status, widget: select, options: [verified, partially_verified, unverified, expired], default: unverified}
+      - {label: 등록일, name: created_at, widget: string}
+      - {label: 수정일, name: updated_at, widget: string}
+  - name: products_carbon_mat
+    label: "상품: 탄소매트"
+    label_singular: "탄소매트"
+    folder: data/products
+    extension: json
+    format: json
+    create: true
+    filter: {field: category_id, value: carbon_mat}
+    identifier_field: name
+    slug: "{{fields.slug}}"
+    summary: "{{name}} · {{verification_status}}"
+    fields:
+      - {label: "주소 이름(slug, 영어 소문자·하이픈, 만든 뒤 바꾸지 마세요)", name: slug, widget: string}
+      - {label: "id(주소 이름과 같게)", name: id, widget: string}
+      - {label: 상품명, name: name, widget: string}
+      - {label: 브랜드, name: brand, widget: string}
+      - {label: 모델명, name: model, widget: string}
+      - {label: 분류, name: category_id, widget: hidden, default: carbon_mat}
+      - {label: 설명, name: description, widget: text}
+      - {label: 이미지 주소(시험한 그 모델 사진만), name: image_url, widget: string, required: false}
+      - label: 사양·시험값
+        name: specifications
+        widget: object
+        fields:
+          - {label: "온도편차 (도)", name: temp_deviation_c, widget: number, value_type: float, required: false}
+          - {label: "20→35도 도달 (분)", name: heatup_min, widget: number, value_type: float, required: false}
+          - {label: "최대 표면온도 (도)", name: max_surface_temp_c, widget: number, value_type: float, required: false}
+          - {label: "월 전기요금 (원)", name: monthly_electricity_krw, widget: number, value_type: float, required: false}
+          - {label: "머리 쪽 열선", name: no_head_heater, widget: boolean, default: false, required: false}
+          - {label: 안전성 기준 적합, name: safety_pass, widget: boolean, default: true}
+      - {label: 참고 메모, name: notes, widget: list, required: false}
+      - {label: 제조사 공식 페이지, name: official_url, widget: string, required: false}
+      - label: 판매처·가격
+        name: offers
+        widget: list
+        required: false
+        fields:
+          - {label: 판매처, name: merchant, widget: string}
+          - {label: "가격(원)", name: price, widget: number, value_type: int}
+          - {label: 통화, name: currency, widget: hidden, default: KRW}
+          - {label: "제휴 링크(사장님이 고른 것만)", name: affiliate_url, widget: string, required: false}
+          - {label: 출처 종류, name: source_type, widget: select, options: [public_test, maker, affiliate_feed, manual]}
+          - {label: "가격 확인일(예: 2026-12-07)", name: last_checked_at, widget: string}
+      - label: 가격 기록
+        name: price_history
+        widget: list
+        required: false
+        fields:
+          - {label: 판매처, name: merchant, widget: string}
+          - {label: "가격(원)", name: observed_price, widget: number, value_type: int}
+          - {label: 확인일, name: observed_at, widget: string}
+          - {label: 출처 주소, name: source, widget: string}
+      - label: 출처
+        name: sources
+        widget: list
+        fields:
+          - {label: 자료 이름, name: title, widget: string}
+          - {label: 주소, name: source_url, widget: string}
+          - {label: 종류, name: source_type, widget: select, options: [public_test, maker, manual_doc, affiliate_feed]}
+          - {label: 발표일, name: published, widget: string, required: false}
+          - {label: 확인일, name: checked_at, widget: string}
+          - {label: 검증 상태, name: verification_status, widget: select, options: [verified, partially_verified, unverified, expired]}
+      - {label: "관련 글 주소 이름", name: related_posts, widget: list, required: false}
+      - {label: 검증 상태, name: verification_status, widget: select, options: [verified, partially_verified, unverified, expired], default: unverified}
+      - {label: 등록일, name: created_at, widget: string}
+      - {label: 수정일, name: updated_at, widget: string}
+  - name: products_bodywash
+    label: "상품: 바디워시"
+    label_singular: "바디워시"
+    folder: data/products
+    extension: json
+    format: json
+    create: true
+    filter: {field: category_id, value: bodywash}
+    identifier_field: name
+    slug: "{{fields.slug}}"
+    summary: "{{name}} · {{verification_status}}"
+    fields:
+      - {label: "주소 이름(slug, 영어 소문자·하이픈, 만든 뒤 바꾸지 마세요)", name: slug, widget: string}
+      - {label: "id(주소 이름과 같게)", name: id, widget: string}
+      - {label: 상품명, name: name, widget: string}
+      - {label: 브랜드, name: brand, widget: string}
+      - {label: 모델명, name: model, widget: string}
+      - {label: 분류, name: category_id, widget: hidden, default: bodywash}
+      - {label: 설명, name: description, widget: text}
+      - {label: 이미지 주소(시험한 그 모델 사진만), name: image_url, widget: string, required: false}
+      - label: 사양·시험값
+        name: specifications
+        widget: object
+        fields:
+          - {label: "용량", name: volume, widget: string, required: false}
+          - {label: "미세먼지 세정력", name: dust_cleansing, widget: select, options: [상대적 우수, 우수, 양호, 보통, 미흡], required: false}
+          - {label: "촉촉한 느낌 (점)", name: moist_score, widget: number, value_type: float, required: false}
+          - {label: "전반적 만족도 (점)", name: satisfaction_score, widget: number, value_type: float, required: false}
+          - {label: "100mL당 가격 (원)", name: price_per_100ml_krw, widget: number, value_type: float, required: false}
+          - {label: 안전성 기준 적합, name: safety_pass, widget: boolean, default: true}
+      - {label: 참고 메모, name: notes, widget: list, required: false}
+      - {label: 제조사 공식 페이지, name: official_url, widget: string, required: false}
+      - label: 판매처·가격
+        name: offers
+        widget: list
+        required: false
+        fields:
+          - {label: 판매처, name: merchant, widget: string}
+          - {label: "가격(원)", name: price, widget: number, value_type: int}
+          - {label: 통화, name: currency, widget: hidden, default: KRW}
+          - {label: "제휴 링크(사장님이 고른 것만)", name: affiliate_url, widget: string, required: false}
+          - {label: 출처 종류, name: source_type, widget: select, options: [public_test, maker, affiliate_feed, manual]}
+          - {label: "가격 확인일(예: 2026-12-07)", name: last_checked_at, widget: string}
+      - label: 가격 기록
+        name: price_history
+        widget: list
+        required: false
+        fields:
+          - {label: 판매처, name: merchant, widget: string}
+          - {label: "가격(원)", name: observed_price, widget: number, value_type: int}
+          - {label: 확인일, name: observed_at, widget: string}
+          - {label: 출처 주소, name: source, widget: string}
+      - label: 출처
+        name: sources
+        widget: list
+        fields:
+          - {label: 자료 이름, name: title, widget: string}
+          - {label: 주소, name: source_url, widget: string}
+          - {label: 종류, name: source_type, widget: select, options: [public_test, maker, manual_doc, affiliate_feed]}
+          - {label: 발표일, name: published, widget: string, required: false}
+          - {label: 확인일, name: checked_at, widget: string}
+          - {label: 검증 상태, name: verification_status, widget: select, options: [verified, partially_verified, unverified, expired]}
+      - {label: "관련 글 주소 이름", name: related_posts, widget: list, required: false}
+      - {label: 검증 상태, name: verification_status, widget: select, options: [verified, partially_verified, unverified, expired], default: unverified}
+      - {label: 등록일, name: created_at, widget: string}
+      - {label: 수정일, name: updated_at, widget: string}
+  - name: products_moisturizer
+    label: "상품: 보습크림"
+    label_singular: "보습크림"
+    folder: data/products
+    extension: json
+    format: json
+    create: true
+    filter: {field: category_id, value: moisturizer}
+    identifier_field: name
+    slug: "{{fields.slug}}"
+    summary: "{{name}} · {{verification_status}}"
+    fields:
+      - {label: "주소 이름(slug, 영어 소문자·하이픈, 만든 뒤 바꾸지 마세요)", name: slug, widget: string}
+      - {label: "id(주소 이름과 같게)", name: id, widget: string}
+      - {label: 상품명, name: name, widget: string}
+      - {label: 브랜드, name: brand, widget: string}
+      - {label: 모델명, name: model, widget: string}
+      - {label: 분류, name: category_id, widget: hidden, default: moisturizer}
+      - {label: 설명, name: description, widget: text}
+      - {label: 이미지 주소(시험한 그 모델 사진만), name: image_url, widget: string, required: false}
+      - label: 사양·시험값
+        name: specifications
+        widget: object
+        fields:
+          - {label: "용량", name: volume, widget: string, required: false}
+          - {label: "피부 표면 보습력", name: surface_moisture, widget: select, options: [상대적 우수, 우수, 양호, 보통, 미흡], required: false}
+          - {label: "수분 증발 감소", name: evaporation_reduction, widget: select, options: [상대적 우수, 우수, 양호, 보통, 미흡], required: false}
+          - {label: "사용 만족도 (점)", name: satisfaction_score, widget: number, value_type: float, required: false}
+          - {label: "1mL당 가격 (원)", name: price_per_ml_krw, widget: number, value_type: float, required: false}
+          - {label: 안전성 기준 적합, name: safety_pass, widget: boolean, default: true}
+      - {label: 참고 메모, name: notes, widget: list, required: false}
+      - {label: 제조사 공식 페이지, name: official_url, widget: string, required: false}
+      - label: 판매처·가격
+        name: offers
+        widget: list
+        required: false
+        fields:
+          - {label: 판매처, name: merchant, widget: string}
+          - {label: "가격(원)", name: price, widget: number, value_type: int}
+          - {label: 통화, name: currency, widget: hidden, default: KRW}
+          - {label: "제휴 링크(사장님이 고른 것만)", name: affiliate_url, widget: string, required: false}
+          - {label: 출처 종류, name: source_type, widget: select, options: [public_test, maker, affiliate_feed, manual]}
+          - {label: "가격 확인일(예: 2026-12-07)", name: last_checked_at, widget: string}
+      - label: 가격 기록
+        name: price_history
+        widget: list
+        required: false
+        fields:
+          - {label: 판매처, name: merchant, widget: string}
+          - {label: "가격(원)", name: observed_price, widget: number, value_type: int}
+          - {label: 확인일, name: observed_at, widget: string}
+          - {label: 출처 주소, name: source, widget: string}
+      - label: 출처
+        name: sources
+        widget: list
+        fields:
+          - {label: 자료 이름, name: title, widget: string}
+          - {label: 주소, name: source_url, widget: string}
+          - {label: 종류, name: source_type, widget: select, options: [public_test, maker, manual_doc, affiliate_feed]}
+          - {label: 발표일, name: published, widget: string, required: false}
+          - {label: 확인일, name: checked_at, widget: string}
+          - {label: 검증 상태, name: verification_status, widget: select, options: [verified, partially_verified, unverified, expired]}
+      - {label: "관련 글 주소 이름", name: related_posts, widget: list, required: false}
+      - {label: 검증 상태, name: verification_status, widget: select, options: [verified, partially_verified, unverified, expired], default: unverified}
+      - {label: 등록일, name: created_at, widget: string}
+      - {label: 수정일, name: updated_at, widget: string}
+  - name: products_clothing_care
+    label: "상품: 의류관리기"
+    label_singular: "의류관리기"
+    folder: data/products
+    extension: json
+    format: json
+    create: true
+    filter: {field: category_id, value: clothing_care}
+    identifier_field: name
+    slug: "{{fields.slug}}"
+    summary: "{{name}} · {{verification_status}}"
+    fields:
+      - {label: "주소 이름(slug, 영어 소문자·하이픈, 만든 뒤 바꾸지 마세요)", name: slug, widget: string}
+      - {label: "id(주소 이름과 같게)", name: id, widget: string}
+      - {label: 상품명, name: name, widget: string}
+      - {label: 브랜드, name: brand, widget: string}
+      - {label: 모델명, name: model, widget: string}
+      - {label: 분류, name: category_id, widget: hidden, default: clothing_care}
+      - {label: 설명, name: description, widget: text}
+      - {label: 이미지 주소(시험한 그 모델 사진만), name: image_url, widget: string, required: false}
+      - label: 사양·시험값
+        name: specifications
+        widget: object
+        fields:
+          - {label: "최대 용량 (벌)", name: capacity_garments, widget: number, value_type: float, required: false}
+          - {label: "표준 스타일링 시간 (분)", name: styling_min, widget: number, value_type: float, required: false}
+          - {label: "소음 (dB 이하)", name: noise_db, widget: number, value_type: float, required: false}
+          - {label: "연간 전기요금 (원)", name: annual_electricity_krw, widget: number, value_type: float, required: false}
+          - {label: "건조 시간(최대 용량) (분)", name: dry_min_full, widget: number, value_type: float, required: false}
+          - {label: "건조 시간(1벌) (분)", name: dry_min_one, widget: number, value_type: float, required: false}
+          - {label: "제습량(2시간) (mL)", name: dehumid_ml_2h, widget: number, value_type: float, required: false}
+          - {label: "공기청정", name: air_purifier, widget: string, required: false}
+          - {label: "탈취·살균", name: deodorize, widget: string, required: false}
+          - {label: 안전성 기준 적합, name: safety_pass, widget: boolean, default: true}
+      - {label: 참고 메모, name: notes, widget: list, required: false}
+      - {label: 제조사 공식 페이지, name: official_url, widget: string, required: false}
+      - label: 판매처·가격
+        name: offers
+        widget: list
+        required: false
         fields:
           - {label: 판매처, name: merchant, widget: string}
           - {label: "가격(원)", name: price, widget: number, value_type: int}

@@ -1,0 +1,68 @@
+{
+ "id": "clothing-care-sc5msr82s",
+ "slug": "clothing-care-sc5msr82s",
+ "name": "LG전자 SC5MSR82S",
+ "brand": "LG전자",
+ "model": "SC5MSR82S",
+ "category_id": "clothing_care",
+ "description": "LG전자 SC5MSR82S은 한국소비자원이 2026년 비교시험한 의류관리기 3개 중 하나입니다.",
+ "image_url": "",
+ "specifications": {
+  "capacity_garments": 5,
+  "styling_min": 31,
+  "noise_db": 48,
+  "annual_electricity_krw": 7900,
+  "dry_min_full": 70,
+  "dry_min_one": 54,
+  "dehumid_ml_2h": 626,
+  "air_purifier": "없음",
+  "deodorize": "99% 이상",
+  "safety_pass": true
+ },
+ "notes": [
+  "소음은 '이하' 표기 값입니다."
+ ],
+ "official_url": "https://www.lge.co.kr/object-collection/sc5msr82s",
+ "offers": [
+  {
+   "merchant": "소비자원 시험 구입가(각 회사 온라인몰)",
+   "price": 2360000,
+   "currency": "KRW",
+   "affiliate_url": "",
+   "source_type": "public_test",
+   "last_checked_at": "2026-02~03"
+  }
+ ],
+ "price_history": [
+  {
+   "merchant": "소비자원 시험 구입가(각 회사 온라인몰)",
+   "observed_price": 2360000,
+   "observed_at": "2026-02~03",
+   "source": "https://www.consumer.go.kr/user/ftc/consumer/cnsmrBBS/79/selectInfoRptDetail.do?infoId=A1081416&cntntsId=00000566"
+  }
+ ],
+ "sources": [
+  {
+   "source_url": "https://www.consumer.go.kr/user/ftc/consumer/cnsmrBBS/79/selectInfoRptDetail.do?infoId=A1081416&cntntsId=00000566",
+   "source_type": "public_test",
+   "title": "한국소비자원 비교공감 제2026-15호 의류관리기",
+   "published": "2026-09-16",
+   "checked_at": "2026-12-07",
+   "verification_status": "verified"
+  },
+  {
+   "source_url": "https://www.lge.co.kr/object-collection/sc5msr82s",
+   "source_type": "maker",
+   "title": "LG전자 공식 상품 페이지",
+   "checked_at": "2026-12-07",
+   "verification_status": "verified"
+  }
+ ],
+ "related_posts": [
+  "clothing-care-recommend-2026",
+  "winter-laundry-dehumidifier-tips"
+ ],
+ "verification_status": "verified",
+ "created_at": "2026-12-07",
+ "updated_at": "2026-12-07"
+}

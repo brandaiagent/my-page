@@ -1,0 +1,55 @@
+{
+ "id": "carbon-mat-iw-km59s-sp10",
+ "slug": "carbon-mat-iw-km59s-sp10",
+ "name": "일월 IW-KM59S-SP10",
+ "brand": "일월",
+ "model": "IW-KM59S-SP10",
+ "category_id": "carbon_mat",
+ "description": "일월 IW-KM59S-SP10은 한국소비자원이 2025년 비교시험한 1인용·세탁 가능 탄소전기매트 10개 중 하나입니다.",
+ "image_url": "",
+ "specifications": {
+  "max_surface_temp_c": 48,
+  "temp_deviation_c": 10.5,
+  "heatup_min": 29,
+  "monthly_electricity_krw": 2300,
+  "no_head_heater": false,
+  "safety_pass": true
+ },
+ "notes": [],
+ "official_url": "",
+ "offers": [
+  {
+   "merchant": "소비자원 시험 구입가(온라인)",
+   "price": 69000,
+   "currency": "KRW",
+   "affiliate_url": "",
+   "source_type": "public_test",
+   "last_checked_at": "2025-09"
+  }
+ ],
+ "price_history": [
+  {
+   "merchant": "소비자원 시험 구입가(온라인)",
+   "observed_price": 69000,
+   "observed_at": "2025-09",
+   "source": "https://www.consumer.go.kr/user/ftc/consumer/cnsmrBBS/79/selectInfoRptDetail.do?infoId=A1081252&cntntsId=00000566&searchGbn=REGIST_DT"
+  }
+ ],
+ "sources": [
+  {
+   "source_url": "https://www.consumer.go.kr/user/ftc/consumer/cnsmrBBS/79/selectInfoRptDetail.do?infoId=A1081252&cntntsId=00000566&searchGbn=REGIST_DT",
+   "source_type": "public_test",
+   "title": "한국소비자원 비교공감 제2025-22호 탄소전기매트",
+   "published": "2025-12-11",
+   "checked_at": "2026-12-04",
+   "verification_status": "verified"
+  }
+ ],
+ "related_posts": [
+  "carbon-mat-recommend-2026",
+  "carbon-electric-mat-buying-guide"
+ ],
+ "verification_status": "verified",
+ "created_at": "2026-12-07",
+ "updated_at": "2026-12-07"
+}

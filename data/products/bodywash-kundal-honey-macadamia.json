@@ -1,0 +1,41 @@
+{
+ "id": "bodywash-kundal-honey-macadamia",
+ "slug": "bodywash-kundal-honey-macadamia",
+ "name": "쿤달 허니 앤드 마카다미아 퓨어 바디워시 베이비파우더",
+ "brand": "쿤달",
+ "model": "1,058mL",
+ "category_id": "bodywash",
+ "description": "쿤달 허니 앤드 마카다미아 퓨어 바디워시 베이비파우더(1,058mL)은 한국소비자원이 2025년 품질을 비교한 바디워시 10개 중 하나입니다.",
+ "image_url": "",
+ "specifications": {
+  "volume": "1,058mL",
+  "dust_cleansing": "양호",
+  "moist_score": 3.8,
+  "satisfaction_score": 3.8,
+  "price_per_100ml_krw": 1914,
+  "safety_pass": true
+ },
+ "notes": [
+  "100mL당 가격은 2025년 4월 브랜드 공식 판매사이트 구매가 기준입니다."
+ ],
+ "official_url": "",
+ "offers": [],
+ "price_history": [],
+ "sources": [
+  {
+   "source_url": "https://eiec.kdi.re.kr/policy/materialView.do?num=272148",
+   "source_type": "public_test",
+   "title": "한국소비자원 바디워시 품질비교 결과 보도자료",
+   "published": "2025-10-14",
+   "checked_at": "2026-12-06",
+   "verification_status": "verified"
+  }
+ ],
+ "related_posts": [
+  "bodywash-recommend-2026",
+  "moisturizer-recommend-2026"
+ ],
+ "verification_status": "verified",
+ "created_at": "2026-12-07",
+ "updated_at": "2026-12-07"
+}

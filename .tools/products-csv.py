@@ -5,7 +5,9 @@
 빈 칸은 '모름'으로 두고 값을 지어내지 않습니다. 제휴 링크는 사장님이 고른 것만 넣습니다."""
 import csv,json,os,sys,datetime,re
 D='data/products'
-SPEC=['humidifier_type','air_purifier_combo','humidification_ml_h','noise_db','noise_peak_db','annual_electricity_krw','annual_filter_krw','tank_l','power_w','weight_kg']
+_C=json.load(open('data/categories.json'))
+SPEC=list(dict.fromkeys([f['k'] for c in _C for f in c['fields'] if f['k'] not in (c.get('derived') or {})]+['air_purifier_combo','safety_pass']))
+TEXT={f['k'] for c in _C for f in c['fields'] if f.get('grade') or not f.get('u')}|{'humidification_ml_h'}
 COLS=['slug','name','brand','model','category_id','description']+SPEC+['price','merchant','price_checked_at','affiliate_url','official_url','source_title','source_url','source_published','verification_status']
 def num(v):
     try: return int(v) if re.fullmatch(r'-?\d+',v) else float(v)
@@ -30,7 +32,7 @@ def imp(fn):
         for k in COLS[:6]:
             if r.get(k): p[k]=r[k]
         for k in SPEC:
-            if r.get(k): p['specifications'][k]={'true':True,'false':False}.get(r[k].lower(),num(r[k]) if k!='humidification_ml_h' else r[k])
+            if r.get(k): p['specifications'][k]={'true':True,'false':False}.get(r[k].lower(),r[k] if k in TEXT else num(r[k]))
         if r.get('official_url'): p['official_url']=r['official_url']
         if r.get('price'):
             o={'merchant':r.get('merchant') or '미기재','price':num(r['price']),'currency':'KRW','affiliate_url':r.get('affiliate_url',''),'source_type':next((x.get('source_type') for x in p['offers'] if x.get('merchant')==(r.get('merchant') or '미기재')),'manual'),'last_checked_at':r.get('price_checked_at') or today}
