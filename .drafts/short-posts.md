@@ -7,12 +7,12 @@
 ## ★ 우선 보강: 구글 "크롤링됨-색인 안 됨" 글 (서치콘솔 2026-12-07 확인, 이 목록부터 먼저)
 
 - [ ] my-page / norovirus-home-disinfection-bleach.md — 3216자
-- [ ] my-page / heater-electricity-bill-calculation.md — 2731자
+- [x] my-page / heater-electricity-bill-calculation.md — 2731자 ✅ 2026-12-07 3,895자
 - [ ] my-page / sns-live-commerce-refund-checklist.md — 3513자
 - [ ] my-page / hot-pack-low-temperature-burn.md — 3393자
 - [ ] my-page / heated-vest-safety-rules-2026.md — 2751자
 - [ ] brand-ai-sports / an-seyoung-world-tour-finals-2026.md — 3357자
-- [ ] brand-ai-sports / war-meaning-baseball.md — 2715자
+- [x] brand-ai-sports / war-meaning-baseball.md — 2715자 ✅ 2026-12-07 4,292자
 - [ ] brand-ai-digital / claude-code-pro-plan-usage-tips.md — 3162자
 - [ ] brand-ai-edu / 2027-korean-history-exam-schedule.md — 3979자
 
@@ -22,7 +22,7 @@
 - [ ] hygrometer-accuracy-salt-test.md — 2254자
 - [ ] electric-kettle-scale-citric-acid.md — 2328자
 - [ ] heated-vest-safety-rules-2026.md — 2341자
-- [ ] heater-electricity-bill-calculation.md — 2346자
+- [x] heater-electricity-bill-calculation.md — 2346자 ✅ 2026-12-07 3,895자
 - [ ] oyster-washing-storage-heat-cooking.md — 2431자
 - [ ] tangerine-box-blood-sugar-spike.md — 2436자
 - [ ] honey-apple-failure-guide.md — 2482자
@@ -44,7 +44,7 @@
 - [ ] 2026-kbo-golden-glove-date-voting.md — 2142자
 - [ ] woba-meaning-calculation.md — 2224자
 - [ ] kbo-2027-reserve-list-meaning.md — 2363자
-- [ ] war-meaning-baseball.md — 2379자
+- [x] war-meaning-baseball.md — 2379자 ✅ 2026-12-07 4,292자
 - [ ] fip-meaning-calculation.md — 2438자
 
 ## 디지털 (brand-ai-digital)
