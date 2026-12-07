@@ -301,7 +301,7 @@ const TRUST = [
 ${CONFIG.aboutTopics && CONFIG.aboutTopics.length ? `<h2>무엇을 다루나요</h2>${listHtml(CONFIG.aboutTopics)}` : ''}
 <h2>운영</h2>${CONFIG.operatorParagraphs && CONFIG.operatorParagraphs.length ? paraHtml(CONFIG.operatorParagraphs) : `<p>이 사이트의 운영 주체는 ${esc(SITE_NAME)}입니다.</p>`}${ADSENSE_HEAD || HAS_AFFILIATE ? `<p>사이트 운영비는 ${[ADSENSE_HEAD ? 'Google AdSense 광고' : '', HAS_AFFILIATE ? '일부 글의 제휴 링크' : ''].filter(Boolean).join('와 ')}로 충당합니다.</p>` : ''}${CONTACT ? '<p>문의는 <a href="/contact/">문의 페이지</a>를 이용해 주세요.</p>' : ''}` },
   { slug: 'editorial', nav: '편집 원칙', title: '편집 원칙', desc: `${SITE_NAME}가 글을 쓰고 확인하는 방식입니다.`,
-    body: `<h2>글 작성 방식</h2><ul><li>AI 도구의 도움을 받아 초안을 만들고, 발행 전에 운영자가 내용을 확인합니다.</li>${(CONFIG.editorialPoints || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+    body: `<h2>글 작성 방식</h2><ul><li>AI 도구로 초안을 만들고, 공식 자료·기사 원문과 대조해 발행합니다. 운영자가 발행된 글을 점검하고, 틀린 내용은 확인 즉시 정정합니다.</li>${(CONFIG.editorialPoints || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
 <h2>확인되지 않은 내용은 쓰지 않습니다</h2><p>출처를 확인하지 못한 가격, 수치, 일정, 순위, 후기는 글에 넣지 않습니다. 가격이나 재고처럼 자주 바뀌는 정보는 글을 쓴 시점의 내용이므로, 구매나 신청 전에 공식 안내에서 다시 확인해 주세요.</p>
 <h2>사용 경험 표시</h2><p>운영자가 직접 써 보지 않은 것을 써 본 것처럼 쓰지 않습니다. 직접 사용한 경우에만 그렇게 밝힙니다.</p>
 <h2>이미지</h2><p>AI로 만든 이미지에는 '${esc('AI 생성 이미지')}'라고 표시합니다.</p>
