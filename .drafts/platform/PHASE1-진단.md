@@ -66,3 +66,17 @@
 | 6 | 기존 글 ↔ 비교·계산기 내부 링크 | 기존 글 본문에 링크 추가(주소 변화 없음) |
 | 7 | 제휴 클릭 집계, 광고 영역 | 없음 |
 | 8 | 성능·보안·모바일 점검 | 없음 |
+
+## 8. 사장님 결정 (2026-12-07)
+- 새 페이지 검색 노출: **바로 노출** (sitemap 포함, index)
+- 메인: **기존 유지 + 진입 영역 덧붙이기**
+- 관리: **기존 /admin 에 '상품' 메뉴 추가**
+
+## 9. 진행 현황
+| 단계 | 상태 | 비고 |
+|---|---|---|
+| PHASE 1 | 완료 | 주소 159개 기준 목록, `.tools/url-check.py`, 테스트 환경 |
+| PHASE 2 | 테스트 환경 완료 | `data/products/*.json` 13개(소비자원 가습기), `data/categories.json`, /admin 상품 메뉴, `.tools/products-csv.py`(export/import, 왕복 검증) |
+| PHASE 3 | 테스트 환경 완료 | `/products/`, `/products/<slug>/` 13개, `/compare/humidifier/`(2~5개 선택·정렬·방식 필터·정렬 기억), `/tools/`, `/tools/humidifier-electricity/` |
+| 운영 반영 | **승인 대기** | `platform-dev` → `main` 합치기. 기존 HTML 변화 0, sitemap +17 |
+| 다음 | PHASE 6 일부 | 가습기 글 4개 본문에 비교·계산기 링크 추가, 메인 진입 영역 |
