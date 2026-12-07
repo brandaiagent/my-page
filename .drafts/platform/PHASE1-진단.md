@@ -78,5 +78,5 @@
 | PHASE 1 | 완료 | 주소 159개 기준 목록, `.tools/url-check.py`, 테스트 환경 |
 | PHASE 2 | 테스트 환경 완료 | `data/products/*.json` 13개(소비자원 가습기), `data/categories.json`, /admin 상품 메뉴, `.tools/products-csv.py`(export/import, 왕복 검증) |
 | PHASE 3 | 테스트 환경 완료 | `/products/`, `/products/<slug>/` 13개, `/compare/humidifier/`(2~5개 선택·정렬·방식 필터·정렬 기억), `/tools/`, `/tools/humidifier-electricity/` |
-| 운영 반영 | **승인 대기** | `platform-dev` → `main` 합치기. 기존 HTML 변화 0, sitemap +17 |
-| 다음 | PHASE 6 일부 | 가습기 글 4개 본문에 비교·계산기 링크 추가, 메인 진입 영역 |
+| 운영 반영 | 완료 (12-07) | 사장님 승인. 기존 159개 문제 0, 새 주소 17개, indexnow 완료 |
+| PHASE 6 일부 | 완료 | 가습기 글 4개 링크, 메인 진입 영역(핫딜 아래) |
