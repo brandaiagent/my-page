@@ -10,7 +10,7 @@
 - [x] my-page / heater-electricity-bill-calculation.md — 2731자 ✅ 2026-12-07 3,895자
 - [ ] my-page / sns-live-commerce-refund-checklist.md — 3513자
 - [ ] my-page / hot-pack-low-temperature-burn.md — 3393자
-- [ ] my-page / heated-vest-safety-rules-2026.md — 2751자
+- [x] my-page / heated-vest-safety-rules-2026.md — 2751자 ✅ 2026-12-07 3,644자
 - [ ] brand-ai-sports / an-seyoung-world-tour-finals-2026.md — 3357자
 - [x] brand-ai-sports / war-meaning-baseball.md — 2715자 ✅ 2026-12-07 4,292자
 - [ ] brand-ai-digital / claude-code-pro-plan-usage-tips.md — 3162자
@@ -21,7 +21,7 @@
 - [ ] goose-down-padding-real-check.md — 2233자
 - [ ] hygrometer-accuracy-salt-test.md — 2254자
 - [ ] electric-kettle-scale-citric-acid.md — 2328자
-- [ ] heated-vest-safety-rules-2026.md — 2341자
+- [x] heated-vest-safety-rules-2026.md — 2341자 ✅ 2026-12-07 3,644자
 - [x] heater-electricity-bill-calculation.md — 2346자 ✅ 2026-12-07 3,895자
 - [ ] oyster-washing-storage-heat-cooking.md — 2431자
 - [ ] tangerine-box-blood-sugar-spike.md — 2436자
