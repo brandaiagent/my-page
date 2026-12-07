@@ -1,0 +1,63 @@
+{
+ "id": "motion-desk-ikea-mittzon",
+ "slug": "motion-desk-ikea-mittzon",
+ "name": "이케아 밋손",
+ "brand": "이케아",
+ "model": "밋손",
+ "category_id": "motion_desk",
+ "description": "한국소비자원이 2026년 비교시험한 전동 모션데스크 7개 중 하나인 이케아 밋손의 시험 결과입니다.",
+ "image_url": "",
+ "specifications": {
+  "range_cm": 64.0,
+  "height_range": "62.1~126.1cm",
+  "durability": "우수",
+  "noise_grade": "양호",
+  "speed_mm_s": 38,
+  "annual_wh": 3152,
+  "annual_electricity_krw": 504,
+  "size_mm": "1,601x802x22",
+  "weight_kg": 47.9,
+  "legs": "3단 겹침",
+  "features": "높이 메모리, 버튼 잠금, 충돌 방지, 과부하 방지",
+  "made_in": "중국",
+  "safety_pass": true
+ },
+ "notes": [
+  "연간 전기요금은 소비자원 연간 소비전력량에 1kWh 160원을 곱한 직접 계산입니다."
+ ],
+ "official_url": "",
+ "offers": [
+  {
+   "merchant": "소비자원 시험 구입가(온라인)",
+   "price": 499000,
+   "currency": "KRW",
+   "affiliate_url": "",
+   "source_type": "public_test",
+   "last_checked_at": "2026-05~06"
+  }
+ ],
+ "price_history": [
+  {
+   "merchant": "소비자원 시험 구입가(온라인)",
+   "observed_price": 499000,
+   "observed_at": "2026-05~06",
+   "source": "https://eiec.kdi.re.kr/policy/materialView.do?num=290837"
+  }
+ ],
+ "sources": [
+  {
+   "source_url": "https://eiec.kdi.re.kr/policy/materialView.do?num=290837",
+   "source_type": "public_test",
+   "title": "한국소비자원 보도자료 '전동 모션데스크 품질비교 결과'(2026-12-07, KDI 경제교육·정보센터 게재 원문)",
+   "published": "2026-12-07",
+   "checked_at": "2026-12-08",
+   "verification_status": "verified"
+  }
+ ],
+ "related_posts": [
+  "motion-desk-comparison-2026"
+ ],
+ "verification_status": "verified",
+ "created_at": "2026-12-08",
+ "updated_at": "2026-12-08"
+}

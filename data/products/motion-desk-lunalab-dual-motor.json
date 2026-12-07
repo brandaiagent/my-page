@@ -1,0 +1,64 @@
+{
+ "id": "motion-desk-lunalab-dual-motor",
+ "slug": "motion-desk-lunalab-dual-motor",
+ "name": "루나랩 듀얼모터 모션데스크",
+ "brand": "루나랩",
+ "model": "루나랩 듀얼모터 모션데스크",
+ "category_id": "motion_desk",
+ "description": "한국소비자원이 2026년 비교시험한 전동 모션데스크 7개 중 하나인 루나랩 듀얼모터 모션데스크의 시험 결과입니다.",
+ "image_url": "",
+ "specifications": {
+  "range_cm": 64.0,
+  "height_range": "63.7~127.7cm",
+  "durability": "우수",
+  "noise_grade": "우수",
+  "speed_mm_s": 34,
+  "annual_wh": 6525,
+  "annual_electricity_krw": 1044,
+  "size_mm": "1,517x757x25",
+  "weight_kg": 51.2,
+  "legs": "3단 겹침",
+  "features": "높이 메모리, 높이 표시, 버튼 잠금, 높이 상한 설정, 표시 높이 조정, cm/inch 변경, USB 충전, 충돌 방지, 과부하 방지",
+  "made_in": "중국",
+  "safety_pass": true
+ },
+ "notes": [
+  "표시사항 일부 누락으로 개선 권고를 받았고, 2026-11-16 이후 재고 포함 개선 완료가 확인됐습니다.",
+  "연간 전기요금은 소비자원 연간 소비전력량에 1kWh 160원을 곱한 직접 계산입니다."
+ ],
+ "official_url": "",
+ "offers": [
+  {
+   "merchant": "소비자원 시험 구입가(온라인)",
+   "price": 598000,
+   "currency": "KRW",
+   "affiliate_url": "",
+   "source_type": "public_test",
+   "last_checked_at": "2026-05~06"
+  }
+ ],
+ "price_history": [
+  {
+   "merchant": "소비자원 시험 구입가(온라인)",
+   "observed_price": 598000,
+   "observed_at": "2026-05~06",
+   "source": "https://eiec.kdi.re.kr/policy/materialView.do?num=290837"
+  }
+ ],
+ "sources": [
+  {
+   "source_url": "https://eiec.kdi.re.kr/policy/materialView.do?num=290837",
+   "source_type": "public_test",
+   "title": "한국소비자원 보도자료 '전동 모션데스크 품질비교 결과'(2026-12-07, KDI 경제교육·정보센터 게재 원문)",
+   "published": "2026-12-07",
+   "checked_at": "2026-12-08",
+   "verification_status": "verified"
+  }
+ ],
+ "related_posts": [
+  "motion-desk-comparison-2026"
+ ],
+ "verification_status": "verified",
+ "created_at": "2026-12-08",
+ "updated_at": "2026-12-08"
+}

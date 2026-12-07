@@ -544,3 +544,89 @@ collections:
       - {label: 검증 상태, name: verification_status, widget: select, options: [verified, partially_verified, unverified, expired], default: unverified}
       - {label: 등록일, name: created_at, widget: string}
       - {label: 수정일, name: updated_at, widget: string}
+  - name: products_motion_desk
+    label: "상품: 전동 모션데스크"
+    label_singular: "전동 모션데스크"
+    folder: data/products
+    extension: json
+    format: json
+    create: true
+    filter: {field: category_id, value: motion_desk}
+    identifier_field: name
+    slug: "{{fields.slug}}"
+    summary: "{{name}} · {{verification_status}}"
+    fields:
+      - {label: "주소 이름(slug, 영어 소문자·하이픈, 만든 뒤 바꾸지 마세요)", name: slug, widget: string}
+      - {label: "id(주소 이름과 같게)", name: id, widget: string}
+      - {label: 상품명, name: name, widget: string}
+      - {label: 브랜드, name: brand, widget: string}
+      - {label: 모델명, name: model, widget: string}
+      - {label: 분류, name: category_id, widget: hidden, default: motion_desk}
+      - {label: 설명, name: description, widget: text}
+      - {label: "사진(시험한 그 모델 사진만, /images/...)", name: image_url, widget: string, required: false}
+      - {label: "이런 분께(한 줄)", name: fit, widget: string, required: false}
+      - {label: "아쉬운 점(한 줄)", name: con, widget: string, required: false}
+      - label: 사양·시험값
+        name: specifications
+        widget: object
+        fields:
+          - {label: "높이 조절범위 (cm)", name: range_cm, widget: number, value_type: float, required: false}
+          - {label: "최저~최고 높이", name: height_range, widget: string, required: false}
+          - {label: "내구성(1만 회)", name: durability, widget: select, options: [상대적 우수, 우수, 양호, 보통, 미흡], required: false}
+          - {label: "작동 소음", name: noise_grade, widget: select, options: [상대적 우수, 우수, 양호, 보통, 미흡], required: false}
+          - {label: "작동속도 (mm/s)", name: speed_mm_s, widget: number, value_type: float, required: false}
+          - {label: "연간 소비전력량 (Wh)", name: annual_wh, widget: number, value_type: float, required: false}
+          - {label: "연간 전기요금 (원)", name: annual_electricity_krw, widget: number, value_type: float, required: false}
+          - {label: "상판 크기(가로x세로x두께) (mm)", name: size_mm, widget: number, value_type: float, required: false}
+          - {label: "무게 (kg)", name: weight_kg, widget: number, value_type: float, required: false}
+          - {label: "다리 구조", name: legs, widget: string, required: false}
+          - {label: "보유 기능", name: features, widget: string, required: false}
+          - {label: "제조국", name: made_in, widget: string, required: false}
+          - {label: 안전성 기준 적합, name: safety_pass, widget: boolean, default: true}
+      - {label: 참고 메모, name: notes, widget: list, required: false}
+      - {label: 제조사 공식 페이지, name: official_url, widget: string, required: false}
+      - label: "제휴 링크(사장님이 고른 것만)"
+        name: affiliate
+        widget: object
+        required: false
+        fields:
+          - {label: "링크 이름(상품명 (판매처))", name: label, widget: string}
+          - {label: 링크 주소, name: url, widget: string}
+          - {label: "/go/ 이름(.affiliate-links.json 의 go 값)", name: go, widget: string, required: false}
+          - {label: 판매처, name: merchant, widget: string}
+          - {label: "고지 문구(쿠팡은 파트너스 문구 그대로)", name: notice, widget: string}
+          - {label: 등록일, name: added_at, widget: string, required: false}
+      - label: 판매처·가격
+        name: offers
+        widget: list
+        required: false
+        fields:
+          - {label: 판매처, name: merchant, widget: string}
+          - {label: "가격(원)", name: price, widget: number, value_type: int}
+          - {label: 통화, name: currency, widget: hidden, default: KRW}
+          - {label: "제휴 링크", name: affiliate_url, widget: string, required: false}
+          - {label: 출처 종류, name: source_type, widget: select, options: [public_test, maker, affiliate_feed, manual]}
+          - {label: "가격 확인일(예: 2026-12-07)", name: last_checked_at, widget: string}
+      - label: 가격 기록
+        name: price_history
+        widget: list
+        required: false
+        fields:
+          - {label: 판매처, name: merchant, widget: string}
+          - {label: "가격(원)", name: observed_price, widget: number, value_type: int}
+          - {label: 확인일, name: observed_at, widget: string}
+          - {label: 출처 주소, name: source, widget: string}
+      - label: 출처
+        name: sources
+        widget: list
+        fields:
+          - {label: 자료 이름, name: title, widget: string}
+          - {label: 주소, name: source_url, widget: string}
+          - {label: 종류, name: source_type, widget: select, options: [public_test, maker, manual_doc, affiliate_feed]}
+          - {label: 발표일, name: published, widget: string, required: false}
+          - {label: 확인일, name: checked_at, widget: string}
+          - {label: 검증 상태, name: verification_status, widget: select, options: [verified, partially_verified, unverified, expired]}
+      - {label: "관련 글 주소 이름", name: related_posts, widget: list, required: false}
+      - {label: 검증 상태, name: verification_status, widget: select, options: [verified, partially_verified, unverified, expired], default: unverified}
+      - {label: 등록일, name: created_at, widget: string}
+      - {label: 수정일, name: updated_at, widget: string}
