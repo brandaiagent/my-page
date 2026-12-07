@@ -5,7 +5,7 @@
 보강 방법: 주소·제목 핵심 유지, 직접 연 공식 자료로 표·계산 예시·FAQ·최신 정보 추가, updated·정보 기준일 갱신, 2,800자 이상 목표.
 
 ## 쇼핑 (my-page)
-- [ ] ginger-storage-temperature.md — 2124자
+- [x] ginger-storage-temperature.md — 2124자 ✅ 2026-12-07 3,712자
 - [ ] goose-down-padding-real-check.md — 2233자
 - [ ] hygrometer-accuracy-salt-test.md — 2254자
 - [ ] electric-kettle-scale-citric-acid.md — 2328자
