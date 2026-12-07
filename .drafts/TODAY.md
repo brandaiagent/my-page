@@ -1,3 +1,20 @@
+# 2026-12-08 08:37 회차 결과
+작성: 2026-12-08T08:56 (한국 시간)
+
+## 발행됨 (전부 새 글)
+| 사이트 | 제목 | 주소 | 제휴 |
+|---|---|---|---|
+| 쇼핑 | 모션데스크 비교, 소비자원 7개 시험으로 본 조절범위·소음·속도 차이 | https://brandaihub.com/p/motion-desk-comparison-2026/ | 없음 |
+| 스포츠 | 이동경 K리그1 MVP 2연패, 투표 점수 57.69점은 어떻게 나왔나 | https://sports.brandaihub.com/p/k-league-2026-mvp-lee-donggyeong-vote/ | 없음 |
+| 디지털 | 삼성 AI 안경 12월 10일 출시, 내 폰 호환·가격·메타 비교 | https://digital.brandaihub.com/p/samsung-ai-glasses-december-10-phone-compatibility/ | 없음 |
+| 교육 | 겨울방학 교사 연수 신청, 금감원 금융과목 12월 15일·통계 AI 16일 마감 | https://edu.brandaihub.com/p/winter-teacher-training-finance-statistics-2027/ | 없음 |
+
+## 링크 후보 (모션데스크 글, 고르시면 발급)
+1. 11번가 핏쳐 모션데스크 E2 1200mm 305,280원
+2. 롯데홈쇼핑 핏쳐 E2 상판 1200 329,000원
+3. CJ온스타일 E2 1800mm 389,000원
+※ 소비자원 시험 제품은 가로 1,602mm라 세 후보 모두 상판 크기가 다릅니다.
+
 # 2026-12-06 20시 발행 결과
 작성: 2026-12-06T20:44 (한국 시간)
 
