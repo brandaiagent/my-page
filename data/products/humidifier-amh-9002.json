@@ -6,7 +6,7 @@
  "model": "AMH-9002",
  "category_id": "humidifier",
  "description": "에어매이드 AMH-9002은 한국소비자원이 2025년 비교시험한 가습기 13개 중 하나인 복합식 가습기입니다.",
- "image_url": "",
+ "image_url": "/images/humidifier-pick-airmade.webp",
  "specifications": {
   "humidifier_type": "복합식",
   "air_purifier_combo": false,
@@ -62,5 +62,15 @@
  ],
  "verification_status": "verified",
  "created_at": "2026-12-07",
- "updated_at": "2026-12-07"
+ "updated_at": "2026-12-07",
+ "fit": "넓은 방에서 가습량과 조용함을 둘 다 원하는 분",
+ "con": "연간 유지비 38,820원으로 초음파식(연 4천~6천 원대)의 6배 이상",
+ "affiliate": {
+  "label": "에어메이드 AMH-9002 (G마켓)",
+  "url": "https://bitl.bz/pNZ0uH",
+  "go": "humidifier-airmade",
+  "merchant": "G마켓",
+  "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+  "added_at": "2026-12-04"
+ }
 }

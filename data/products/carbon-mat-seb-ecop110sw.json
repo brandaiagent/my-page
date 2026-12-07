@@ -6,7 +6,7 @@
  "model": "SEB-ECOP110SW",
  "category_id": "carbon_mat",
  "description": "신일전자 SEB-ECOP110SW은 한국소비자원이 2025년 비교시험한 1인용·세탁 가능 탄소전기매트 10개 중 하나입니다.",
- "image_url": "",
+ "image_url": "/images/carbon-mat-pick-shinil.webp",
  "specifications": {
   "max_surface_temp_c": 53,
   "temp_deviation_c": 1.9,
@@ -51,5 +51,15 @@
  ],
  "verification_status": "verified",
  "created_at": "2026-12-07",
- "updated_at": "2026-12-07"
+ "updated_at": "2026-12-07",
+ "fit": "온도가 고르게 퍼지는 매트를 찾는 분(편차 1.9도)",
+ "con": "20도에서 35도까지 34분으로 TOP 5 중 가장 느리게 데워짐",
+ "affiliate": {
+  "label": "신일전자 SEB-ECOP110SW (쿠팡)",
+  "url": "https://link.coupang.com/a/jgVsGyyu5I",
+  "go": "carbon-mat-shinil",
+  "merchant": "쿠팡",
+  "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+  "added_at": "2026-12-07"
+ }
 }

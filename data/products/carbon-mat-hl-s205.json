@@ -6,7 +6,7 @@
  "model": "HL-S205",
  "category_id": "carbon_mat",
  "description": "한일의료기 HL-S205은 한국소비자원이 2025년 비교시험한 1인용·세탁 가능 탄소전기매트 10개 중 하나입니다.",
- "image_url": "",
+ "image_url": "/images/carbon-mat-pick-hanil.webp",
  "specifications": {
   "max_surface_temp_c": 55,
   "temp_deviation_c": 5.4,
@@ -51,5 +51,15 @@
  ],
  "verification_status": "verified",
  "created_at": "2026-12-07",
- "updated_at": "2026-12-07"
+ "updated_at": "2026-12-07",
+ "fit": "값이 싸고 빨리 데워지는 매트를 찾는 분",
+ "con": "온도편차 5.4도로 고른 온도는 중간 이하, 얇아서 패드를 깔기를 권장",
+ "affiliate": {
+  "label": "한일의료기 HL-S205 (G마켓)",
+  "url": "https://bitl.bz/tDNzHe",
+  "go": "carbon-mat-hanil",
+  "merchant": "G마켓",
+  "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+  "added_at": "2026-12-04"
+ }
 }

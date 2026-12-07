@@ -697,7 +697,8 @@ const urls = [`<url><loc>${SITE_URL}/</loc></url>`].concat(posts.map(p => {
   return `<url><loc>${SITE_URL}/p/${p.slug}/</loc>${last}</url>`;
 }), TRUST.concat(CAT_PAGES).map(t => `<url><loc>${SITE_URL}/${t.slug}/</loc>${t.last && kstIso(t.last) ? `<lastmod>${kstIso(t.last).slice(0, 10)}</lastmod>` : ''}</url>`));
 // BRANDAI HUB 2.0 새 경로(/products/ /compare/ /tools/) — 기존 주소는 그대로 두고 덧붙이기만 합니다.
-if (fs.existsSync('platform.js')) for (const u of require('./platform.js')({ OUT, SITE_URL, SITE_NAME, esc, trustPage, posts })) urls.push(`<url><loc>${u}</loc></url>`);
+let PF_SEARCH = [];
+if (fs.existsSync('platform.js')) { const pf = require('./platform.js')({ OUT, SITE_URL, SITE_NAME, esc, trustPage, posts }); PF_SEARCH = pf.search || []; for (const u of pf) urls.push(`<url><loc>${u}</loc></url>`); }
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 // 검색용 크롤러는 허용, AI 학습용 크롤러는 차단
@@ -759,7 +760,7 @@ fs.writeFileSync(path.join(OUT, 'posts.json'), JSON.stringify(posts.map(p => ({ 
   const prodOf = slug => { try { return JSON.parse(fs.readFileSync(path.join('.picks', slug + '.json'), 'utf8')).items.map(i => `${i.brand} ${i.model}`).join(' '); } catch (e) { return ''; } };
   const idx = posts.map(p => ({ u: `/p/${p.slug}/`, t: p.title, d: p.desc, c: p.category, y: p.type === '추천' ? 1 : 0, m: formatDate(p.updated || p.date),
     k: [getField(p.text, 'keyword'), getField(p.text, 'related'), prodOf(p.slug)].join(' ') }));
-  fs.writeFileSync(path.join(OUT, 'search.json'), JSON.stringify(idx));
+  fs.writeFileSync(path.join(OUT, 'search.json'), JSON.stringify(idx.concat(PF_SEARCH)));
   const eg = ['가습기 추천', '탄소매트 전기요금', '삼성 큐브 필터', '바디워시 비교', '전기포트 세척'];
   const body = `<form class="sr-form" role="search" onsubmit="return false"><input id="sr-q" type="search" placeholder="어떤 제품·정보를 찾으시나요?" aria-label="글 검색" autocomplete="off"></form>
 <p class="sr-eg">예: ${eg.map(e => `<button type="button" class="sr-chip">${esc(e)}</button>`).join('')}</p>
@@ -772,7 +773,7 @@ function run(){var v=q.value.trim().toLowerCase();try{history.replaceState(null,
 if(!v){L.innerHTML='';N.textContent='글 '+I.length+'편에서 찾습니다.';H.hidden=true;return}
 var ws=v.split(/\\s+/),r=I.map(function(p){var t=p.t.toLowerCase(),all=(p.t+' '+p.d+' '+p.c+' '+p.k).toLowerCase(),sc=0;for(var i=0;i<ws.length;i++){var w=ws[i];if(all.indexOf(w)<0)return null;sc+=t.indexOf(w)>-1?3:1}return{p:p,s:sc+p.y}}).filter(Boolean).sort(function(a,b){return b.s-a.s});
 N.textContent=r.length?'“'+q.value.trim()+'” 관련 글 '+r.length+'편':'“'+q.value.trim()+'”에 맞는 글이 아직 없습니다. 단어를 줄이거나 다른 말로 찾아보세요.';
-L.innerHTML=r.map(function(o){var p=o.p;return '<li>'+(p.y?'<em>비교·추천</em>':'')+'<a href="'+p.u+'">'+e(p.t)+'</a><small>'+e(p.c)+' · 수정 '+e(p.m)+' — '+e(p.d)+'</small></li>'}).join('');
+L.innerHTML=r.map(function(o){var p=o.p;return '<li>'+(p.y?'<em>비교·추천</em>':'')+'<a href="'+p.u+'">'+e(p.t)+'</a><small>'+e(p.c)+(p.m?' · 수정 '+e(p.m):'')+' — '+e(p.d)+'</small></li>'}).join('');
 H.hidden=false;H.innerHTML='<a href="/hotdeals/?q='+encodeURIComponent(q.value.trim())+'">“'+e(q.value.trim())+'” 할인 상품은 오늘의 핫딜에서 찾기 &rarr;</a> <small>(제휴 링크)</small>'}
 q.addEventListener('input',run);[].forEach.call(document.querySelectorAll('.sr-chip'),function(b){b.onclick=function(){q.value=b.textContent;run()}});
 fetch('/search.json').then(function(r){return r.json()}).then(function(d){I=d;try{var q0=new URLSearchParams(location.search).get('q');if(q0)q.value=q0}catch(x){}run()}).catch(function(){N.textContent='검색 목록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'})})();</script>`;

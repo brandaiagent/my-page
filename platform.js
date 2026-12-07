@@ -8,7 +8,7 @@ const path = require('path');
 
 const won = n => (n == null || n === '' ? '' : Number(n).toLocaleString('ko-KR') + '원');
 const num = v => { const m = String(v == null ? '' : v).match(/[\d.]+/); return m ? Number(m[0]) : null; };
-const GRADE = { '상대적 우수': 3, '우수': 3, '양호': 2, '보통': 1, '미흡': 0 };
+const GRADE = { '상대적 우수': 3, '우수': 3, '양호': 2, '보통': 1, '미흡': 0, '기준 충족': 1, '기준 미달': 0 };
 const STATUS = { verified: '검증됨', partially_verified: '일부 검증', unverified: '미확인', expired: '기간 지남' };
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 
@@ -27,7 +27,11 @@ module.exports = function buildPlatform({ OUT, SITE_URL, SITE_NAME, esc, trustPa
   };
   const crumbs = list => ld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: list.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE_URL + u })) });
-  const CSS = `<style>.pf-note{font-size:.85rem;color:var(--ink-muted);line-height:1.6}.pf-badge{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:3px;background:#efe7d8;color:#8f693b;margin-left:6px;vertical-align:middle}.pf-badge.x{background:#f3eee4;color:#7a5a12}.pf-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:16px 0}.pf-card{border:1px solid #e2d6bf;border-radius:4px;padding:14px;background:#fff}#content-area .pf-card h3{font-size:1.02rem;margin:4px 0 6px!important;padding:0!important;border:0!important;line-height:1.4}#content-area .pf-card h3 a{color:#1c1a17!important;text-decoration:none}#content-area .pf-card h3 a:hover{color:#8f693b!important}.pf-card input,.pf-pick input{accent-color:#b58b55;width:18px;height:18px}.pf-cat b{color:#1c1a17}.pf-hero .pf-note{color:#6b6358}.pf-card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.88rem;margin:8px 0 0}.pf-card dt{color:var(--ink-muted)}.pf-card dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}.pf-tag{font-size:.75rem;color:var(--ink-muted)}.pf-pick{display:flex;gap:8px;align-items:center;font-size:.85rem;margin-top:10px}.pf-bar{position:sticky;bottom:0;background:#1c1a17;color:#fff;padding:10px 14px;border-radius:4px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;z-index:5}.pf-bar button{background:#b58b55;color:#fff;border:0;border-radius:3px;padding:8px 14px;font-weight:700}.pf-bar button[disabled]{opacity:.5}.pf-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.pf-ctl select,.pf-form input,.pf-form select{font-size:1rem;padding:8px;border:1px solid #d9ccb3;border-radius:3px;background:#fff}.pf-cmp{display:grid;gap:10px;margin-top:14px}.pf-row{border:1px solid #e2d6bf;border-radius:4px;background:#fff;padding:10px 12px}.pf-row b{display:block;font-size:.85rem;color:var(--ink-muted);margin-bottom:6px}.pf-row ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}.pf-row li{font-size:.9rem}.pf-row li span{display:block;font-size:.75rem;color:var(--ink-muted)}.pf-row li.best{font-weight:700;color:#8f693b}.pf-form{display:grid;gap:12px;max-width:520px}.pf-form label{display:grid;gap:4px;font-size:.9rem}.pf-out{border:1px solid #d9ccb3;background:#fbf8f2;border-radius:4px;padding:14px;margin-top:14px;font-size:1.05rem}.pf-out strong{font-size:1.4rem}.pf-hero{background:#f5efe4;border:1px solid #e2d6bf;border-left:3px solid #b58b55;border-radius:4px;padding:16px 18px;margin:0 0 18px;color:#1c1a17}.pf-hero strong{color:#1c1a17}.pf-hero strong+br+*{}.pf-cat{display:block;border:1px solid #e2d6bf;background:#fbf8f2;border-radius:4px;padding:14px 16px;margin:10px 0;text-decoration:none;color:var(--ink)}.pf-cat b{font-size:1.05rem}.pf-cat span{display:block;font-size:.85rem;color:var(--ink-muted);margin-top:4px}</style>`;
+  const CSS = `<style>.pf-note{font-size:.85rem;color:var(--ink-muted);line-height:1.6}.pf-badge{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:3px;background:#efe7d8;color:#8f693b;margin-left:6px;vertical-align:middle}.pf-badge.x{background:#f3eee4;color:#7a5a12}.pf-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:16px 0}.pf-card{border:1px solid #e2d6bf;border-radius:4px;padding:14px;background:#fff}#content-area .pf-card h3{font-size:1.02rem;margin:4px 0 6px!important;padding:0!important;border:0!important;line-height:1.4}#content-area .pf-card h3 a{color:#1c1a17!important;text-decoration:none}#content-area .pf-card h3 a:hover{color:#8f693b!important}.pf-card input,.pf-pick input{accent-color:#b58b55;width:18px;height:18px}.pf-cat b{color:#1c1a17}.pf-disc{font-size:.78rem;line-height:1.55;color:#6b6358;background:#fbf8f2;border:1px solid #e2d6bf;border-radius:4px;padding:8px 10px;margin:0 0 14px}.pf-buy{display:block;text-align:center;background:#b58b55;color:#fff!important;text-decoration:none!important;font-weight:700;border-radius:4px;padding:12px;margin:12px 0 0}.pf-buy-s{display:inline-block;margin-top:8px;font-size:.8rem;color:#8f693b!important;text-decoration:none!important;font-weight:700}.pf-img{display:block;width:100%;max-width:360px;aspect-ratio:1/1;object-fit:contain;background:#fff;border:1px solid #e2d6bf;border-radius:4px;margin:0 auto 16px}.pf-thumb{float:right;width:64px;height:64px;object-fit:contain;margin:0 0 6px 8px;border:1px solid #efe7d8;border-radius:3px;background:#fff}.pf-memo{border-left:3px solid #b58b55;padding:4px 0 4px 12px;margin:8px 0}.pf-memo p{margin:4px 0}.pf-hero .pf-note{color:#6b6358}.pf-card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.88rem;margin:8px 0 0}.pf-card dt{color:var(--ink-muted)}.pf-card dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}.pf-tag{font-size:.75rem;color:var(--ink-muted)}.pf-pick{display:flex;gap:8px;align-items:center;font-size:.85rem;margin-top:10px}.pf-bar{position:sticky;bottom:0;background:#1c1a17;color:#fff;padding:10px 14px;border-radius:4px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;z-index:5}.pf-bar button{background:#b58b55;color:#fff;border:0;border-radius:3px;padding:8px 14px;font-weight:700}.pf-bar button[disabled]{opacity:.5}.pf-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.pf-ctl select,.pf-form input,.pf-form select{font-size:1rem;padding:8px;border:1px solid #d9ccb3;border-radius:3px;background:#fff}.pf-cmp{display:grid;gap:10px;margin-top:14px}.pf-row{border:1px solid #e2d6bf;border-radius:4px;background:#fff;padding:10px 12px}.pf-row b{display:block;font-size:.85rem;color:var(--ink-muted);margin-bottom:6px}.pf-row ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}.pf-row li{font-size:.9rem}.pf-row li span{display:block;font-size:.75rem;color:var(--ink-muted)}.pf-row li.best{font-weight:700;color:#8f693b}.pf-form{display:grid;gap:12px;max-width:520px}.pf-form label{display:grid;gap:4px;font-size:.9rem}.pf-out{border:1px solid #d9ccb3;background:#fbf8f2;border-radius:4px;padding:14px;margin-top:14px;font-size:1.05rem}.pf-out strong{font-size:1.4rem}.pf-hero{background:#f5efe4;border:1px solid #e2d6bf;border-left:3px solid #b58b55;border-radius:4px;padding:16px 18px;margin:0 0 18px;color:#1c1a17}.pf-hero strong{color:#1c1a17}.pf-hero strong+br+*{}.pf-cat{display:block;border:1px solid #e2d6bf;background:#fbf8f2;border-radius:4px;padding:14px 16px;margin:10px 0;text-decoration:none;color:var(--ink)}.pf-cat b{font-size:1.05rem}.pf-cat span{display:block;font-size:.85rem;color:var(--ink-muted);margin-top:4px}</style>`;
+  const affHref = a => a.go ? `/go/${a.go}/` : a.url;
+  const affBtn = (p, cls) => p.affiliate ? `<a class="${cls}" href="${esc(affHref(p.affiliate))}" rel="sponsored nofollow noopener" target="_blank">${esc(p.affiliate.merchant || '판매처')}에서 가격 보기 →</a>` : '';
+  const notices = l => [...new Set(l.filter(p => p.affiliate && p.affiliate.notice).map(p => p.affiliate.notice))];
+  const noticeBox = l => { const n = notices(l); return n.length ? `<p class="pf-disc">이 페이지에는 제휴 링크가 있습니다. ${n.map(esc).join(' ')} 제휴 여부는 순서와 장단점에 반영하지 않습니다.</p>` : ''; };
   const page = (rel, title, desc, body) => write(rel, trustPage({ slug: rel, title, desc, body: CSS + body }));
   const catList = [];
 
@@ -57,17 +61,19 @@ module.exports = function buildPlatform({ OUT, SITE_URL, SITE_NAME, esc, trustPa
     // 순위로 장단점 정리: 같은 값이 여러 개면 '공동'으로, 묶음이 3개를 넘으면 장단점에 넣지 않음
     const prosCons = p => {
       const pros = [], cons = [];
+      const grp = c.rank_within_type ? list.filter(x => x.specifications[typeKey] === p.specifications[typeKey]) : list, G = grp.length, gname = c.rank_within_type ? `${p.specifications[typeKey]}용 ${G}개` : `${N}개`;
       for (const f of ranked) {
         const v = score(p, f); if (v == null) continue;
-        const vals = list.map(x => score(x, f)).filter(x => x != null);
-        if (new Set(vals).size < 2) continue;
+        const vals = grp.map(x => score(x, f)).filter(x => x != null);
+        if (new Set(vals).size < 2 && !f.bin) continue;
         const better = vals.filter(x => (f.dir === 'high' ? x > v : x < v)).length;
         const worse = vals.filter(x => (f.dir === 'high' ? x < v : x > v)).length;
         const tie = vals.filter(x => x === v).length;
-        const lim = N <= 4 ? 1 : 3;
+        const lim = G <= 5 ? 1 : 3;
         const say = (n, word) => n === 0 ? (tie > 1 ? `${tie}개가 공동으로 가장 ${word}` : `가장 ${word}`) : `${n + 1}번째로 ${word}`;
-        if (better + tie <= lim) pros.push(`${f.l} ${show(p, f)} — ${N}개 중 ${say(better, f.w[0])} 편`);
-        else if (worse + tie <= lim) cons.push(`${f.l} ${show(p, f)} — ${N}개 중 ${say(worse, f.w[1])} 편`);
+        if (f.bin) { if (v === 1 && tie < G) pros.push(`${f.l} ${show(p, f)} — ${gname} 중 ${tie === 1 ? '유일하게' : tie + '개만'} 충족`); else if (v === 0) cons.push(`${f.l} ${show(p, f)} — ${tie === G ? `${gname} 모두 미달` : `${gname} 중 ${G - tie}개는 충족`}`); else if (v === 1) pros.push(`${f.l} ${show(p, f)} — ${gname} 모두 충족`); continue; }
+        if (better + tie <= lim && tie < G) pros.push(`${f.l} ${show(p, f)} — ${gname} 중 ${say(better, f.w[0])} 편`);
+        else if (worse + tie <= lim && tie < G) cons.push(`${f.l} ${show(p, f)} — ${gname} 중 ${say(worse, f.w[1])} 편`);
       }
       const good = [], bad = [];
       const s = p.specifications;
@@ -80,6 +86,7 @@ module.exports = function buildPlatform({ OUT, SITE_URL, SITE_NAME, esc, trustPa
         if (s.air_purifier_combo) good.push('공기청정기를 따로 두지 않는 집'), bad.push('가습만 필요한 집(가격·필터비 부담)');
         if (s.annual_electricity_krw >= 70000) bad.push('전기요금을 아껴야 하는 집'); if (s.annual_electricity_krw <= 6000) good.push('전기요금을 아끼고 싶은 집');
       }
+      if (s.mit_detected) cons.unshift('사용 금지 성분 MIT가 검출된 제품입니다');
       if (c.id === 'carbon_mat' && s.no_head_heater) cons.push('머리 쪽에 열선이 없어 머리 부분은 따뜻하지 않습니다');
       return { pros, cons, good, bad };
     };
@@ -91,17 +98,18 @@ module.exports = function buildPlatform({ OUT, SITE_URL, SITE_NAME, esc, trustPa
       const rows = F.map(f => { const v = show(p, f); return v ? `<tr><th>${esc(f.l)}</th><td>${esc(v)}</td></tr>` : ''; }).join('');
       const others = list.filter(x => x !== p && (!typeKey || x.specifications[typeKey] === p.specifications[typeKey]));
       const priceLine = o.price ? `시험 당시 가격 ${won(o.price)} (${esc(o.last_checked_at)} ${esc(o.merchant)}) · 현재 판매가는 확인하지 않았습니다` : '제품 가격은 확인하지 않았습니다(단위 가격은 표 참고)';
-      const body = `<p>${esc(p.description)} <span class="pf-badge${p.verification_status === 'verified' ? '' : ' x'}">${STATUS[p.verification_status] || '미확인'}</span></p>
-<div class="pf-hero"><strong>${esc(p.name)}</strong><br>${esc(hero.l)} <strong>${esc(show(p, hero))}</strong>${typeKey ? ' · ' + esc(p.specifications[typeKey]) : ''}<br><span class="pf-note">${priceLine}</span></div>
-<h2>주요 사양과 시험 결과</h2><table><tbody><tr><th>브랜드·모델</th><td>${esc(p.brand)} ${esc(p.model)}</td></tr>${rows}<tr><th>안전성</th><td>${p.specifications.safety_pass ? '소비자원 안전성 기준 적합' : '확인 안 됨'}</td></tr></tbody></table>
+      const memo = p.fit || p.con ? `<h2>추천 글에서 정리한 한 줄</h2><div class="pf-memo">${p.fit ? `<p><b>이런 분께</b> ${esc(p.fit)}</p>` : ''}${p.con ? `<p><b>아쉬운 점</b> ${esc(p.con)}</p>` : ''}</div>` : '';
+      const body = `${noticeBox([p])}${p.image_url ? `<img class="pf-img" src="${esc(p.image_url)}" alt="${esc(p.name)} 제품 사진" loading="lazy">` : ''}<p>${esc(p.description)} <span class="pf-badge${p.verification_status === 'verified' ? '' : ' x'}">${STATUS[p.verification_status] || '미확인'}</span></p>
+<div class="pf-hero"><strong>${esc(p.name)}</strong><br>${esc(hero.l)} <strong>${esc(show(p, hero))}</strong>${typeKey ? ' · ' + esc(p.specifications[typeKey]) : ''}<br><span class="pf-note">${priceLine}</span>${affBtn(p, 'pf-buy')}</div>${memo}
+<h2>주요 사양과 시험 결과</h2><table><tbody><tr><th>제품</th><td>${esc(p.name)}</td></tr>${rows}<tr><th>안전성</th><td>${p.specifications.mit_detected ? '사용 금지 성분 MIT 검출' : p.specifications.safety_pass ? '소비자원 안전성 기준 적합' : '확인 안 됨'}</td></tr></tbody></table>
 ${(p.notes || []).map(n => `<p class="pf-note">※ ${esc(n)}</p>`).join('')}<p class="pf-note">${esc(c.assumption)}</p>
 <h2>장점</h2>${ul(pc.pros)}<h2>단점</h2>${ul(pc.cons)}
 ${pc.good.length ? `<h2>이런 곳에 맞습니다</h2>${ul(pc.good)}` : ''}${pc.bad.length ? `<h2>이런 곳엔 맞지 않을 수 있습니다</h2>${ul(pc.bad)}` : ''}
-<p class="pf-note">장단점은 소비자원 측정값을 같은 시험의 ${N}개 제품과 비교해 자동으로 정리한 것입니다. 직접 써 본 후기가 아닙니다.</p>
+<p class="pf-note">장단점은 소비자원 측정값을 ${c.rank_within_type ? `같은 ${esc(c.type_label || '종류')}용 제품끼리` : `같은 시험의 ${N}개 제품과`} 비교해 자동으로 정리한 것입니다. 직접 써 본 후기가 아닙니다.</p>
 <h2>비교·계산</h2><ul><li><a href="/compare/${c.slug}/">${esc(c.name)} ${N}개 한 번에 비교하기</a></li>${c.tool ? `<li><a href="${c.tool}?p=${esc(p.slug)}">이 제품 전기요금 내 사용 시간으로 계산하기</a></li>` : ''}${others.length && typeKey ? `<li>같은 ${esc(p.specifications[typeKey])}: ${others.map(x => `<a href="/products/${x.slug}/">${esc(x.name)}</a>`).join(', ')}</li>` : ''}</ul>
 <h2>관련 글</h2><ul>${(p.related_posts || []).map(postLink).filter(Boolean).map(a => `<li>${a}</li>`).join('')}</ul>
 <h2>데이터 출처</h2><ul>${p.sources.map(s => `<li><a href="${esc(s.source_url)}" rel="nofollow noopener" target="_blank">${esc(s.title)}</a>${s.published ? ` (${esc(s.published)})` : ''} — 확인일 ${esc(s.checked_at)}</li>`).join('')}</ul>
-<p class="pf-note">구매 링크: 아직 연결하지 않았습니다. 제휴 링크를 연결하면 이 자리에 '제휴 링크' 표시와 함께 넣습니다. 정보 기준일: ${esc(p.updated_at)}</p>
+${p.affiliate ? `<p class="pf-note">구매 링크(제휴): ${esc(p.affiliate.label)} — 시험한 제품과 용량·구성이 다를 수 있으니 판매 페이지에서 모델명을 확인하세요. 정보 기준일: ${esc(p.updated_at)}</p>` : `<p class="pf-note">구매 링크: 아직 연결하지 않았습니다. 정보 기준일: ${esc(p.updated_at)}</p>`}
 ${crumbs([['홈', '/'], ['상품 비교', '/products/'], [c.name, `/compare/${c.slug}/`], [p.name, `/products/${p.slug}/`]])}`;
       const sum = F.filter(f => f.card && f.dir).slice(0, 3).map(f => `${f.l} ${show(p, f)}`).join(', ');
       page(`products/${p.slug}`, `${p.name} ${c.unit_word} 시험 결과·장단점`,
@@ -119,14 +127,14 @@ ${crumbs([['홈', '/'], ['상품 비교', '/products/'], [c.name, `/compare/${c.
       return d;
     });
     const rowsDef = cmpF.map(f => ({ k: f.k, l: f.l, dir: f.dir || '' })).concat(hasPrice ? [{ k: '__price', l: '시험 당시 가격', dir: 'low' }] : []);
-    const cards = list.map(p => `<div class="pf-card" data-s="${esc(p.slug)}">${typeKey ? `<span class="pf-tag">${esc(p.specifications[typeKey])}${p.specifications.air_purifier_combo ? ' · 공기청정 겸용' : ''}</span>` : ''}<h3><a href="/products/${p.slug}/">${esc(p.name)}</a></h3><dl>${cardF.filter(f => f.k !== typeKey).map(f => `<dt>${esc(f.l)}</dt><dd>${f.hero ? '<b>' : ''}${esc(show(p, f) || '-')}${f.hero ? '</b>' : ''}</dd>`).join('')}${hasPrice ? `<dt>시험 당시 가격</dt><dd>${won(price(p).price) || '-'}</dd>` : ''}</dl><label class="pf-pick"><input type="checkbox" value="${esc(p.slug)}"> 비교에 담기</label></div>`).join('');
+    const cards = list.map(p => `<div class="pf-card" data-s="${esc(p.slug)}">${typeKey ? `<span class="pf-tag">${esc(p.specifications[typeKey])}${p.specifications.air_purifier_combo ? ' · 공기청정 겸용' : ''}</span>` : ''}${p.image_url ? `<img class="pf-thumb" src="${esc(p.image_url)}" alt="" loading="lazy">` : ''}<h3><a href="/products/${p.slug}/">${esc(p.name)}</a></h3><dl>${cardF.filter(f => f.k !== typeKey).map(f => `<dt>${esc(f.l)}</dt><dd>${f.hero ? '<b>' : ''}${esc(show(p, f) || '-')}${f.hero ? '</b>' : ''}</dd>`).join('')}${hasPrice ? `<dt>시험 당시 가격</dt><dd>${won(price(p).price) || '-'}</dd>` : ''}</dl><label class="pf-pick"><input type="checkbox" value="${esc(p.slug)}"> 비교에 담기</label>${affBtn(p, 'pf-buy-s')}</div>`).join('');
     const sortOpts = rowsDef.filter(r => r.dir).map(r => `<option value="${r.k}">${esc(r.l)} ${r.dir === 'high' ? '높은(많은) 순' : '낮은(적은) 순'}</option>`);
     const heroIdx = rowsDef.findIndex(r => r.k === hero.k);
     if (heroIdx > 0) { const hr = rowsDef.filter(r => r.dir); const hi = hr.findIndex(r => r.k === hero.k); if (hi > 0) sortOpts.unshift(sortOpts.splice(hi, 1)[0]); }
     const types = typeKey ? [...new Set(list.map(p => p.specifications[typeKey]))] : [];
     const src0 = list[0].sources[0];
-    const cmpBody = `<p>${esc(c.intro)}</p>
-<div class="pf-ctl"><label>정렬 <select id="pf-sort">${sortOpts.join('')}</select></label>${types.length > 1 ? `<label>방식 <select id="pf-type"><option value="">전체</option>${types.map(t => `<option>${esc(t)}</option>`).join('')}</select></label>` : ''}</div>
+    const cmpBody = `${noticeBox(list)}<p>${esc(c.intro)}</p>
+<div class="pf-ctl"><label>정렬 <select id="pf-sort">${sortOpts.join('')}</select></label>${types.length > 1 ? `<label>${esc(c.type_label || '방식')} <select id="pf-type"><option value="">전체</option>${types.map(t => `<option>${esc(t)}</option>`).join('')}</select></label>` : ''}</div>
 <div class="pf-cards" id="pf-cards">${cards}</div>
 <div class="pf-bar"><span id="pf-cnt">2~${Math.min(5, N)}개를 골라 비교하세요</span><button id="pf-go" disabled>비교하기</button></div>
 <div id="pf-cmp" class="pf-cmp" hidden></div>
@@ -143,7 +151,7 @@ go.addEventListener('click',function(){var L=sel().map(by);out.innerHTML=R.map(f
 so.addEventListener('change',draw);if(ty)ty.addEventListener('change',draw);draw()})();</script>
 ${ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: `${c.name} 비교`, itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE_URL}/products/${p.slug}/`, name: p.name })) })}
 ${crumbs([['홈', '/'], ['상품 비교', '/products/'], [c.name, `/compare/${c.slug}/`]])}`;
-    const metr = ranked.slice(0, 3).map(f => f.l).join('·');
+    const metr = ranked.filter(f => f.card).slice(0, 3).map(f => f.l).join('·');
     page(`compare/${c.slug}`, `${c.name} ${N}개 비교 — ${metr}`, `한국소비자원이 시험한 ${c.name} ${N}개를 ${ranked.map(f => f.l).join(', ')}로 비교하고 2~5개를 골라 나란히 볼 수 있습니다.`, cmpBody);
 
     // ----- 가습기 전기요금 계산기 -----
@@ -179,5 +187,8 @@ ${catList.map(([c, l]) => `<h2>${esc(c.name)}</h2><ul>${l.map(p => `<li><a href=
 
   // 비교·추천 엔진이 쓸 데이터 (공개 사양만, 제휴 URL 없음)
   fs.writeFileSync(path.join(OUT, 'products.json'), JSON.stringify(prods.map(p => ({ slug: p.slug, name: p.name, brand: p.brand, model: p.model, category: p.category_id, spec: p.specifications, price: (p.offers[0] || {}).price || null, price_at: (p.offers[0] || {}).last_checked_at || '', status: p.verification_status }))));
+  // 사이트 검색(/search/)에 비교 페이지·제품도 나오게
+  urls.search = catList.map(([c, l]) => ({ u: `/compare/${c.slug}/`, t: `${c.name} ${l.length}개 비교`, d: c.intro, c: '상품 비교', y: 1, m: '', k: [c.name, c.unit_word, ...l.map(p => p.brand)].join(' ') }))
+    .concat(catList.flatMap(([c, l]) => l.map(p => ({ u: `/products/${p.slug}/`, t: `${p.name} (${c.name})`, d: p.fit || p.description, c: '상품 비교', y: 0, m: '', k: [p.brand, p.model, c.name, c.unit_word, typeof p.specifications[c.type_key] === 'string' ? p.specifications[c.type_key] : ''].join(' ') }))));
   return urls;
 };

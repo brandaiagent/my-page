@@ -6,7 +6,7 @@
  "model": "CJSJSQ02XYKR",
  "category_id": "humidifier",
  "description": "샤오미 CJSJSQ02XYKR은 한국소비자원이 2025년 비교시험한 가습기 13개 중 하나인 기화식 가습기입니다.",
- "image_url": "",
+ "image_url": "/images/humidifier-pick-xiaomi.webp",
  "specifications": {
   "humidifier_type": "기화식",
   "air_purifier_combo": false,
@@ -65,5 +65,15 @@
  ],
  "verification_status": "verified",
  "created_at": "2026-12-07",
- "updated_at": "2026-12-07"
+ "updated_at": "2026-12-07",
+ "fit": "넓은 공간을 적은 전기요금으로 가습하려는 분",
+ "con": "소음 48dB로 TOP 5 중 가장 큼, 가습 필터값 연 25,800원 별도",
+ "affiliate": {
+  "label": "샤오미 미지아 가습기3 CJSJSQ02XY 해외직구 (G마켓)",
+  "url": "https://bitl.bz/EEWMas",
+  "go": "humidifier-xiaomi",
+  "merchant": "G마켓",
+  "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+  "added_at": "2026-12-04"
+ }
 }

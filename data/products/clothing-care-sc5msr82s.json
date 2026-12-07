@@ -6,7 +6,7 @@
  "model": "SC5MSR82S",
  "category_id": "clothing_care",
  "description": "LG전자 SC5MSR82S은 한국소비자원이 2026년 비교시험한 의류관리기 3개 중 하나입니다.",
- "image_url": "",
+ "image_url": "/images/clothing-care-pick-lg.webp",
  "specifications": {
   "capacity_garments": 5,
   "styling_min": 31,
@@ -64,5 +64,15 @@
  ],
  "verification_status": "verified",
  "created_at": "2026-12-07",
- "updated_at": "2026-12-07"
+ "updated_at": "2026-12-07",
+ "fit": "빨리 끝나고(표준 스타일링 31분) 5벌까지 넣고 싶은 분",
+ "con": "소음 48dB 이하로 코웨이(44dB 이하)보다 큰 편",
+ "affiliate": {
+  "label": "LG 스타일러 SC5MSR82S (롯데홈쇼핑)",
+  "url": "https://bitl.bz/Fi9B0O",
+  "go": "clothing-care-lg",
+  "merchant": "롯데홈쇼핑",
+  "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+  "added_at": "2026-12-04"
+ }
 }

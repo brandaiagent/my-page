@@ -6,7 +6,7 @@
  "model": "SUH-CLR4L",
  "category_id": "humidifier",
  "description": "신일전자 SUH-CLR4L은 한국소비자원이 2025년 비교시험한 가습기 13개 중 하나인 초음파식 가습기입니다.",
- "image_url": "",
+ "image_url": "/images/humidifier-pick-shinil.webp",
  "specifications": {
   "humidifier_type": "초음파식",
   "air_purifier_combo": false,
@@ -53,5 +53,15 @@
  ],
  "verification_status": "verified",
  "created_at": "2026-12-07",
- "updated_at": "2026-12-07"
+ "updated_at": "2026-12-07",
+ "fit": "침실·작은 방에 싸고 조용한 제품을 찾는 분",
+ "con": "가습량 1시간 217ml로 TOP 5 중 가장 적음",
+ "affiliate": {
+  "label": "신일전자 SUH-CLR4L (쿠팡)",
+  "url": "https://link.coupang.com/a/jgVDuKAtiu",
+  "go": "humidifier-shinil",
+  "merchant": "쿠팡",
+  "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+  "added_at": "2026-12-07"
+ }
 }

@@ -6,7 +6,7 @@
  "model": "500mL",
  "category_id": "bodywash",
  "description": "일리윤 프레쉬 모이스춰 바디워시(500mL)은 한국소비자원이 2025년 품질을 비교한 바디워시 10개 중 하나입니다.",
- "image_url": "",
+ "image_url": "/images/bodywash-pick-illiyoon.webp",
  "specifications": {
   "volume": "500mL",
   "dust_cleansing": "우수",
@@ -37,5 +37,15 @@
  ],
  "verification_status": "verified",
  "created_at": "2026-12-07",
- "updated_at": "2026-12-07"
+ "updated_at": "2026-12-07",
+ "fit": "거품이 풍성한 제품을 좋아하는 분(거품 4.1점)",
+ "con": "500mL 소용량이라 100mL당 1,980원",
+ "affiliate": {
+  "label": "일리윤 프레쉬 모이스춰 바디워시 500ml 1개 (토스쇼핑)",
+  "url": "https://toss.shopping/_m/N4KYakUC",
+  "go": "bodywash-illiyoon",
+  "merchant": "토스쇼핑",
+  "notice": "이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+  "added_at": "2026-12-07"
+ }
 }

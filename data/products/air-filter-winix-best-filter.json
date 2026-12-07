@@ -1,0 +1,69 @@
+{
+ "id": "air-filter-winix-best-filter",
+ "slug": "air-filter-winix-best-filter",
+ "name": "베스트필터 위닉스 제로4.0용 (필터세트)",
+ "brand": "베스트필터",
+ "model": "위닉스 제로4.0용 (필터세트)",
+ "category_id": "air_filter",
+ "description": "베스트필터 위닉스 제로4.0용 (필터세트)은 한국소비자원이 2026년 시험한 공기청정기 호환필터 20개 중 위닉스 제로4.0에 맞는 제품입니다.",
+ "image_url": "",
+ "specifications": {
+  "device": "위닉스 제로4.0",
+  "gas_result": "기준 충족",
+  "dust_grade": "보통",
+  "cycle": "4~6개월",
+  "cycle_months_min": 4,
+  "price_ratio_pct": 54.7,
+  "original_price_krw": 59000,
+  "mit_detected": false,
+  "safety_pass": true
+ },
+ "notes": [
+  "필터는 공기청정기 기종마다 따로 맞춰 사야 해서, 같은 기종용 제품끼리 비교하는 것이 원칙입니다."
+ ],
+ "official_url": "",
+ "offers": [
+  {
+   "merchant": "소비자원 시험 구입가(온라인 공식몰)",
+   "price": 32300,
+   "currency": "KRW",
+   "affiliate_url": "",
+   "source_type": "public_test",
+   "last_checked_at": "2025-05~08"
+  }
+ ],
+ "price_history": [
+  {
+   "merchant": "소비자원 시험 구입가(온라인 공식몰)",
+   "observed_price": 32300,
+   "observed_at": "2025-05~08",
+   "source": "https://eiec.kdi.re.kr/policy/materialView.do?num=284786"
+  }
+ ],
+ "sources": [
+  {
+   "source_url": "https://eiec.kdi.re.kr/policy/materialView.do?num=284786",
+   "source_type": "public_test",
+   "title": "한국소비자원 공기청정기 호환필터 품질비교 시험평가 보도자료",
+   "published": "2026-07-28",
+   "checked_at": "2026-12-05",
+   "verification_status": "verified"
+  }
+ ],
+ "related_posts": [
+  "air-purifier-compatible-filter-recommend-2026"
+ ],
+ "verification_status": "verified",
+ "created_at": "2026-12-08",
+ "updated_at": "2026-12-08",
+ "fit": "위닉스 제로4.0에서 유해가스 기준을 충족한 필터를 찾는 분",
+ "con": "미세먼지 제거 '보통', 교체주기 4~6개월로 짧음",
+ "affiliate": {
+  "label": "베스트필터 위닉스 제로4.0용 필터세트 (쿠팡)",
+  "url": "https://link.coupang.com/a/jgUUbfw7q0",
+  "go": "air-filter-best",
+  "merchant": "쿠팡",
+  "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+  "added_at": "2026-12-07"
+ }
+}

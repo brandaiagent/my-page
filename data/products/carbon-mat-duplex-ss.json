@@ -6,7 +6,7 @@
  "model": "전기요SS",
  "category_id": "carbon_mat",
  "description": "듀플렉스 전기요SS은 한국소비자원이 2025년 비교시험한 1인용·세탁 가능 탄소전기매트 10개 중 하나입니다.",
- "image_url": "",
+ "image_url": "/images/carbon-mat-pick-duplex.webp",
  "specifications": {
   "max_surface_temp_c": 64,
   "temp_deviation_c": 3.0,
@@ -51,5 +51,15 @@
  ],
  "verification_status": "verified",
  "created_at": "2026-12-07",
- "updated_at": "2026-12-07"
+ "updated_at": "2026-12-07",
+ "fit": "뜨끈한 바닥을 좋아하는 분",
+ "con": "최대 표면온도 64도로 10개 중 가장 높아 저온화상 주의, 월 전기요금 4,300원으로 판매 중인 9개 중 가장 많음",
+ "affiliate": {
+  "label": "듀플렉스 전기요SS (SSG)",
+  "url": "https://bitl.bz/N0CscY",
+  "go": "carbon-mat-duplex",
+  "merchant": "SSG",
+  "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+  "added_at": "2026-12-04"
+ }
 }

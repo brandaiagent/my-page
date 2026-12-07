@@ -1,0 +1,59 @@
+{
+ "id": "air-filter-lg-megafilter",
+ "slug": "air-filter-lg-megafilter",
+ "name": "메가필터 LG 퓨리케어 360용 (스페셜)",
+ "brand": "메가필터",
+ "model": "LG 퓨리케어 360용 (스페셜)",
+ "category_id": "air_filter",
+ "description": "메가필터 LG 퓨리케어 360용 (스페셜)은 한국소비자원이 2026년 시험한 공기청정기 호환필터 20개 중 LG 퓨리케어 360에 맞는 제품입니다.",
+ "image_url": "",
+ "specifications": {
+  "device": "LG 퓨리케어 360",
+  "gas_result": "기준 미달",
+  "dust_grade": "상대적 우수",
+  "cycle": "3~6개월",
+  "cycle_months_min": 3,
+  "price_ratio_pct": 39.9,
+  "original_price_krw": 89000,
+  "mit_detected": false,
+  "safety_pass": true
+ },
+ "notes": [
+  "필터는 공기청정기 기종마다 따로 맞춰 사야 해서, 같은 기종용 제품끼리 비교하는 것이 원칙입니다."
+ ],
+ "official_url": "",
+ "offers": [
+  {
+   "merchant": "소비자원 시험 구입가(온라인 공식몰)",
+   "price": 35470,
+   "currency": "KRW",
+   "affiliate_url": "",
+   "source_type": "public_test",
+   "last_checked_at": "2025-05~08"
+  }
+ ],
+ "price_history": [
+  {
+   "merchant": "소비자원 시험 구입가(온라인 공식몰)",
+   "observed_price": 35470,
+   "observed_at": "2025-05~08",
+   "source": "https://eiec.kdi.re.kr/policy/materialView.do?num=284786"
+  }
+ ],
+ "sources": [
+  {
+   "source_url": "https://eiec.kdi.re.kr/policy/materialView.do?num=284786",
+   "source_type": "public_test",
+   "title": "한국소비자원 공기청정기 호환필터 품질비교 시험평가 보도자료",
+   "published": "2026-07-28",
+   "checked_at": "2026-12-05",
+   "verification_status": "verified"
+  }
+ ],
+ "related_posts": [
+  "air-purifier-compatible-filter-recommend-2026"
+ ],
+ "verification_status": "verified",
+ "created_at": "2026-12-08",
+ "updated_at": "2026-12-08"
+}

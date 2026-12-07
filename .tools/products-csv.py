@@ -22,7 +22,7 @@ def export(fn):
             w.writerow(r)
     print('내보냄:',fn)
 def imp(fn):
-    today=datetime.date.today().isoformat();made=upd=0
+    today=(datetime.datetime.utcnow()+datetime.timedelta(hours=9)).date().isoformat();made=upd=0
     for r in csv.DictReader(open(fn,encoding='utf-8-sig')):
         r={k:(v or '').strip() for k,v in r.items()}
         if not re.fullmatch(r'[a-z0-9-]+',r.get('slug','')): print('건너뜀(slug 형식):',r.get('slug'));continue

@@ -6,7 +6,7 @@
  "model": "1,000mL",
  "category_id": "bodywash",
  "description": "꽃을든남자 우유 바디샤워(1,000mL)은 한국소비자원이 2025년 품질을 비교한 바디워시 10개 중 하나입니다.",
- "image_url": "",
+ "image_url": "/images/bodywash-pick-flower.webp",
  "specifications": {
   "volume": "1,000mL",
   "dust_cleansing": "우수",
@@ -37,5 +37,15 @@
  ],
  "verification_status": "verified",
  "created_at": "2026-12-07",
- "updated_at": "2026-12-07"
+ "updated_at": "2026-12-07",
+ "fit": "1L 대용량을 싸게 쓰면서 미세먼지 세정력도 챙기려는 분",
+ "con": "용기 재활용 등급 '어려움'",
+ "affiliate": {
+  "label": "꽃을든남자 우유 바디샤워 1000ml (Hmall)",
+  "url": "https://bitl.bz/tIOe4R",
+  "go": "bodywash-flower-milk",
+  "merchant": "Hmall",
+  "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+  "added_at": "2026-12-07"
+ }
 }

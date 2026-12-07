@@ -6,7 +6,7 @@
  "model": "LZHD-H85",
  "category_id": "humidifier",
  "description": "르젠 LZHD-H85은 한국소비자원이 2025년 비교시험한 가습기 13개 중 하나인 가열식 가습기입니다.",
- "image_url": "",
+ "image_url": "/images/humidifier-pick-lezen.webp",
  "specifications": {
   "humidifier_type": "가열식",
   "air_purifier_combo": false,
@@ -53,5 +53,15 @@
  ],
  "verification_status": "verified",
  "created_at": "2026-12-07",
- "updated_at": "2026-12-07"
+ "updated_at": "2026-12-07",
+ "fit": "넓은 공간의 습도를 빨리 올려야 하는 분",
+ "con": "연간 전기요금 91,070원으로 13개 중 가장 많음, 물 끓을 때 최대 52dB",
+ "affiliate": {
+  "label": "르젠 LZHD-H85 (쿠팡)",
+  "url": "https://link.coupang.com/a/jgVBQdzza0",
+  "go": "humidifier-lezen",
+  "merchant": "쿠팡",
+  "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+  "added_at": "2026-12-07"
+ }
 }

@@ -392,5 +392,83 @@
    "clothing-care-recommend-2026",
    "winter-laundry-dehumidifier-tips"
   ]
+ },
+ {
+  "id": "air_filter",
+  "name": "공기청정기 호환필터",
+  "slug": "air-filter",
+  "parent_id": null,
+  "unit_word": "호환필터",
+  "type_key": "device",
+  "type_label": "기종",
+  "intro": "한국소비자원이 2026년 시험한 공기청정기 호환필터 20개를 유해가스 제거, 미세먼지 제거, 교체주기, 정품 대비 가격으로 비교합니다. 필터는 내 공기청정기 기종용끼리 비교하세요.",
+  "assumption": "유해가스 제거효율은 기준 충족/미달, 미세먼지 제거성능은 소비자원 등급. 정품 필터 가격: LG 89,000원, 삼성 79,000원, 위닉스 59,000원, 샤오미 42,800원. 가격은 2025년 5~8월 온라인 공식몰 구입가.",
+  "fields": [
+   {
+    "k": "device",
+    "l": "맞는 공기청정기",
+    "card": 1
+   },
+   {
+    "k": "gas_result",
+    "l": "유해가스 제거",
+    "grade": 1,
+    "dir": "high",
+    "w": [
+     "기준을 충족한",
+     "기준에 못 미친"
+    ],
+    "card": 1,
+    "hero": 1,
+    "bin": 1
+   },
+   {
+    "k": "dust_grade",
+    "l": "미세먼지 제거",
+    "grade": 1,
+    "dir": "high",
+    "w": [
+     "뛰어난",
+     "낮은"
+    ],
+    "card": 1
+   },
+   {
+    "k": "cycle",
+    "l": "권장 교체주기",
+    "card": 1
+   },
+   {
+    "k": "cycle_months_min",
+    "l": "교체주기(짧은 쪽)",
+    "u": "개월",
+    "dir": "high",
+    "w": [
+     "긴",
+     "짧은"
+    ]
+   },
+   {
+    "k": "price_ratio_pct",
+    "l": "정품 대비 가격",
+    "u": "%",
+    "dir": "low",
+    "w": [
+     "저렴한",
+     "비싼"
+    ],
+    "card": 1
+   },
+   {
+    "k": "original_price_krw",
+    "l": "같은 기종 정품 가격",
+    "u": "원"
+   }
+  ],
+  "guides": [
+   "air-purifier-compatible-filter-recommend-2026",
+   "coway-air-purifier-safety-award"
+  ],
+  "rank_within_type": true
  }
 ]

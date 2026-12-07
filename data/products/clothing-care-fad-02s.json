@@ -6,7 +6,7 @@
  "model": "FAD-02S",
  "category_id": "clothing_care",
  "description": "코웨이 FAD-02S은 한국소비자원이 2026년 비교시험한 의류관리기 3개 중 하나입니다.",
- "image_url": "",
+ "image_url": "/images/clothing-care-pick-coway.webp",
  "specifications": {
   "capacity_garments": 3,
   "styling_min": 45,
@@ -57,5 +57,15 @@
  ],
  "verification_status": "verified",
  "created_at": "2026-12-07",
- "updated_at": "2026-12-07"
+ "updated_at": "2026-12-07",
+ "fit": "조용하고 전기요금이 적은 제품을 찾는 분(연 7,600원)",
+ "con": "최대 3벌로 용량이 가장 작고, 표준 스타일링 45분으로 가장 느림",
+ "affiliate": {
+  "label": "코웨이 FAD-02S (쿠팡)",
+  "url": "https://link.coupang.com/a/jgVxlSGGdM",
+  "go": "clothing-care-coway",
+  "merchant": "쿠팡",
+  "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+  "added_at": "2026-12-07"
+ }
 }

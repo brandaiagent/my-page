@@ -6,7 +6,7 @@
  "model": "1,058mL",
  "category_id": "bodywash",
  "description": "쿤달 허니 앤드 마카다미아 퓨어 바디워시 베이비파우더(1,058mL)은 한국소비자원이 2025년 품질을 비교한 바디워시 10개 중 하나입니다.",
- "image_url": "",
+ "image_url": "/images/bodywash-pick-kundal.webp",
  "specifications": {
   "volume": "1,058mL",
   "dust_cleansing": "양호",
@@ -37,5 +37,15 @@
  ],
  "verification_status": "verified",
  "created_at": "2026-12-07",
- "updated_at": "2026-12-07"
+ "updated_at": "2026-12-07",
+ "fit": "촉촉함·거품·향을 중요하게 보는 분(세 항목 모두 10개 중 최고)",
+ "con": "미세먼지 세정력 '양호'로 '상대적 우수'보다 한 단계 낮음",
+ "affiliate": {
+  "label": "쿤달 허니 앤드 마카다미아 퓨어 바디워시 베이비파우더 (쿠팡)",
+  "url": "https://link.coupang.com/a/jgVmqeGPV6",
+  "go": "bodywash-kundal",
+  "merchant": "쿠팡",
+  "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+  "added_at": "2026-12-07"
+ }
 }

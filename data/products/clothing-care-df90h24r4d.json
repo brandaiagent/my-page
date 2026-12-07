@@ -6,7 +6,7 @@
  "model": "DF90H24R4D",
  "category_id": "clothing_care",
  "description": "삼성전자 DF90H24R4D은 한국소비자원이 2026년 비교시험한 의류관리기 3개 중 하나입니다.",
- "image_url": "",
+ "image_url": "/images/clothing-care-pick-samsung.webp",
  "specifications": {
   "capacity_garments": 5,
   "styling_min": 37,
@@ -64,5 +64,15 @@
  ],
  "verification_status": "verified",
  "created_at": "2026-12-07",
- "updated_at": "2026-12-07"
+ "updated_at": "2026-12-07",
+ "fit": "건조 기능을 자주 쓰는 분(최대용량 건조 1시간 7분으로 가장 빠름)",
+ "con": "가격 2,399,000원, 연 전기요금 9,100원으로 셋 중 가장 많음",
+ "affiliate": {
+  "label": "삼성전자 DF90H24R4D (쿠팡)",
+  "url": "https://link.coupang.com/a/jgVzc7BlsG",
+  "go": "clothing-care-samsung",
+  "merchant": "쿠팡",
+  "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+  "added_at": "2026-12-07"
+ }
 }
