@@ -41,7 +41,7 @@
 ## 스포츠 (brand-ai-sports)
 - [x] era-plus-meaning-calculation.md — 1833자 ✅ 2026-12-08 2,850자
 - [x] babip-meaning-calculation.md — 2066자 ✅ 2026-12-08 2993자
-- [ ] 2026-kbo-golden-glove-date-voting.md — 2142자 ✅ 2026-12-08 보강 3,196자
+- [x] 2026-kbo-golden-glove-date-voting.md — 2142자 ✅ 2026-12-08 보강 3,196자
 - [ ] woba-meaning-calculation.md — 2224자
 - [ ] kbo-2027-reserve-list-meaning.md — 2363자
 - [x] war-meaning-baseball.md — 2379자 ✅ 2026-12-07 4,292자
