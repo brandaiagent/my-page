@@ -59,5 +59,13 @@
  ],
  "verification_status": "verified",
  "created_at": "2026-12-08",
- "updated_at": "2026-12-08"
+ "updated_at": "2026-12-08",
+ "affiliate": {
+  "label": "이케아 밋손 (쿠팡)",
+  "url": "https://link.coupang.com/a/jkknd0DDfE",
+  "go": "motion-desk-ikea-mittzon",
+  "merchant": "쿠팡",
+  "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+  "added_at": "2026-12-09"
+ }
 }
