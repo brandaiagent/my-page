@@ -37,6 +37,14 @@
    "affiliate_url": "",
    "source_type": "public_test",
    "last_checked_at": "2025-04"
+  },
+  {
+   "merchant": "G마켓",
+   "price": 310000,
+   "currency": "KRW",
+   "affiliate_url": "https://bitl.bz/ErG5Mx",
+   "source_type": "affiliate_feed",
+   "last_checked_at": "2026-12-08"
   }
  ],
  "price_history": [
@@ -45,6 +53,12 @@
    "observed_price": 244000,
    "observed_at": "2025-04",
    "source": "https://eiec.kdi.re.kr/policy/materialView.do?num=273857"
+  },
+  {
+   "merchant": "G마켓",
+   "observed_price": 310000,
+   "observed_at": "2026-12-08",
+   "source": "애드픽 상품검색 (2026-12-08 KST)"
   }
  ],
  "sources": [
@@ -62,5 +76,13 @@
  ],
  "verification_status": "verified",
  "created_at": "2026-12-08",
- "updated_at": "2026-12-08"
+ "updated_at": "2026-12-08",
+ "affiliate": {
+  "label": "클렙튼 K05M 1인용 전동 리클라이너 (G마켓)",
+  "url": "https://bitl.bz/ErG5Mx",
+  "go": "recliner-klepton-k05m",
+  "merchant": "G마켓",
+  "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+  "added_at": "2026-12-08"
+ }
 }
