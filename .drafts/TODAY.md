@@ -1,3 +1,11 @@
+# 2026-12-08 12:37 회차 결과
+| 사이트 | 구분 | 제목 | 주소 |
+|---|---|---|---|
+| 디지털 | 새 글 | 내 개인정보 다른 회사로 옮기기, 2027년 2월 20일부터 전 분야 | https://digital.brandaihub.com/p/personal-data-transfer-right-february-2027/ |
+| 교육 | 새 글 | 공공기관 채용시험 AI 부정행위 가이드라인, 응시자 전원 금속탐지 | https://edu.brandaihub.com/p/public-agency-exam-ai-cheating-guideline/ |
+| 스포츠 | 보강 | ERA+ 뜻과 계산법 (2026 KBO 팀 계산표 추가) | https://sports.brandaihub.com/p/era-plus-meaning-calculation/ |
+| 쇼핑 | 보강 | 온습도계 소금 테스트 (염화칼슘 기준점 추가) | https://brandaihub.com/p/hygrometer-accuracy-salt-test/ |
+
 # 2026-12-08 08:37 회차 결과
 작성: 2026-12-08T08:56 (한국 시간)
 
