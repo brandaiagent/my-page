@@ -35,6 +35,14 @@
    "affiliate_url": "",
    "source_type": "public_test",
    "last_checked_at": "2026-09"
+  },
+  {
+   "merchant": "GS SHOP (5개입)",
+   "price": 4830,
+   "currency": "KRW",
+   "affiliate_url": "https://bitl.bz/LzC6uL",
+   "source_type": "affiliate_feed",
+   "last_checked_at": "2026-12-08"
   }
  ],
  "price_history": [
@@ -43,6 +51,12 @@
    "observed_price": 1300,
    "observed_at": "2026-09",
    "source": "https://eiec.kdi.re.kr/policy/materialView.do?num=289284"
+  },
+  {
+   "merchant": "GS SHOP (5개입)",
+   "observed_price": 4830,
+   "observed_at": "2026-12-08",
+   "source": "애드픽 상품검색 (2026-12-08 23:56 KST)"
   }
  ],
  "sources": [
@@ -62,5 +76,13 @@
  "created_at": "2026-12-08",
  "updated_at": "2026-12-08",
  "fit": "12개 중 수프가 가장 매운 국물 라면을 원하는 분",
- "con": "국물 라면 중 가장 비싼 1,300원, 한 봉지 매운 성분 10.0mg으로 최다"
+ "con": "국물 라면 중 가장 비싼 1,300원, 한 봉지 매운 성분 10.0mg으로 최다",
+ "affiliate": {
+  "label": "팔도 틈새라면 빨계떡 5개입 (GS SHOP)",
+  "url": "https://bitl.bz/LzC6uL",
+  "go": "spicy-ramen-paldo-teumsae",
+  "merchant": "GS SHOP",
+  "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+  "added_at": "2026-12-08"
+ }
 }
