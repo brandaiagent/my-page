@@ -45,12 +45,12 @@
 - [ ] woba-meaning-calculation.md — 2224자
 - [ ] kbo-2027-reserve-list-meaning.md — 2363자
 - [x] war-meaning-baseball.md — 2379자 ✅ 2026-12-07 4,292자
-- [ ] fip-meaning-calculation.md — 2438자
+- [x] fip-meaning-calculation.md — 2438자 ✅ 2026-12-08 보강 3,477자
 
 ## 디지털 (brand-ai-digital)
 - [x] gemini-student-free-ai-plus.md — 2007자 ✅ 2026-12-07 3,571자
 - [x] claude-plans-free-pro-max-ultra.md — 2205자 ✅ 2026-12-08 3122자
-- [ ] chatgpt-training-off-memory-temporary-chat.md — 2223자
+- [x] chatgpt-training-off-memory-temporary-chat.md — 2223자 ✅ 2026-12-08 보강 3,455자
 - [ ] nano-banana-free-limit-gemini.md — 2322자
 - [ ] apple-ai-agent-impact-on-claude.md — 2356자
 - [ ] perplexity-free-vs-pro-limits.md — 2483자

@@ -119,3 +119,7 @@
 ## 20:37 정기 회차
 - 쇼핑 새 글: spicy-ramen-comparison-2026 (매운맛 라면 12개 비교, 소비자원 2026-11-10 KDI 289284 원문, 4,658자, affiliate:false, /compare/spicy-ramen/ 12개 등록)
   링크 후보(불닭볶음면): 1 Hmall 140g×5 6,170원 / 2 G마켓 140g 5입×3 18,630원 / 3 SSG 불닭5+틈새라면5 15,230원 / 4 롯데홈쇼핑 5입×8 49,070원 / 5 GS SHOP 불닭 4종 17봉 23,500원
+- 교육 새 글: 2027-jeongsi-free-major-selection (정시 무전공 15개대 1,966명, 국제신문·아주경제, 2,753자, 상담 카드)
+- 스포츠 보강: fip-meaning-calculation (KBO 2026 상수 3.55·팀 FIP 표, 3,477자) — 새 주제는 출처 확인 안 돼 보강으로 대체. FA 표는 8명 그대로(변동 없음)
+- 디지털 보강: chatgpt-training-off-memory-temporary-chat (임시 채팅 비교·상황별 표, 3,455자) — 오늘 새 글 3개 다 참
+- 오늘 새 글 수: 쇼핑 3·교육 3·스포츠 1·디지털 3
