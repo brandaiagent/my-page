@@ -1,0 +1,65 @@
+{
+ "id": "recliner-vanesdeco-deer",
+ "slug": "recliner-vanesdeco-deer",
+ "name": "바네스데코 디어",
+ "brand": "바네스데코",
+ "model": "디어",
+ "category_id": "recliner",
+ "description": "한국소비자원이 2025년 비교시험한 1인용 리클라이너 8개 중 하나인 바네스데코 디어의 시험 결과입니다.",
+ "image_url": "/images/recliner-pick-vanesdeco-deer.webp",
+ "specifications": {
+  "back_angle": 136,
+  "leg_angle": 82,
+  "noise_db": 44,
+  "cycle_sec": 17,
+  "cover_grade": "양호",
+  "foam_grade": "우수",
+  "cover_quality": "적합",
+  "wall_gap_cm": 9,
+  "leg_support_kg": 8,
+  "size_cm": "92x95x98 (92x160x77)",
+  "weight_kg": 35,
+  "material": "PU",
+  "features": "USB 충전",
+  "made_in": "중국",
+  "safety_pass": true
+ },
+ "notes": [
+  "모든 제품이 제조일자·제조자 등 의무표시사항 일부를 누락해 개선 권고를 받았고, 2025년 12월까지 개선하겠다고 회신했습니다."
+ ],
+ "official_url": "",
+ "offers": [
+  {
+   "merchant": "소비자원 시험 구입가(온라인 공식몰)",
+   "price": 259000,
+   "currency": "KRW",
+   "affiliate_url": "",
+   "source_type": "public_test",
+   "last_checked_at": "2025-04"
+  }
+ ],
+ "price_history": [
+  {
+   "merchant": "소비자원 시험 구입가(온라인 공식몰)",
+   "observed_price": 259000,
+   "observed_at": "2025-04",
+   "source": "https://eiec.kdi.re.kr/policy/materialView.do?num=273857"
+  }
+ ],
+ "sources": [
+  {
+   "source_url": "https://eiec.kdi.re.kr/policy/materialView.do?num=273857",
+   "source_type": "public_test",
+   "title": "한국소비자원 보도자료 '1인용 리클라이너 품질비교 결과'(2025-11-26, KDI 경제교육·정보센터 게재 원문)",
+   "published": "2025-11-26",
+   "checked_at": "2026-12-08",
+   "verification_status": "verified"
+  }
+ ],
+ "related_posts": [
+  "recliner-recommend-2026"
+ ],
+ "verification_status": "verified",
+ "created_at": "2026-12-08",
+ "updated_at": "2026-12-08"
+}

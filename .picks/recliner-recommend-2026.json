@@ -1,0 +1,283 @@
+{
+ "_설명": "한국소비자원 1인용 리클라이너 품질비교 시험평가 보도자료(2025-11-26, 비교공감 2025-20호) 붙임1 시험결과·붙임2 종합평가표 값(2026-12-08 KDI 경제교육·정보센터 게재 원문 PDF와 대조). 가격은 2025년 4월 온라인 공식몰 구입가(배송료 제외). 접고펴기 내구성·프레임 강도·마감·넘어짐·전기·화학·실내공기질은 8개 모두 적합이라 점수에서 뺐음. 별 등급은 ★★★=3, ★★=2, △=1로 환산.",
+ "listName": "1인용 리클라이너 추천 순위 (한국소비자원 시험 결과 기준)",
+ "top": 5,
+ "formula": "한국소비자원 시험 결과를 항목마다 8개 제품 중 가장 좋은 값 100점, 가장 나쁜 값 50점으로 바꾼 뒤 가중 평균했습니다. 겉감·폼 내구성은 소비자원 등급(우수·양호·미흡)을 3·2·1단계로, 겉감재질 품질은 기준 적합 여부를 썼습니다. 접고펴기 내구성, 프레임 강도, 넘어짐·전기·화학 안전성, 실내 공기질은 8개 모두 적합이라 점수에 넣지 않았습니다. 가격은 2025년 4월 온라인 공식몰 기준이라 지금 판매가와 다를 수 있습니다.",
+ "criteria": [
+  {
+   "key": "foam",
+   "label": "폼 내구성",
+   "weight": 20,
+   "better": "high"
+  },
+  {
+   "key": "cover",
+   "label": "겉감 내구성",
+   "weight": 15,
+   "better": "high"
+  },
+  {
+   "key": "noise",
+   "label": "작동 소음",
+   "weight": 15,
+   "better": "low"
+  },
+  {
+   "key": "back",
+   "label": "등받이 각도",
+   "weight": 10,
+   "better": "high"
+  },
+  {
+   "key": "speed",
+   "label": "작동 속도",
+   "weight": 10,
+   "better": "low"
+  },
+  {
+   "key": "fab",
+   "label": "겉감재질 품질",
+   "weight": 10,
+   "better": "high"
+  },
+  {
+   "key": "gap",
+   "label": "최소 설치 간격",
+   "weight": 10,
+   "better": "low"
+  },
+  {
+   "key": "price",
+   "label": "가격",
+   "weight": 10,
+   "better": "low"
+  }
+ ],
+ "specs": [
+  {
+   "key": "price",
+   "label": "가격(2025년 4월)",
+   "unit": "원",
+   "short": "가격"
+  },
+  {
+   "key": "back",
+   "label": "등받이 최대 각도",
+   "unit": "°",
+   "short": "등받이"
+  },
+  {
+   "key": "noise",
+   "label": "작동 소음",
+   "unit": "dB",
+   "short": "소음"
+  },
+  {
+   "key": "speed",
+   "label": "왕복 작동시간",
+   "unit": "초",
+   "short": "왕복"
+  },
+  {
+   "key": "gap",
+   "label": "벽과 최소 간격",
+   "unit": "cm",
+   "short": "벽 간격"
+  },
+  {
+   "key": "coverTxt",
+   "label": "겉감 내구성",
+   "short": "겉감"
+  },
+  {
+   "key": "foamTxt",
+   "label": "폼 내구성",
+   "short": "폼"
+  }
+ ],
+ "items": [
+  {
+   "brand": "라자가구",
+   "model": "슬로우",
+   "back": 129,
+   "leg": 90,
+   "noise": 46,
+   "speed": 17,
+   "cover": 2,
+   "coverTxt": "양호",
+   "foam": 3,
+   "foamTxt": "우수",
+   "fab": 1,
+   "fabTxt": "적합",
+   "gap": 26,
+   "support": 30,
+   "price": 509000,
+   "weight": 46,
+   "size": "107x95x102cm",
+   "features": "수납 포켓, USB 충전, 스마트폰 거치대, 흔들의자, 회전",
+   "material": "PVC"
+  },
+  {
+   "brand": "바네스데코",
+   "model": "디어",
+   "back": 136,
+   "leg": 82,
+   "noise": 44,
+   "speed": 17,
+   "cover": 2,
+   "coverTxt": "양호",
+   "foam": 3,
+   "foamTxt": "우수",
+   "fab": 1,
+   "fabTxt": "적합",
+   "gap": 9,
+   "support": 8,
+   "price": 259000,
+   "weight": 35,
+   "size": "92x95x98cm",
+   "features": "USB 충전",
+   "material": "PU",
+   "image": "/images/recliner-pick-vanesdeco-deer.webp",
+   "fit": "가장 조용한 제품(44dB)을 원하고, 벽과 9cm만 띄워도 되는 좁은 방",
+   "con": "겉감 내구성 '양호', 다리받침대 지지력 8kg으로 8개 중 가장 약함"
+  },
+  {
+   "brand": "삼익가구",
+   "model": "버겐",
+   "back": 132,
+   "leg": 105,
+   "noise": 47,
+   "speed": 14,
+   "cover": 2,
+   "coverTxt": "양호",
+   "foam": 3,
+   "foamTxt": "우수",
+   "fab": 1,
+   "fabTxt": "적합",
+   "gap": 53,
+   "support": 39,
+   "price": 379000,
+   "weight": 35,
+   "size": "89x79x103cm",
+   "features": "USB 충전, 회전",
+   "material": "PVC"
+  },
+  {
+   "brand": "썬퍼니처",
+   "model": "EV7104",
+   "back": 134,
+   "leg": 94,
+   "noise": 50,
+   "speed": 22,
+   "cover": 2,
+   "coverTxt": "양호",
+   "foam": 1,
+   "foamTxt": "미흡",
+   "fab": 1,
+   "fabTxt": "적합",
+   "gap": 8,
+   "support": 10,
+   "price": 236000,
+   "weight": 40,
+   "size": "92x93x103cm",
+   "features": "수납 포켓, USB 충전, 컵홀더",
+   "material": "PVC"
+  },
+  {
+   "brand": "에보니아",
+   "model": "이오",
+   "back": 129,
+   "leg": 78,
+   "noise": 46,
+   "speed": 19,
+   "cover": 3,
+   "coverTxt": "우수",
+   "foam": 2,
+   "foamTxt": "양호",
+   "fab": 1,
+   "fabTxt": "적합",
+   "gap": 8,
+   "support": 10,
+   "price": 249000,
+   "weight": 37,
+   "size": "89x102x109cm",
+   "features": "수납 포켓, USB 충전, 컵홀더",
+   "material": "PVC",
+   "image": "/images/recliner-pick-evonia-io.webp",
+   "fit": "25만원 안쪽 가격에 겉감 내구성 '우수', 컵홀더·수납 포켓까지 원하는 분",
+   "con": "폼 내구성 '양호'(영구압축줄음률 6.1%), 등받이 129°로 8개 중 가장 덜 눕혀짐"
+  },
+  {
+   "brand": "장인가구",
+   "model": "코모아",
+   "back": 131,
+   "leg": 95,
+   "noise": 49,
+   "speed": 20,
+   "cover": 3,
+   "coverTxt": "우수",
+   "foam": 3,
+   "foamTxt": "우수",
+   "fab": 1,
+   "fabTxt": "적합",
+   "gap": 7,
+   "support": 12,
+   "price": 299000,
+   "weight": 48,
+   "size": "101x100x86cm",
+   "features": "USB 충전, 키즈락, 원터치",
+   "material": "PVC",
+   "image": "/images/recliner-pick-jangin-comoa.webp",
+   "fit": "벽과 7cm만 띄워도 되는 가장 좁은 설치 간격, 키즈락·원터치가 필요한 집",
+   "con": "등받이 131°로 덜 눕혀지고 작동 소음 49dB(A)로 큰 편"
+  },
+  {
+   "brand": "클라젠",
+   "model": "R130",
+   "back": 137,
+   "leg": 78,
+   "noise": 47,
+   "speed": 21,
+   "cover": 3,
+   "coverTxt": "우수",
+   "foam": 3,
+   "foamTxt": "우수",
+   "fab": 0,
+   "fabTxt": "일부 미흡",
+   "gap": 13,
+   "support": 14,
+   "price": 655000,
+   "weight": 50,
+   "size": "101x108x110cm",
+   "features": "USB 충전, 키즈락, 원터치",
+   "material": "PU",
+   "image": "/images/recliner-pick-klazen-r130.webp",
+   "fit": "가장 큰 크기(접었을 때 101x108cm)의 넓은 좌석과 겉감·폼 내구성 '우수'를 원하는 분",
+   "con": "시험 가격 65만5천원으로 가장 비싸고, 시험품은 겉감 건식 마찰견뢰도 3-4급으로 기준에 다소 미흡(업체는 2025년 8월부터 개선품 판매 회신)"
+  },
+  {
+   "brand": "클렙튼",
+   "model": "K05M",
+   "back": 142,
+   "leg": 84,
+   "noise": 50,
+   "speed": 18,
+   "cover": 3,
+   "coverTxt": "우수",
+   "foam": 3,
+   "foamTxt": "우수",
+   "fab": 1,
+   "fabTxt": "적합",
+   "gap": 13,
+   "support": 13,
+   "price": 244000,
+   "weight": 36,
+   "size": "84x92x102cm",
+   "features": "수납 포켓, USB 충전, 컵홀더",
+   "material": "PVC",
+   "image": "/images/recliner-pick-klepton-k05m.webp",
+   "fit": "등받이를 가장 많이 눕히고(142°) 겉감·폼 내구성 모두 '우수'인 제품을 24만원대에 찾는 분",
+   "con": "작동 소음 50dB(A)로 8개 중 가장 시끄러운 편, 폼 항균 표시가 효과 없음으로 확인돼 표시를 고쳤음(2025-10-10부터)"
+  }
+ ]
+}
