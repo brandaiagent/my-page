@@ -127,3 +127,6 @@
 - 21:19 사장님 "라면 1번 발급하고 화재거리 있으면 갯수 상관없이 발행" → 불닭볶음면 Hmall 링크 연결(spicy-ramen affiliate:true). 속보 새 글(한도 예외, 사장님 지시): digital/hyundai-card-merchant-data-breach-check (2,602자). 디지털 오늘 4개.
 - 22:08 속보 확인: 속보 없음.
 - 07:08 속보: 디지털 갱신 payco-data-breach-what-to-check (NHN클라우드 해킹 원인·금감원 현장점검 12/8~14·서울청 사이버수사대 수사, 4,189자). 새 글 0. 그 밖에: 00:01 사장님 선택으로 틈새라면 빨계떡 GS SHOP 링크 연결.
+
+## 12-09 08:37 정기
+- 새 글 4개: edu/suneung-cheating-10-year-ban-bill, sports/park-jisu-3000-rebounds-youngest-record, digital/fake-stock-trading-app-brokerage-impersonation, shop/kf80-kf94-kf99-mask-comparison(affiliate:false, 마스크 링크 후보 5개 topics 참고)
