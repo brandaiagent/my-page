@@ -18,7 +18,7 @@
 
 ## 쇼핑 (my-page)
 - [x] ginger-storage-temperature.md — 2124자 ✅ 2026-12-07 3,712자
-- [ ] goose-down-padding-real-check.md — 2233자
+- [x] goose-down-padding-real-check.md — 2233자 ✅ 2026-12-08 3266자
 - [x] hygrometer-accuracy-salt-test.md — 2254자 ✅ 2026-12-08 3102자
 - [ ] electric-kettle-scale-citric-acid.md — 2328자
 - [x] heated-vest-safety-rules-2026.md — 2341자 ✅ 2026-12-07 3,644자
@@ -29,7 +29,7 @@
 - [ ] hair-loss-shampoo-scalp-limit.md — 2483자
 
 ## 교육 (brand-ai-edu)
-- [ ] 2027-school-admission-notice-gov24.md — 2060자
+- [x] 2027-school-admission-notice-gov24.md — 2060자 ✅ 2026-12-08 2956자
 - [ ] student-aid-income-bracket-2027-5-tiers.md — 2159자
 - [ ] high-school-credit-system-2026-pass-criteria.md — 2169자
 - [ ] suneung-standard-score-calculation.md — 2384자
@@ -40,7 +40,7 @@
 
 ## 스포츠 (brand-ai-sports)
 - [x] era-plus-meaning-calculation.md — 1833자 ✅ 2026-12-08 2,850자
-- [ ] babip-meaning-calculation.md — 2066자
+- [x] babip-meaning-calculation.md — 2066자 ✅ 2026-12-08 2993자
 - [ ] 2026-kbo-golden-glove-date-voting.md — 2142자
 - [ ] woba-meaning-calculation.md — 2224자
 - [ ] kbo-2027-reserve-list-meaning.md — 2363자
@@ -49,7 +49,7 @@
 
 ## 디지털 (brand-ai-digital)
 - [x] gemini-student-free-ai-plus.md — 2007자 ✅ 2026-12-07 3,571자
-- [ ] claude-plans-free-pro-max-ultra.md — 2205자
+- [x] claude-plans-free-pro-max-ultra.md — 2205자 ✅ 2026-12-08 3122자
 - [ ] chatgpt-training-off-memory-temporary-chat.md — 2223자
 - [ ] nano-banana-free-limit-gemini.md — 2322자
 - [ ] apple-ai-agent-impact-on-claude.md — 2356자

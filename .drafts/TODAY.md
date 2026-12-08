@@ -1,3 +1,11 @@
+# 2026-12-08 16:37 보강 회차
+| 사이트 | 구분 | 글 | 주소 |
+|---|---|---|---|
+| 쇼핑 | 보강 | 구스다운 비율 기준 | https://brandaihub.com/p/goose-down-padding-real-check/ |
+| 교육 | 보강 | 2027 취학통지서 | https://edu.brandaihub.com/p/2027-school-admission-notice-gov24/ |
+| 스포츠 | 보강 | BABIP 뜻과 계산법 | https://sports.brandaihub.com/p/babip-meaning-calculation/ |
+| 디지털 | 보강 | 클로드 요금제 차이 | https://digital.brandaihub.com/p/claude-plans-free-pro-max-ultra/ |
+
 # 2026-12-08 추천 허브 (14:17)
 | 사이트 | 구분 | 제목 | 주소 |
 |---|---|---|---|
