@@ -35,6 +35,14 @@
    "affiliate_url": "",
    "source_type": "public_test",
    "last_checked_at": "2026-09"
+  },
+  {
+   "merchant": "Hmall (5개입)",
+   "price": 6240,
+   "currency": "KRW",
+   "affiliate_url": "https://bitl.bz/0kxTZn",
+   "source_type": "affiliate_feed",
+   "last_checked_at": "2026-12-09"
   }
  ],
  "price_history": [
@@ -43,6 +51,12 @@
    "observed_price": 830,
    "observed_at": "2026-09",
    "source": "https://eiec.kdi.re.kr/policy/materialView.do?num=289284"
+  },
+  {
+   "merchant": "Hmall (5개입)",
+   "observed_price": 6240,
+   "observed_at": "2026-12-09",
+   "source": "애드픽 상품검색 (2026-12-09 07:45 KST)"
   }
  ],
  "sources": [
@@ -62,5 +76,13 @@
  "created_at": "2026-12-08",
  "updated_at": "2026-12-08",
  "fit": "3단계 맵기를 830원에 원하는 분",
- "con": "단백질 9g으로 12개 중 낮은 편"
+ "con": "단백질 9g으로 12개 중 낮은 편",
+ "affiliate": {
+  "label": "농심 신라면 5개입 (Hmall)",
+  "url": "https://bitl.bz/0kxTZn",
+  "go": "spicy-ramen-nongshim-shin",
+  "merchant": "Hmall",
+  "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+  "added_at": "2026-12-09"
+ }
 }
