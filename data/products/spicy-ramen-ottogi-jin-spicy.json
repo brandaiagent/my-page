@@ -1,0 +1,66 @@
+{
+ "id": "spicy-ramen-ottogi-jin-spicy",
+ "slug": "spicy-ramen-ottogi-jin-spicy",
+ "name": "오뚜기 진라면 매운맛",
+ "brand": "오뚜기",
+ "model": "진라면 매운맛",
+ "category_id": "spicy_ramen",
+ "description": "한국소비자원이 2026년 비교시험한 매운맛 라면 12개 중 하나인 오뚜기 진라면 매운맛(국물 라면)의 시험 결과입니다.",
+ "image_url": "",
+ "specifications": {
+  "type": "국물 라면",
+  "capsaicin_mg_kg": 186,
+  "ks_level": 3,
+  "capsaicin_bag_mg": 2.7,
+  "sodium_mg": 1867,
+  "kcal": 507,
+  "fat_g": 15,
+  "sat_fat_g": 7,
+  "sugar_g": 5,
+  "protein_g": 12,
+  "weight_g": 120,
+  "price_krw": 790,
+  "safety_pass": true
+ },
+ "notes": [
+  "맵기 단계는 소비자원이 라면수프·소스의 캡사이신류 함량에 KS H 2508 기준을 적용한 결과이며, 포장에 적힌 브랜드별 맵기 표시와 다릅니다.",
+  "조리 후 면에 남은 매운 성분은 20~37mg/kg으로 제품 간 차이가 줄어듭니다."
+ ],
+ "official_url": "",
+ "offers": [
+  {
+   "merchant": "판매사 확인 공식몰 가격",
+   "price": 790,
+   "currency": "KRW",
+   "affiliate_url": "",
+   "source_type": "public_test",
+   "last_checked_at": "2026-09"
+  }
+ ],
+ "price_history": [
+  {
+   "merchant": "판매사 확인 공식몰 가격",
+   "observed_price": 790,
+   "observed_at": "2026-09",
+   "source": "https://eiec.kdi.re.kr/policy/materialView.do?num=289284"
+  }
+ ],
+ "sources": [
+  {
+   "source_url": "https://eiec.kdi.re.kr/policy/materialView.do?num=289284",
+   "source_type": "public_test",
+   "title": "한국소비자원 보도자료 '매운맛 라면 품질비교 결과'(2026-11-10, KDI 경제교육·정보센터 게재 원문)",
+   "published": "2026-11-10",
+   "checked_at": "2026-12-08",
+   "verification_status": "verified"
+  }
+ ],
+ "related_posts": [
+  "spicy-ramen-comparison-2026"
+ ],
+ "verification_status": "verified",
+ "created_at": "2026-12-08",
+ "updated_at": "2026-12-08",
+ "fit": "3단계 국물 라면 중 단백질(12g)이 많은 제품",
+ "con": "나트륨 1,867mg으로 국물 라면 중 두 번째로 많음"
+}

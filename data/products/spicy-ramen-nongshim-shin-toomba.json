@@ -1,0 +1,66 @@
+{
+ "id": "spicy-ramen-nongshim-shin-toomba",
+ "slug": "spicy-ramen-nongshim-shin-toomba",
+ "name": "농심 신라면 툼바",
+ "brand": "농심",
+ "model": "신라면 툼바",
+ "category_id": "spicy_ramen",
+ "description": "한국소비자원이 2026년 비교시험한 매운맛 라면 12개 중 하나인 농심 신라면 툼바(볶음 라면)의 시험 결과입니다.",
+ "image_url": "",
+ "specifications": {
+  "type": "볶음 라면",
+  "capsaicin_mg_kg": 94,
+  "ks_level": 2,
+  "capsaicin_bag_mg": 3.0,
+  "sodium_mg": 1349,
+  "kcal": 591,
+  "fat_g": 19,
+  "sat_fat_g": 10,
+  "sugar_g": 7,
+  "protein_g": 9,
+  "weight_g": 137,
+  "price_krw": 1245,
+  "safety_pass": true
+ },
+ "notes": [
+  "맵기 단계는 소비자원이 라면수프·소스의 캡사이신류 함량에 KS H 2508 기준을 적용한 결과이며, 포장에 적힌 브랜드별 맵기 표시와 다릅니다.",
+  "조리 후 면에 남은 매운 성분은 20~37mg/kg으로 제품 간 차이가 줄어듭니다."
+ ],
+ "official_url": "",
+ "offers": [
+  {
+   "merchant": "판매사 확인 공식몰 가격",
+   "price": 1245,
+   "currency": "KRW",
+   "affiliate_url": "",
+   "source_type": "public_test",
+   "last_checked_at": "2026-09"
+  }
+ ],
+ "price_history": [
+  {
+   "merchant": "판매사 확인 공식몰 가격",
+   "observed_price": 1245,
+   "observed_at": "2026-09",
+   "source": "https://eiec.kdi.re.kr/policy/materialView.do?num=289284"
+  }
+ ],
+ "sources": [
+  {
+   "source_url": "https://eiec.kdi.re.kr/policy/materialView.do?num=289284",
+   "source_type": "public_test",
+   "title": "한국소비자원 보도자료 '매운맛 라면 품질비교 결과'(2026-11-10, KDI 경제교육·정보센터 게재 원문)",
+   "published": "2026-11-10",
+   "checked_at": "2026-12-08",
+   "verification_status": "verified"
+  }
+ ],
+ "related_posts": [
+  "spicy-ramen-comparison-2026"
+ ],
+ "verification_status": "verified",
+ "created_at": "2026-12-08",
+ "updated_at": "2026-12-08",
+ "fit": "12개 중 수프가 가장 덜 매운 제품을 원하는 분",
+ "con": "포화지방 10g으로 최다, 볶음 라면 중 나트륨 최다"
+}

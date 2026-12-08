@@ -1,0 +1,66 @@
+{
+ "id": "spicy-ramen-samyang-ramen-spicy",
+ "slug": "spicy-ramen-samyang-ramen-spicy",
+ "name": "삼양식품 삼양라면 매운맛",
+ "brand": "삼양식품",
+ "model": "삼양라면 매운맛",
+ "category_id": "spicy_ramen",
+ "description": "한국소비자원이 2026년 비교시험한 매운맛 라면 12개 중 하나인 삼양식품 삼양라면 매운맛(국물 라면)의 시험 결과입니다.",
+ "image_url": "",
+ "specifications": {
+  "type": "국물 라면",
+  "capsaicin_mg_kg": 305,
+  "ks_level": 4,
+  "capsaicin_bag_mg": 4.3,
+  "sodium_mg": 1611,
+  "kcal": 506,
+  "fat_g": 14,
+  "sat_fat_g": 7,
+  "sugar_g": 4,
+  "protein_g": 10,
+  "weight_g": 120,
+  "price_krw": 684,
+  "safety_pass": true
+ },
+ "notes": [
+  "맵기 단계는 소비자원이 라면수프·소스의 캡사이신류 함량에 KS H 2508 기준을 적용한 결과이며, 포장에 적힌 브랜드별 맵기 표시와 다릅니다.",
+  "조리 후 면에 남은 매운 성분은 20~37mg/kg으로 제품 간 차이가 줄어듭니다."
+ ],
+ "official_url": "",
+ "offers": [
+  {
+   "merchant": "판매사 확인 공식몰 가격",
+   "price": 684,
+   "currency": "KRW",
+   "affiliate_url": "",
+   "source_type": "public_test",
+   "last_checked_at": "2026-09"
+  }
+ ],
+ "price_history": [
+  {
+   "merchant": "판매사 확인 공식몰 가격",
+   "observed_price": 684,
+   "observed_at": "2026-09",
+   "source": "https://eiec.kdi.re.kr/policy/materialView.do?num=289284"
+  }
+ ],
+ "sources": [
+  {
+   "source_url": "https://eiec.kdi.re.kr/policy/materialView.do?num=289284",
+   "source_type": "public_test",
+   "title": "한국소비자원 보도자료 '매운맛 라면 품질비교 결과'(2026-11-10, KDI 경제교육·정보센터 게재 원문)",
+   "published": "2026-11-10",
+   "checked_at": "2026-12-08",
+   "verification_status": "verified"
+  }
+ ],
+ "related_posts": [
+  "spicy-ramen-comparison-2026"
+ ],
+ "verification_status": "verified",
+ "created_at": "2026-12-08",
+ "updated_at": "2026-12-08",
+ "fit": "4단계 맵기를 가장 싸게(684원), 국물 라면 중 나트륨도 가장 적음",
+ "con": "온라인 공식몰 영양 표시가 실제와 달라 개선 권고(2026-09-03 수정 완료)"
+}
