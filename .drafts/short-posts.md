@@ -19,7 +19,7 @@
 ## 쇼핑 (my-page)
 - [x] ginger-storage-temperature.md — 2124자 ✅ 2026-12-07 3,712자
 - [ ] goose-down-padding-real-check.md — 2233자
-- [ ] hygrometer-accuracy-salt-test.md — 2254자
+- [x] hygrometer-accuracy-salt-test.md — 2254자 ✅ 2026-12-08 3102자
 - [ ] electric-kettle-scale-citric-acid.md — 2328자
 - [x] heated-vest-safety-rules-2026.md — 2341자 ✅ 2026-12-07 3,644자
 - [x] heater-electricity-bill-calculation.md — 2346자 ✅ 2026-12-07 3,895자
@@ -39,7 +39,7 @@
 - [ ] csat-button-sticker-clothing-rules.md — 2486자
 
 ## 스포츠 (brand-ai-sports)
-- [ ] era-plus-meaning-calculation.md — 1833자
+- [x] era-plus-meaning-calculation.md — 1833자 ✅ 2026-12-08 2,850자
 - [ ] babip-meaning-calculation.md — 2066자
 - [ ] 2026-kbo-golden-glove-date-voting.md — 2142자
 - [ ] woba-meaning-calculation.md — 2224자
