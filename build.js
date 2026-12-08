@@ -478,6 +478,7 @@ function postPage(p) {
   ${style}
   <style>a.back-btn { text-decoration: none; }
   .cta-wrap { text-align: center; margin: 44px 0 !important; }
+  .post-hero { margin: 8px auto 32px; max-width: min(340px, 78%); } .post-hero img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.10); }
   article .cta-btn { display: inline-block; padding: 16px 40px; background: var(--accent) !important; color: #fff !important; font-weight: 700; font-size: 1.05rem; line-height: 1.3; border-radius: 999px; text-decoration: none !important; border-bottom: 0 !important; background-image: none !important; box-shadow: 0 6px 18px rgba(0,0,0,.14); transition: transform .2s, box-shadow .2s; }
   article .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.22); color: #fff !important; }
   @media (prefers-color-scheme: dark) { article .cta-btn, article .cta-btn:hover { color: #0e0e0f !important; } }
@@ -538,6 +539,7 @@ function postPage(p) {
       <div class="detail-meta"><span class="card-tag">${hasCatPage(p.category) ? `<a href="/c/${catSlug(p.category)}/">${esc(p.category)}</a>` : esc(p.category)}</span>${p.date ? `<time datetime="${esc(iso)}">${formatDate(p.date)}</time>` : ''}${p.updated && formatDate(p.updated) !== formatDate(p.date) ? `<span class="updated-at">마지막 수정 <time datetime="${esc(isoMod)}">${formatDate(p.updated)}</time></span>` : ''}</div>
       <h1 class="detail-title">${esc(p.title)}</h1>
       ${OPERATOR ? `<p class="byline">작성·책임 <a href="/about/">${esc(OPERATOR)}</a> (운영자) · AI 도구로 초안을 만들고 공개 자료와 대조해 발행 · <a href="/editorial/">편집 원칙</a></p>` : ''}
+      ${/-thumb-p\.webp$/.test(p.thumb || '') ? `<figure class="post-hero"><img src="${esc(p.thumb)}" alt="${esc(p.title)} 대표 이미지" width="1080" height="1350" fetchpriority="high" decoding="async" /></figure>` : ''}
       ${p.affiliate ? `<p class="affiliate-notice">${esc(p.notice)}${/영향/.test(p.notice) ? '' : ' 제휴 수익은 글의 내용과 추천 순위에 영향을 주지 않습니다.'}${/link\.coupang\.com|coupa\.ng/.test(p.html) ? ' 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.' : ''}</p>` : ''}
       ${p.type === '추천' ? `<details class="trust-box"><summary><strong>이 글의 선정 원칙</strong> · 협찬 없음, 공개 시험 수치로 비교</summary><ul><li>제품 협찬, 광고비 등 어떠한 대가도 받지 않았습니다.</li>${p.affiliate ? '<li>제휴 링크 수익은 선정과 순위에 영향을 주지 않습니다.</li>' : '<li>이 글에는 제휴 링크가 없습니다.</li>'}${p.basis ? `<li>선정 근거: ${esc(p.basis)}</li>` : ''}<li>직접 써 본 후기가 아니라 공개된 시험 수치를 비교한 글이며, 새 자료가 나오면 이 주소에서 고칩니다.</li></ul></details>` : ''}
       ${p.type === '정리' ? `<details class="trust-box"><summary><strong>이 글의 작성 원칙</strong> · 공식 자료 기반, 출처는 글 끝에</summary><ul>${p.basis ? `<li>근거: ${esc(p.basis)}</li>` : ''}<li>공개된 공식 자료와 연구·시험 결과만 근거로 쓰고, 출처를 글 끝에 모두 적었습니다.</li><li>새 자료가 나오면 이 주소에서 내용을 고치고 '마지막 수정' 날짜를 바꿉니다.</li></ul></details>` : ''}
