@@ -53,5 +53,13 @@
  ],
  "verification_status": "verified",
  "created_at": "2026-12-07",
- "updated_at": "2026-12-07"
+ "updated_at": "2026-12-07",
+ "affiliate": {
+  "label": "한일전기 GHSP-3300RR (쿠팡)",
+  "url": "https://link.coupang.com/a/jl25LWnRvg",
+  "go": "humidifier-ghsp-3300rr",
+  "merchant": "쿠팡",
+  "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+  "added_at": "2026-12-10"
+ }
 }
