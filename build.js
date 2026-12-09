@@ -50,6 +50,8 @@ const ADSENSE_CLIENT = String(CONFIG.adsenseClient || '').trim();
 const ADSENSE_HEAD = /^ca-pub-\d+$/.test(ADSENSE_CLIENT)
   ? `<meta name="google-adsense-account" content="${ADSENSE_CLIENT}">\n  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}" crossorigin="anonymous"></script>`
   : '';
+// 광고를 띄우지 않을 페이지(핫딜·검색 등)에서 애드센스 스크립트만 빼고 계정 확인용 meta 는 남긴다
+const noAds = h => h.replace(/\s*<script async src="https:\/\/pagead2\.googlesyndication\.com[^<]*<\/script>/g, '');
 const SITE_HOST = SITE_URL.replace(/^https?:\/\//, '').split('/')[0].toLowerCase();
 const REDIRECT_HOSTS = (CONFIG.redirectHosts || []).map(h => String(h).toLowerCase()).filter(h => h && h !== SITE_HOST);
 const REDIRECT_JS = REDIRECT_HOSTS.length
@@ -603,7 +605,7 @@ var order=CATS.map(function(c){return c[0]});all.forEach(function(p){p.c=cat(p)}
 <style>${css}</style><script>${script}</script>`;
   const hp = { slug: 'hotdeals', title: '오늘의 핫딜', desc: '11번가·알리익스프레스·CJ 더 마켓·트립닷컴 등 제휴몰에서 할인 중인 상품과 여행·티켓을 분야별로 모았습니다. 약 1시간마다 새 목록으로 바뀝니다.', body };
   fs.mkdirSync(path.join(OUT, 'hotdeals'), { recursive: true });
-  fs.writeFileSync(path.join(OUT, 'hotdeals', 'index.html'), trustPage(hp).replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, follow" />')); // 애드센스 '가치 없는 콘텐츠' 대응(2026-12-05): 상품 목록 페이지는 검색 제외
+  fs.writeFileSync(path.join(OUT, 'hotdeals', 'index.html'), noAds(trustPage(hp)).replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, follow" />')); // 애드센스 '가치 없는 콘텐츠' 대응(2026-12-05): 상품 목록 페이지는 검색 제외
   // 예전 주소(/finder/)로 들어오면 핫딜 페이지로 영구 이동
   fs.writeFileSync(path.join(OUT, '_redirects'), '/finder/ /hotdeals/ 301\n/finder /hotdeals/ 301\n');
 }
@@ -780,7 +782,7 @@ H.hidden=false;H.innerHTML='<a href="/hotdeals/?q='+encodeURIComponent(q.value.t
 q.addEventListener('input',run);[].forEach.call(document.querySelectorAll('.sr-chip'),function(b){b.onclick=function(){q.value=b.textContent;run()}});
 fetch('/search.json').then(function(r){return r.json()}).then(function(d){I=d;try{var q0=new URLSearchParams(location.search).get('q');if(q0)q.value=q0}catch(x){}run()}).catch(function(){N.textContent='검색 목록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'})})();</script>`;
   fs.mkdirSync(path.join(OUT, 'search'), { recursive: true });
-  fs.writeFileSync(path.join(OUT, 'search', 'index.html'), trustPage({ slug: 'search', title: '글 검색', desc: `${SITE_NAME}의 생활가전·생활 정보 글을 제목·제품명으로 찾습니다.`, body })
+  fs.writeFileSync(path.join(OUT, 'search', 'index.html'), noAds(trustPage({ slug: 'search', title: '글 검색', desc: `${SITE_NAME}의 생활가전·생활 정보 글을 제목·제품명으로 찾습니다.`, body }))
     .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, follow" />')); // 검색 결과 페이지는 색인하지 않음(구글 권장)
 }
 console.log(`빌드 완료: 글 ${posts.length}개, 신뢰 페이지 ${TRUST.length}개, 카테고리 페이지 ${CAT_PAGES.length}개 → ${OUT}/ (sitemap.xml, robots.txt, posts.json 포함)`);
