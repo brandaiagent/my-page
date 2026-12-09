@@ -4,6 +4,71 @@
 
 보강 방법: 주소·제목 핵심 유지, 직접 연 공식 자료로 표·계산 예시·FAQ·최신 정보 추가, updated·정보 기준일 갱신, 2,800자 이상 목표.
 
+## ★★ 애드센스 재신청 전 보강 (2026-12-09 사장님 "1번 보강 ㄱㄱ", count.sh 기준 2,500자 미만, 짧은 순 — 이 목록이 맨 먼저)
+
+### my-page
+- [ ] my-page / how-to-spot-fake-k-beauty-sunscreen.md — 2034자
+- [ ] my-page / robot-vacuum-subscription-cost-trap.md — 2040자
+- [ ] my-page / hair-loss-shampoo-scalp-limit.md — 2042자
+- [ ] my-page / trinity-airline-millies-library-promotion-benefits.md — 2059자
+- [ ] my-page / electric-kettle-scale-citric-acid.md — 2061자
+- [ ] my-page / honey-apple-failure-guide.md — 2067자
+- [ ] my-page / vacuum-cleaner-hair-problem-solution.md — 2070자
+- [ ] my-page / coway-air-purifier-safety-award.md — 2074자
+- [ ] my-page / winter-laundry-dehumidifier-tips.md — 2085자
+- [ ] my-page / roborock-vacuum-market-1st.md — 2140자
+- [ ] my-page / kiturami-kcpi-6-years-consecutive.md — 2146자
+- [ ] my-page / electric-blanket-low-temperature-burn.md — 2178자
+- [ ] my-page / daebangeo-buying-guide.md — 2195자
+- [ ] my-page / cat-hair-wireless-vacuum-review.md — 2217자
+- [ ] my-page / winter-indoor-humidity-humidifier.md — 2252자
+- [ ] my-page / sweet-potato-air-fryer-moisture-guide.md — 2261자
+- [ ] my-page / toeic-ai-glasses-cheating-reality.md — 2267자
+- [ ] my-page / carbon-electric-mat-buying-guide.md — 2277자
+
+### brand-ai-edu
+- [ ] brand-ai-edu / high-school-credit-system-2026-pass-criteria.md — 1894자
+- [ ] brand-ai-edu / suneung-standard-score-calculation.md — 1991자
+- [ ] brand-ai-edu / 2027-national-scholarship-first-round.md — 2059자
+- [ ] brand-ai-edu / seoul-high-school-2027-sibling-same-school.md — 2073자
+- [ ] brand-ai-edu / care-worker-hospital-accompany-manager.md — 2077자
+- [ ] brand-ai-edu / csat-button-sticker-clothing-rules.md — 2089자
+- [ ] brand-ai-edu / 2027-jeongsi-university-fair-coex.md — 2097자
+- [ ] brand-ai-edu / suneung-prohibited-items-rules.md — 2106자
+- [ ] brand-ai-edu / 2027-suneung-basic-plan.md — 2117자
+- [ ] brand-ai-edu / 2027-suneung-score-report-how-to.md — 2176자
+- [ ] brand-ai-edu / 2027-suneung-objection-final-answer.md — 2205자
+- [ ] brand-ai-edu / 2027-civil-service-exam-changes.md — 2221자
+- [ ] brand-ai-edu / ondongne-dolbom-gov24-apply.md — 2306자
+- [ ] brand-ai-edu / 2027-korean-history-exam-schedule.md — 2366자
+- [ ] brand-ai-edu / 2027-exam-schedule-calendar.md — 2454자
+
+### brand-ai-sports
+- [ ] brand-ai-sports / kbo-2027-reserve-list-meaning.md — 1974자
+- [ ] brand-ai-sports / 2026-apbc-schedule-guide.md — 2022자
+- [ ] brand-ai-sports / real-madrid-courtois-contract-extension-2026.md — 2033자
+- [ ] brand-ai-sports / jeon-sanghyun-kia-56-multi-year-contract.md — 2140자
+- [ ] brand-ai-sports / whip-meaning-calculation.md — 2190자
+- [ ] brand-ai-sports / ops-meaning-calculation.md — 2191자
+- [ ] brand-ai-sports / nosihwan-yankees-third-baseman-candidate.md — 2209자
+- [ ] brand-ai-sports / ulsan-whales-first-team-promotion-rules.md — 2243자
+- [ ] brand-ai-sports / kbo-pitch-clock-rules-2026.md — 2251자
+- [ ] brand-ai-sports / mlb-gu-jakwook-status-check.md — 2267자
+- [ ] brand-ai-sports / kbo-ilgu-award-2026-winners.md — 2268자
+- [ ] brand-ai-sports / 2027-asian-cup-postponed-schedule.md — 2348자
+- [ ] brand-ai-sports / mls-2027-fall-spring-season-divisions.md — 2435자
+
+### brand-ai-digital
+- [ ] brand-ai-digital / chatgpt-suneung-history-controversy.md — 2063자
+- [ ] brand-ai-digital / csat-ai-cheating-prevention.md — 2066자
+- [ ] brand-ai-digital / chatgpt-plans-free-go-plus-pro-differences.md — 2126자
+- [ ] brand-ai-digital / chatgpt-advanced-standard-voice-end.md — 2143자
+- [ ] brand-ai-digital / prompt-injection-corporate-security-reasons.md — 2159자
+- [ ] brand-ai-digital / gemini-gems-to-skills-december-17.md — 2244자
+- [ ] brand-ai-digital / gemini-tasks-free-how-to-use.md — 2283자
+- [ ] brand-ai-digital / gemini-notebook-notebooklm-limits.md — 2310자
+- [ ] brand-ai-digital / chatgpt-export-chat-history.md — 2370자
+
 ## ★ 우선 보강: 구글 "크롤링됨-색인 안 됨" 글 (서치콘솔 2026-12-07 확인, 이 목록부터 먼저)
 
 - [ ] my-page / norovirus-home-disinfection-bleach.md — 3216자
