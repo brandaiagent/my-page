@@ -1,0 +1,60 @@
+{
+ "id": "induction-pot-tefal-perfect-resist",
+ "slug": "induction-pot-tefal-perfect-resist",
+ "name": "테팔 퍼펙트 레지스트 냄비",
+ "brand": "테팔",
+ "model": "퍼펙트 레지스트 냄비",
+ "category_id": "induction_pot",
+ "description": "테팔 퍼펙트 레지스트 냄비는 한국소비자원이 2026년 비교시험한 지름 20cm 스테인리스 3중 바닥 인덕션 냄비 10개 중 하나입니다.",
+ "image_url": "",
+ "specifications": {
+  "heat_rating": "★★★",
+  "keep_500_c": 39,
+  "keep_1500_c": 57,
+  "annual_electricity_krw": 11100,
+  "weight_g": 1332,
+  "body_weight_g": 876,
+  "capacity_ml": 3117,
+  "heat_source": "인덕션·가스·오븐",
+  "features": "증기배출 구멍, 푸어링림, 용량 눈금, 식기세척기 사용 가능",
+  "warranty": "2년(스테인리스 10년)",
+  "price_krw": 47630,
+  "safety_pass": true
+ },
+ "notes": [],
+ "official_url": "",
+ "offers": [
+  {
+   "merchant": "소비자원 시험 구입가(온라인 최저가)",
+   "price": 47630,
+   "currency": "KRW",
+   "affiliate_url": "",
+   "source_type": "public_test",
+   "last_checked_at": "2026-05"
+  }
+ ],
+ "price_history": [
+  {
+   "merchant": "소비자원 시험 구입가(온라인 최저가)",
+   "observed_price": 47630,
+   "observed_at": "2026-03~05",
+   "source": "https://www.kca.go.kr/home/sub.do?menukey=4002&mode=view&no=1004586180"
+  }
+ ],
+ "sources": [
+  {
+   "source_url": "https://www.kca.go.kr/home/sub.do?menukey=4002&mode=view&no=1004586180",
+   "source_type": "public_test",
+   "title": "한국소비자원 보도자료 '인덕션 냄비 품질비교 결과'(붙임 3 종합평가표)",
+   "published": "2026-11-24",
+   "checked_at": "2026-12-09",
+   "verification_status": "verified"
+  }
+ ],
+ "related_posts": [
+  "induction-pot-recommend-2026"
+ ],
+ "verification_status": "verified",
+ "created_at": "2026-12-09",
+ "updated_at": "2026-12-09"
+}
