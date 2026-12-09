@@ -18,12 +18,12 @@ LOG = os.path.join(ROOT, '.drafts/threads/hotdeal-log.json')
 PROMO = os.path.join(ROOT, 'promo.json')
 UA = {'User-Agent': 'brandaihub-threads/1.0'}
 
-HOOKS = [  # 사장님 지정 후킹(2026-12-05). 후킹 1줄 + 상품 + 가격(정가 취소선) + 댓글 안내
-    "역대급 특가 또 떴다 🔥\n{short}\n{org_s} → {price}\n댓글에 링크 달아둠 👇",
-    "{mall} 또 사고침 ㄷㄷ\n{short}\n{org_s} → {price}\n댓글에 링크 달아둠 👇",
-    "{mall} 또 버그난 듯\n{short}\n{org_s} → {price}\n댓글에 링크 달아둠 👇",
-    "이거 또 사고침 ㄷㄷ\n{short}\n{org_s} → {price}\n댓글에 링크 달아둠 👇",
+HOOKS = [  # 예비 문구(--copy 없이 돌릴 때만). 2026-12-09 사장님 핫딜 큐레이션 지침: 역대급·버그·품절 임박 같은 근거 없는 표현 금지
+    "{mall}에서 이 구성 할인 중\n{short}\n{org_s} → {price}\n링크는 댓글에 👇",
+    "{short}\n평소 {org} → 지금 {price}\n조건은 댓글 링크에서 확인 👇",
 ]
+# 사장님 지침(2026-12-09 HOTDEAL_PROMPT.md) 금지 표현: 근거 없는 품절·재고·인기·최저가·과장
+BANNED = r'품절|재고|마감\s*임박|한정\s*수량|역대급|버그|사고침|최저가|폭발|난리|대란|완판|인생템|무조건|다 팔리'
 
 
 def strike(t):
@@ -101,9 +101,9 @@ def pick(force=None):
         short = short[:23].rstrip() + '…'
     kw = keyword(p, items)
     now = datetime.now(KST)
-    hook = HOOKS[len(log) % len(HOOKS)].format(mall=p['mall'], short=short, off=off, price=won(p['sale']), org_s=strike(won(p['org'])))
+    hook = HOOKS[len(log) % len(HOOKS)].format(mall=p['mall'], short=short, off=off, price=won(p['sale']), org=won(p['org']), org_s=strike(won(p['org'])))
     url = 'https://brandaihub.com/hotdeals/?q=' + urllib.parse.quote(kw)
-    reply = f"품절되기 전에 빠르게 ㄱㄱ 🏃\n구매 링크 👉 {url}\n{now.month}/{now.day} {now.hour}시 가격이라 바뀔 수 있어요." + "\n\n팔로우해 두면 이런 핫딜 바로바로 받아봐요 🔔"
+    reply = f"구매 링크 👉 {url}\n{now.month}/{now.day} {now.hour}시 가격이라 바뀔 수 있어요. 옵션·배송비는 링크에서 확인해 주세요." + "\n\n팔로우해 두면 확인해 볼 만한 핫딜만 골라서 올려요 🔔"
     ch = {'hook': hook.split('\n')[0], 'short': short, 'org': won(p['org']), 'org_s': strike(won(p['org'])), 'sale': won(p['sale']), 'off': off,
           'mall': p['mall'], 'url': url, 'at': f"{now.month}/{now.day} {now.hour}시"}
     return {'item': p, 'off': off, 'kw': kw, 'ch': ch, 'post': {'text': hook, 'image_url': p['photo'], 'replies': [reply], 'ad': True, 'topic': '핫딜, 쇼핑, 세일'}, 'now': now}
@@ -129,8 +129,39 @@ def git(*a):
     subprocess.run(['git', '-C', ROOT, *a], check=True, capture_output=True)
 
 
-def run(force=None):
-    r = pick(force)
+def apply_copy(r, cp):
+    """Claude가 HOTDEAL_PROMPT.md 대로 쓴 문구를 끼운다. 가격은 피드 값과 맞아야 하고 금지 표현이 없어야 함."""
+    p = r['item']
+    text = cp['text'].strip()
+    if won(p['sale']) not in text:
+        raise SystemExit(f"문구에 피드 할인가 {won(p['sale'])}가 없어요 — 가격을 지어내지 마세요")
+    for n in re.findall(r'[\d,]{3,}원', text):
+        if n not in (won(p['sale']), won(p['org'])):
+            raise SystemExit(f"피드에 없는 가격 {n} — 확인된 가격만 쓰세요")
+    for t in (text, cp.get('reply', '')):
+        m = re.search(BANNED, t)
+        if m:
+            raise SystemExit(f"금지 표현 '{m.group(0)}' — 근거 없는 품절·인기·최저가 표현 금지")
+    if len(text) > 440:
+        raise SystemExit(f"본문이 너무 길어요({len(text)}자, 440자 이하 — 광고 표시가 붙음)")
+    now = r['now']
+    url = 'https://brandaihub.com/hotdeals/?q=' + urllib.parse.quote(r['kw'])
+    lead = cp.get('reply', '').strip()
+    r['post']['text'] = text
+    r['post']['replies'] = [(lead + '\n\n' if lead else '') + f"구매 링크 👉 {url}\n{now.month}/{now.day} {now.hour}시 가격이라 바뀔 수 있어요. 옵션·배송비는 링크에서 확인해 주세요."]
+    r['ch']['hook'] = text.split('\n')[0]
+    return r
+
+
+def run(force=None, copy=None):
+    cp = load(copy, None) if copy else None
+    if copy and not cp:
+        raise SystemExit('--copy 파일을 읽지 못했어요')
+    r = pick(cp['name'] if cp else force)
+    if cp:
+        if r['item']['name'] != cp['name']:
+            raise SystemExit('고른 상품이 문구의 상품과 달라요 — 다시 pick 하세요')
+        r = apply_copy(r, cp)
     p, now = r['item'], r['now']
     promo = load(PROMO, {'items': []})
     keep = [x for x in promo.get('items', []) if x.get('until', '') > now.isoformat() and x['name'] != p['name']]
@@ -182,6 +213,12 @@ if __name__ == '__main__':
         r = pick(sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] != '--card' else None)
         if '--card' in sys.argv:
             print('card:', make_card(r))
-        print(json.dumps({'kw': r['kw'], 'post': r['post'], 'buyurl_ok': 'd41325' in r['item']['buyurl']}, ensure_ascii=False, indent=1))
+        it = r['item']
+        print(json.dumps({'name': it['name'], 'mall': it['mall'], 'org': won(it['org']), 'sale': won(it['sale']), 'off': r['off'],
+                          'buyurl': it['buyurl'], 'photo': it['photo'], 'kw': r['kw'], 'checked_at': r['ch']['at'],
+                          'fallback_post': r['post'], 'buyurl_ok': 'd41325' in it['buyurl']}, ensure_ascii=False, indent=1))
     elif cmd == 'run':
-        run(sys.argv[2] if len(sys.argv) > 2 else None)
+        a = sys.argv[2:]
+        cp = a[a.index('--copy') + 1] if '--copy' in a else None
+        a = [x for x in a if x not in ('--copy', cp)]
+        run(a[0] if a else None, cp)
