@@ -39,5 +39,13 @@
  "verification_status": "verified",
  "created_at": "2026-12-07",
  "updated_at": "2026-12-07",
- "image_credit": "사진: 한국소비자원 보습크림 비교시험 보고서"
+ "image_credit": "사진: 한국소비자원 보습크림 비교시험 보고서",
+ "affiliate": {
+  "label": "바이오더마 아토덤 크림 울트라 (쿠팡)",
+  "url": "https://link.coupang.com/a/jl2KwXLUHI",
+  "go": "moisturizer-bioderma",
+  "merchant": "쿠팡",
+  "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+  "added_at": "2026-12-10"
+ }
 }

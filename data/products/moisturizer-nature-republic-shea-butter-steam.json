@@ -39,5 +39,13 @@
  "verification_status": "verified",
  "created_at": "2026-12-07",
  "updated_at": "2026-12-07",
- "image_credit": "사진: 한국소비자원 보습크림 비교시험 보고서"
+ "image_credit": "사진: 한국소비자원 보습크림 비교시험 보고서",
+ "affiliate": {
+  "label": "네이처리퍼블릭 쉐어버터 스팀 크림 모이스트 (쿠팡)",
+  "url": "https://link.coupang.com/a/jl2Hm7L80W",
+  "go": "moisturizer-nature-republic",
+  "merchant": "쿠팡",
+  "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+  "added_at": "2026-12-10"
+ }
 }

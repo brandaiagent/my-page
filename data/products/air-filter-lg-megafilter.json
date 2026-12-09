@@ -55,5 +55,13 @@
  ],
  "verification_status": "verified",
  "created_at": "2026-12-08",
- "updated_at": "2026-12-08"
+ "updated_at": "2026-12-08",
+ "affiliate": {
+  "label": "메가필터 LG 퓨리케어 360용 (스페셜) (쿠팡)",
+  "url": "https://link.coupang.com/a/jl2PlGGH0e",
+  "go": "air-filter-megafilter",
+  "merchant": "쿠팡",
+  "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+  "added_at": "2026-12-10"
+ }
 }
