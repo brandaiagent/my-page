@@ -4,7 +4,8 @@ date: 2026-12-09T14:40:00
 updated: 2026-12-09T14:40:00
 category: "주방"
 description: "인덕션 냄비 추천 TOP 5를 한국소비자원 시험 수치로 점수를 매겨 골랐습니다. 지름 20cm 스테인리스 양수냄비 10개의 가열성능, 25분 뒤 온도, 연간 전기요금, 무게·용량, 가격을 한 표로 정리하고 쓰는 방식별로 맞는 제품을 나눴습니다."
-affiliate: false
+affiliate: true
+ad_notice: "이 글에는 제휴 링크가 포함되어 있으며, 링크를 통한 구매나 가입 등에 따라 Brand Ai Agent가 수수료를 받습니다."
 image: /images/induction-pot-recommend-2026-thumb-p.webp
 keyword: "인덕션 냄비 추천"
 related: "인덕션 냄비 순위, 인덕션 냄비 비교, 스텐 냄비 추천, 인덕션 양수냄비, 인덕션 냄비 소비자원, 스테인리스 냄비 고르는 법"
