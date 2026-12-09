@@ -24,7 +24,7 @@
 - [x] heated-vest-safety-rules-2026.md — 2341자 ✅ 2026-12-07 3,644자
 - [x] heater-electricity-bill-calculation.md — 2346자 ✅ 2026-12-07 3,895자
 - [x] oyster-washing-storage-heat-cooking.md — 2431자 ✅ 2026-12-09 3310자
-- [ ] tangerine-box-blood-sugar-spike.md — 2436자
+- [x] tangerine-box-blood-sugar-spike.md — 2436자 ✅ 2026-12-09 3087자
 - [ ] honey-apple-failure-guide.md — 2482자
 - [ ] hair-loss-shampoo-scalp-limit.md — 2483자
 
