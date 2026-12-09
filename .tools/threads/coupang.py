@@ -1,6 +1,6 @@
 """스레드 쿠팡 제휴글 1건 — life_tip_hub (사장님 지시 2026-12-10: "하루 5개, 싹다 제휴글만 쿠팡 위주로")
 
-흐름: .affiliate-links.json 의 쿠팡 링크(사장님이 준 것만) 중 최근 10일 안 올린 상품 1개 고르기
+흐름: .affiliate-links.json 의 쿠팡 링크(사장님이 준 것만) 중 최근 6일 안 올린 상품 1개 고르기
  → Claude 가 HOTDEAL_PROMPT.md 방식으로 그 상품의 소비자원 시험 수치만으로 글을 씀
  → 제품 사진 JPG 배포 확인 → 게시(본문 끝 광고 표시, 링크 댓글에 쿠팡 파트너스 문구) → 기록·push.
 
@@ -19,6 +19,10 @@ LOG = os.path.join(ROOT, '.drafts/threads/coupang-log.json')
 NOTICE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
 BANNED = r'품절|재고|마감\s*임박|한정\s*수량|역대급|버그|사고침|최저가|폭발|난리|대란|완판|인생템|무조건|다 팔리|특가|할인'
 # 철에 맞는 분류 먼저(겨울: 가습기·탄소매트·보습·바디워시·필터)
+# 사장님 지시(2026-12-10 "필터는 ㄴㄴ 구매 전환률 높은 것만"): 실제 전환 데이터가 없어 '싸고 누구나 쓰는 소모품 + 겨울 수요' 분류만 올림.
+# 필터(기종 한정), 모션데스크·리클라이너·의류관리기(고가) 제외. 쿠팡 파트너스 실적을 받으면 이 목록을 실적 순으로 바꿀 것.
+ALLOW = ['bodywash', 'moisturizer', 'humidifier', 'carbon_mat', 'induction_pot']
+REPEAT_DAYS = 6
 SEASON = {m: ['humidifier', 'carbon_mat', 'moisturizer', 'bodywash', 'air_filter', 'induction_pot'] for m in (11, 12, 1, 2)}
 TRAILER = "\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015aMWXsEAiWVuTqZ8JitoDD"
 
@@ -72,12 +76,12 @@ def facts(l, p):
 
 def pick():
     log = load(LOG, [])
-    cut = (datetime.now(KST) - timedelta(days=10)).isoformat()
+    cut = (datetime.now(KST) - timedelta(days=REPEAT_DAYS)).isoformat()
     used = {x['go'] for x in log if x.get('at', '') > cut}
     last_cat = log[-1].get('category') if log else ''
-    c = [(l, p) for l, p in candidates() if l['go'] not in used]
+    c = [(l, p) for l, p in candidates() if l['go'] not in used and p['category_id'] in ALLOW]
     if not c:
-        raise SystemExit('올릴 쿠팡 상품이 없어요(최근 10일 모두 사용)')
+        raise SystemExit('올릴 쿠팡 상품이 없어요(최근 %d일 모두 사용' % REPEAT_DAYS + ')')
     count = {}
     for x in log:
         count[x['go']] = count.get(x['go'], 0) + 1
