@@ -6,7 +6,7 @@
  "model": "모션데스크 E2",
  "category_id": "motion_desk",
  "description": "한국소비자원이 2026년 비교시험한 전동 모션데스크 7개 중 하나인 핏쳐 모션데스크 E2의 시험 결과입니다.",
- "image_url": "",
+ "image_url": "/images/products/motion-desk-fitcher-e2.webp",
  "specifications": {
   "range_cm": 39.7,
   "height_range": "67.2~106.9cm",
@@ -82,5 +82,6 @@
   "merchant": "11번가",
   "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
   "added_at": "2026-12-08"
- }
+ },
+ "image_credit": "사진: 한국소비자원 전동 모션데스크 비교시험 보고서"
 }

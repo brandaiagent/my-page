@@ -6,7 +6,7 @@
  "model": "950mL",
  "category_id": "bodywash",
  "description": "뉴트로지나 데일리 바디 워시(950mL)은 한국소비자원이 2025년 품질을 비교한 바디워시 10개 중 하나입니다.",
- "image_url": "",
+ "image_url": "/images/products/bodywash-neutrogena-daily-body-wash.webp",
  "specifications": {
   "volume": "950mL",
   "dust_cleansing": "양호",
@@ -38,5 +38,6 @@
  ],
  "verification_status": "verified",
  "created_at": "2026-12-07",
- "updated_at": "2026-12-07"
+ "updated_at": "2026-12-07",
+ "image_credit": "사진: 한국소비자원 바디워시 비교시험 보고서"
 }

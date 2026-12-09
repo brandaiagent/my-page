@@ -6,7 +6,7 @@
  "model": "500mL",
  "category_id": "bodywash",
  "description": "록시땅 버베나 샤워 젤(500mL)은 한국소비자원이 2025년 품질을 비교한 바디워시 10개 중 하나입니다.",
- "image_url": "",
+ "image_url": "/images/products/bodywash-loccitane-verbena-shower-gel.webp",
  "specifications": {
   "volume": "500mL",
   "dust_cleansing": "우수",
@@ -37,5 +37,6 @@
  ],
  "verification_status": "verified",
  "created_at": "2026-12-07",
- "updated_at": "2026-12-07"
+ "updated_at": "2026-12-07",
+ "image_credit": "사진: 한국소비자원 바디워시 비교시험 보고서"
 }

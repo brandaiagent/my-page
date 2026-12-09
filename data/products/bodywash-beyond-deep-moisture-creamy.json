@@ -6,7 +6,7 @@
  "model": "1,000mL",
  "category_id": "bodywash",
  "description": "비욘드 딥 모이스처 크리미 바디 워시(1,000mL)은 한국소비자원이 2025년 품질을 비교한 바디워시 10개 중 하나입니다.",
- "image_url": "",
+ "image_url": "/images/products/bodywash-beyond-deep-moisture-creamy.webp",
  "specifications": {
   "volume": "1,000mL",
   "dust_cleansing": "우수",
@@ -37,5 +37,6 @@
  ],
  "verification_status": "verified",
  "created_at": "2026-12-07",
- "updated_at": "2026-12-07"
+ "updated_at": "2026-12-07",
+ "image_credit": "사진: 한국소비자원 바디워시 비교시험 보고서"
 }

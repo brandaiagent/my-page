@@ -6,7 +6,7 @@
  "model": "SPC-DCEM-C23-S",
  "category_id": "carbon_mat",
  "description": "셀리온 SPC-DCEM-C23-S은 한국소비자원이 2025년 비교시험한 1인용·세탁 가능 탄소전기매트 10개 중 하나입니다.",
- "image_url": "",
+ "image_url": "/images/products/carbon-mat-spc-dcem-c23-s.webp",
  "specifications": {
   "max_surface_temp_c": 43,
   "temp_deviation_c": 5.8,
@@ -54,5 +54,6 @@
  ],
  "verification_status": "verified",
  "created_at": "2026-12-07",
- "updated_at": "2026-12-07"
+ "updated_at": "2026-12-07",
+ "image_credit": "사진: 한국소비자원 비교공감 제2025-22호 탄소전기매트"
 }

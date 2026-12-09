@@ -6,7 +6,7 @@
  "model": "200mL",
  "category_id": "moisturizer",
  "description": "바이오더마 아토덤 크림 울트라(200mL)은 한국소비자원이 2026년 품질을 비교한 보습크림 8개 중 하나입니다.",
- "image_url": "",
+ "image_url": "/images/products/moisturizer-bioderma-atoderm-ultra.webp",
  "specifications": {
   "volume": "200mL",
   "surface_moisture": "양호",
@@ -38,5 +38,6 @@
  ],
  "verification_status": "verified",
  "created_at": "2026-12-07",
- "updated_at": "2026-12-07"
+ "updated_at": "2026-12-07",
+ "image_credit": "사진: 한국소비자원 보습크림 비교시험 보고서"
 }

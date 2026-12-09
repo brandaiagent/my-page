@@ -6,7 +6,7 @@
  "model": "100mL",
  "category_id": "moisturizer",
  "description": "라로슈포제 시카플라스트 멀티 리페어 크림 B5(100mL)은 한국소비자원이 2026년 품질을 비교한 보습크림 8개 중 하나입니다.",
- "image_url": "",
+ "image_url": "/images/products/moisturizer-la-roche-posay-cicaplast-b5.webp",
  "specifications": {
   "volume": "100mL",
   "surface_moisture": "우수",
@@ -38,5 +38,6 @@
  ],
  "verification_status": "verified",
  "created_at": "2026-12-07",
- "updated_at": "2026-12-07"
+ "updated_at": "2026-12-07",
+ "image_credit": "사진: 한국소비자원 보습크림 비교시험 보고서"
 }

@@ -6,7 +6,7 @@
  "model": "865mL",
  "category_id": "bodywash",
  "description": "온더바디 더내추럴 모이스처 바디워시 올리브향(865mL)은 한국소비자원이 2025년 품질을 비교한 바디워시 10개 중 하나입니다.",
- "image_url": "",
+ "image_url": "/images/products/bodywash-onthebody-natural-moisture-olive.webp",
  "specifications": {
   "volume": "865mL",
   "dust_cleansing": "양호",
@@ -37,5 +37,6 @@
  ],
  "verification_status": "verified",
  "created_at": "2026-12-07",
- "updated_at": "2026-12-07"
+ "updated_at": "2026-12-07",
+ "image_credit": "사진: 한국소비자원 바디워시 비교시험 보고서"
 }

@@ -6,7 +6,7 @@
  "model": "모션데스크 알파",
  "category_id": "motion_desk",
  "description": "한국소비자원이 2026년 비교시험한 전동 모션데스크 7개 중 하나인 데스커 모션데스크 알파의 시험 결과입니다.",
- "image_url": "",
+ "image_url": "/images/products/motion-desk-desker-alpha.webp",
  "specifications": {
   "range_cm": 44.8,
   "height_range": "68.2~113.0cm",
@@ -67,5 +67,6 @@
   "merchant": "쿠팡",
   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
   "added_at": "2026-12-09"
- }
+ },
+ "image_credit": "사진: 한국소비자원 전동 모션데스크 비교시험 보고서"
 }
