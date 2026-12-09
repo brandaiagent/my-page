@@ -135,3 +135,17 @@
 
 ## 11:08 속보
 - 디지털: 나노 바나나 3 출시(12/8 미국) → 기존 글 nano-banana-free-limit-gemini 갱신(새 섹션·FAQ·출처 3곳). 새 글 아님, 하루 한도 영향 없음.
+
+# 2026-12-09 12:37 정기 회차 (12:38~14:20)
+| 사이트 | 구분 | 슬러그 | 주제 | 근거 |
+|---|---|---|---|---|
+| 쇼핑 | 새 글(비교, affiliate:false) | nmn-food-comparison-20-products | NMN 식품 20개 소비자원 시험(표시량·실제 함량·광고 문제·구입가 표, 377배·325.8mg 계산), 4,025자 + data/products 20개·categories nmn_food·/compare/nmn-food/ | 소비자원 보도자료 원문 PDF(kca.go.kr no=1004589569), 뉴스1, 식품음료신문 |
+| 교육 | 새 글 | advanced-industry-specialized-university-list-2027 | 첨단산업 특성화대학 33개 사업단 목록·2027 변화(로봇 4·항공방산 3, 1,448억, 일정), 3,492자, 상담 카드 | 교육부 보도자료·별첨 계획안 원문(정책브리핑 newsId=156792911), 뉴스핌, 이투데이 |
+| 스포츠 | 새 글 | emmanuel-clase-pitch-fixing-guilty-verdict | 클라세 투구 조작 유죄(혐의별 최고형 65년·예상 87~108개월·공당 계산), 2,763자 | 뉴시스(MSN AA2j4o4E), 서울경제 20123947, 스포티비 1024173 |
+| 디지털 | 보강 | perplexity-free-vs-pro-limits | 4개 요금제 11항목 비교표(12/9 재확인)·한 달 계산·Enterprise 가격·FAQ 2개, 1,993→3,309자 | Perplexity Help Center |
+- 내부 링크 추가: gmo-full-labeling(→NMN), 2027-jeongsi-free-major-selection(→특성화대학), mlb-lockout(→클라세)
+- 쇼핑 애드픽 후보 검색: 이번 회차 검색 도구 호출이 권한 단계에서 막혀 후보 없음(사장님께 보고)
+- 디지털 새 주제 없음(공식 자료로 확인되는 새 질문 없음) → 보강. 스포츠 승강PO는 12/5 기존 글 있어 제외, 골든글러브는 12/8 기존 글 갱신돼 있음
+- FA 현황: 새 계약 없음(뉴스핌 12/8 기준 8명, 표 반영 완료)
+- 확인: 새 주소 200·제목·p1 이미지 200, indexnow·네이버 200
+- 오늘 새 글 수: 쇼핑 2, 교육 2, 스포츠 2, 디지털 1

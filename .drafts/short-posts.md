@@ -51,7 +51,7 @@
 - [x] gemini-student-free-ai-plus.md — 2007자 ✅ 2026-12-07 3,571자
 - [x] claude-plans-free-pro-max-ultra.md — 2205자 ✅ 2026-12-08 3122자
 - [x] chatgpt-training-off-memory-temporary-chat.md — 2223자 ✅ 2026-12-08 보강 3,455자
-- [ ] nano-banana-free-limit-gemini.md — 2322자
+- [x] nano-banana-free-limit-gemini.md — 2322자 ✅ 2026-12-09 3,124자(나노 바나나 3 갱신)
 - [ ] apple-ai-agent-impact-on-claude.md — 2356자
-- [ ] perplexity-free-vs-pro-limits.md — 2483자
+- [x] perplexity-free-vs-pro-limits.md — 2483자 ✅ 2026-12-09 3,309자
 
