@@ -31,6 +31,14 @@
    "affiliate_url": "",
    "source_type": "public_test",
    "last_checked_at": "2026-05"
+  },
+  {
+   "merchant": "롯데홈쇼핑",
+   "price": 31120,
+   "currency": "KRW",
+   "affiliate_url": "https://bitl.bz/xgBRM1",
+   "source_type": "affiliate_feed",
+   "last_checked_at": "2026-12-09"
   }
  ],
  "price_history": [
@@ -39,6 +47,12 @@
    "observed_price": 23790,
    "observed_at": "2026-03~05",
    "source": "https://www.kca.go.kr/home/sub.do?menukey=4002&mode=view&no=1004586180"
+  },
+  {
+   "merchant": "롯데홈쇼핑",
+   "observed_price": 31120,
+   "observed_at": "2026-12-09",
+   "source": "애드픽 상품검색 (2026-12-09 KST)"
   }
  ],
  "sources": [
@@ -56,5 +70,13 @@
  ],
  "verification_status": "verified",
  "created_at": "2026-12-09",
- "updated_at": "2026-12-09"
+ "updated_at": "2026-12-09",
+ "affiliate": {
+  "label": "키친아트 올데이 스텐 양수냄비 20cm (롯데홈쇼핑)",
+  "url": "https://bitl.bz/xgBRM1",
+  "go": "induction-pot-kitchenart-allday",
+  "merchant": "롯데홈쇼핑",
+  "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+  "added_at": "2026-12-09"
+ }
 }
