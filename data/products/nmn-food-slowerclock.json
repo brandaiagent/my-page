@@ -1,0 +1,59 @@
+{
+ "id": "nmn-food-slowerclock",
+ "slug": "nmn-food-slowerclock",
+ "name": "슬로어클락 슬로어클락",
+ "brand": "슬로어클락",
+ "model": "슬로어클락",
+ "category_id": "nmn_food",
+ "description": "슬로어클락 '슬로어클락'은 한국소비자원이 2026년 조사한 NMN 함유 항노화 표방 식품 20개 중 하나인 일반 가공식품(과채가공품)입니다.",
+ "image_url": "",
+ "specifications": {
+  "food_type": "과채가공품",
+  "form": "정제",
+  "daily_dose": "2정",
+  "label_mg": 5.0,
+  "actual_mg": 6.2,
+  "label_ratio_pct": 124.0,
+  "ad_issue": "질병 예방·치료, AI 활용",
+  "price_krw": 17000,
+  "safety_pass": true
+ },
+ "notes": [
+  "NMN은 국내에서 항노화 기능성을 인정받은 원료가 아니며, 건강기능식품이 아닌 일반 가공식품입니다."
+ ],
+ "official_url": "",
+ "offers": [
+  {
+   "merchant": "소비자원 시험 구입가",
+   "price": 17000,
+   "currency": "KRW",
+   "affiliate_url": "",
+   "source_type": "public_test",
+   "last_checked_at": "2026-05"
+  }
+ ],
+ "price_history": [
+  {
+   "merchant": "소비자원 시험 구입가",
+   "observed_price": 17000,
+   "observed_at": "2026-05",
+   "source": "https://www.kca.go.kr/home/sub.do?menukey=4002&mode=view&no=1004589569"
+  }
+ ],
+ "sources": [
+  {
+   "source_url": "https://www.kca.go.kr/home/sub.do?menukey=4002&mode=view&no=1004589569",
+   "source_type": "public_test",
+   "title": "한국소비자원 보도자료 '항노화 표방 NMN 식품, 실제 효능 근거 없고 함량도 미달'(붙임 3 종합결과표)",
+   "published": "2026-12-03",
+   "checked_at": "2026-12-09",
+   "verification_status": "verified"
+  }
+ ],
+ "related_posts": [
+  "nmn-food-comparison-20-products"
+ ],
+ "verification_status": "verified",
+ "created_at": "2026-12-09",
+ "updated_at": "2026-12-09"
+}

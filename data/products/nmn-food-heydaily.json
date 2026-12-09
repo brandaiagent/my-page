@@ -1,0 +1,59 @@
+{
+ "id": "nmn-food-heydaily",
+ "slug": "nmn-food-heydaily",
+ "name": "헤이데일리 엔엠엔-C",
+ "brand": "헤이데일리",
+ "model": "엔엠엔-C",
+ "category_id": "nmn_food",
+ "description": "헤이데일리 '엔엠엔-C'은 한국소비자원이 2026년 조사한 NMN 함유 항노화 표방 식품 20개 중 하나인 일반 가공식품(기타가공품)입니다.",
+ "image_url": "",
+ "specifications": {
+  "food_type": "기타가공품",
+  "form": "분말",
+  "daily_dose": "2포",
+  "label_mg": 50.0,
+  "actual_mg": 52.0,
+  "label_ratio_pct": 104.0,
+  "ad_issue": "거짓·과장",
+  "price_krw": 14900,
+  "safety_pass": true
+ },
+ "notes": [
+  "NMN은 국내에서 항노화 기능성을 인정받은 원료가 아니며, 건강기능식품이 아닌 일반 가공식품입니다."
+ ],
+ "official_url": "",
+ "offers": [
+  {
+   "merchant": "소비자원 시험 구입가",
+   "price": 14900,
+   "currency": "KRW",
+   "affiliate_url": "",
+   "source_type": "public_test",
+   "last_checked_at": "2026-05"
+  }
+ ],
+ "price_history": [
+  {
+   "merchant": "소비자원 시험 구입가",
+   "observed_price": 14900,
+   "observed_at": "2026-05",
+   "source": "https://www.kca.go.kr/home/sub.do?menukey=4002&mode=view&no=1004589569"
+  }
+ ],
+ "sources": [
+  {
+   "source_url": "https://www.kca.go.kr/home/sub.do?menukey=4002&mode=view&no=1004589569",
+   "source_type": "public_test",
+   "title": "한국소비자원 보도자료 '항노화 표방 NMN 식품, 실제 효능 근거 없고 함량도 미달'(붙임 3 종합결과표)",
+   "published": "2026-12-03",
+   "checked_at": "2026-12-09",
+   "verification_status": "verified"
+  }
+ ],
+ "related_posts": [
+  "nmn-food-comparison-20-products"
+ ],
+ "verification_status": "verified",
+ "created_at": "2026-12-09",
+ "updated_at": "2026-12-09"
+}
