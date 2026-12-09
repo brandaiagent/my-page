@@ -131,3 +131,4 @@
 ## 12-09 08:37 정기
 - 새 글 4개: edu/suneung-cheating-10-year-ban-bill, sports/park-jisu-3000-rebounds-youngest-record, digital/fake-stock-trading-app-brokerage-impersonation, shop/kf80-kf94-kf99-mask-comparison(affiliate:false, 마스크 링크 후보 5개 topics 참고)
 - 09:08 속보 확인: 속보 없음(수능 위급재난문자 활용 계획 없음은 1곳 보도·발표 아님, 식약처 일반 설명회만)
+- 10:08 속보 확인: 속보 없음(사탐런 모의지원은 입시업체 자료, NMN 소비자원 조사는 12/3 발표라 속보 아님 → 쇼핑 12:37 정기 후보: NMN 20개 함량·광고 비교, 기존 글 없음)
