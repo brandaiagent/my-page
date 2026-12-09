@@ -7,7 +7,7 @@
 ## ★★ 애드센스 재신청 전 보강 (2026-12-09 사장님 "1번 보강 ㄱㄱ", count.sh 기준 2,500자 미만, 짧은 순 — 이 목록이 맨 먼저)
 
 ### my-page
-- [ ] my-page / how-to-spot-fake-k-beauty-sunscreen.md — 2034자
+- [x] my-page / how-to-spot-fake-k-beauty-sunscreen.md — 2034자 ✅ 2026-12-09 3902자
 - [ ] my-page / robot-vacuum-subscription-cost-trap.md — 2040자
 - [ ] my-page / hair-loss-shampoo-scalp-limit.md — 2042자
 - [ ] my-page / trinity-airline-millies-library-promotion-benefits.md — 2059자
