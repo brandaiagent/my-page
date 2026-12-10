@@ -201,7 +201,7 @@ def run(force=None, copy=None):
     with open(md, 'a', encoding='utf-8') as f:
         f.write(f"\n- {now.strftime('%H:%M')} [핫딜] {r['post']['text'].splitlines()[0]} — {p['mall']} {r['off']}% {won(p['sale'])} — {link}\n")
     git('add', '.drafts/threads')
-    git('commit', '-qm', f"스레드 핫딜 기록 {now.strftime('%m-%d %H:%M')}\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01PHERfPz1J93WAnvQr3taWk")
+    git('commit', '-qm', f"[CI Skip] 스레드 핫딜 기록 {now.strftime('%m-%d %H:%M')}\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01PHERfPz1J93WAnvQr3taWk")
     git('push', '-q', 'origin', 'HEAD')
     print(f"스레드 핫딜 {now.strftime('%H')}시: {r['post']['text'].splitlines()[0]} ({p['mall']} {r['off']}% {won(p['sale'])}) — {link}" + ''.join(f" / {k}: {v}" for k, v in extra.items()))
 

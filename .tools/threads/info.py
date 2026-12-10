@@ -72,7 +72,7 @@ def run(path):
     with open(os.path.join(ROOT, '.drafts/threads', now.strftime('%Y-%m-%d') + '.md'), 'a', encoding='utf-8') as f:
         f.write(f"\n- {now.strftime('%H:%M')} [정보] {hook} — {slug} — {link}\n")
     git('add', '.drafts/threads')
-    git('commit', '-qm', f"스레드 정보글 기록 {now.strftime('%m-%d %H:%M')}" + TRAILER)
+    git('commit', '-qm', f"[CI Skip] 스레드 정보글 기록 {now.strftime('%m-%d %H:%M')}" + TRAILER)
     git('push', '-q', 'origin', 'HEAD')
     print(f"스레드 정보글 {now.strftime('%H')}시: {hook} — {link}")
 

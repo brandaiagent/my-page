@@ -148,7 +148,7 @@ def run(path):
         fp.write(f"\n- {now.strftime('%H:%M')} [쿠팡] {text.splitlines()[0]} — {f['name']} — {link}\n")
     git('pull', '-q', '--rebase', '--autostash')
     git('add', '.drafts/threads')
-    git('commit', '-qm', f"스레드 쿠팡글 기록 {now.strftime('%m-%d %H:%M')}" + TRAILER)
+    git('commit', '-qm', f"[CI Skip] 스레드 쿠팡글 기록 {now.strftime('%m-%d %H:%M')}" + TRAILER)
     git('push', '-q', 'origin', 'HEAD')
     print(f"스레드 쿠팡글 {now.strftime('%H')}시: {text.splitlines()[0]} ({f['name']}) — {link}")
 
