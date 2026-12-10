@@ -139,7 +139,7 @@ basis: "필립스코리아 고객지원·위키트리 자료, 창원시 상수�
 
 ## 참고한 자료
 
-- [전기주전자 석회질 제거 방법 (PDF)](https://www.philips.co.kr/c-dam/b2c/suj/master/supporthome/documents/KR_SecondSupport_3.pdf) — 필립스코리아 고객지원, 확인일 2026-11-28
+- [전기주전자 석회질 제거 방법 (PDF)](https://web.archive.org/web/20161028111449/http://www.philips.co.kr/c-dam/b2c/suj/master/supporthome/documents/KR_SecondSupport_3.pdf) — 필립스코리아 고객지원(원본 주소가 내려가 인터넷 아카이브 보관본으로 연결), 확인일 2026-12-10
 - [전기포트 '구연산' 세척법, 물 양과 끓이는 순서·헹굼 횟수](https://www.wikitree.co.kr/articles/1176028) — 위키트리, 2026-11-19 보도, 확인일 2026-11-28
 - [창원 일부 주민 "수돗물 사용 후 흰색 얼룩"…시 "인체 무해"](https://www.fnnews.com/news/202504281555228041) — 파이낸셜뉴스(연합뉴스), 2025-04-28 보도 (창원시 상수도사업소 발표), 확인일 2026-12-10
 - [창원 일부 가정서 수돗물 사용 후 흰색 얼룩…시 "인체 무해"](https://www.fnnews.com/news/202504281627023803) — 파이낸셜뉴스(뉴스1), 2025-04-28 보도 (창원시 상수도사업소 발표), 확인일 2026-12-10
