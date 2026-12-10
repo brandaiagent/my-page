@@ -434,6 +434,24 @@ function kstIso(v) {
 const OPERATOR = CONFIG.operatorName || '';
 const SAME_AS = Array.isArray(CONFIG.sameAs) ? CONFIG.sameAs.filter(Boolean) : [];
 const ORG_ID = SITE_URL + '/#organization';
+// 검증 정보 카드(2026-12-10): 모든 글 머리에 기준일·출처 수·직접 시험 여부·사실/의견 구분·제휴·정정 안내를 같은 형식으로
+function trustCard(p) {
+  const dm = (p.text.match(/정보 기준일[:：]\s*(\d{4}-\d{2}-\d{2})/) || [])[1];
+  const dataDate = dm ? dm.replace(/-/g, '.') : formatDate(p.updated || p.date);
+  const refIdx = p.html.search(/<h2[^>]*>\s*(참고한 자료|참고 자료|출처)/);
+  const nSrc = refIdx < 0 ? 0 : new Set([...p.html.slice(refIdx).matchAll(/<a href="(https?:\/\/[^"]+)"/g)].map(m => m[1]).filter(u => !u.startsWith(SITE_URL))).size;
+  const pick = p.type === '추천';
+  const rows = [
+    ['글 성격', pick ? '추천·비교 — 공개된 시험 수치를 비교해 고른 글' : '공식자료 정리 — 공공기관·연구·공식 발표를 확인해 정리한 글'],
+    ['정보 기준일', `${dataDate}${p.updated && formatDate(p.updated) !== formatDate(p.date) ? ` (마지막 수정 ${formatDate(p.updated)})` : ''}`],
+    ['근거', `${p.basis ? esc(p.basis) + ' · ' : ''}${nSrc ? `원문 출처 ${nSrc}곳, 글 끝 「참고한 자료」에 링크` : '출처는 글 끝에 표시'}`],
+    ['직접 시험', pick ? '하지 않음 — 공개된 시험 수치를 비교했습니다. 점수는 공개한 계산식으로 환산한 값입니다.' : '하지 않음 — 공개된 자료를 확인해 정리했습니다.'],
+    ['사실과 의견', "수치·인용은 출처가 있는 사실이고, '이 글의 판단 기준'·'계산 예시'로 표시한 부분은 편집 의견입니다."],
+    ['광고·제휴', p.affiliate ? '제휴 링크 있음 — 구매 시 수수료를 받지만 선정·순위에 영향을 주지 않습니다. 제품 협찬 없음.' : '제휴 링크·협찬 없음'],
+    ['오류 정정', '틀린 내용을 발견하면 <a href="/contact/">알려 주세요</a>. 확인 후 고치고 수정일을 바꿉니다 · <a href="/editorial/">편집 원칙</a>']
+  ];
+  return `<details class="trust-card"><summary><span class="tc-k">검증 정보</span><span class="tc-s">기준일 ${dataDate}${nSrc ? ` · 출처 ${nSrc}곳` : ''} · 직접 시험 아님 · ${p.affiliate ? '제휴 링크 있음' : '광고·협찬 없음'}</span></summary><dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></details>`;
+}
 
 function postPage(p) {
   const url = `${SITE_URL}/p/${p.slug}/`;
@@ -545,6 +563,17 @@ function postPage(p) {
   .trust-box { font-size: .9rem; background: transparent; border-left: 2px solid var(--navy); padding: 4px 0 4px 18px; margin: -12px 0 36px; line-height: 1.65; color: var(--ink-sub); } .trust-box strong { color: var(--ink); font-family: var(--serif); font-weight: 500; }
   .trust-box summary { cursor: pointer; padding: 6px 0; } .trust-box summary::marker { color: var(--ink-muted); }
   .trust-box ul { margin: 6px 0 0; padding-left: 1.2em; } .trust-box li { margin: 2px 0; }
+  .trust-card { margin: -8px 0 32px; border: 1px solid #e3dccf; border-left: 3px solid var(--navy); border-radius: 4px; background: #fbf9f5; font-size: .88rem; line-height: 1.6; color: var(--ink-sub); }
+  .trust-card summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 12px 40px 12px 16px; position: relative; }
+  .trust-card summary::-webkit-details-marker { display: none; }
+  .trust-card summary::after { content: '+'; position: absolute; right: 16px; top: 10px; font-size: 1.1rem; color: var(--ink-muted); }
+  .trust-card[open] summary::after { content: '−'; }
+  .trust-card .tc-k { font-weight: 800; color: var(--ink); font-size: .86rem; }
+  .trust-card .tc-s { font-size: .84rem; }
+  .trust-card dl { margin: 0; padding: 4px 16px 14px; display: grid; grid-template-columns: 92px 1fr; gap: 0 12px; border-top: 1px solid #ebe5da; }
+  .trust-card dt { font-weight: 700; color: var(--ink); font-size: .82rem; padding-top: 9px; }
+  .trust-card dd { margin: 0; padding-top: 8px; }
+  @media (max-width: 600px) { .trust-card dl { grid-template-columns: 1fr; } .trust-card dd { padding-top: 2px; padding-bottom: 4px; } }
   .picks td, .picks th { text-align: center; vertical-align: middle; } .picks td:nth-child(2) { text-align: left; }
   .picks .pick-top .pick-total { font-weight: 800; color: var(--accent); } .picks small { color: var(--ink-sub); font-weight: 400; }
   .picks-formula { font-size: .88rem; color: var(--ink-sub); line-height: 1.6; }
@@ -568,8 +597,7 @@ function postPage(p) {
       ${OPERATOR ? `<p class="byline">작성·책임 <a href="/about/">${esc(OPERATOR)}</a> (운영자) · AI 도구로 초안을 만들고 공개 자료와 대조해 발행 · <a href="/editorial/">편집 원칙</a></p>` : ''}
       ${/-thumb-p\.webp$/.test(p.thumb || '') ? `<figure class="post-hero"><img src="${esc(p.thumb)}" alt="${esc(p.title)} 대표 이미지" width="1080" height="1350" fetchpriority="high" decoding="async" /></figure>` : ''}
       ${p.affiliate ? `<p class="affiliate-notice">${esc(p.notice)}${/영향/.test(p.notice) ? '' : ' 제휴 수익은 글의 내용과 추천 순위에 영향을 주지 않습니다.'}${/link\.coupang\.com|coupa\.ng/.test(p.html) ? ' 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.' : ''}</p>` : ''}
-      ${p.type === '추천' ? `<details class="trust-box"><summary><strong>이 글의 선정 원칙</strong> · 협찬 없음, 공개 시험 수치로 비교</summary><ul><li>제품 협찬, 광고비 등 어떠한 대가도 받지 않았습니다.</li>${p.affiliate ? '<li>제휴 링크 수익은 선정과 순위에 영향을 주지 않습니다.</li>' : '<li>이 글에는 제휴 링크가 없습니다.</li>'}${p.basis ? `<li>선정 근거: ${esc(p.basis)}</li>` : ''}<li>직접 써 본 후기가 아니라 공개된 시험 수치를 비교한 글이며, 새 자료가 나오면 이 주소에서 고칩니다.</li></ul></details>` : ''}
-      ${p.type === '정리' ? `<details class="trust-box"><summary><strong>이 글의 작성 원칙</strong> · 공식 자료 기반, 출처는 글 끝에</summary><ul>${p.basis ? `<li>근거: ${esc(p.basis)}</li>` : ''}<li>공개된 공식 자료와 연구·시험 결과만 근거로 쓰고, 출처를 글 끝에 모두 적었습니다.</li><li>새 자료가 나오면 이 주소에서 내용을 고치고 '마지막 수정' 날짜를 바꿉니다.</li></ul></details>` : ''}
+      ${trustCard(p)}
       <div id="content-area">${p.html}</div>
       ${p.type === '추천' && p.affiliate ? COUPANG_POST_CARD : ''}
       ${SHARE_HTML}
