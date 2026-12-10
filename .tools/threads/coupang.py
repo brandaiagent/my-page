@@ -102,7 +102,14 @@ def run(path):
         digits = n.replace(',', '').replace('원', '').strip()
         if digits not in known.replace(',', '') and n.strip() not in known:
             raise SystemExit(f"자료에 없는 금액 '{n}' — 시험 수치에 있는 것만 쓰세요")
-    for t in (text, g.get('reply', '')):
+    card = g.get('card') or {}
+    if f['image'] and not (card.get('title') and len(card.get('stats') or []) == 3):
+        raise SystemExit('card 가 필요해요: {"title": "제목(줄바꿈 \\n, 2줄 이하)", "stats": [["값","항목"]x3]}')
+    ctext = card.get('title', '') + ' ' + ' '.join(v for v, _ in card.get('stats', []))
+    for n in re.findall(r'\d[\d,.]*', ctext):
+        if n.replace(',', '').rstrip('.') not in known.replace(',', ''):
+            raise SystemExit(f"카드에 자료에 없는 숫자 '{n}' — 시험 수치에 있는 것만 쓰세요")
+    for t in (text, g.get('reply', ''), ctext):
         m = re.search(BANNED, t)
         if m:
             raise SystemExit(f"금지 표현 '{m.group(0)}'")
@@ -112,11 +119,13 @@ def run(path):
     img = ''
     if f['image']:
         from PIL import Image
-        rel = f"images/threads/cp-{f['go']}.jpg"
+        sys.path.insert(0, os.path.dirname(__file__))
+        import card as cardmod
+        rel = f"images/threads/cpc-{f['go']}-{now.strftime('%Y%m%d%H%M')}.jpg"
         out = os.path.join(ROOT, rel)
         if not os.path.exists(out):
             os.makedirs(os.path.dirname(out), exist_ok=True)
-            Image.open(os.path.join(ROOT, f['image'].lstrip('/'))).convert('RGB').save(out, 'JPEG', quality=90)
+            cardmod.make(os.path.join(ROOT, f['image'].lstrip('/')), out, card['title'], card['stats'], f['name'], '출처: ' + (f['source'] or '한국소비자원'))
             git('pull', '-q', '--rebase', '--autostash')
             git('add', rel)
             git('commit', '-qm', f"스레드 쿠팡글 이미지: {f['go']}" + TRAILER)
