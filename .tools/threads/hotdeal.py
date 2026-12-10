@@ -75,6 +75,9 @@ def pick(force=None):
     for p in items:
         if not p.get('sale') or not p.get('org') or p['org'] <= p['sale'] or p['name'] in used:
             continue
+        # 이유몰은 유통기한 임박·재고 상품 위주라 통째로 제외 (사장님 지시 2026-12-10)
+        if '이유몰' in p.get('mall', '') or 'eyoumall' in p.get('buyurl', '') + p.get('url', ''):
+            continue
         # 유통기한 임박 제외(사장님 지시 2026-12-05)
         if re.search(r'B급|리퍼|중고|상담|유통기한|소비기한|기한\s*임박|임박|유통\s*~|~\s*\d{2}[./]\d{1,2}', p['name']) or (force and force not in p['name']):
             continue
