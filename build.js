@@ -449,8 +449,8 @@ function refLinks(p) {
 }
 // 검증 정보 카드(2026-12-10): 모든 글 머리에 기준일·출처 수·직접 시험 여부·사실/의견 구분·제휴·정정 안내를 같은 형식으로
 function trustCard(p) {
-  const dm = (p.text.match(/정보 기준일[:：]\s*(\d{4}-\d{2}-\d{2})/) || [])[1];
-  const dataDate = dm ? dm.replace(/-/g, '.') : formatDate(p.updated || p.date);
+  const dm = p.text.match(/정보 기준일[:：]\s*(\d{4})(?:-|년\s*)(\d{1,2})(?:-|월\s*)(\d{1,2})/);
+  const dataDate = dm ? `${dm[1]}.${dm[2].padStart(2, '0')}.${dm[3].padStart(2, '0')}` : formatDate(p.updated || p.date);
   const nSrc = refLinks(p).length;
   const pick = p.type === '추천';
   const rows = [
