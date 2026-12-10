@@ -46,6 +46,8 @@ const GITHUB_REPO = CONFIG.githubRepo;
 // 예전 주소(예: xxx.pages.dev)로 들어온 방문자와 검색엔진을 새 주소로 보냅니다. site.config.json 의 redirectHosts 에 적은 주소에서만 동작합니다.
 // 새 주소 자신은 절대 목록에 넣지 않습니다. (자기 자신으로 계속 이동하는 사고 방지)
 // 구글 애드센스: site.config.json 의 adsenseClient(ca-pub-...)가 있을 때만 모든 글·안내 페이지 head 에 넣고 ads.txt 를 만든다 (홈은 index.html 에 이미 있음)
+// 글 끝 공유 버튼: 휴대폰은 기본 공유 창(카톡·쓰레드 등), 안 되면 링크 복사 (외부 SDK·추적 없음)
+const SHARE_HTML = `<div class="share-box"><p>도움이 됐다면 필요한 사람에게 보내 주세요</p><div class="share-btns"><button type="button" class="share-go">공유하기</button><button type="button" class="share-copy">링크 복사</button></div><style>.share-box{margin:28px 0 8px;padding:16px;border:1px solid var(--line,#e5e8eb);border-radius:14px;text-align:center}.share-box p{margin:0 0 10px!important;font-size:.92rem;color:var(--ink-sub,#4e5968)}.share-btns{display:flex;gap:8px}.share-btns button{flex:1;min-height:46px;border-radius:10px;font-size:.95rem;font-weight:700;cursor:pointer;border:1px solid var(--line,#d1d6db);background:#fff;color:var(--ink,#191f28)}.share-btns .share-go{background:var(--ink,#191f28);color:#fff;border-color:var(--ink,#191f28)}</style><script>(function(){var b=document.currentScript.parentNode,u=location.origin+location.pathname,t=document.title;function cp(){var d=function(){var c=b.querySelector('.share-copy');c.textContent='복사됐어요';setTimeout(function(){c.textContent='링크 복사'},1500)};if(navigator.clipboard)navigator.clipboard.writeText(u).then(d,function(){prompt('링크를 복사하세요',u)});else prompt('링크를 복사하세요',u)}b.querySelector('.share-copy').onclick=cp;b.querySelector('.share-go').onclick=function(){if(navigator.share)navigator.share({title:t,url:u}).catch(function(){});else cp()}})()</script></div>`;
 const ADSENSE_CLIENT = String(CONFIG.adsenseClient || '').trim();
 const ADSENSE_HEAD = /^ca-pub-\d+$/.test(ADSENSE_CLIENT)
   ? `<meta name="google-adsense-account" content="${ADSENSE_CLIENT}">\n  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}" crossorigin="anonymous"></script>`
@@ -547,6 +549,7 @@ function postPage(p) {
       ${p.type === '정리' ? `<details class="trust-box"><summary><strong>이 글의 작성 원칙</strong> · 공식 자료 기반, 출처는 글 끝에</summary><ul>${p.basis ? `<li>근거: ${esc(p.basis)}</li>` : ''}<li>공개된 공식 자료와 연구·시험 결과만 근거로 쓰고, 출처를 글 끝에 모두 적었습니다.</li><li>새 자료가 나오면 이 주소에서 내용을 고치고 '마지막 수정' 날짜를 바꿉니다.</li></ul></details>` : ''}
       <div id="content-area">${p.html}</div>
       ${p.type === '추천' && p.affiliate ? COUPANG_POST_CARD : ''}
+      ${SHARE_HTML}
       ${relatedHtml(p)}
     </article>
     ${(() => { const m = p.affiliate && p.html.match(/<a href="([^"]*)" rel="sponsored nofollow noopener" target="_blank" class="cta-box">/); return m ? `<a class="sticky-cta" href="${m[1]}" rel="sponsored nofollow noopener" target="_blank">추천 제품 보러 가기 <small>제휴 링크 &rarr;</small></a>` : ''; })()}
