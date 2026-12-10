@@ -272,6 +272,13 @@ const relatedOf = p => {
     return { x, sc };
   }).filter(o => o.sc > 0).sort((a, b) => b.sc - a.sc || (new Date(b.x.updated) - new Date(a.x.updated))).slice(0, 4).map(o => o.x);
 };
+// 다른 사이트 연결 글(2026-12-10): .tools/crosslinks.py 가 만든 crosslinks.json (주제어 2개 이상 겹치는 글만, 최대 2개)
+const CROSS = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'crosslinks.json'), 'utf8')); } catch (e) { return {}; } })();
+const crossHtml = p => {
+  const c = CROSS[p.slug] || [];
+  if (!c.length) return '';
+  return `<section class="related"><h2>다른 사이트에서 같이 보면 좋은 글</h2><ul>${c.map(x => `<li><a href="${esc(x.url)}">${esc(x.title)}</a> <small style="color:var(--ink-muted)">· ${esc(x.site)}</small></li>`).join('')}</ul></section>`;
+};
 const relatedHtml = p => {
   const rel = relatedOf(p);
   if (!rel.length) return '';
@@ -615,6 +622,7 @@ function postPage(p) {
       ${p.type === '추천' && p.affiliate ? COUPANG_POST_CARD : ''}
       ${SHARE_HTML}
       ${relatedHtml(p)}
+      ${crossHtml(p)}
     </article>
     ${(() => { const m = p.affiliate && p.html.match(/<a href="([^"]*)" rel="sponsored nofollow noopener" target="_blank" class="cta-box">/); return m ? `<a class="sticky-cta" href="${m[1]}" rel="sponsored nofollow noopener" target="_blank">추천 제품 보러 가기 <small>제휴 링크 &rarr;</small></a>` : ''; })()}
   </div>
