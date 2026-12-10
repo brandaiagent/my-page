@@ -728,7 +728,7 @@ const urls = [`<url><loc>${SITE_URL}/</loc></url>`].concat(posts.map(p => {
 }), TRUST.concat(CAT_PAGES).map(t => `<url><loc>${SITE_URL}/${t.slug}/</loc>${t.last && kstIso(t.last) ? `<lastmod>${kstIso(t.last).slice(0, 10)}</lastmod>` : ''}</url>`));
 // BRANDAI HUB 2.0 새 경로(/products/ /compare/ /tools/) — 기존 주소는 그대로 두고 덧붙이기만 합니다.
 let PF_SEARCH = [];
-if (fs.existsSync('platform.js')) { const pf = require('./platform.js')({ OUT, SITE_URL, SITE_NAME, esc, trustPage, posts }); PF_SEARCH = pf.search || []; for (const u of pf) urls.push(`<url><loc>${u}</loc></url>`); }
+if (fs.existsSync('platform.js')) { const pf = require('./platform.js')({ OUT, SITE_URL, SITE_NAME, esc, trustPage, posts }); PF_SEARCH = pf.search || []; for (const u of pf) { if (/\/products\/[^/]+\/$/.test(u)) continue; urls.push(`<url><loc>${u}</loc></url>`); } }  // 상품 상세는 사이트맵 제외(2026-12-10 사장님 승인: 얇은 자동 페이지로 색인 안 됨 114개) — 페이지는 그대로 열림
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 // 검색용 크롤러는 허용, AI 학습용 크롤러는 차단
