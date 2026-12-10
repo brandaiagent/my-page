@@ -434,12 +434,24 @@ function kstIso(v) {
 const OPERATOR = CONFIG.operatorName || '';
 const SAME_AS = Array.isArray(CONFIG.sameAs) ? CONFIG.sameAs.filter(Boolean) : [];
 const ORG_ID = SITE_URL + '/#organization';
+
+// 글 끝 「참고한 자료」의 외부 링크(주소·제목) — 검증 정보 카드 출처 수와 구조화 데이터 citation 에 씀 (2026-12-10)
+function refLinks(p) {
+  const i = p.html.search(/<h2[^>]*>\s*(참고한 자료|참고 자료|출처|참고)/);
+  if (i < 0) return [];
+  const seen = new Set(), out = [];
+  for (const m of p.html.slice(i).matchAll(/<a href="(https?:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
+    const u = m[1].replace(/&amp;/g, '&');
+    if (u.startsWith(SITE_URL) || seen.has(u)) continue;
+    seen.add(u); out.push({ url: u, name: m[2].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim() });
+  }
+  return out;
+}
 // 검증 정보 카드(2026-12-10): 모든 글 머리에 기준일·출처 수·직접 시험 여부·사실/의견 구분·제휴·정정 안내를 같은 형식으로
 function trustCard(p) {
   const dm = (p.text.match(/정보 기준일[:：]\s*(\d{4}-\d{2}-\d{2})/) || [])[1];
   const dataDate = dm ? dm.replace(/-/g, '.') : formatDate(p.updated || p.date);
-  const refIdx = p.html.search(/<h2[^>]*>\s*(참고한 자료|참고 자료|출처)/);
-  const nSrc = refIdx < 0 ? 0 : new Set([...p.html.slice(refIdx).matchAll(/<a href="(https?:\/\/[^"]+)"/g)].map(m => m[1]).filter(u => !u.startsWith(SITE_URL))).size;
+  const nSrc = refLinks(p).length;
   const pick = p.type === '추천';
   const rows = [
     ['글 성격', pick ? '추천·비교 — 공개된 시험 수치를 비교해 고른 글' : '공식자료 정리 — 공공기관·연구·공식 발표를 확인해 정리한 글'],
@@ -467,6 +479,7 @@ function postPage(p) {
     isPartOf: { '@id': SITE_URL + '/#website' },
     articleSection: p.category
   };
+  { const refs = refLinks(p); if (refs.length) post.citation = refs.map(r => Object.assign({ '@type': 'CreativeWork', url: r.url }, r.name ? { name: r.name } : {})); }
   if (iso) { post.datePublished = iso; post.dateModified = isoMod || iso; }
   if (img) post.image = [img].concat(p.images.slice().sort((a, b) => (b.w || 0) - (a.w || 0)).map(i => i.src).filter(s => s && s !== img && /^https?:/.test(s))).slice(0, 4);
   // 이미지별 정보: 제작 주체와 AI 생성 여부를 명시 (저작권 오해 방지)
