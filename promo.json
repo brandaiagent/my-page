@@ -1,6 +1,16 @@
 {
  "items": [
   {
+   "name": "[인기상품] 바브키즈 겨울 티셔츠/아노락/후리스 68종택1 행사가",
+   "photo": "https://cdn2.halfclub.com/cdn/product/A6702/P445227399/2_P445227399_basic_1795415938093.jpg",
+   "mall": "보리보리",
+   "sale": 13960,
+   "org": 65900,
+   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=0c2d4&url=https%3A%2F%2Fm.boribori.co.kr%2Fproduct%2F445227399",
+   "pin": "12/11 12시",
+   "until": "2026-12-14T12:42:34.435044+09:00"
+  },
+  {
    "name": "[메르헨트] 바디로션 바먼모겐향 300ml",
    "photo": "https://eyoumall.godohosting.com/pages/asu/261125/b/10-1.jpg",
    "mall": "이유몰",
