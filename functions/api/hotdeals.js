@@ -16,7 +16,7 @@ function pick(raw) {
   for (const t of themes) for (const p of (t && Array.isArray(t.list) ? t.list : [])) {
     if (!okUrl(p.buyurl)) continue;
     // 크몽(투자·부업 강의 등 재능 상품)은 사이트 성격과 맞지 않아 뺍니다.
-    if (/크몽|kmong/i.test(String(p.mall_name || p.mall || ''))) continue;
+    if (/크몽|kmong|이유몰|eyoumall/i.test(String(p.mall_name || p.mall || '') + ' ' + String(p.url || p.buyurl || p.photo || ''))) continue;
     // 수수료가 0이거나 표시되지 않은 상품은 넣지 않습니다.
     if (!(num(p.commission) > 0)) continue;
     // 11번가는 가전·디지털·컴퓨터·렌탈·상품권이 수수료 제외라 뺍니다.
@@ -39,7 +39,7 @@ export async function onRequestGet() {
     const add = p => { if (seen.has(p.buyurl) || seen.has(p.name)) return; seen.add(p.buyurl); seen.add(p.name); items.push(p); };
     for (const raw of res) for (const p of pick(raw)) add({ ...p, t: now0 });
     let fresh = items.length;
-    if (fresh && hit) { try { for (const p of (JSON.parse(await hit.clone().text()).items || [])) if (now0 - Number(p.t || 0) < KEEP_MS && okUrl(p.buyurl) && !/크몽|kmong/i.test(p.mall || '')) add(p); } catch (e) {} }
+    if (fresh && hit) { try { for (const p of (JSON.parse(await hit.clone().text()).items || [])) if (now0 - Number(p.t || 0) < KEEP_MS && okUrl(p.buyurl) && !/크몽|kmong|이유몰|eyoumall/i.test((p.mall || '') + ' ' + (p.buyurl || '') + ' ' + (p.photo || ''))) add(p); } catch (e) {} }
     if (!fresh) items.length = 0;
     if (items.length) {
       const body = JSON.stringify({ items: items.slice(0, 200), fetched: new Date().toISOString() }), now = Date.now();

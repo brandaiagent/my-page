@@ -792,7 +792,9 @@ fs.writeFileSync(path.join(OUT, 'index.html'), home);
 
 // ---------- sitemap / robots / posts.json ----------
 // 스레드 핫딜 홍보로 소개한 상품(.tools/threads/hotdeal.py 가 관리). /hotdeals/ 맨 위에 고정됩니다.
-if (fs.existsSync('promo.json')) fs.copyFileSync('promo.json', path.join(OUT, 'promo.json'));
+// 이유몰 상품은 핫딜에서 제외(2026-12-11 사장님 요청). 홍보 고정 목록에서도 빼고 내보냅니다.
+const NO_MALL = /이유몰|eyoumall/i;
+if (fs.existsSync('promo.json')) { const pr = JSON.parse(fs.readFileSync('promo.json', 'utf8')); pr.items = (pr.items || []).filter(p => !NO_MALL.test([p.mall, p.buyurl, p.photo].join(' '))); fs.writeFileSync(path.join(OUT, 'promo.json'), JSON.stringify(pr)); }
 if (ADSENSE_HEAD) fs.writeFileSync(path.join(OUT, 'ads.txt'), `google.com, ${ADSENSE_CLIENT.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
 const urls = [`<url><loc>${SITE_URL}/</loc></url>`].concat(posts.filter(p => !p.noindex).map(p => { // noindex: true 글은 사이트맵 제외(2026-12-11)
   let last = '';
