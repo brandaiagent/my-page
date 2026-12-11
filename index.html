@@ -27,7 +27,7 @@
   <meta name="color-scheme" content="only light" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="/hub.css?v=20261211h" />
+  <link rel="stylesheet" href="/hub.css?v=20261212a" />
   <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
   <style>
 /* 사이트별 설정만 둡니다. 공통 디자인은 /hub.css (4개 사이트 공통, 2026-12-11) */
@@ -193,7 +193,7 @@
 
       const card = ({ post, idx }) => {
         const thumb = post.thumb
-          ? `<img src="${escapeHtml(post.thumb)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.innerHTML='<span class=card-initial>${escapeHtml(post.title.charAt(0))}</span>'" />`
+          ? `<img src="${escapeHtml(post.thumb)}" alt="${escapeHtml(post.title)} 대표 이미지" loading="lazy" decoding="async" onerror="this.parentNode.innerHTML='<span class=card-initial>${escapeHtml(post.title.charAt(0))}</span>'" />`
           : `<span class="card-initial">${escapeHtml(post.title.charAt(0))}</span>`;
         const href = post.slug ? `/p/${post.slug}/` : '#';
         const click = post.slug ? '' : ` onclick="viewPost(${idx}); return false;"`;
