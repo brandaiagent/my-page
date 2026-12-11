@@ -780,7 +780,7 @@ const LAB = HUB.labTeaser(PF && PF.lab).replace(/<\/section>$/, `${DEAL_LINK}</s
 const LATEST_H = `<div class="hub-sec hub-latest"><div class="hub-h"><div><small>LATEST</small><h2>분야별 최신 글</h2><p>탭을 누르면 분류별로 볼 수 있습니다.</p></div></div></div>`;
 if (!home.includes('<!--hero-extra-->')) console.warn('경고: index.html 에서 홈 첫 화면 자리(hero-extra)를 찾지 못했습니다.');
 home = home.replace('<!--hero-extra-->', HUB.heroExtra);
-home = home.replace('<main id="app">', HUB.services + HUB.insight + EDITOR + LAB + LATEST_H + '<main id="app">');
+home = home.replace('<main id="app">', HUB.services + EDITOR + LAB + LATEST_H + '<main id="app">');
 home = home.replace('</main>', '</main>\n' + HUB.trustHome + HUB.about(`${SITE_NAME} 소개`, SITE_DESC, [['/about/', '소개'], ['/editorial/', '편집 원칙'], ['/disclosure/', '광고·제휴 고지'], ['/trust/', '신뢰 데이터 센터']].filter(([u]) => TRUST.some(t => `/${t.slug}/` === u))));
 home = home.replace('</footer>', '</footer>\n  ' + trustNav());
 fs.writeFileSync(path.join(OUT, 'index.html'), home);
