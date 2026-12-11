@@ -786,7 +786,7 @@ const LATEST_H = `<div class="hub-sec hub-latest"><div class="hub-h"><div><small
 if (!/<section class="promo-banner" id="promo-section">[\s\S]*?<\/section>/.test(home)) console.warn('경고: index.html 에서 홈 첫 화면(promo-banner)을 찾지 못했습니다.');
 home = home.replace(/<section class="promo-banner" id="promo-section">[\s\S]*?<\/section>/, () => COVER || `<section class="promo-banner" id="promo-section">${HUB.heroExtra}</section>`);
 home = home.replace('<main id="app">', DEALS + HUB.services + LAB + LATEST_H + '<main id="app">');
-home = home.replace('</main>', '</main>\n' + HUB.trustHome + HUB.about(`${SITE_NAME} 소개`, SITE_DESC, [['/about/', '소개'], ['/editorial/', '편집 원칙'], ['/disclosure/', '광고·제휴 고지'], ['/trust/', '신뢰 데이터 센터']].filter(([u]) => TRUST.some(t => `/${t.slug}/` === u))));
+home = home.replace('</main>', '</main>\n' + HUB.todayList + HUB.trustHome + HUB.about(`${SITE_NAME} 소개`, SITE_DESC, [['/about/', '소개'], ['/editorial/', '편집 원칙'], ['/disclosure/', '광고·제휴 고지'], ['/trust/', '신뢰 데이터 센터']].filter(([u]) => TRUST.some(t => `/${t.slug}/` === u))));
 home = home.replace('</footer>', '</footer>\n  ' + trustNav());
 fs.writeFileSync(path.join(OUT, 'index.html'), home);
 

@@ -116,8 +116,21 @@ ${card}
 ${heroExtra}</section>
 <script>(function(){var t=document.getElementById('hc-date');if(!t)return;var d=new Date(Date.now()+324e5);t.textContent=d.getUTCFullYear()+'.'+String(d.getUTCMonth()+1).padStart(2,'0')+'.'+String(d.getUTCDate()).padStart(2,'0')})();</script>`;
 
+  // 하단 '오늘의 추천 글' 제목 목록(2026-12-11). 조회수 자료가 없어 '인기'라고 쓰지 않습니다.
+  // 최근 글 30개 중 5개를 날짜(한국시간)마다 돌려 가며 보여 줍니다.
+  const todayList = (() => {
+    const pool = live.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 30).map(p => ({ u: `/p/${p.slug}/`, t: p.title, c: p.category }));
+    if (pool.length < 3) return '';
+    const n = Math.min(5, pool.length), day = Math.floor((Date.now() + 324e5) / 864e5);
+    const pick = d => Array.from({ length: n }, (_, i) => pool[(d * n + i) % pool.length]);
+    const li = x => `<li><a href="${esc(x.u)}"><strong>${esc(x.t)}</strong><span>${esc(x.c || '')}</span></a></li>`;
+    return `<section class="hub-sec hub-today" aria-labelledby="hub-td-h"><div class="hub-h"><div><small>TODAY</small><h2 id="hub-td-h">오늘의 추천 글</h2><p>최근 글 가운데 날마다 5개씩 골라 보여 드립니다.</p></div></div>
+<ol class="hub-td" id="hub-td">${pick(day).map(li).join('')}</ol></section>
+<script>(function(){var P=${JSON.stringify(pool).replace(/</g, '\\u003c')},n=${n},o=document.getElementById('hub-td');if(!o)return;var d=Math.floor((Date.now()+324e5)/864e5);function e(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}var h='';for(var i=0;i<n;i++){var x=P[(d*n+i)%P.length];h+='<li><a href="'+e(x.u)+'"><strong>'+e(x.t)+'</strong><span>'+e(x.c)+'</span></a></li>'}o.innerHTML=h})();</script>`;
+  })();
+
   const services = `<section class="hub-sec" aria-labelledby="hub-svc-h"><div class="hub-h"><div><small>4 SITES</small><h2 id="hub-svc-h">분야별로 찾기</h2></div></div>
-<nav class="hub-svc">${SITES.map(s => { const d = data[s.key]; return `<a href="${s === me ? '/' : s.url + '/'}"${s === me ? ' class="on" aria-current="page"' : ''}><b>${esc(s.name)}</b><span>${esc(s.desc)}</span><i>${d ? `${d.count}편 →` : '바로가기 →'}</i></a>`; }).join('')}</nav></section>`;
+<nav class="hub-svc">${SITES.map(s => { const d = data[s.key]; return `<a href="${s === me ? '/' : s.url + '/'}"${s === me ? ' class="on" aria-current="page"' : ''}><b>${esc(s.name)}</b><span>${esc(s.desc)}</span><i>보러 가기 →</i></a>`; }).join('')}</nav></section>`;
 
   const insight = (() => {
     const pool = [];
@@ -195,6 +208,6 @@ var left=S.length;S.forEach(function(s){fetch((s.me?'':s.u)+'/search.json').then
   const searchIndex = extra => live.map(p => ({ u: `/p/${p.slug}/`, t: p.title, d: p.desc, c: p.category, y: p.type === '추천' ? 1 : 0, m: formatDate(p.updated || p.date),
     k: [getField(p.text, 'keyword'), getField(p.text, 'related')].join(' ') })).concat(extra || []);
 
-  return { SITES, me, data, heroExtra, coverCard, cover, services, insight, labTeaser, trustHome, about, trustBody, searchBody, searchIndex, kindOf };
+  return { SITES, me, data, heroExtra, coverCard, cover, todayList, services, insight, labTeaser, trustHome, about, trustBody, searchBody, searchIndex, kindOf };
 };
 module.exports.SITES = SITES;
