@@ -1,7 +1,7 @@
 ---
 title: "수도계량기 동파 예방, 영하 10도 이틀이면 할 일"
 date: 2026-12-05T09:30:00
-updated: 2026-12-05T09:30:00
+updated: 2026-12-11T10:32:00
 category: "생활"
 description: "수도계량기 동파는 계량기함을 마른 헌 옷으로 채우고, 영하 10도 한파가 이틀 넘게 이어지면 물을 조금 흘려 두면 크게 줄일 수 있습니다. 서울시 2026년 동파대책 수치와 신고 방법, 무상 교체 기준을 정리했습니다."
 affiliate: false
@@ -75,6 +75,8 @@ basis: "서울아리수본부 보도자료(2026-11-15, 2025-11-14)·서울시 �
 ![수도계량기 숫자판](/images/water-meter-freeze-prevention-report-p4-meter.webp)
 
 겨울철 난방비가 걱정된다면 [전기난로·온풍기 전기요금 계산법](/p/heater-electricity-bill-calculation/)을, 전기장판을 쓴다면 [전기장판 저온화상 예방법](/p/electric-blanket-low-temperature-burn/)도 함께 확인해 보세요.
+
+계량기 숫자 읽는 법과 별침으로 누수 확인하는 순서, 누수 요금 감면은 [수도계량기 보는법](/p/water-meter-reading-leak-check/)에 따로 정리했습니다.
 
 ## 자주 묻는 질문
 
