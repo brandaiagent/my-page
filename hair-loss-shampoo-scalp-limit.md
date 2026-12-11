@@ -1,11 +1,10 @@
 ---
 title: "탈모 샴푸만 쓰면 정수리 머리숱 다시 풍성해질까"
 date: 2026-11-18T20:14:28
-updated: 2026-12-10T02:30:00
+updated: 2026-12-11T12:50:00
 category: "뷰티"
 description: "식약처에 따르면 탈모를 예방·치료하는 샴푸는 없습니다. 탈모 기능성 샴푸가 할 수 있는 것과 없는 것, 허위 광고 구별법, 병원에 가야 할 신호를 식약처 점검 결과를 바탕으로 정리했습니다."
-affiliate: true
-ad_notice: "이 글에는 제휴 링크가 포함되어 있으며, 링크를 통한 구매나 가입 등에 따라 Brand Ai Hub가 수수료를 받습니다."
+affiliate: false
 image: /images/hair-loss-shampoo-limit-thumb-v2.webp
 type: "정리"
 basis: "식약처 점검(코메디닷컴·세계일보), 2026년 탈모치료제 건강보험 보도(서울경제·코메디닷컴·머니투데이·파이낸셜뉴스·뷰어스), 미디어파인 칼럼"
@@ -130,7 +129,6 @@ intent: "정보 탐색형"
 
 화장품을 살 때 가품을 피하는 법은 [K뷰티 짝퉁 피하는 법](/p/how-to-spot-fake-k-beauty-sunscreen/), 소비자원 시험 점수로 고른 세정제는 [바디워시 추천 TOP 5](/p/bodywash-recommend-2026/)에 정리했습니다.
 
-[추천 제품 확인하기](https://bitl.bz/PNNDQ6)
 
 ## 참고한 자료
 

@@ -1,11 +1,10 @@
 ---
 title: "매일 청소기 돌려도 털이 남는다면 이 기능을 확인해 보세요"
 date: 2026-11-13T16:00:45
-updated: 2026-12-10T03:40:00
+updated: 2026-12-11T12:50:00
 category: "생활가전"
 description: "매일 청소기를 돌려도 미세한 털과 먼지가 남는다면 흡입력 외에 브러시 엉킴 방지 기능과 필터 밀폐력을 점검해 보세요. 틈새·모서리 청소 차이, 흡입력 단위, 청소기 종류별 특성도 비교했습니다."
-affiliate: true
-ad_notice: "이 글에는 제휴 링크가 포함되어 있으며, 링크를 통한 구매나 가입 등에 따라 Brand Ai Hub가 수수료를 받습니다."
+affiliate: false
 image: /images/vacuum-cleaner-hair-problem-solution-thumb-v2.webp
 type: "정리"
 basis: "한국소비자원·국가기술표준원·한국산업기술시험원 2025-09-18 무선청소기 흡입력 시험 보도자료, 파이낸셜뉴스(뉴스1)·지디넷코리아 자료"
@@ -162,9 +161,7 @@ Pa 자체가 틀린 숫자는 아니지만 진공도라서 흡입력과 직접 �
 <figcaption>요약</figcaption>
 </figure>
 
-추천 제품은 아래 링크에 걸어 두겠습니다.
 
-[추천 제품 확인하기](https://bitl.bz/Wq9kGs)
 
 ## 참고한 자료
 

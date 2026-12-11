@@ -1,11 +1,10 @@
 ---
 title: "고양이 털 많은 집, 무선청소기 고를 때 꼭 볼 기준"
 date: 2026-11-13T18:01:34
-updated: 2026-12-04T10:25:00
+updated: 2026-12-11T12:50:00
 category: "생활가전"
 description: "고양이 털이 많은 집에서 무선청소기를 고를 때 확인할 브러시 구조, 흡입력 단위(W·AW·Pa) 읽는 법, 모드별 사용 시간과 소음, 먼지통·필터 관리 요령을 정리했습니다."
-affiliate: true
-ad_notice: "이 글에는 제휴 링크가 포함되어 있으며, 링크를 통한 구매나 가입 등에 따라 Brand Ai Hub가 수수료를 받습니다."
+affiliate: false
 image: /images/cat-hair-vacuum-guide-thumb-v3.webp
 type: "정리"
 basis: "파이낸셜뉴스(뉴스1)·지디넷코리아 자료"
@@ -115,9 +114,7 @@ Pa는 진공도 단위라 흡입력과 직접 관련이 없습니다. 한국소�
 <figcaption>핵심 내용 요약</figcaption>
 </figure>
 
-추천 제품은 아래 링크에 걸어 두겠습니다.
 
-[추천 제품 확인하기](https://bitl.bz/Wq9kGs)
 
 ## 참고한 자료
 

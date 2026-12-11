@@ -16,7 +16,7 @@ basis: "한국소비자원 층간소음 저감 어린이 매트 8개 제품 시�
 
 이 글은 소비자원이 2025년 12월 24일 발표한 시험 결과를 보도한 기사 원문을 직접 확인해 정리했습니다. 별점·후기·판매 순위는 쓰지 않았고, 시험에서 나온 내용만 비교했습니다.
 
-찢어짐·미끄럼이 가장 우수했던 제품부터 보려면 아래 버튼을 누르세요. 판매처 링크는 쿠팡으로 연결됩니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+찢어짐·미끄럼이 가장 우수했던 제품부터 보려면 아래 버튼을 누르세요. 판매처 링크는 쿠팡으로 연결됩니다.
 
 [미끄럼·찢어짐 우수 크림하우스 프리2 폴더매트 보러 가기](https://link.coupang.com/a/jg5gAIoBeS)
 
@@ -91,7 +91,7 @@ basis: "한국소비자원 층간소음 저감 어린이 매트 8개 제품 시�
 
 <div class="pk-cards" id="picks"><div class="pk-card pk-first"><div class="pk-head"><img src="/images/kids-mat-pick-parklon.webp" alt="파크론 빅 베어베베 논슬립 폴더매트" loading="lazy"><div class="pk-name"><strong>파크론</strong><span>빅 베어베베 논슬립 폴더매트</span><small>소비자원 구매가이드 '품질 우수' 제품</small></div></div><div class="pk-facts"><span>경량 충격음 <b>-16dB</b></span><span>0.4m 중량 <b>-5dB</b></span><span>1m 중량 <b>-1dB</b></span><span>내구성 <b>★★★</b></span><span>유해물질 <b>적합</b></span><span>가격 <b>269,000원*</b></span></div><div class="pk-fit"><p><b>이런 분께</b> 아이가 클 때까지 오래 깔아 둘 매트를 찾는 분, 넓은 거실을 덮을 분</p><p><b>아쉬운 점</b> 가격이 공개된 2개 중 더 비쌌고(26만 9천 원, 도담도담보다 10만 4천 원 비쌈), 1m 높이 큰 충격은 1dB만 줄었습니다</p></div><a class="pk-cta" href="/go/kids-mat-parklon/" rel="sponsored nofollow">쿠팡에서 가격 보기 &rarr;</a></div><div class="pk-card"><div class="pk-head"><div class="pk-name"><strong>도담도담</strong><span>아리 5단 폴더매트</span><small>소비자원 구매가이드 '가성비' 제품</small></div></div><div class="pk-facts"><span>경량 충격음 <b>-17dB</b></span><span>0.4m 중량 <b>-5dB</b></span><span>1m 중량 <b>-2dB</b></span><span>내구성 <b>★★★</b></span><span>유해물질 <b>적합</b></span><span>가격 <b>165,000원*</b></span></div><div class="pk-fit"><p><b>이런 분께</b> 내구성 최상위 등급을 원하면서 가격은 낮추고 싶은 분</p><p><b>아쉬운 점</b> 제조연월·사용연령 등 표시사항 일부가 빠져 있었습니다(업체가 개선 완료)</p></div><a class="pk-cta" href="/go/kids-mat-dodam/" rel="sponsored nofollow">쿠팡에서 가격 보기 &rarr;</a></div><div class="pk-card"><div class="pk-head"><div class="pk-name"><strong>크림하우스</strong><span>프리2 폴더매트</span><small>겉감 찢어짐·바닥 미끄럼 방지 8개 중 가장 우수</small></div></div><div class="pk-facts"><span>소음 저감 <b>8개 모두 비슷</b></span><span>내구성 <b>양호</b></span><span>유해물질 <b>적합</b></span><span>항균 <b>99.9%(일부 생산분 미흡)</b></span></div><div class="pk-fit"><p><b>이런 분께</b> 아이가 매트 위에서 많이 뛰어 매트가 밀리거나 겉감이 찢어질까 걱정인 분</p><p><b>아쉬운 점</b> 내구성은 '양호'로 우수 3개보다 한 단계 낮았고, 특정 기간 생산분의 항균 효과가 미흡했습니다(업체가 무상 교환)</p></div><a class="pk-cta" href="/go/kids-mat-creamhouse/" rel="sponsored nofollow">쿠팡에서 가격 보기 &rarr;</a></div><div class="pk-card"><div class="pk-head"><img src="/images/kids-mat-pick-alzip.webp" alt="알집매트 알집 더블 제로매트" loading="lazy"><div class="pk-name"><strong>알집매트</strong><span>알집 더블 제로매트</span><small>기본 품질·안전 기준 모두 충족</small></div></div><div class="pk-facts"><span>소음 저감 <b>8개 모두 비슷</b></span><span>내구성 <b>양호</b></span><span>유해물질 <b>적합</b></span></div><div class="pk-fit"><p><b>이런 분께</b> 익숙한 브랜드로, 기본 품질·안전 기준을 통과한 제품을 찾는 분</p><p><b>아쉬운 점</b> 내구성은 '양호'였고, 표시사항 일부가 빠져 있었습니다(업체가 개선 완료)</p></div><a class="pk-cta" href="/go/kids-mat-alzip/" rel="sponsored nofollow">쿠팡에서 가격 보기 &rarr;</a></div></div>
 
-\* 가격은 소비자원 2025년 4~6월 온라인 공식몰 구입가로, 지금 판매가와 다를 수 있습니다. 같은 브랜드라도 이름이 다른 모델은 시험 제품이 아니니 상품명과 4cm 두께 옵션을 확인하세요. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+\* 가격은 소비자원 2025년 4~6월 온라인 공식몰 구입가로, 지금 판매가와 다를 수 있습니다. 같은 브랜드라도 이름이 다른 모델은 시험 제품이 아니니 상품명과 4cm 두께 옵션을 확인하세요.
 
 ## 우리 집에 맞는 매트 고르는 기준
 
