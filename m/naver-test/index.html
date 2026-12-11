@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>블로그 붙여넣기 테스트</title>
+<style>
+body{margin:0;background:#f4f5f7;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#191f28}
+.bar{position:sticky;top:0;background:#191f28;color:#fff;padding:12px 16px;display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:14px}
+.bar button{border:0;border-radius:8px;background:#03c75a;color:#fff;font-weight:700;font-size:15px;padding:10px 14px}
+#msg{font-size:13px;color:#cfd3d8}
+.how{padding:14px 16px;font-size:14px;line-height:1.6;color:#4e5968}
+#post{background:#fff;margin:0 12px 40px;padding:18px 16px;border-radius:12px;font-size:16px;line-height:1.75}
+#post img{width:100%;height:auto;border-radius:6px;display:block;margin:12px 0}
+</style></head><body>
+<div class="bar"><span id="msg">사진 복사 테스트</span><button id="cp">본문 전체 복사</button></div>
+<div class="how">1) 초록 버튼을 누르세요 (안 되면 아래 글을 길게 눌러 <b>전체 선택 → 복사</b>)<br>2) 네이버 블로그 앱 글쓰기 본문에 붙여넣기<br>3) <b>사진 2장이 같이 들어왔는지</b>만 확인하고, 발행하지 말고 지우세요</div>
+<div id="post">
+<p><b>대방어 기준, 몇 kg부터일까?</b></p>
+<p>식약처 안내 기준으로 대방어는 무게 8kg 이상인 방어입니다. 3~6kg은 소방어, 6~8kg은 중방어로 부릅니다.</p>
+<img src="https://brandaihub.com/m/naver-test/1.jpg" alt="대방어 회">
+<p>가게마다 기준이 6kg, 7kg, 10kg 이상으로 달라서, 살 때는 "몇 kg짜리예요?"라고 묻는 게 정확합니다.</p>
+<img src="https://brandaihub.com/m/naver-test/2.jpg" alt="대방어 기준 정리 카드">
+<p>(테스트용 글입니다)</p>
+</div>
+<script>
+document.getElementById('cp').onclick=async function(){
+  var el=document.getElementById('post'),msg=document.getElementById('msg');
+  try{
+    if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){
+      await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([el.innerHTML],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})]);
+    }else{throw 0}
+    msg.textContent='복사됐어요! 블로그 앱에 붙여넣기';
+  }catch(e){
+    var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);
+    var ok=false;try{ok=document.execCommand('copy')}catch(_){}
+    msg.textContent=ok?'복사됐어요! 블로그 앱에 붙여넣기':'글이 선택됐어요. 복사를 눌러 주세요';
+  }
+};
+</script>
+</body></html>
