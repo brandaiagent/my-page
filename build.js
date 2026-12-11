@@ -772,15 +772,20 @@ g.innerHTML=it.map(function(p){return '<a class="rd-d" href="'+e(p.buyurl)+'" re
 const PICKS = posts.filter(p => p.type === '추천').map(p => ({ u: `/p/${p.slug}/`, t: p.title, d: getField(p.text, 'description'), i: homeThumb(getField(p.text, 'thumbnail') || getField(p.text, 'image') || getField(p.text, 'cover')), c: p.category, dt: p.date ? formatDate(p.date) : '' }));
 const pickHtml = x => `<a class="rd-pick" id="rd-pick" href="${esc(x.u)}"><span class="im">${x.i ? `<img src="${esc(x.i)}" alt="" fetchpriority="high" decoding="async">` : ''}<span class="bd">TOP PICK</span></span><span class="tg">${esc(x.c)}</span><strong>${esc(x.t)}</strong>${x.d ? `<span class="ds">${esc(x.d)}</span>` : ''}<span class="dt">${esc(x.dt)}</span></a>`;
 // 홈 구성 (2026-12-11 허브 리디자인): 첫 화면(검색·추천 검색어) → 4개 분야 → TODAY'S INSIGHT → 에디터 추천 → PRODUCT LAB(+핫딜) → 분야별 최신 글 → TRUST DATA → 소개
-const EDITOR = PICKS.length ? `<section class="hub-sec" aria-labelledby="hub-pk-h"><div class="hub-h"><div><small>EDITOR'S PICK</small><h2 id="hub-pk-h">에디터 추천</h2><p>시험 수치로 고른 추천 글을 날마다 하나씩 바꿔 보여 드립니다.</p></div></div>${pickHtml(PICKS[0])}</section>
-<script>(function(){var P=${JSON.stringify(PICKS).replace(/</g, '\\u003c')};if(P.length<2)return;var d=Math.floor((Date.now()+324e5)/864e5)%P.length,x=P[d],a=document.getElementById('rd-pick');if(!a||!d)return;function e(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}a.href=x.u;a.innerHTML='<span class="im">'+(x.i?'<img src="'+e(x.i)+'" alt="" decoding="async">':'')+'<span class="bd">TOP PICK</span></span><span class="tg">'+e(x.c)+'</span><strong>'+e(x.t)+'</strong>'+(x.d?'<span class="ds">'+e(x.d)+'</span>':'')+'<span class="dt">'+e(x.dt)+'</span>'})();</script>` : '';
+// 첫 화면 C안(2026-12-11): 오늘의 비교 = 추천 글 커버(날짜마다 1개씩 돌아가며) → 오늘의 핫딜(쿠팡 포함) → 분야 → LAB → 최신 글
+const CARDS = PICKS.map(x => HUB.coverCard(x, "EDITOR'S PICK"));
+const COVER = PICKS.length ? HUB.cover('오늘의 비교', CARDS[0]) + (CARDS.length > 1 ? `<script>(function(){var H=${JSON.stringify(CARDS).replace(/</g, '\\u003c')},d=Math.floor((Date.now()+324e5)/864e5)%H.length,a=document.getElementById('rd-pick');if(a&&d)a.outerHTML=H[d]})();</script>` : '') : '';
 const HAS_DEALS = fs.existsSync('functions/api/hotdeals.js');
-const DEAL_LINK = HAS_DEALS ? `<a class="rd-st" href="/hotdeals/"><span class="tx"><span class="lb">TODAY'S DEAL · 제휴</span><b>오늘의 <em>핫딜</em></b><span class="ct">식품 · 생활·주방 · 건강 · 가전·디지털 · 스포츠·레저 · 여행·티켓 · 명품·패션 할인 모음. 가격만 보여 주고 성능 평가는 하지 않습니다.</span><span class="tm" id="rd-tm" hidden>다음 갱신까지 <i id="rd-tmv"></i></span></span><span class="ar" aria-hidden="true">→</span></a>${HOME_DEALS.replace(/<section class="rd-deals"[\s\S]*?<\/section>\s*/, '')}` : '';
-const LAB = HUB.labTeaser(PF && PF.lab).replace(/<\/section>$/, `${DEAL_LINK}</section>`);
+const CP_CARD = '<a class="rd-d rd-cp" href="https://link.coupang.com/a/jc7uS9d7n2" rel="sponsored nofollow noopener" target="_blank"><span class="im">쿠팡<br>골드박스</span><span class="m">쿠팡</span><span class="n">오늘의 골드박스 특가 모음</span><span class="p">보러가기</span><s style="text-decoration:none">매일 새로 열려요</s></a>';
+const DEALS = HAS_DEALS ? `<section class="hub-sec hub-deal" aria-labelledby="hub-deal-h"><div class="hub-h"><div><small>TODAY'S DEAL · 제휴</small><h2 id="hub-deal-h">오늘의 핫딜</h2><p>할인 폭이 큰 순서입니다. 가격은 저장된 값이라 판매처에서 확인하세요.<span class="tm" id="rd-tm" hidden> 다음 갱신까지 <i id="rd-tmv"></i></span></p></div><a class="hub-more" href="/hotdeals/">전체 보기</a></div>
+<div class="rd-grid" id="rd-grid">${CP_CARD}</div>
+<p class="hub-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 핫딜의 모든 상품 링크는 제휴 링크라 구매하면 운영자가 수수료를 받습니다. 가격만 보여 주고 성능 평가는 하지 않습니다.</p></section>
+${HOME_DEALS.replace(/<section class="rd-deals"[\s\S]*?<\/section>\s*/, '')}` : '';
+const LAB = HUB.labTeaser(PF && PF.lab);
 const LATEST_H = `<div class="hub-sec hub-latest"><div class="hub-h"><div><small>LATEST</small><h2>분야별 최신 글</h2><p>탭을 누르면 분류별로 볼 수 있습니다.</p></div></div></div>`;
-if (!home.includes('<!--hero-extra-->')) console.warn('경고: index.html 에서 홈 첫 화면 자리(hero-extra)를 찾지 못했습니다.');
-home = home.replace('<!--hero-extra-->', HUB.heroExtra);
-home = home.replace('<main id="app">', HUB.services + EDITOR + LAB + LATEST_H + '<main id="app">');
+if (!/<section class="promo-banner" id="promo-section">[\s\S]*?<\/section>/.test(home)) console.warn('경고: index.html 에서 홈 첫 화면(promo-banner)을 찾지 못했습니다.');
+home = home.replace(/<section class="promo-banner" id="promo-section">[\s\S]*?<\/section>/, () => COVER || `<section class="promo-banner" id="promo-section">${HUB.heroExtra}</section>`);
+home = home.replace('<main id="app">', DEALS + HUB.services + LAB + LATEST_H + '<main id="app">');
 home = home.replace('</main>', '</main>\n' + HUB.trustHome + HUB.about(`${SITE_NAME} 소개`, SITE_DESC, [['/about/', '소개'], ['/editorial/', '편집 원칙'], ['/disclosure/', '광고·제휴 고지'], ['/trust/', '신뢰 데이터 센터']].filter(([u]) => TRUST.some(t => `/${t.slug}/` === u))));
 home = home.replace('</footer>', '</footer>\n  ' + trustNav());
 fs.writeFileSync(path.join(OUT, 'index.html'), home);

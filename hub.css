@@ -328,3 +328,50 @@ a.post-card { color: inherit; text-decoration: none; min-width: 0; }
   .rd-pick strong { font-size: 1.45rem; }
   .rd-pick .ds { font-size: .95rem; }
 }
+
+/* ===== 2026-12-11 C안: 첫 화면 커버 글 · 핫딜 칸 · 분류 카드 사진 · 글씨 키움 ===== */
+.hub-cover { padding: 26px 0 6px; }
+.hc-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin: 0 0 14px; }
+.hc-top h1 { font-family: var(--serif); font-size: 1.55rem; font-weight: 700; letter-spacing: -.035em; line-height: 1.3; color: var(--ink); }
+.hc-top time { flex: none; font-size: .86rem; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.hc-card { display: block; text-decoration: none; color: #fff; background: var(--charcoal); }
+.hc-card .im { display: block; aspect-ratio: 7 / 6; overflow: hidden; background: #3a3c41; }
+.hc-card .im img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hc-card .tx { display: block; padding: 18px 18px 20px; }
+.hc-card .tg { display: block; font-size: .74rem; font-weight: 700; letter-spacing: .14em; color: var(--gold); }
+.hc-card strong { display: block; margin-top: 8px; font-family: var(--serif); font-size: 1.28rem; font-weight: 600; line-height: 1.42; letter-spacing: -.03em; color: #fff; }
+.hc-card .ds { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 8px; font-size: .92rem; line-height: 1.6; color: #D9D6CF; }
+.hc-card:hover strong { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+.hub-cover .hero-search { margin-top: 18px; max-width: none; }
+.hero-kw { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 8px; }
+.hero-kw::-webkit-scrollbar { display: none; }
+.hero-kw a { flex: none; font-size: .9rem; padding: 7px 12px; color: var(--ink); }
+@media (min-width: 900px) {
+  .hc-card { display: grid; grid-template-columns: 1.15fr 1fr; }
+  .hc-card .im { aspect-ratio: auto; min-height: 360px; }
+  .hc-card .tx { display: flex; flex-direction: column; justify-content: center; padding: 32px 36px; }
+  .hc-card strong { font-size: 1.7rem; }
+  .hc-card .ds { -webkit-line-clamp: 3; font-size: 1rem; }
+  .hc-top h1 { font-size: 1.9rem; }
+}
+/* 분야 카드: 영문 라벨 빼고 글씨 키움 */
+.hub-svc b { font-size: 1.15rem; }
+.hub-svc span { font-size: .9rem; line-height: 1.5; }
+.hub-svc i { font-size: .86rem; font-weight: 700; color: var(--gold-ink); }
+/* 오늘의 핫딜 칸 (쇼핑) */
+.hub-deal .rd-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.rd-cp .im { display: flex !important; align-items: center; justify-content: center; text-align: center; background: var(--charcoal) !important; color: #fff; font-family: var(--serif); font-weight: 700; font-size: 1.05rem; line-height: 1.35; }
+.rd-cp .im::after { content: ""; }
+.hub-note { margin: 12px 0 0; font-size: .8rem; line-height: 1.6; color: var(--ink-muted); }
+.hub-deal .hub-h p span[hidden] { display: none; }
+@media (max-width: 900px) {
+  .hub-deal .rd-grid { display: grid; grid-auto-flow: column; grid-auto-columns: 40%; grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 4px; scrollbar-width: none; }
+  .hub-deal .rd-grid > * { scroll-snap-align: start; display: block !important; }
+  .hub-deal .rd-grid::-webkit-scrollbar { display: none; }
+}
+/* 분류별 비교표 카드 사진 */
+#content-area .lab-cat, .lab-cat { display: flex !important; gap: 14px; align-items: center; }
+#content-area .lab-cat img, .lab-cat img { flex: none; width: 88px; height: 88px; object-fit: cover; margin: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: var(--surface-soft); }
+.lab-cat .tx { display: block !important; min-width: 0; margin: 0 !important; }
+#content-area .pf-cat.lab-cat { border-radius: 0; background: var(--surface); border-color: var(--line); }
+@media (min-width: 900px) { .hc-card .im { height: 420px; min-height: 0; } }

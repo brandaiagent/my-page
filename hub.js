@@ -103,14 +103,21 @@ module.exports = function hub(ctx) {
   const kw = (() => {
     const out = [];
     const src = live.slice().sort((a, b) => (b.type === '추천') - (a.type === '추천') || String(b.date).localeCompare(String(a.date)));
-    for (const p of src) { const k = (getField(p.text, 'keyword') || '').trim(); if (k && k.length <= 16 && !out.includes(k)) out.push(k); if (out.length >= 6) break; }
+    for (const p of src) { const k = (getField(p.text, 'keyword') || '').trim(); if (k && k.length <= 16 && !out.includes(k)) out.push(k); if (out.length >= 3) break; }
     return out;
   })();
   const heroExtra = `<form class="hero-search" action="/search/" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input name="q" type="search" placeholder="쇼핑·교육·스포츠·디지털 글을 한 번에 검색" aria-label="4개 분야 통합 검색"><button type="submit">검색</button></form>
-${kw.length ? `<p class="hero-kw"><span>추천 검색어</span>${kw.map(k => `<a href="/search/?q=${encodeURIComponent(k)}">${esc(k)}</a>`).join('')}</p>` : ''}`;
+${kw.length ? `<p class="hero-kw" aria-label="추천 검색어">${kw.map(k => `<a href="/search/?q=${encodeURIComponent(k)}">${esc(k)}</a>`).join('')}</p>` : ''}`;
 
-  const services = `<section class="hub-sec" aria-labelledby="hub-svc-h"><div class="hub-h"><div><small>4 SECTIONS</small><h2 id="hub-svc-h">분야별로 찾기</h2></div></div>
-<nav class="hub-svc">${SITES.map(s => { const d = data[s.key]; return `<a href="${s === me ? '/' : s.url + '/'}"${s === me ? ' class="on" aria-current="page"' : ''}><em>${s.en}</em><b>${esc(s.name)}</b><span>${esc(s.desc)}</span><i>${d ? `글 ${d.count}편` : ''}${s === me ? ' · 지금 보는 곳' : ''}</i></a>`; }).join('')}</nav></section>`;
+  // 첫 화면 C안(2026-12-11): 오늘의 커버 글 + 검색 + 추천 검색어 3개. x = { u, t, d, i, c }
+  const coverCard = (x, label) => `<a class="hc-card" id="rd-pick" href="${esc(x.u)}"><span class="im">${x.i ? `<img src="${esc(x.i)}" alt="" fetchpriority="high" decoding="async">` : ''}</span><span class="tx"><span class="tg">${esc(label)}${x.c ? ' · ' + esc(x.c) : ''}</span><strong>${esc(x.t)}</strong>${x.d ? `<span class="ds">${esc(x.d)}</span>` : ''}</span></a>`;
+  const cover = (title, card) => `<section class="hub-cover" id="promo-section"><div class="hc-top"><h1><span class="sr-only">${esc(me.brand)} </span>${esc(title)}</h1><time id="hc-date"></time></div>
+${card}
+${heroExtra}</section>
+<script>(function(){var t=document.getElementById('hc-date');if(!t)return;var d=new Date(Date.now()+324e5);t.textContent=d.getUTCFullYear()+'.'+String(d.getUTCMonth()+1).padStart(2,'0')+'.'+String(d.getUTCDate()).padStart(2,'0')})();</script>`;
+
+  const services = `<section class="hub-sec" aria-labelledby="hub-svc-h"><div class="hub-h"><div><small>4 SITES</small><h2 id="hub-svc-h">분야별로 찾기</h2></div></div>
+<nav class="hub-svc">${SITES.map(s => { const d = data[s.key]; return `<a href="${s === me ? '/' : s.url + '/'}"${s === me ? ' class="on" aria-current="page"' : ''}><b>${esc(s.name)}</b><span>${esc(s.desc)}</span><i>${d ? `${d.count}편 →` : '바로가기 →'}</i></a>`; }).join('')}</nav></section>`;
 
   const insight = (() => {
     const pool = [];
@@ -188,6 +195,6 @@ var left=S.length;S.forEach(function(s){fetch((s.me?'':s.u)+'/search.json').then
   const searchIndex = extra => live.map(p => ({ u: `/p/${p.slug}/`, t: p.title, d: p.desc, c: p.category, y: p.type === '추천' ? 1 : 0, m: formatDate(p.updated || p.date),
     k: [getField(p.text, 'keyword'), getField(p.text, 'related')].join(' ') })).concat(extra || []);
 
-  return { SITES, me, data, heroExtra, services, insight, labTeaser, trustHome, about, trustBody, searchBody, searchIndex, kindOf };
+  return { SITES, me, data, heroExtra, coverCard, cover, services, insight, labTeaser, trustHome, about, trustBody, searchBody, searchIndex, kindOf };
 };
 module.exports.SITES = SITES;

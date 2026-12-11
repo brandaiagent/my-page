@@ -33,6 +33,10 @@ module.exports = function buildPlatform({ OUT, SITE_URL, SITE_NAME, esc, trustPa
   const notices = l => [...new Set(l.filter(p => p.affiliate && p.affiliate.notice).map(p => p.affiliate.notice))];
   const noticeBox = l => { const n = notices(l); return n.length ? `<p class="pf-disc">이 페이지에는 제휴 링크가 있습니다. ${n.map(esc).join(' ')} 제휴 여부는 순서와 장단점에 반영하지 않습니다.</p>` : ''; };
   const page = (rel, title, desc, body) => write(rel, trustPage({ slug: rel, title, desc, body: CSS + body }));
+  // 분류 카드 사진: 관련 글 본문 사진(-p1 등) 중 첫 번째. 썸네일(제목 글자 박힌 것)은 쓰지 않습니다. (2026-12-11)
+  const IMGS = fs.existsSync('images') ? fs.readdirSync('images').sort() : [];
+  const catImg = c => { for (const g of [].concat(c.guides || [])) { const s = typeof g === 'string' ? g : g && g.slug; if (!s) continue; const m = IMGS.filter(i => i.startsWith(s + '-p') && /^-p\d/.test(i.slice(s.length)) && !/tools/.test(i)); if (m.length) return '/images/' + m[0]; } return ''; };
+  const catPic = c => { const u = catImg(c); return u ? `<img src="${u}" alt="" loading="lazy" decoding="async" width="96" height="96">` : ''; };
   const catList = [];
   const labData = []; // PRODUCT LAB(/lab/)용: 분류별 정렬 기준과 제품 값 (2026-12-11)
 
@@ -138,7 +142,7 @@ ${crumbs([['홈', '/'], ['상품 비교', '/products/'], [c.name, `/compare/${c.
       const rk = rowsDef.filter(r => r.dir);
       let top = '';
       if (rk.length) { const r0 = rk.find(r => r.k === hero.k) || rk[0]; const xs = data.filter(d => d.x[r0.k] != null).sort((a, b) => r0.dir === 'high' ? b.x[r0.k] - a.x[r0.k] : a.x[r0.k] - b.x[r0.k]); if (xs.length > 1 && xs[0].x[r0.k] !== xs[1].x[r0.k]) top = `${r0.l} 1위: ${xs[0].n} (${xs[0].v[r0.k]})`; }
-      labData.push({ slug: c.slug, name: c.name, N, src: `${src0.title}${String(src0.title).includes(src0.published) ? '' : ` (${src0.published})`}`, url: src0.source_url, intro: c.intro, tl: c.type_label || '방식', rows: rk.map(r => ({ k: r.k, l: r.l, dir: r.dir })), data: data.map(d => ({ s: d.s, n: d.n, t: d.t, v: d.v, x: d.x })), top, assumption: c.assumption || '' });
+      labData.push({ slug: c.slug, name: c.name, N, pic: catPic(c), src: `${src0.title}${String(src0.title).includes(src0.published) ? '' : ` (${src0.published})`}`, url: src0.source_url, intro: c.intro, tl: c.type_label || '방식', rows: rk.map(r => ({ k: r.k, l: r.l, dir: r.dir })), data: data.map(d => ({ s: d.s, n: d.n, t: d.t, v: d.v, x: d.x })), top, assumption: c.assumption || '' });
     }
     // 핵심 수치(2026-12-11 GEO): 'OO 시험에서 항목별 1위 제품과 값'을 인용하기 좋은 한 줄씩으로 + Dataset 구조화 데이터
     const keyF = cmpF.filter(f => f.dir).slice(0, 4);
@@ -191,7 +195,7 @@ ${crumbs([['홈', '/'], ['계산기', '/tools/'], ['가습기 전기요금 계�
   const total = catList.reduce((s, [, l]) => s + l.length, 0);
   page('products', `상품 비교 — ${catList.length}개 분류 ${total}개 제품, 공공 시험 데이터`, `${SITE_NAME}가 한국소비자원 시험과 제조사 공식 자료로 확인한 ${catList.map(([c]) => c.name).join('·')} ${total}개 제품을 같은 기준으로 비교합니다.`,
     `<p>공공기관 비교시험과 제조사 공식 페이지에서 확인한 수치만 씁니다. 확인하지 못한 값은 비워 두고, 가격은 확인한 날짜를 함께 적습니다.</p>
-${catList.map(([c, l]) => `<a class="pf-cat" href="/compare/${c.slug}/"><b>${esc(c.name)} ${l.length}개 비교 →</b><span>${esc(c.intro)}</span></a>`).join('')}
+${catList.map(([c, l]) => `<a class="pf-cat lab-cat" href="/compare/${c.slug}/">${catPic(c)}<span class="tx"><b>${esc(c.name)} ${l.length}개 비교 →</b><span>${esc(c.intro)}</span></span></a>`).join('')}
 ${catList.map(([c, l]) => `<h2>${esc(c.name)}</h2><ul>${l.map(p => `<li><a href="/products/${p.slug}/">${esc(p.name)}</a>${c.type_key ? ` <span class="pf-tag">${esc(p.specifications[c.type_key])}</span>` : ''}</li>`).join('')}</ul>`).join('')}
 <h2>계산기</h2><ul><li><a href="/tools/humidifier-electricity/">가습기 전기요금 계산기</a></li></ul>${crumbs([['홈', '/'], ['상품 비교', '/products/']])}`);
   page('tools', '생활비 계산기', '가전제품 전기요금과 유지비를 내 사용 조건으로 계산하는 도구 모음입니다.',
@@ -211,7 +215,7 @@ ${catList.map(([c, l]) => `<h2>${esc(c.name)}</h2><ul>${l.map(p => `<li><a href=
 <ol class="lab-out" id="lb-out"></ol><p class="pf-note" id="lb-src"></p>
 <noscript><p>조건 고르기는 자바스크립트가 필요합니다. 아래 분류별 비교표를 이용해 주세요.</p></noscript>
 <h2>분류별 비교표</h2>
-<div class="lab-cats">${labData.map(c => `<a href="/compare/${esc(c.slug)}/"><b>${esc(c.name)} ${c.N}개 비교 →</b><span>${esc(c.src)}</span>${c.top ? `<span>${esc(c.top)}</span>` : ''}</a>`).join('')}</div>
+<div class="lab-cats">${labData.map(c => `<a class="lab-cat" href="/compare/${esc(c.slug)}/">${c.pic}<span class="tx"><b>${esc(c.name)} ${c.N}개 비교 →</b><span>${esc(c.src)}</span>${c.top ? `<span>${esc(c.top)}</span>` : ''}</span></a>`).join('')}</div>
 <h2>계산기와 할인 정보</h2><ul><li><a href="/tools/">생활비 계산기</a> — 전기요금·유지비를 내 사용 조건으로 계산</li><li><a href="/hotdeals/">오늘의 핫딜</a> — 제휴몰 할인 상품 모음(제휴 링크, 성능 평가 아님)</li><li><a href="/products/">제품 전체 목록</a></li></ul>
 <h2>이 도구를 읽는 법</h2><ul><li>순위는 한 가지 기준으로 정렬한 결과입니다. 다른 기준에서는 순서가 달라집니다.</li><li>같은 값이면 같은 순위로 보여 줍니다.</li><li>값이 확인되지 않은 제품은 그 기준의 순위에서 뺍니다.</li><li>데이터 출처와 확인일은 각 비교표와 제품 페이지 끝에 있습니다.</li></ul>
 <script>(function(){var D=${J},$=function(i){return document.getElementById(i)};function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
