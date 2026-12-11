@@ -7,7 +7,7 @@ description: "소비자원이 매운맛 라면 12개를 시험한 결과, 수프
 keyword: "매운맛 라면 비교"
 related: "매운 라면 순위, 라면 캡사이신 함량, 라면 나트륨 비교, 불닭볶음면 맵기, 틈새라면 빨계떡, 신라면 더레드, 소비자원 라면 시험, 라면 맵기 단계"
 affiliate: true
-ad_notice: "이 글에는 제휴 링크가 포함되어 있으며, 링크를 통한 구매나 가입 등에 따라 Brand Ai Agent가 수수료를 받습니다."
+ad_notice: "이 글에는 제휴 링크가 포함되어 있으며, 링크를 통한 구매나 가입 등에 따라 Brand Ai Hub가 수수료를 받습니다."
 image: /images/spicy-ramen-comparison-2026-thumb-p.webp
 intent: "비교 구매형"
 type: "추천"

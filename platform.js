@@ -127,7 +127,7 @@ ${crumbs([['홈', '/'], ['상품 비교', '/products/'], [c.name, `/compare/${c.
       return d;
     });
     const rowsDef = cmpF.map(f => ({ k: f.k, l: f.l, dir: f.dir || '' })).concat(hasPrice ? [{ k: '__price', l: '시험 당시 가격', dir: 'low' }] : []);
-    const cards = list.map(p => `<div class="pf-card" data-s="${esc(p.slug)}"><div class="pf-hd">${p.image_url ? `<img class="pf-thumb" src="${esc(p.image_url)}" alt="" loading="lazy">` : ''}<div>${typeKey ? `<span class="pf-tag">${esc(p.specifications[typeKey])}${p.specifications.air_purifier_combo ? ' · 공기청정 겸용' : ''}</span>` : ''}<h3><a href="/products/${p.slug}/">${esc(p.name)}</a></h3></div></div><dl>${cardF.filter(f => f.k !== typeKey).map(f => `<dt${f.hero ? ' class="h"' : ''}>${esc(f.l)}</dt><dd${f.hero ? ' class="h"' : ''}>${f.hero ? '<b>' : ''}${esc(show(p, f) || '-')}${f.hero ? '</b>' : ''}</dd>`).join('')}${hasPrice ? `<dt>시험 당시 가격</dt><dd>${won(price(p).price) || '-'}</dd>` : ''}</dl><div class="pf-act"><label class="pf-pick"><input type="checkbox" value="${esc(p.slug)}"> 비교에 담기</label>${affBtn(p, 'pf-buy-s')}</div></div>`).join('');
+    const cards = list.map(p => `<div class="pf-card" data-s="${esc(p.slug)}"><div class="pf-hd">${p.image_url ? `<img class="pf-thumb" src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">` : ''}<div>${typeKey ? `<span class="pf-tag">${esc(p.specifications[typeKey])}${p.specifications.air_purifier_combo ? ' · 공기청정 겸용' : ''}</span>` : ''}<h3><a href="/products/${p.slug}/">${esc(p.name)}</a></h3></div></div><dl>${cardF.filter(f => f.k !== typeKey).map(f => `<dt${f.hero ? ' class="h"' : ''}>${esc(f.l)}</dt><dd${f.hero ? ' class="h"' : ''}>${f.hero ? '<b>' : ''}${esc(show(p, f) || '-')}${f.hero ? '</b>' : ''}</dd>`).join('')}${hasPrice ? `<dt>시험 당시 가격</dt><dd>${won(price(p).price) || '-'}</dd>` : ''}</dl><div class="pf-act"><label class="pf-pick"><input type="checkbox" value="${esc(p.slug)}"> 비교에 담기</label>${affBtn(p, 'pf-buy-s')}</div></div>`).join('');
     const sortOpts = rowsDef.filter(r => r.dir).map(r => `<option value="${r.k}">${esc(r.l)} ${r.dir === 'high' ? '높은(많은) 순' : '낮은(적은) 순'}</option>`);
     const heroIdx = rowsDef.findIndex(r => r.k === hero.k);
     if (heroIdx > 0) { const hr = rowsDef.filter(r => r.dir); const hi = hr.findIndex(r => r.k === hero.k); if (hi > 0) sortOpts.unshift(sortOpts.splice(hi, 1)[0]); }
@@ -152,7 +152,7 @@ so.addEventListener('change',draw);if(ty)ty.addEventListener('change',draw);draw
 ${ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: `${c.name} 비교`, itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE_URL}/products/${p.slug}/`, name: p.name })) })}
 ${crumbs([['홈', '/'], ['상품 비교', '/products/'], [c.name, `/compare/${c.slug}/`]])}`;
     const metr = ranked.filter(f => f.card).slice(0, 3).map(f => f.l).join('·');
-    page(`compare/${c.slug}`, `${c.name} ${N}개 비교 — ${metr}`, `한국소비자원이 시험한 ${c.name} ${N}개를 ${ranked.map(f => f.l).join(', ')}로 비교하고 2~5개를 골라 나란히 볼 수 있습니다.`, cmpBody);
+    page(`compare/${c.slug}`, `${c.name} ${N}개 비교 — ${metr}`, `한국소비자원이 시험한 ${c.name} ${N}개를 ${ranked.map(f => f.l).join(', ')} 기준으로 비교하고 2~5개를 골라 나란히 볼 수 있습니다.`, cmpBody);
 
     // ----- 가습기 전기요금 계산기 -----
     if (c.id === 'humidifier') {

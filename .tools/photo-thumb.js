@@ -15,6 +15,6 @@ for (const [slug,pid,pill,main,sub,brand] of P){
  h1{font-size:118px;font-weight:900;line-height:1.15;letter-spacing:-4px;margin-top:26px;white-space:pre-line;text-shadow:0 6px 24px rgba(0,0,0,.45)}
  .sub{font-size:46px;font-weight:500;margin-top:22px;opacity:.95;text-shadow:0 3px 12px rgba(0,0,0,.5)}
  .br{position:absolute;right:60px;top:50px;color:#fff;font-weight:700;font-size:30px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
- </style></head><body><div class="bg"></div><div class="sh"></div><div class="br">${brand||'Brand Ai Agent'}</div><div class="box"><div class="pill">${pill}</div><h1>${main}</h1><div class="sub">${sub}</div></div></body></html>`,{waitUntil:'networkidle'});
+ </style></head><body><div class="bg"></div><div class="sh"></div><div class="br">${brand||'Brand Ai Hub'}</div><div class="box"><div class="pill">${pill}</div><h1>${main}</h1><div class="sub">${sub}</div></div></body></html>`,{waitUntil:'networkidle'});
  await p.evaluate(()=>document.fonts.ready); await p.screenshot({path:`${OUT}/${slug}.png`});}
 await b.close();})();

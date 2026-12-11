@@ -8,7 +8,7 @@ keyword: "가습기 종류"
 related: "가습기 종류, 가습기 방식, 가습기 방식별 차이, 초음파 가습기, 가열식 가습기, 복합식 가습기, 기화식 가습기, 가습기 미세먼지, 가습기 흰 가루"
 affiliate: false
 image: /images/humidifier-type-comparison-guide-thumb-v2.webp
-ad_notice: "이 글에는 제휴 링크가 포함되어 있으며, 링크를 통한 구매나 가입 등에 따라 Brand Ai Agent가 수수료를 받습니다."
+ad_notice: "이 글에는 제휴 링크가 포함되어 있으며, 링크를 통한 구매나 가입 등에 따라 Brand Ai Hub가 수수료를 받습니다."
 type: "정리"
 basis: "한국소비자원 가습기 비교시험(경향신문·뉴스1 보도), LG전자 고객지원 안내"
 ---

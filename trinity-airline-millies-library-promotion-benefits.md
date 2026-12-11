@@ -5,7 +5,7 @@ updated: 2026-12-10T02:50:00
 category: "디지털"
 description: "트리니티항공 '위드 트리니티(With TRINITY)' 프로모션으로 밀리의서재 1개월 구독권과 웨이브 광고형 스탠다드 1개월 이용권을 받는 방법, 기간, 수량, 함께 생긴 기내 도서 대여 서비스까지 정리했습니다."
 affiliate: true
-ad_notice: "이 글에는 제휴 링크가 포함되어 있으며, 링크를 통한 구매나 가입 등에 따라 Brand Ai Agent가 수수료를 받습니다."
+ad_notice: "이 글에는 제휴 링크가 포함되어 있으며, 링크를 통한 구매나 가입 등에 따라 Brand Ai Hub가 수수료를 받습니다."
 image: /images/trinity-airline-millies-library-promotion-benefits-thumb-p.webp
 type: "정리"
 basis: "경북매일·컨슈머타임스·위키트리 자료, 2026년 12월 트리니티항공 발표(컨슈머타임스·파이낸셜뉴스·아시아경제·이투데이), 한국소비자원 2026-01-28 소비자상담 동향"

@@ -5,7 +5,7 @@ updated: 2026-12-04T10:25:00
 category: "생활가전"
 description: "전기장판 저온화상은 뜨겁다고 느끼지 않는 42~43도에서도 1시간 이상 닿으면 생깁니다. 한국소비자원 화상 사례 분석, 다치기 쉬운 부위와 사람, 잠잘 때 설정과 3초 점검법을 정리했습니다."
 affiliate: true
-ad_notice: "이 글에는 제휴 링크가 포함되어 있으며, 링크를 통한 구매나 가입 등에 따라 Brand Ai Agent가 수수료를 받습니다."
+ad_notice: "이 글에는 제휴 링크가 포함되어 있으며, 링크를 통한 구매나 가입 등에 따라 Brand Ai Hub가 수수료를 받습니다."
 image: /images/electric-blanket-low-temperature-burn-thumb.webp
 keyword: "전기장판 저온화상"
 related: "저온화상 온도, 저온화상 증상, 전기장판 화상, 전기매트 안전 사용법, 전기장판 타이머"

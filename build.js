@@ -241,7 +241,7 @@ for (const dir of SOURCE_DIRS) {
     }).filter(i => i.src);
     posts.push({
       name, text, title, html, date, affiliate, images, faq: extractFaq(html), picksLd: picks ? picks.ld : null,
-      type: getField(text, 'type'), basis: getField(text, 'basis'),
+      type: getField(text, 'type'), basis: getField(text, 'basis'), noindex: getField(text, 'noindex') === 'true',
       notice: getField(text, 'ad_notice') || AFFILIATE_NOTICE,
       updated: getField(text, 'updated') || date,
       slug: makeSlug(name),
@@ -337,12 +337,14 @@ ${CONFIG.aboutTopics && CONFIG.aboutTopics.length ? `<h2>무엇을 다루나요<
   { slug: 'editorial', nav: '편집 원칙', title: '편집 원칙', desc: `${SITE_NAME}가 글을 쓰고 확인하는 방식입니다.`,
     body: `<h2>글 작성 방식</h2><ul><li>AI 도구로 초안을 만들고, 공식 자료·기사 원문과 대조해 발행합니다. 운영자가 발행된 글을 점검하고, 틀린 내용은 확인 즉시 정정합니다.</li>${(CONFIG.editorialPoints || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
 <h2>확인되지 않은 내용은 쓰지 않습니다</h2><p>출처를 확인하지 못한 가격, 수치, 일정, 순위, 후기는 글에 넣지 않습니다. 가격이나 재고처럼 자주 바뀌는 정보는 글을 쓴 시점의 내용이므로, 구매나 신청 전에 공식 안내에서 다시 확인해 주세요.</p>
+<h2>글 성격 표시</h2><p>모든 글 머리의 「검증 정보」에 근거 종류를 적습니다. <b>공식자료 정리</b>는 공공기관·제조사·연구 자료를 직접 확인한 글, <b>공식자료·보도 종합</b>은 공식 발표와 이를 전한 보도를 대조한 글, <b>보도 종합</b>은 공식 원문을 찾지 못해 여러 언론 보도를 대조한 글입니다. <b>추천·비교</b>는 공개된 시험 수치를 공개한 계산식으로 점수화한 글입니다.</p>
 <h2>사용 경험 표시</h2><p>운영자가 직접 써 보지 않은 것을 써 본 것처럼 쓰지 않습니다. 직접 사용한 경우에만 그렇게 밝힙니다.</p>
 <h2>이미지</h2><p>AI로 만든 이미지에는 '${esc('AI 생성 이미지')}'라고 표시합니다.</p>
 <h2>정정 요청</h2><p>잘못된 내용을 발견하셨다면 ${CONTACT ? mail + '로' : '문의 방법으로'} 알려 주세요. 확인 후 수정하고, 의미가 달라지는 수정은 글의 수정일에 반영합니다.</p>` },
   { slug: 'disclosure', nav: '광고·제휴', title: '광고·제휴 정책', desc: `${SITE_NAME}의 광고와 제휴 링크 표시 방식입니다.`,
     body: HAS_AFFILIATE
       ? `<h2>수수료 안내</h2><p>제휴 링크가 있는 글에는 맨 위에 다음과 같은 안내를 넣습니다.</p><blockquote>${esc(AFFILIATE_NOTICE)}</blockquote>
+<h2>참여 중인 제휴 프로그램</h2><ul><li>쿠팡 파트너스 — 쿠팡 링크가 있는 글에는 「이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.」를 함께 표시합니다.</li><li>애드픽 — 다른 쇼핑몰 상품 링크는 애드픽 제휴 링크입니다.</li></ul><p>추천 글의 판매처 링크는 시험받은 모델과 같은 제품에만 겁니다. 해외직구판처럼 모델명이 조금이라도 다르면 제품 카드에 그 차이를 적습니다.</p>
 <h2>표시 방법</h2><ul><li>안내 문구는 글 맨 위, 본문보다 먼저 보이게 넣습니다.</li><li>제휴 링크에는 광고성 링크임을 알리는 속성(sponsored, nofollow)을 붙입니다.</li></ul>
 ${ADSENSE_HEAD ? '<h2>디스플레이 광고</h2><p>이 사이트에는 Google AdSense 광고가 표시됩니다. 광고는 Google이 자동으로 고르며, 운영자가 특정 광고주를 고르거나 광고 내용을 보증하지 않습니다. 광고와 본문은 구분되도록 표시합니다.</p>' : ''}
 <h2>평가의 독립성</h2><p>수수료가 있는지, 얼마인지에 따라 제품 평가나 순서를 바꾸지 않는 것을 원칙으로 합니다. 일반적으로 이용자가 제휴 링크로 구매해도 추가 비용은 없습니다.</p>
@@ -454,6 +456,21 @@ function refLinks(p) {
   }
   return out;
 }
+// 글 성격 라벨(2026-12-11 진단 반영): basis 를 보고 공식자료만 / 공식자료+보도 / 보도 위주를 구분해 '공식자료 정리' 라벨 남용을 막음
+const OFFICIAL_RX = /소비자원|식품의약품안전처|식약처|공정거래위원회|국가기술표준원|한국전력|아리수|상수도|정책브리핑|보도자료|보도참고자료|고객지원|학회|University|Extension|Vaisala|농촌진흥청|질병관리청|해양수산부|지식재산처|관세청|생활법령|뉴스룸|소방청|소방안전본부|소방서|보건환경연구원|농업기술원|농촌경제연구원|서울특별시|서울시|부산광역시|공식/;
+const MEDIA_RX = /일보|신문|뉴스(?!룸)|경제(?!교육)|방송|위키트리|코메디닷컴|블로터|지디넷|타임스|매일|YTN|SBS|GQ|미디어|포스트|프라임|육아크루|직썰|케이벤치|이투데이|노컷|이데일리|모닝|코스인|머니투데이|칼럼|뷰어스|뉴시스|연합/;
+function sourceKind(p) {
+  const b = String(p.basis || '').replace(/KDI 경제교육·정보센터/g, '').replace(/하이서울뉴스|내 손안에 서울/g, '서울시');
+  const off = OFFICIAL_RX.test(b), med = MEDIA_RX.test(b);
+  if (off && !med) return 'official';
+  if (off && med) return 'mixed';
+  return med ? 'media' : 'official';
+}
+const SOURCE_KIND_LABEL = {
+  official: '공식자료 정리 — 공공기관·제조사·연구 자료를 직접 확인해 정리한 글',
+  mixed: '공식자료·보도 종합 — 공공기관 발표와 이를 전한 언론 보도를 대조해 정리한 글',
+  media: '보도 종합 — 여러 언론 보도를 대조해 정리한 글 (공식 원문을 찾지 못한 내용은 보도 기준)'
+};
 // 검증 정보 카드(2026-12-10): 모든 글 머리에 기준일·출처 수·직접 시험 여부·사실/의견 구분·제휴·정정 안내를 같은 형식으로
 function trustCard(p) {
   const dm = p.text.match(/정보 기준일[:：]\s*(\d{4})(?:-|년\s*)(\d{1,2})(?:-|월\s*)(\d{1,2})/);
@@ -461,7 +478,7 @@ function trustCard(p) {
   const nSrc = refLinks(p).length;
   const pick = p.type === '추천';
   const rows = [
-    ['글 성격', pick ? '추천·비교 — 공개된 시험 수치를 비교해 고른 글' : '공식자료 정리 — 공공기관·연구·공식 발표를 확인해 정리한 글'],
+    ['글 성격', pick ? '추천·비교 — 공개된 시험 수치를 비교해 고른 글' : SOURCE_KIND_LABEL[sourceKind(p)]],
     ['정보 기준일', `${dataDate}${p.updated && formatDate(p.updated) !== formatDate(p.date) ? ` (마지막 수정 ${formatDate(p.updated)})` : ''}`],
     ['근거', `${p.basis ? esc(p.basis) + ' · ' : ''}${nSrc ? `원문 출처 ${nSrc}곳, 글 끝 「참고한 자료」에 링크` : '출처는 글 끝에 표시'}`],
     ['직접 시험', pick ? '하지 않음 — 공개된 시험 수치를 비교했습니다. 점수는 공개한 계산식으로 환산한 값입니다.' : '하지 않음 — 공개된 자료를 확인해 정리했습니다.'],
@@ -523,7 +540,7 @@ function postPage(p) {
   <title>${esc(p.title)} | ${SITE_NAME}</title>
   <meta name="description" content="${esc(p.desc)}" />
   <link rel="canonical" href="${url}" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="robots" content="${p.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="${SITE_NAME}" />
   <meta property="og:title" content="${esc(p.title)}" />
@@ -678,7 +695,7 @@ var order=CATS.map(function(c){return c[0]});all.forEach(function(p){p.c=cat(p)}
 <div class="hd-tabs" id="hd-tabs"></div>
 <div class="hd-grid" id="hd-grid"><p class="hd-msg">핫딜을 불러오는 중이에요…</p></div>
 <style>${css}</style><script>${script}</script>`;
-  const hp = { slug: 'hotdeals', title: '오늘의 핫딜', desc: '11번가·알리익스프레스·CJ 더 마켓·트립닷컴 등 제휴몰에서 할인 중인 상품과 여행·티켓을 분야별로 모았습니다. 약 1시간마다 새 목록으로 바뀝니다.', body };
+  const hp = { slug: 'hotdeals', title: '오늘의 핫딜', desc: '제휴몰에서 지금 할인 중인 상품을 분야별로 모았습니다. 약 1시간마다 새 목록으로 바뀌며, 가격만 보여 주고 성능 평가는 하지 않습니다.', body };
   fs.mkdirSync(path.join(OUT, 'hotdeals'), { recursive: true });
   fs.writeFileSync(path.join(OUT, 'hotdeals', 'index.html'), noAds(trustPage(hp)).replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, follow" />')); // 애드센스 '가치 없는 콘텐츠' 대응(2026-12-05): 상품 목록 페이지는 검색 제외
   // 예전 주소(/finder/)로 들어오면 핫딜 페이지로 영구 이동
@@ -703,7 +720,7 @@ homeCats.slice().sort((a, b) => catCount.get(b) - catCount.get(a)).forEach((c, i
 const homeThumb = s => (!s || /^https?:\/\//.test(s)) ? s : './' + s.replace(/^\.?\//, '');
 let staticImgN = 0;
 const staticGrid = (homeCats.length > 1
-  ? '<div class="filters">' + ['전체', ...homeCats].map(c => `<button class="chip ${c === '전체' ? 'active' : ''}"${c === '전체' ? '' : ` style="--c:${homeColor[c]}"`} onclick="setFilter('${esc(c).replace(/'/g, "\\'")}')">${esc(c)}</button>`).join('') + '</div>'
+  ? '<div class="filters">' + ['전체', ...homeCats].map(c => (c !== '전체' && hasCatPage(c)) ? `<a class="chip" href="/c/${catSlug(c)}/" style="--c:${homeColor[c]};text-decoration:none;display:inline-block" onclick="setFilter('${esc(c).replace(/'/g, "\\'")}');return false">${esc(c)}</a>` : `<button class="chip ${c === '전체' ? 'active' : ''}"${c === '전체' ? '' : ` style="--c:${homeColor[c]}"`} onclick="setFilter('${esc(c).replace(/'/g, "\\'")}')">${esc(c)}</button>`).join('') + '</div>'
   : '') +
   (() => {
     const card = p => {
@@ -714,7 +731,7 @@ const staticGrid = (homeCats.length > 1
     const buy = posts.filter(p => p.affiliate).sort((a, b) => (b.type === '추천') - (a.type === '추천')), info = posts.filter(p => !p.affiliate);
     const secs = [
       { id: 'buy', no: '01', en: 'Buying Guide', name: '추천·구매 가이드', note: '제휴 링크가 포함된 글입니다. 구매 시 수수료를 받지만, <b>제휴 수익은 선정과 순위에 영향을 주지 않습니다.</b>', list: buy },
-        { id: 'info', no: '02', en: 'Official Data', name: '공식자료 기반 정보', note: '한국소비자원·식약처 등 공공기관과 공식 발표 자료를 확인해 정리한 글입니다. 제휴 링크가 없습니다.', list: info }
+        { id: 'info', no: '02', en: 'Life Info', name: '생활 정보', note: '공공기관 발표와 언론 보도를 확인해 정리한 글입니다. 글마다 머리의 「검증 정보」에 근거 종류를 표시합니다. 제휴 링크가 없습니다.', list: info }
     ].filter(x => x.list.length);
     return (secs.length > 1 ? '<nav class="sec-nav">' + secs.map(x => `<a href="#sec-${x.id}"><span class="sn-no">${x.no}</span><strong>${x.name}</strong><span class="sn-cnt">${x.list.length}편</span></a>`).join('') + '</nav>' : '') +
       secs.map((x, n) => `<section class="home-sec" id="sec-${x.id}"><div class="sec-head"><span class="sec-eyebrow">${x.no} — ${x.en}</span><h2>${x.name}</h2><span class="sec-count">${x.list.length}편</span><p>${x.note}</p></div><div class="post-grid ${n === 0 && x.id !== 'buy' && x.list.length > 2 ? 'has-feature' : ''}">${x.list.map(card).join('')}</div></section>`).join('');
@@ -770,7 +787,7 @@ fs.writeFileSync(path.join(OUT, 'index.html'), home);
 // 스레드 핫딜 홍보로 소개한 상품(.tools/threads/hotdeal.py 가 관리). /hotdeals/ 맨 위에 고정됩니다.
 if (fs.existsSync('promo.json')) fs.copyFileSync('promo.json', path.join(OUT, 'promo.json'));
 if (ADSENSE_HEAD) fs.writeFileSync(path.join(OUT, 'ads.txt'), `google.com, ${ADSENSE_CLIENT.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
-const urls = [`<url><loc>${SITE_URL}/</loc></url>`].concat(posts.map(p => {
+const urls = [`<url><loc>${SITE_URL}/</loc></url>`].concat(posts.filter(p => !p.noindex).map(p => { // noindex: true 글은 사이트맵 제외(2026-12-11)
   let last = '';
   { const k = kstIso(p.updated || p.date); if (k) last = `<lastmod>${k.slice(0, 10)}</lastmod>`; }
   return `<url><loc>${SITE_URL}/p/${p.slug}/</loc>${last}</url>`;
@@ -805,7 +822,7 @@ for (const l of AFF_LINKS) {
 // feed.xml: 새 글을 네이버 서치어드바이저 등 검색엔진이 빨리 알아채도록 하는 RSS 피드 (최신 30개)
 const xmlEsc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
 const rssDate = d => { const t = new Date(d); return isNaN(t) ? '' : t.toUTCString(); };
-const rssItems = posts.slice(0, 30).map(p => {
+const rssItems = posts.filter(p => !p.noindex).slice(0, 30).map(p => {
   const link = `${SITE_URL}/p/${p.slug}/`, pub = rssDate(p.date);
   return `  <item>\n    <title>${xmlEsc(p.title)}</title>\n    <link>${link}</link>\n    <guid isPermaLink="true">${link}</guid>\n` +
     `    <description>${xmlEsc(p.desc)}</description>\n    <category>${xmlEsc(p.category)}</category>\n` +

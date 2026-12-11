@@ -1,6 +1,6 @@
 // 네이버 블로그용 카드 이미지 템플릿 (1080x1080)
 // 사용법: node naver-cards.js spec.json 출력폴더
-// spec.json 예: { "theme": "green", "site": "Brand Ai Agent", "cards": [ {type:"cover",...}, ... ] }
+// spec.json 예: { "theme": "green", "site": "Brand Ai Hub", "cards": [ {type:"cover",...}, ... ] }
 // checklist 에 "warn": true 를 주면 체크 대신 빨간 느낌표(하지 말아야 할 것)
 // 카드 종류: cover(표지) / summary(핵심 3가지) / table(비교표) / checklist(체크리스트) / faq(질문 답) / closing(마무리·출처)
 const { chromium } = require('playwright');

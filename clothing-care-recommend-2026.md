@@ -5,7 +5,7 @@ updated: 2026-12-07T08:00:00
 category: "생활가전"
 description: "LG 스타일러 SC5MSR82S, 코웨이 FAD-02S, 삼성 에어드레서 DF90H24R4D를 한국소비자원 시험 수치로 비교했습니다. 탈취·살균은 모두 99% 이상으로 같았고, 작동시간·소음·건조 속도·용량에서 차이가 났습니다."
 affiliate: true
-ad_notice: "이 글에는 제휴 링크가 포함되어 있으며, 링크를 통한 구매나 가입 등에 따라 Brand Ai Agent가 수수료를 받습니다."
+ad_notice: "이 글에는 제휴 링크가 포함되어 있으며, 링크를 통한 구매나 가입 등에 따라 Brand Ai Hub가 수수료를 받습니다."
 image: /images/clothing-care-recommend-2026-thumb-p.webp
 keyword: "의류관리기 추천"
 related: "의류관리기 비교, 스타일러 추천, 에어드레서 비교, 코웨이 의류청정기, 스타일러 에어드레서 차이"

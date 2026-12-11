@@ -2,7 +2,7 @@
 // 사용: node .tools/card.js <저장할.png> "<카테고리>" "<큰 제목 1줄>\n<큰 제목 2줄>" "<작은 설명>" "<사이트 이름>"
 // 그다음: python3 -c "from PIL import Image;Image.open('x.png').convert('RGB').save('images/x-thumb.webp','WEBP',quality=88)"
 const { chromium } = require('playwright');
-const [out, pill, main, sub, brand = 'Brand Ai Agent'] = process.argv.slice(2);
+const [out, pill, main, sub, brand = 'Brand Ai Hub'] = process.argv.slice(2);
 const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 const html = `<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;900&display=block" rel="stylesheet">

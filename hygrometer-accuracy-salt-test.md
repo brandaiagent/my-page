@@ -5,7 +5,7 @@ updated: 2026-12-08T12:45:23
 category: "생활가전"
 description: "포화 소금물을 넣은 밀폐 공간은 습도가 약 75%로 유지돼 집에서 온습도계 오차를 확인할 수 있습니다. 준비물, 1~2시간 측정 순서, 오차를 읽고 보정하는 법을 미국 켄터키대 자료와 바이살라 설명 기준으로 정리했습니다."
 affiliate: false
-ad_notice: "이 글에는 제휴 링크가 포함되어 있으며, 링크를 통한 구매나 가입 등에 따라 Brand Ai Agent가 수수료를 받습니다."
+ad_notice: "이 글에는 제휴 링크가 포함되어 있으며, 링크를 통한 구매나 가입 등에 따라 Brand Ai Hub가 수수료를 받습니다."
 image: /images/hygrometer-accuracy-salt-test-thumb.webp
 keyword: "온습도계 오차"
 related: "습도계 정확도, 습도계 소금 테스트, 온습도계 보정, 습도계 75%, 디지털 온습도계 오차 범위"
