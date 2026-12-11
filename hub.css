@@ -389,3 +389,19 @@ a.post-card { color: inherit; text-decoration: none; min-width: 0; }
 .hub-td a:hover strong { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
 .hub-td span { text-decoration: none !important; border: 0 !important; }
 .hc-kick { margin: 0 0 6px; font-size: .78rem; font-weight: 700; letter-spacing: .02em; color: var(--gold-ink); }
+/* 헤더 검색창 (2026-12-11) */
+.gnb-top { gap: 14px; }
+.gnb-q { flex: 1; min-width: 0; max-width: 420px; display: flex; align-items: center; height: 42px; margin-left: auto; padding: 0 4px 0 16px; background: var(--surface-soft); border: 1px solid transparent; border-radius: 999px; }
+.gnb-q:focus-within { background: #fff; border-color: var(--charcoal); }
+.gnb-q input { flex: 1; min-width: 0; width: 100%; height: 100%; border: 0; outline: 0; background: none; font: inherit; font-size: .95rem; color: var(--ink); }
+.gnb-q input::placeholder { color: var(--ink-muted); }
+.gnb-q input::-webkit-search-cancel-button { display: none; }
+.gnb-q button { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border: 0; background: none; color: var(--ink); cursor: pointer; }
+.gnb-q svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.hub-cover .hero-search { display: none; }
+@media (max-width: 600px) {
+  .gnb-top .logo { flex: none; font-size: .95rem; gap: 8px; }
+  .gnb-top .logo::before { width: 26px; height: 26px; font-size: .9rem; }
+  .gnb-q { height: 40px; padding-left: 14px; }
+  .gnb-q input { font-size: 16px; }
+}

@@ -129,6 +129,15 @@ ${heroExtra}</section>
 <script>(function(){var P=${JSON.stringify(pool).replace(/</g, '\\u003c')},n=${n},o=document.getElementById('hub-td');if(!o)return;var d=Math.floor((Date.now()+324e5)/864e5);function e(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}var h='';for(var i=0;i<n;i++){var x=P[(d*n+i)%P.length];h+='<li><a href="'+e(x.u)+'"><strong>'+e(x.t)+'</strong><span>'+e(x.c)+'</span></a></li>'}o.innerHTML=h})();</script>`;
   })();
 
+  // 헤더 검색창(2026-12-11): 모든 페이지 상단 로고 옆에 통합 검색 입력칸. 빌드 마지막에 dist의 HTML을 한 번 훑어 넣습니다.
+  const GNB_Q = `<form class="gnb-q" action="/search/" role="search"><input name="q" type="search" placeholder="검색어를 입력하세요" aria-label="쇼핑·교육·스포츠·디지털 통합 검색" enterkeyhint="search"><button type="submit" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form>`;
+  const headerSearch = () => {
+    const rx = /(<div class="gnb-top">\s*<a class="logo"[^>]*>[^<]*<\/a>)(\s*<a class="gnb-search"[\s\S]*?<\/a>)?/;
+    let n = 0;
+    const walk = d => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const q = path.join(d, f.name); if (f.isDirectory()) walk(q); else if (f.name.endsWith('.html')) { const h = fs.readFileSync(q, 'utf8'); if (h.includes('class="gnb-q"') || !rx.test(h)) continue; fs.writeFileSync(q, h.replace(rx, (m, a) => a + GNB_Q)); n++; } } };
+    walk(OUT); return n;
+  };
+
   const services = `<section class="hub-sec" aria-labelledby="hub-svc-h"><div class="hub-h"><div><small>4 SITES</small><h2 id="hub-svc-h">분야별로 찾기</h2></div></div>
 <nav class="hub-svc">${SITES.map(s => { const d = data[s.key]; return `<a href="${s === me ? '/' : s.url + '/'}"${s === me ? ' class="on" aria-current="page"' : ''}><b>${esc(s.name)}</b><span>${esc(s.desc)}</span><i>보러 가기 →</i></a>`; }).join('')}</nav></section>`;
 
@@ -208,6 +217,6 @@ var left=S.length;S.forEach(function(s){fetch((s.me?'':s.u)+'/search.json').then
   const searchIndex = extra => live.map(p => ({ u: `/p/${p.slug}/`, t: p.title, d: p.desc, c: p.category, y: p.type === '추천' ? 1 : 0, m: formatDate(p.updated || p.date),
     k: [getField(p.text, 'keyword'), getField(p.text, 'related')].join(' ') })).concat(extra || []);
 
-  return { SITES, me, data, heroExtra, coverCard, cover, todayList, services, insight, labTeaser, trustHome, about, trustBody, searchBody, searchIndex, kindOf };
+  return { SITES, me, data, heroExtra, coverCard, cover, todayList, headerSearch, services, insight, labTeaser, trustHome, about, trustBody, searchBody, searchIndex, kindOf };
 };
 module.exports.SITES = SITES;
