@@ -133,7 +133,12 @@ ${crumbs([['홈', '/'], ['상품 비교', '/products/'], [c.name, `/compare/${c.
     if (heroIdx > 0) { const hr = rowsDef.filter(r => r.dir); const hi = hr.findIndex(r => r.k === hero.k); if (hi > 0) sortOpts.unshift(sortOpts.splice(hi, 1)[0]); }
     const types = typeKey ? [...new Set(list.map(p => p.specifications[typeKey]))] : [];
     const src0 = list[0].sources[0];
-    const cmpBody = `${noticeBox(list)}<p>${esc(c.intro)}</p>
+    // 핵심 수치(2026-12-11 GEO): 'OO 시험에서 항목별 1위 제품과 값'을 인용하기 좋은 한 줄씩으로 + Dataset 구조화 데이터
+    const keyF = cmpF.filter(f => f.dir).slice(0, 4);
+    const keyFacts = keyF.map(f => { const xs = list.map(p => ({ p, v: score(p, f) })).filter(o => o.v != null); if (xs.length < 2) return ''; xs.sort((a, b) => f.dir === 'high' ? b.v - a.v : a.v - b.v); const b = xs[0], tie = xs.filter(o => o.v === b.v).length, w = f.dir === 'high' ? '높음' : '낮음'; if (tie > 3) return ''; return tie > 1 ? `<li><b>${esc(f.l)}</b>: ${esc(show(b.p, f))} — ${xs.filter(o => o.v === b.v).map(o => esc(o.p.name)).join(', ')} (${xs.length}개 중 공동으로 가장 ${w})</li>` : `<li><b>${esc(f.l)}</b>: ${esc(b.p.name)} ${esc(show(b.p, f))} — ${xs.length}개 중 가장 ${w}</li>`; }).filter(Boolean);
+    const keyBox = keyFacts.length ? `<h2>핵심 수치</h2><p class="pf-note">${esc(src0.title)}${String(src0.title).includes(src0.published) ? '' : `(${esc(src0.published)})`} 기준, 항목별 최고·최저 값입니다.</p><ul>${keyFacts.join('')}</ul>` : '';
+    const dsLd = ld({ '@context': 'https://schema.org', '@type': 'Dataset', name: `${c.name} ${list.length}개 시험 결과 비교`, description: `한국소비자원이 시험한 ${c.name} ${list.length}개의 ${cmpF.map(f => f.l).join(', ')} 수치를 제품별로 정리한 표`, url: `${SITE_URL}/compare/${c.slug}/`, inLanguage: 'ko', isBasedOn: src0.source_url, citation: src0.source_url, creator: { '@id': SITE_URL + '/#organization' }, variableMeasured: cmpF.map(f => f.l), isAccessibleForFree: true });
+    const cmpBody = `${noticeBox(list)}<p>${esc(c.intro)}</p>${keyBox}${dsLd}
 <div class="pf-ctl"><label>정렬 <select id="pf-sort">${sortOpts.join('')}</select></label>${types.length > 1 ? `<label>${esc(c.type_label || '방식')} <select id="pf-type"><option value="">전체</option>${types.map(t => `<option>${esc(t)}</option>`).join('')}</select></label>` : ''}</div>
 <div class="pf-cards" id="pf-cards">${cards}</div>
 <div class="pf-bar" id="pf-bar" hidden><span id="pf-cnt">2~${Math.min(5, N)}개를 골라 비교하세요</span><button id="pf-go" disabled>비교하기</button></div>

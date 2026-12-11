@@ -836,9 +836,10 @@ fs.writeFileSync(path.join(OUT, 'feed.xml'),
   rssItems.join('\n') + `\n</channel>\n</rss>\n`);
 // llms.txt: ChatGPT·Perplexity 같은 AI 검색이 사이트 구성을 한눈에 파악하도록 돕는 안내 파일 (llmstxt.org 형식)
 const llmsLine = p => `- [${p.title.replace(/[\[\]]/g, '')}](${SITE_URL}/p/${p.slug}/): ${p.desc.replace(/\s+/g, ' ')}`;
-const llmsCats = [...catCount.keys()].map(c => `## ${c}\n\n` + posts.filter(p => p.category === c).map(llmsLine).join('\n'));
+const llmsCats = [...catCount.keys()].map(c => `## ${c}\n\n` + posts.filter(p => p.category === c && !p.noindex).map(llmsLine).join('\n'));
 fs.writeFileSync(path.join(OUT, 'llms.txt'),
-  `# ${SITE_NAME}\n\n> ${SITE_DESC}\n\n` +
+  `# ${SITE_NAME}\n\n> ${SITE_DESC}\n\n` + (CONFIG.alternateName ? `다른 이름: ${[].concat(CONFIG.alternateName).join(', ')}\n\n` : '') +
+  (fs.existsSync(path.join(OUT, 'compare')) ? '## 시험 데이터 비교표\n\n한국소비자원 시험 수치를 품목별로 정리한 비교 페이지입니다. 수치마다 원문 출처를 적었습니다.\n\n' + fs.readdirSync(path.join(OUT, 'compare')).filter(d => fs.existsSync(path.join(OUT, 'compare', d, 'index.html'))).map(d => { const h = fs.readFileSync(path.join(OUT, 'compare', d, 'index.html'), 'utf8'); const t = (h.match(/<title>([^<|]+)/) || [])[1] || d; return `- [${t.trim()}](${SITE_URL}/compare/${d}/)`; }).join('\n') + '\n\n' : '') +
   (CONFIG.hasAffiliate ? `일부 글에는 제휴 링크가 있으며, 해당 글 맨 위에 표시합니다. 자세한 기준: ${SITE_URL}/disclosure/\n\n` : '') +
   llmsCats.join('\n\n') + '\n\n## 사이트 안내\n\n' +
   TRUST.map(t => `- [${t.title}](${SITE_URL}/${t.slug}/)`).join('\n') + '\n');
