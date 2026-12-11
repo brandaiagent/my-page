@@ -116,6 +116,14 @@ def make_card(r):
     import base64
     p, now = r['item'], r['now']
     raw = get(p['photo'])
+    # 큰 원본 사진은 base64가 명령줄 길이 한도를 넘음(2026-12-11 오류) → 1200px JPEG로 줄여서 넣음
+    if len(raw) > 300_000:
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            src, dst = os.path.join(td, 'in'), os.path.join(td, 'out.jpg')
+            open(src, 'wb').write(raw)
+            subprocess.run(['convert', src + '[0]', '-resize', '1200x1200>', '-quality', '85', dst], check=True)
+            raw = open(dst, 'rb').read()
     mime = 'image/png' if raw[:4] == b'\x89PNG' else 'image/jpeg'
     data = {'photo': f"data:{mime};base64," + base64.b64encode(raw).decode(), 'mall': p['mall'], 'name': clean(p['name']),
             'off': r['off'], 'org': won(p['org']), 'sale': won(p['sale']), 'at': f"{now.month}/{now.day} {now.hour}시"}
@@ -123,8 +131,15 @@ def make_card(r):
     out = os.path.join(ROOT, rel)
     html = os.path.join(ROOT, '.tools/threads/hotdeal-card.html')
     js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});"
-          "await p.goto(process.argv[1]);await p.waitForTimeout(2500);await p.screenshot({path:process.argv[2],type:'jpeg',quality:90});await b.close()})()")
-    subprocess.run(['node', '-e', js, 'file://' + html + '#' + urllib.parse.quote(json.dumps(data)), out], check=True, capture_output=True, cwd=ROOT)
+          "const d=require('fs').readFileSync(process.argv[3],'utf8');await p.goto(process.argv[1]+'#'+encodeURIComponent(d));await p.waitForTimeout(2500);await p.screenshot({path:process.argv[2],type:'jpeg',quality:90});await b.close()})()")
+    # 사진 데이터는 명령줄 길이 한도(128KB)를 넘으므로 임시 파일로 넘김(2026-12-11)
+    import tempfile
+    with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf8') as tf:
+        json.dump(data, tf, ensure_ascii=False)
+    try:
+        subprocess.run(['node', '-e', js, 'file://' + html, out, tf.name], check=True, capture_output=True, cwd=ROOT)
+    finally:
+        os.unlink(tf.name)
     return rel
 
 
