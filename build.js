@@ -707,7 +707,7 @@ var order=CATS.map(function(c){return c[0]});all.forEach(function(p){p.c=cat(p)}
 const homeLd = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'WebSite', '@id': SITE_URL + '/#website', url: SITE_URL + '/', name: SITE_NAME, description: SITE_DESC, inLanguage: 'ko',
     publisher: { '@id': SITE_URL + '/#organization' } },
-  Object.assign({ '@type': 'Organization', '@id': ORG_ID, name: SITE_NAME, url: SITE_URL + '/', logo: DEFAULT_OG },
+  Object.assign({ '@type': 'Organization', '@id': ORG_ID, name: SITE_NAME, url: SITE_URL + '/', logo: DEFAULT_OG }, CONFIG.alternateName ? { alternateName: CONFIG.alternateName } : {},
     SAME_AS.length ? { sameAs: SAME_AS } : {}, OPERATOR ? { founder: { '@type': 'Person', name: OPERATOR } } : {}),
   { '@type': 'ItemList', itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE_URL}/p/${p.slug}/`, name: p.title })) }
 ] };
