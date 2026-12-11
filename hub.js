@@ -1,0 +1,193 @@
+// Brand Ai Hub 공통 모듈 (2026-12-11) — 4개 사이트(쇼핑·교육·스포츠·디지털) build.js 가 함께 씁니다.
+// 이 파일은 4개 저장소에 똑같이 복사합니다. 고칠 때는 my-page/hub.js 를 고치고 나머지 3곳에 복사하세요.
+// 원칙: 화면에 나오는 숫자는 모두 실제 글 파일에서 센 값입니다. 조회수·사용자 수 같은 확인할 수 없는 통계는 만들지 않습니다.
+//
+// 하는 일
+//  1) 홈: 검색창+추천 검색어, 4개 분야, TODAY'S INSIGHT(4개 분야 최신 글), PRODUCT LAB 미리보기, TRUST DATA 요약, 브랜드 소개
+//  2) /trust/ 신뢰 데이터 센터: 글마다 근거 종류·원문 출처 수·기준일·제휴 여부 표
+//  3) /search/ 통합 검색: 4개 사이트의 search.json 을 브라우저에서 함께 찾음
+//  4) hub-summary.json: 다른 사이트 홈이 가져다 쓰는 요약(글 수·최신 글)
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const cp = require('child_process');
+
+const SITES = [
+  { key: 'shop', en: 'SHOPPING', name: '쇼핑·생활', brand: 'Brand Ai Hub', url: 'https://brandaihub.com', dir: 'my-page', desc: '생활가전·식품·생활 안전을 공식 시험 자료로 비교' },
+  { key: 'edu', en: 'EDUCATION', name: '교육', brand: 'Brand Ai Edu', url: 'https://edu.brandaihub.com', dir: 'brand-ai-edu', desc: '입시·자격증·장학금 일정과 제도 정리' },
+  { key: 'sports', en: 'SPORTS', name: '스포츠', brand: 'Brand Ai Sports', url: 'https://sports.brandaihub.com', dir: 'brand-ai-sports', desc: '경기 결과·기록·규정·일정 정리' },
+  { key: 'digital', en: 'DIGITAL', name: '디지털', brand: 'Brand Ai Digital', url: 'https://digital.brandaihub.com', dir: 'brand-ai-digital', desc: 'AI 도구·앱 요금제·보안 사고 대응' }
+];
+const CACHE = '.hub-cache.json';
+
+// 글 성격(근거 종류) — basis 문구로 공식자료 / 공식자료+보도 / 보도 위주를 나눔 (쇼핑 build.js 의 sourceKind 와 같은 기준)
+const OFFICIAL_RX = /소비자원|식품의약품안전처|식약처|공정거래위원회|국가기술표준원|한국전력|아리수|상수도|정책브리핑|보도자료|보도참고자료|고객지원|학회|University|Extension|Vaisala|농촌진흥청|질병관리청|해양수산부|지식재산처|관세청|생활법령|뉴스룸|소방청|소방안전본부|소방서|보건환경연구원|농업기술원|농촌경제연구원|서울특별시|서울시|부산광역시|공식|교육부|교육청|평가원|대교협|큐넷|산업인력공단|국가법령|KBO|KBL|WKBL|K리그|한국프로축구연맹|대한축구협회|BWF|FIFA|MLB|구단|금융감독원|개인정보보호위원회|과학기술정보통신부|방송통신위원회|KISA|한국인터넷진흥원|OpenAI|Google|Anthropic|애플|삼성전자|도움말|고객센터/;
+const MEDIA_RX = /일보|신문|뉴스(?!룸)|경제(?!교육)|방송|위키트리|코메디닷컴|블로터|지디넷|타임스|매일|YTN|SBS|KBS|MBC|GQ|미디어|포스트|프라임|육아크루|직썰|케이벤치|이투데이|노컷|이데일리|모닝|코스인|머니투데이|칼럼|뷰어스|뉴시스|연합|시사저널|데일리시큐|저널|스포티비|베스트일레븐|Goal|ESPN|Sports Illustrated|beIN|OneFootball|디지털데일리|보안뉴스/;
+const KIND = {
+  pick: ['추천·비교', '공개된 시험 수치를 같은 기준으로 비교해 고른 글'],
+  official: ['공식자료 정리', '공공기관·제조사·주최 기관 자료를 직접 확인해 정리한 글'],
+  mixed: ['공식자료·보도 종합', '공식 발표와 이를 전한 언론 보도를 대조해 정리한 글'],
+  media: ['보도 종합', '여러 언론 보도를 대조해 정리한 글(공식 원문을 찾지 못한 내용은 보도 기준)']
+};
+function kindOf(p) {
+  if (p.type === '추천') return 'pick';
+  const b = String(p.basis || '').replace(/KDI 경제교육·정보센터/g, '').replace(/하이서울뉴스|내 손안에 서울/g, '서울시');
+  const off = OFFICIAL_RX.test(b), med = MEDIA_RX.test(b);
+  if (off && !med) return 'official';
+  if (off && med) return 'mixed';
+  return med ? 'media' : 'official';
+}
+function refCount(p, siteUrl) {
+  const html = p.html || '';
+  const i = html.search(/<h2[^>]*>\s*(참고한 자료|참고 자료|출처|참고)/);
+  if (i < 0) return 0;
+  const seen = new Set();
+  for (const m of html.slice(i).matchAll(/<a href="(https?:\/\/[^"]+)"/g)) { const u = m[1].replace(/&amp;/g, '&'); if (!u.startsWith(siteUrl)) seen.add(u); }
+  return seen.size;
+}
+function dataDate(p, fmt) {
+  const dm = String(p.text || '').match(/정보 기준일[:：]\s*(\d{4})(?:-|년\s*)(\d{1,2})(?:-|월\s*)(\d{1,2})/);
+  return dm ? `${dm[1]}.${dm[2].padStart(2, '0')}.${dm[3].padStart(2, '0')}` : fmt(p.updated || p.date);
+}
+
+// ---- 다른 사이트 요약 읽기: ① 같은 컴퓨터의 저장소 폴더 → ② 배포된 hub-summary.json → ③ 지난번 저장본 ----
+const fm = (text, key) => { const m = text.match(new RegExp('^' + key + ':\\s*["\']?(.*?)["\']?\\s*$', 'm')); return m ? m[1] : ''; };
+const slugOf = name => { const b = name.replace(/\.md$/, '').normalize('NFC'); return /^[a-z0-9][a-z0-9_-]*$/i.test(b) ? b.toLowerCase() : 'post-' + crypto.createHash('sha1').update(b).digest('hex').slice(0, 8); };
+function summaryFromDir(dir) {
+  const files = [];
+  for (const d of [dir, path.join(dir, 'posts')]) {
+    if (!fs.existsSync(d)) continue;
+    for (const f of fs.readdirSync(d)) if (f.endsWith('.md') && f !== 'README.md') files.push(path.join(d, f));
+  }
+  if (!files.length) return null;
+  const list = [];
+  for (const f of files) {
+    const t = fs.readFileSync(f, 'utf8');
+    if (!/^---\s*\n/.test(t) || fm(t, 'noindex') === 'true' || fm(t, 'draft') === 'true') continue;
+    const title = fm(t, 'title'); if (!title) continue;
+    list.push({ t: title, u: `/p/${slugOf(path.basename(f))}/`, d: fm(t, 'date'), c: fm(t, 'category') });
+  }
+  list.sort((a, b) => String(b.d).localeCompare(String(a.d)));
+  return { count: list.length, latest: list.slice(0, 10) };
+}
+function summaryFromWeb(url) {
+  try {
+    const out = cp.execFileSync('curl', ['-sf', '--max-time', '8', url + '/hub-summary.json'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    const j = JSON.parse(out);
+    return j && typeof j.count === 'number' ? j : null;
+  } catch (e) { return null; }
+}
+
+module.exports = function hub(ctx) {
+  const { OUT, SITE_URL, posts, esc, formatDate, getField } = ctx;
+  const me = SITES.find(s => s.url === SITE_URL) || SITES[0];
+  const live = posts.filter(p => !p.noindex);
+  const mySummary = {
+    count: live.length,
+    latest: live.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 10).map(p => ({ t: p.title, u: `/p/${p.slug}/`, d: p.date, c: p.category }))
+  };
+  fs.writeFileSync(path.join(OUT, 'hub-summary.json'), JSON.stringify(Object.assign({ site: me.key, built: new Date().toISOString() }, mySummary)));
+
+  let cache = {};
+  try { cache = JSON.parse(fs.readFileSync(CACHE, 'utf8')); } catch (e) {}
+  const data = {};
+  for (const s of SITES) {
+    if (s === me) { data[s.key] = mySummary; continue; }
+    const got = summaryFromDir(path.join(__dirname, '..', s.dir)) || summaryFromWeb(s.url) || cache[s.key] || null;
+    data[s.key] = got;
+    if (got) cache[s.key] = got;
+  }
+  try { fs.writeFileSync(CACHE, JSON.stringify(cache)); } catch (e) {}
+
+  // ---- 홈 조각 ----
+  const kw = (() => {
+    const out = [];
+    const src = live.slice().sort((a, b) => (b.type === '추천') - (a.type === '추천') || String(b.date).localeCompare(String(a.date)));
+    for (const p of src) { const k = (getField(p.text, 'keyword') || '').trim(); if (k && k.length <= 16 && !out.includes(k)) out.push(k); if (out.length >= 6) break; }
+    return out;
+  })();
+  const heroExtra = `<form class="hero-search" action="/search/" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input name="q" type="search" placeholder="쇼핑·교육·스포츠·디지털 글을 한 번에 검색" aria-label="4개 분야 통합 검색"><button type="submit">검색</button></form>
+${kw.length ? `<p class="hero-kw"><span>추천 검색어</span>${kw.map(k => `<a href="/search/?q=${encodeURIComponent(k)}">${esc(k)}</a>`).join('')}</p>` : ''}`;
+
+  const services = `<section class="hub-sec" aria-labelledby="hub-svc-h"><div class="hub-h"><div><small>4 SECTIONS</small><h2 id="hub-svc-h">분야별로 찾기</h2></div></div>
+<nav class="hub-svc">${SITES.map(s => { const d = data[s.key]; return `<a href="${s === me ? '/' : s.url + '/'}"${s === me ? ' class="on" aria-current="page"' : ''}><em>${s.en}</em><b>${esc(s.name)}</b><span>${esc(s.desc)}</span><i>${d ? `글 ${d.count}편` : ''}${s === me ? ' · 지금 보는 곳' : ''}</i></a>`; }).join('')}</nav></section>`;
+
+  const insight = (() => {
+    const pool = [];
+    for (const s of SITES) { const d = data[s.key]; if (!d) continue; for (const x of d.latest.slice(0, 3)) pool.push(Object.assign({ s }, x)); }
+    // 분야마다 최신 2개씩 먼저 고른 뒤 날짜순 → 한 분야가 목록을 다 차지하지 않게
+    const pick = [];
+    for (const s of SITES) pick.push(...pool.filter(x => x.s === s).slice(0, 2));
+    pick.sort((a, b) => String(b.d).localeCompare(String(a.d)));
+    if (!pick.length) return '';
+    return `<section class="hub-sec" aria-labelledby="hub-ins-h"><div class="hub-h"><div><small>TODAY'S INSIGHT</small><h2 id="hub-ins-h">4개 분야 새 글</h2><p>분야마다 가장 최근에 올라온 글 2개씩입니다.</p></div></div>
+<ul class="hub-ins">${pick.slice(0, 8).map(x => `<li><a href="${x.s === me ? '' : x.s.url}${esc(x.u)}"><span class="tg">${esc(x.s.name)}<i>${esc(x.c || '')} · ${esc(formatDate(x.d))}</i></span><strong>${esc(x.t)}</strong></a></li>`).join('')}</ul></section>`;
+  })();
+
+  const labTeaser = lab => {
+    if (!lab || !lab.length) {
+      return `<section class="hub-sec" aria-labelledby="hub-lab-h"><div class="hub-h"><div><small>PRODUCT LAB</small><h2 id="hub-lab-h">공식 시험 데이터로 제품 비교</h2><p>한국소비자원 시험값으로 가습기·탄소매트 등을 같은 기준으로 비교합니다.</p></div><a class="hub-more" href="${SITES[0].url}/lab/">PRODUCT LAB 열기</a></div></section>`;
+    }
+    return `<section class="hub-sec" aria-labelledby="hub-lab-h"><div class="hub-h"><div><small>PRODUCT LAB</small><h2 id="hub-lab-h">공식 시험 데이터로 제품 비교</h2><p>${lab.length}개 분류 ${lab.reduce((s, c) => s + c.N, 0)}개 제품 · 한국소비자원 시험값 기준</p></div><a class="hub-more" href="/lab/">전체 보기</a></div>
+<div class="hub-lab">${lab.slice(0, 6).map(c => `<a href="/compare/${esc(c.slug)}/"><b>${esc(c.name)} ${c.N}개 비교</b><span>${esc(c.src)}</span>${c.top ? `<span class="k">${esc(c.top)}</span>` : ''}</a>`).join('')}</div></section>`;
+  };
+
+  // ---- 신뢰 데이터 ----
+  const rows = live.map(p => ({ p, kind: kindOf(p), n: refCount(p, SITE_URL), dd: dataDate(p, formatDate), up: formatDate(p.updated || p.date) }));
+  const cnt = k => rows.filter(r => r.kind === k).length;
+  const totalRefs = rows.reduce((s, r) => s + r.n, 0);
+  const lastUp = rows.map(r => String(r.p.updated || r.p.date)).sort().pop();
+  const affN = rows.filter(r => r.p.affiliate).length;
+  const trustStats = `<div class="hub-trust"><div><b>${rows.length}</b><span>공개한 글</span></div><div><b>${totalRefs}</b><span>글 끝에 단 원문 출처 링크</span></div><div><b>${cnt('official') + cnt('pick')}</b><span>공식자료 정리·시험 수치 비교 글</span></div><div><b>${esc(formatDate(lastUp))}</b><span>마지막 수정일</span></div></div>`;
+  const trustHome = `<section class="hub-sec" aria-labelledby="hub-tr-h"><div class="hub-h"><div><small>TRUST DATA</small><h2 id="hub-tr-h">이 사이트의 근거 현황</h2></div><a class="hub-more" href="/trust/">글별로 보기</a></div>${trustStats}
+<p class="hub-trust-note">숫자는 글 파일에서 자동으로 센 값입니다. 공식자료·보도 종합 ${cnt('mixed')}편, 보도 종합 ${cnt('media')}편${affN ? `, 제휴 링크가 있는 글 ${affN}편` : ', 제휴 링크 없음'}. 직접 시험한 글은 없습니다.</p></section>`;
+
+  const about = (title, text, links) => `<section class="hub-sec"><div class="hub-about"><div><h2>${esc(title)}</h2><p>${esc(text)}</p></div><nav aria-label="운영 정보">${links.map(([u, t]) => `<a href="${u}">${esc(t)}</a>`).join('')}</nav></div></section>`;
+
+  // ---- /trust/ 페이지 본문 ----
+  const trustBody = (others) => {
+    const sorted = rows.slice().sort((a, b) => String(b.p.updated || b.p.date).localeCompare(String(a.p.updated || a.p.date)));
+    return `<p>이 페이지는 ${esc(me.brand)}에 공개한 글 ${rows.length}편의 <b>근거 종류, 원문 출처 수, 정보 기준일, 제휴 여부</b>를 글 파일에서 자동으로 모은 표입니다. 글을 고치면 다음 배포 때 함께 바뀝니다. (집계 ${esc(formatDate(new Date().toISOString()))})</p>
+${trustStats}
+<h2>글 성격은 이렇게 나눕니다</h2>
+<ul>${Object.entries(KIND).map(([k, [l, d]]) => `<li><span class="kind kind-${k === 'pick' ? 'official' : k}">${l}</span> ${esc(d)} — ${cnt(k)}편</li>`).join('')}</ul>
+<p>판단은 글 머리의 「검증 정보」 근거 항목을 기준으로 합니다. 공공기관·제조사·주최 기관 자료만 있으면 공식자료 정리, 언론 보도가 섞이면 종합으로 표시합니다. 이 사이트는 제품이나 서비스를 직접 시험하지 않습니다.</p>
+<h2>글별 근거 표</h2>
+<div class="hub-table-wrap"><table class="hub-table"><thead><tr><th>글</th><th>분류</th><th>글 성격</th><th>원문 출처</th><th>정보 기준일</th><th>마지막 수정</th><th>제휴</th></tr></thead><tbody>
+${sorted.map(r => `<tr><td><a href="/p/${esc(r.p.slug)}/">${esc(r.p.title)}</a></td><td>${esc(r.p.category)}</td><td><span class="kind kind-${r.kind === 'pick' ? 'official' : r.kind}">${KIND[r.kind][0]}</span></td><td class="n">${r.n}곳</td><td class="n">${esc(r.dd)}</td><td class="n">${esc(r.up)}</td><td>${r.p.affiliate ? '있음' : '없음'}</td></tr>`).join('')}
+</tbody></table></div>
+<h2>광고·제휴 투명성</h2>
+<p>${affN ? `제휴 링크가 있는 글은 ${affN}편이며, 글 머리와 링크 옆에 표시합니다. 구매하면 수수료를 받지만 선정과 순위에는 영향을 주지 않습니다. 제품 협찬은 받지 않습니다.` : '이 사이트의 글에는 제휴 링크와 협찬이 없습니다.'} 자세한 기준은 ${others.map(([u, t]) => `<a href="${u}">${esc(t)}</a>`).join(' · ')}에 있습니다.</p>
+<h2>다른 분야의 신뢰 데이터</h2>
+<ul>${SITES.filter(s => s !== me).map(s => `<li><a href="${s.url}/trust/">${esc(s.brand)} (${esc(s.name)})</a></li>`).join('')}</ul>`;
+  };
+
+  // ---- /search/ 통합 검색 ----
+  const searchBody = (hotdeal) => {
+    const eg = kw.slice(0, 5);
+    return `<form class="sr-form" role="search" onsubmit="return false"><input id="sr-q" type="search" placeholder="쇼핑·교육·스포츠·디지털 글을 한 번에 검색" aria-label="4개 분야 통합 검색" autocomplete="off"></form>
+<p class="sr-eg">${eg.length ? '예: ' + eg.map(e => `<button type="button" class="sr-chip">${esc(e)}</button>`).join('') : ''}</p>
+<p class="sr-scope" id="sr-scope"></p>
+<p class="sr-info" id="sr-info" aria-live="polite"></p><ul class="sr-list" id="sr-list"></ul>
+${hotdeal ? '<p class="sr-deal" id="sr-deal" hidden></p>' : ''}
+<p class="pf-note">제목·설명·주제어에서 글자를 찾는 검색입니다. 질문을 이해해 답을 만들어 주는 AI 검색은 아닙니다.</p>
+<style>.sr-form input{width:100%;font:inherit;font-size:1.05rem;padding:14px 16px;border:1px solid var(--line);border-bottom:2px solid var(--charcoal);border-radius:2px;background:var(--surface)}.sr-eg{margin:12px 0 4px;font-size:.85rem;color:var(--ink-muted)}.sr-chip{font:inherit;font-size:.82rem;margin:4px 6px 0 0;padding:6px 11px;border:1px solid var(--line);background:var(--surface);border-radius:2px;cursor:pointer;color:var(--ink-sub)}.sr-scope{font-size:.78rem;color:var(--ink-muted)}.sr-info{font-size:.88rem;color:var(--ink-muted)}.sr-list{list-style:none;padding:0!important}.sr-list li{padding:14px 0;border-bottom:1px solid var(--line);margin:0!important}.sr-list a{font-weight:700;text-decoration:none;color:var(--ink)}.sr-list small{display:block;color:var(--ink-muted);margin-top:4px;line-height:1.5}.sr-list em{font-style:normal;font-size:.72rem;font-weight:700;color:var(--gold-ink);margin-right:6px}.sr-list .st{display:inline-block;font-size:.7rem;font-weight:700;padding:0 6px;margin-right:6px;border:1px solid var(--line);color:var(--ink-sub)}</style>
+<script>(function(){var S=${JSON.stringify(SITES.map(s => ({ k: s.key, n: s.name, u: s.url, me: s === me })))};var I=[],ok=[],q=document.getElementById('sr-q'),L=document.getElementById('sr-list'),N=document.getElementById('sr-info'),C=document.getElementById('sr-scope'),H=document.getElementById('sr-deal');
+function e(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function run(){var v=q.value.trim().toLowerCase();try{history.replaceState(null,'',v?'?q='+encodeURIComponent(q.value.trim()):location.pathname)}catch(x){}
+C.textContent=ok.length?'검색 범위: '+ok.join(' · ')+' (글 '+I.length+'편)':'';
+if(!v){L.innerHTML='';N.textContent='';if(H)H.hidden=true;return}
+var ws=v.split(/\\s+/),r=I.map(function(p){var t=p.t.toLowerCase(),all=(p.t+' '+p.d+' '+p.c+' '+p.k).toLowerCase(),sc=0;for(var i=0;i<ws.length;i++){var w=ws[i];if(all.indexOf(w)<0)return null;sc+=t.indexOf(w)>-1?3:1}return{p:p,s:sc+(p.y||0)+(p.me?.5:0)}}).filter(Boolean).sort(function(a,b){return b.s-a.s});
+N.textContent=r.length?'“'+q.value.trim()+'” 관련 글 '+r.length+'편':'“'+q.value.trim()+'”에 맞는 글이 아직 없습니다. 단어를 줄이거나 다른 말로 찾아보세요.';
+L.innerHTML=r.slice(0,60).map(function(o){var p=o.p;return '<li><span class="st">'+e(p.sn)+'</span>'+(p.y?'<em>비교·추천</em>':'')+'<a href="'+e(p.href)+'">'+e(p.t)+'</a><small>'+e(p.c)+(p.m?' · 수정 '+e(p.m):'')+' — '+e(p.d)+'</small></li>'}).join('');
+if(H){H.hidden=false;H.innerHTML='<a href="/hotdeals/?q='+encodeURIComponent(q.value.trim())+'">“'+e(q.value.trim())+'” 할인 상품은 오늘의 핫딜에서 찾기 &rarr;</a> <small>(제휴 링크)</small>'}}
+q.addEventListener('input',run);[].forEach.call(document.querySelectorAll('.sr-chip'),function(b){b.onclick=function(){q.value=b.textContent;run()}});
+try{var q0=new URLSearchParams(location.search).get('q');if(q0)q.value=q0}catch(x){}
+var left=S.length;S.forEach(function(s){fetch((s.me?'':s.u)+'/search.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){d.forEach(function(p){p.sn=s.n;p.me=s.me;p.href=/^https?:/.test(p.u)?p.u:(s.me?'':s.u)+p.u;I.push(p)});ok.push(s.n)}).catch(function(){}).then(function(){if(--left===0&&!I.length)N.textContent='검색 목록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.';run()})})})();</script>`;
+  };
+  const searchIndex = extra => live.map(p => ({ u: `/p/${p.slug}/`, t: p.title, d: p.desc, c: p.category, y: p.type === '추천' ? 1 : 0, m: formatDate(p.updated || p.date),
+    k: [getField(p.text, 'keyword'), getField(p.text, 'related')].join(' ') })).concat(extra || []);
+
+  return { SITES, me, data, heroExtra, services, insight, labTeaser, trustHome, about, trustBody, searchBody, searchIndex, kindOf };
+};
+module.exports.SITES = SITES;

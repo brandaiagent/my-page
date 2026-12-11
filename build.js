@@ -85,7 +85,7 @@ const REDIRECT_JS = REDIRECT_HOSTS.length
 const OUT = 'dist';
 const SOURCE_DIRS = ['.', 'posts'];
 const DEFAULT_OG = `${SITE_URL}/images/og-cover-v2.jpg`; // 대표 이미지가 없는 페이지의 공유 미리보기
-const SKIP = new Set(['dist', 'node_modules', 'posts', 'build.js', 'package.json', 'package-lock.json', 'vercel.json', 'site.config.json', 'functions', 'data', 'platform.js']);
+const SKIP = new Set(['dist', 'node_modules', 'posts', 'build.js', 'hub.js', 'package.json', 'package-lock.json', 'vercel.json', 'site.config.json', 'functions', 'data', 'platform.js']);
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const decode = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
@@ -386,7 +386,7 @@ function trustPage(t) {
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#101d30" />
+  <meta name="theme-color" content="#FAF9F6" />
   ${REDIRECT_JS}
   ${ADSENSE_HEAD}
   <script src="/sites-menu.js" defer></script>
@@ -532,7 +532,7 @@ function postPage(p) {
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#101d30" />
+  <meta name="theme-color" content="#FAF9F6" />
   ${REDIRECT_JS}
   ${ADSENSE_HEAD}
   <script src="/sites-menu.js" defer></script>
@@ -650,6 +650,11 @@ function postPage(p) {
 </body>
 </html>`;
 }
+// 허브 공통 모듈(2026-12-11): 홈 4개 분야·새 글·신뢰 데이터, /trust/, 통합 검색 — 4개 사이트 공통 hub.js
+const HUB = require('./hub.js')({ OUT, SITE_URL, posts, esc, formatDate, getField });
+const PF = fs.existsSync('platform.js') ? require('./platform.js')({ OUT, SITE_URL, SITE_NAME, esc, trustPage, posts }) : null;
+TRUST.push({ slug: 'trust', nav: '신뢰 데이터', title: '신뢰 데이터 센터 — 글별 근거·출처·기준일·제휴 현황', desc: `${SITE_NAME}에 공개한 글의 근거 종류, 원문 출처 수, 정보 기준일, 제휴 여부를 글 파일에서 자동으로 모은 표입니다.`,
+  body: HUB.trustBody(TRUST.filter(t => ['editorial', 'disclosure'].includes(t.slug)).map(t => [`/${t.slug}/`, t.title])), last: new Date().toISOString() });
 for (const p of posts) {
   const dir = path.join(OUT, 'p', p.slug);
   fs.mkdirSync(dir, { recursive: true });
@@ -766,21 +771,18 @@ g.innerHTML=it.map(function(p){return '<a class="rd-d" href="'+e(p.buyurl)+'" re
 // 오늘의 추천글(TOP PICK 글 중 날짜마다 1개씩 돌아가며) + 핫딜 바로가기 버튼 (2026-12-05)
 const PICKS = posts.filter(p => p.type === '추천').map(p => ({ u: `/p/${p.slug}/`, t: p.title, d: getField(p.text, 'description'), i: homeThumb(getField(p.text, 'thumbnail') || getField(p.text, 'image') || getField(p.text, 'cover')), c: p.category, dt: p.date ? formatDate(p.date) : '' }));
 const pickHtml = x => `<a class="rd-pick" id="rd-pick" href="${esc(x.u)}"><span class="im">${x.i ? `<img src="${esc(x.i)}" alt="" fetchpriority="high" decoding="async">` : ''}<span class="bd">TOP PICK</span></span><span class="tg">${esc(x.c)}</span><strong>${esc(x.t)}</strong>${x.d ? `<span class="ds">${esc(x.d)}</span>` : ''}<span class="dt">${esc(x.dt)}</span></a>`;
-const HOME_TOP = `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap"><style>.rd-st{position:relative;gap:14px!important;padding:16px 18px!important;margin-top:12px!important;border:0!important;border-radius:4px;background:#1c1a17!important;color:#f5efe4!important;overflow:hidden}.rd-st:before{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border:1px solid rgba(181,139,85,.35);border-radius:50%}.rd-st .stp{display:none!important}.rd-st .tx{position:relative}.rd-st .lb{display:block;font-family:var(--serif);font-size:.72rem;letter-spacing:.08em;color:#c9a46e;margin-bottom:3px}.rd-st b{font-family:var(--font)!important;font-weight:800!important;font-size:1.15rem!important;letter-spacing:-.02em;color:#fff}.rd-st b em{color:#c9a46e!important}.rd-st .ct{color:#bfb6a8!important;font-size:.76rem!important;margin-top:4px!important}.rd-st .tm{display:inline-block!important;margin-top:8px!important;padding:3px 8px;border:1px solid rgba(181,139,85,.5);border-radius:3px;color:#bfb6a8!important;font-size:.72rem!important;font-weight:600!important}.rd-st .tm[hidden]{display:none!important}.rd-st .tm i{color:#e2c48f!important;font-size:.85rem!important}.rd-st .ar{position:relative;flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#b58b55;color:#fff;font-size:1rem!important}</style><a class="rd-st" href="/hotdeals/"><span class="stp" aria-hidden="true"></span><span class="tx"><span class="lb">TODAY'S DEAL</span><b>오늘의 <em>핫딜</em></b><span class="ct"><span>식품</span> · <span>생활·주방</span> · <span>건강</span> · <span>가전·디지털</span> · <span>스포츠·레저</span> · <span>여행·티켓</span> · <span>명품·패션</span> · <span>기타</span></span><span class="tm" id="rd-tm" hidden>다음 갱신까지 <i id="rd-tmv"></i></span></span><span class="ar" aria-hidden="true">→</span></a>` +
-  (PICKS.length ? `<section class="rd-today"><div class="sec-head"><h2>오늘의 추천글</h2><p>시험 수치로 고른 TOP PICK 글을 하루 하나씩 골라 드려요</p></div>${pickHtml(PICKS[0])}</section>
-<script>(function(){var P=${JSON.stringify(PICKS).replace(/</g, '\\u003c')};if(P.length<2)return;var d=Math.floor((Date.now()+324e5)/864e5)%P.length,x=P[d],a=document.getElementById('rd-pick');if(!a||!d)return;function e(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}a.href=x.u;a.innerHTML='<span class="im">'+(x.i?'<img src="'+e(x.i)+'" alt="" decoding="async">':'')+'<span class="bd">TOP PICK</span></span><span class="tg">'+e(x.c)+'</span><strong>'+e(x.t)+'</strong>'+(x.d?'<span class="ds">'+e(x.d)+'</span>':'')+'<span class="dt">'+e(x.dt)+'</span>'})();</script>` : '');
-// 홈 첫 화면(2026-12-07 v3): 아이보리 패널 안에 검색창 + 아래 원칙 3개
-{
-  const heroExtra = `<form class="hero-search" action="/search/" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input name="q" type="search" placeholder="찾는 제품·정보 검색" aria-label="글·제품 검색"><button type="submit">검색</button></form>
-<ul class="hero-stats" aria-label="이 사이트의 원칙"><li>공식 시험·자료 근거</li><li>제품 협찬 없음</li><li>출처·계산식 공개</li></ul>`;
-  if (!home.includes('<!--hero-extra-->')) console.warn('경고: index.html 에서 홈 첫 화면 자리(hero-extra)를 찾지 못했습니다.');
-  home = home.replace('<!--hero-extra-->', heroExtra);
-}
-if (fs.existsSync('functions/api/hotdeals.js')) home = home.replace('<main id="app">', HOME_DEALS.replace(/<form class="rd-search"[\s\S]*?<\/form>/, HOME_TOP) + '<main id="app">');
+// 홈 구성 (2026-12-11 허브 리디자인): 첫 화면(검색·추천 검색어) → 4개 분야 → TODAY'S INSIGHT → 에디터 추천 → PRODUCT LAB(+핫딜) → 분야별 최신 글 → TRUST DATA → 소개
+const EDITOR = PICKS.length ? `<section class="hub-sec" aria-labelledby="hub-pk-h"><div class="hub-h"><div><small>EDITOR'S PICK</small><h2 id="hub-pk-h">에디터 추천</h2><p>시험 수치로 고른 추천 글을 날마다 하나씩 바꿔 보여 드립니다.</p></div></div>${pickHtml(PICKS[0])}</section>
+<script>(function(){var P=${JSON.stringify(PICKS).replace(/</g, '\\u003c')};if(P.length<2)return;var d=Math.floor((Date.now()+324e5)/864e5)%P.length,x=P[d],a=document.getElementById('rd-pick');if(!a||!d)return;function e(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}a.href=x.u;a.innerHTML='<span class="im">'+(x.i?'<img src="'+e(x.i)+'" alt="" decoding="async">':'')+'<span class="bd">TOP PICK</span></span><span class="tg">'+e(x.c)+'</span><strong>'+e(x.t)+'</strong>'+(x.d?'<span class="ds">'+e(x.d)+'</span>':'')+'<span class="dt">'+e(x.dt)+'</span>'})();</script>` : '';
+const HAS_DEALS = fs.existsSync('functions/api/hotdeals.js');
+const DEAL_LINK = HAS_DEALS ? `<a class="rd-st" href="/hotdeals/"><span class="tx"><span class="lb">TODAY'S DEAL · 제휴</span><b>오늘의 <em>핫딜</em></b><span class="ct">식품 · 생활·주방 · 건강 · 가전·디지털 · 스포츠·레저 · 여행·티켓 · 명품·패션 할인 모음. 가격만 보여 주고 성능 평가는 하지 않습니다.</span><span class="tm" id="rd-tm" hidden>다음 갱신까지 <i id="rd-tmv"></i></span></span><span class="ar" aria-hidden="true">→</span></a>${HOME_DEALS.replace(/<section class="rd-deals"[\s\S]*?<\/section>\s*/, '')}` : '';
+const LAB = HUB.labTeaser(PF && PF.lab).replace(/<\/section>$/, `${DEAL_LINK}</section>`);
+const LATEST_H = `<div class="hub-sec hub-latest"><div class="hub-h"><div><small>LATEST</small><h2>분야별 최신 글</h2><p>탭을 누르면 분류별로 볼 수 있습니다.</p></div></div></div>`;
+if (!home.includes('<!--hero-extra-->')) console.warn('경고: index.html 에서 홈 첫 화면 자리(hero-extra)를 찾지 못했습니다.');
+home = home.replace('<!--hero-extra-->', HUB.heroExtra);
+home = home.replace('<main id="app">', HUB.services + HUB.insight + EDITOR + LAB + LATEST_H + '<main id="app">');
+home = home.replace('</main>', '</main>\n' + HUB.trustHome + HUB.about(`${SITE_NAME} 소개`, SITE_DESC, [['/about/', '소개'], ['/editorial/', '편집 원칙'], ['/disclosure/', '광고·제휴 고지'], ['/trust/', '신뢰 데이터 센터']].filter(([u]) => TRUST.some(t => `/${t.slug}/` === u))));
 home = home.replace('</footer>', '</footer>\n  ' + trustNav());
-// BRANDAI HUB 2.0 진입 영역(기존 메인 유지, 위에 덧붙이기만)
-const PF_SUMMARY = fs.existsSync('data/products') ? (() => { const cs = JSON.parse(fs.readFileSync('data/categories.json', 'utf8')), n = fs.readdirSync('data/products').filter(f => f.endsWith('.json')).length; return `${cs.map(c => c.name).slice(0, 3).join('·')} 등 ${n}개 · 소비자원 시험값`; })() : '';
-if (fs.existsSync('data/categories.json')) home = home.replace(/(<a class="rd-st"[\s\S]*?<\/a>)/, (m) => m + `<style>.pf-entry{margin:12px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.pf-entry a{position:relative;display:block;background:#fbf8f2;border:1px solid #e2d6bf;border-radius:4px;padding:14px 34px 14px 16px;text-decoration:none;color:#1c1a17;transition:border-color .2s}.pf-entry a:hover{border-color:#b58b55}.pf-entry i{display:block;font-style:normal;font-family:var(--serif);font-size:.78rem;color:#8f693b;letter-spacing:.04em;margin-bottom:4px}.pf-entry b{display:block;font-size:1rem;letter-spacing:-.02em}.pf-entry span{display:block;font-size:.8rem;color:#6b6358;margin-top:3px;line-height:1.45}.pf-entry a:after{content:'→';position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#8f693b}@media(max-width:600px){.pf-entry{gap:8px}.pf-entry a{padding:12px 28px 12px 12px}.pf-entry a:after{right:10px}}</style><nav class="pf-entry" aria-label="비교·계산기"><a href="/products/"><i>COMPARE</i><b>상품 비교</b><span>${PF_SUMMARY}</span></a><a href="/tools/humidifier-electricity/"><i>CALCULATOR</i><b>전기요금 계산기</b><span>내 사용 시간으로 다시 계산</span></a></nav>`);
 fs.writeFileSync(path.join(OUT, 'index.html'), home);
 
 // ---------- sitemap / robots / posts.json ----------
@@ -794,7 +796,7 @@ const urls = [`<url><loc>${SITE_URL}/</loc></url>`].concat(posts.filter(p => !p.
 }), TRUST.concat(CAT_PAGES).map(t => `<url><loc>${SITE_URL}/${t.slug}/</loc>${t.last && kstIso(t.last) ? `<lastmod>${kstIso(t.last).slice(0, 10)}</lastmod>` : ''}</url>`));
 // BRANDAI HUB 2.0 새 경로(/products/ /compare/ /tools/) — 기존 주소는 그대로 두고 덧붙이기만 합니다.
 let PF_SEARCH = [];
-if (fs.existsSync('platform.js')) { const pf = require('./platform.js')({ OUT, SITE_URL, SITE_NAME, esc, trustPage, posts }); PF_SEARCH = pf.search || []; for (const u of pf) { if (/\/products\/[^/]+\/$/.test(u)) continue; urls.push(`<url><loc>${u}</loc></url>`); } }  // 상품 상세는 사이트맵 제외(2026-12-10 사장님 승인: 얇은 자동 페이지로 색인 안 됨 114개) — 페이지는 그대로 열림
+if (PF) { const pf = PF; PF_SEARCH = pf.search || []; for (const u of pf) { if (/\/products\/[^/]+\/$/.test(u)) continue; urls.push(`<url><loc>${u}</loc></url>`); } }  // 상품 상세는 사이트맵 제외(2026-12-10 사장님 승인: 얇은 자동 페이지로 색인 안 됨 114개) — 페이지는 그대로 열림
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 // 검색용 크롤러는 허용, AI 학습용 크롤러는 차단
@@ -858,24 +860,9 @@ fs.writeFileSync(path.join(OUT, 'posts.json'), JSON.stringify(posts.map(p => ({ 
   const idx = posts.map(p => ({ u: `/p/${p.slug}/`, t: p.title, d: p.desc, c: p.category, y: p.type === '추천' ? 1 : 0, m: formatDate(p.updated || p.date),
     k: [getField(p.text, 'keyword'), getField(p.text, 'related'), prodOf(p.slug)].join(' ') }));
   fs.writeFileSync(path.join(OUT, 'search.json'), JSON.stringify(idx.concat(PF_SEARCH)));
-  const eg = ['가습기 추천', '탄소매트 전기요금', '삼성 큐브 필터', '바디워시 비교', '전기포트 세척'];
-  const body = `<form class="sr-form" role="search" onsubmit="return false"><input id="sr-q" type="search" placeholder="어떤 제품·정보를 찾으시나요?" aria-label="글 검색" autocomplete="off"></form>
-<p class="sr-eg">예: ${eg.map(e => `<button type="button" class="sr-chip">${esc(e)}</button>`).join('')}</p>
-<p class="sr-info" id="sr-info" aria-live="polite"></p><ul class="sr-list" id="sr-list"></ul>
-<p class="sr-deal" id="sr-deal" hidden></p>
-<style>.sr-form input{width:100%;font-size:1.05rem;padding:14px 16px;border:1px solid var(--navy);border-radius:2px;background:var(--surface)}.sr-eg{margin:12px 0 4px;font-size:.85rem;color:var(--ink-muted)}.sr-chip{font:inherit;font-size:.82rem;margin:4px 6px 0 0;padding:8px 12px;border:1px solid var(--line);background:none;border-radius:999px;cursor:pointer;color:var(--ink-sub)}.sr-info{font-size:.88rem;color:var(--ink-muted)}.sr-list{list-style:none;padding:0}.sr-list li{padding:14px 0;border-bottom:1px solid var(--line)}.sr-list a{font-weight:600;text-decoration:none;color:var(--ink)}.sr-list small{display:block;color:var(--ink-muted);margin-top:4px;line-height:1.5}.sr-list em{font-style:normal;font-size:.72rem;font-weight:700;color:var(--accent-strong);margin-right:6px}</style>
-<script>(function(){var I=[],q=document.getElementById('sr-q'),L=document.getElementById('sr-list'),N=document.getElementById('sr-info'),H=document.getElementById('sr-deal');
-function e(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function run(){var v=q.value.trim().toLowerCase();try{history.replaceState(null,'',v?'?q='+encodeURIComponent(q.value.trim()):location.pathname)}catch(x){}
-if(!v){L.innerHTML='';N.textContent='글 '+I.length+'편에서 찾습니다.';H.hidden=true;return}
-var ws=v.split(/\\s+/),r=I.map(function(p){var t=p.t.toLowerCase(),all=(p.t+' '+p.d+' '+p.c+' '+p.k).toLowerCase(),sc=0;for(var i=0;i<ws.length;i++){var w=ws[i];if(all.indexOf(w)<0)return null;sc+=t.indexOf(w)>-1?3:1}return{p:p,s:sc+p.y}}).filter(Boolean).sort(function(a,b){return b.s-a.s});
-N.textContent=r.length?'“'+q.value.trim()+'” 관련 글 '+r.length+'편':'“'+q.value.trim()+'”에 맞는 글이 아직 없습니다. 단어를 줄이거나 다른 말로 찾아보세요.';
-L.innerHTML=r.map(function(o){var p=o.p;return '<li>'+(p.y?'<em>비교·추천</em>':'')+'<a href="'+p.u+'">'+e(p.t)+'</a><small>'+e(p.c)+(p.m?' · 수정 '+e(p.m):'')+' — '+e(p.d)+'</small></li>'}).join('');
-H.hidden=false;H.innerHTML='<a href="/hotdeals/?q='+encodeURIComponent(q.value.trim())+'">“'+e(q.value.trim())+'” 할인 상품은 오늘의 핫딜에서 찾기 &rarr;</a> <small>(제휴 링크)</small>'}
-q.addEventListener('input',run);[].forEach.call(document.querySelectorAll('.sr-chip'),function(b){b.onclick=function(){q.value=b.textContent;run()}});
-fetch('/search.json').then(function(r){return r.json()}).then(function(d){I=d;try{var q0=new URLSearchParams(location.search).get('q');if(q0)q.value=q0}catch(x){}run()}).catch(function(){N.textContent='검색 목록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'})})();</script>`;
+  const body = HUB.searchBody(HAS_DEALS); // 4개 사이트 통합 검색(2026-12-11)
   fs.mkdirSync(path.join(OUT, 'search'), { recursive: true });
-  fs.writeFileSync(path.join(OUT, 'search', 'index.html'), noAds(trustPage({ slug: 'search', title: '글 검색', desc: `${SITE_NAME}의 생활가전·생활 정보 글을 제목·제품명으로 찾습니다.`, body }))
+  fs.writeFileSync(path.join(OUT, 'search', 'index.html'), noAds(trustPage({ slug: 'search', title: '통합 검색 — 쇼핑·교육·스포츠·디지털', desc: `Brand Ai Hub 4개 분야(쇼핑·교육·스포츠·디지털) 글을 제목·주제어·제품명으로 한 번에 찾습니다.`, body }))
     .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, follow" />')); // 검색 결과 페이지는 색인하지 않음(구글 권장)
 }
 console.log(`빌드 완료: 글 ${posts.length}개, 신뢰 페이지 ${TRUST.length}개, 카테고리 페이지 ${CAT_PAGES.length}개 → ${OUT}/ (sitemap.xml, robots.txt, posts.json 포함)`);

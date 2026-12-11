@@ -34,6 +34,7 @@ module.exports = function buildPlatform({ OUT, SITE_URL, SITE_NAME, esc, trustPa
   const noticeBox = l => { const n = notices(l); return n.length ? `<p class="pf-disc">이 페이지에는 제휴 링크가 있습니다. ${n.map(esc).join(' ')} 제휴 여부는 순서와 장단점에 반영하지 않습니다.</p>` : ''; };
   const page = (rel, title, desc, body) => write(rel, trustPage({ slug: rel, title, desc, body: CSS + body }));
   const catList = [];
+  const labData = []; // PRODUCT LAB(/lab/)용: 분류별 정렬 기준과 제품 값 (2026-12-11)
 
   for (const c of cats) {
     const list = prods.filter(p => p.category_id === c.id);
@@ -133,6 +134,12 @@ ${crumbs([['홈', '/'], ['상품 비교', '/products/'], [c.name, `/compare/${c.
     if (heroIdx > 0) { const hr = rowsDef.filter(r => r.dir); const hi = hr.findIndex(r => r.k === hero.k); if (hi > 0) sortOpts.unshift(sortOpts.splice(hi, 1)[0]); }
     const types = typeKey ? [...new Set(list.map(p => p.specifications[typeKey]))] : [];
     const src0 = list[0].sources[0];
+    {
+      const rk = rowsDef.filter(r => r.dir);
+      let top = '';
+      if (rk.length) { const r0 = rk.find(r => r.k === hero.k) || rk[0]; const xs = data.filter(d => d.x[r0.k] != null).sort((a, b) => r0.dir === 'high' ? b.x[r0.k] - a.x[r0.k] : a.x[r0.k] - b.x[r0.k]); if (xs.length > 1 && xs[0].x[r0.k] !== xs[1].x[r0.k]) top = `${r0.l} 1위: ${xs[0].n} (${xs[0].v[r0.k]})`; }
+      labData.push({ slug: c.slug, name: c.name, N, src: `${src0.title}${String(src0.title).includes(src0.published) ? '' : ` (${src0.published})`}`, url: src0.source_url, intro: c.intro, tl: c.type_label || '방식', rows: rk.map(r => ({ k: r.k, l: r.l, dir: r.dir })), data: data.map(d => ({ s: d.s, n: d.n, t: d.t, v: d.v, x: d.x })), top, assumption: c.assumption || '' });
+    }
     // 핵심 수치(2026-12-11 GEO): 'OO 시험에서 항목별 1위 제품과 값'을 인용하기 좋은 한 줄씩으로 + Dataset 구조화 데이터
     const keyF = cmpF.filter(f => f.dir).slice(0, 4);
     const keyFacts = keyF.map(f => { const xs = list.map(p => ({ p, v: score(p, f) })).filter(o => o.v != null); if (xs.length < 2) return ''; xs.sort((a, b) => f.dir === 'high' ? b.v - a.v : a.v - b.v); const b = xs[0], tie = xs.filter(o => o.v === b.v).length, w = f.dir === 'high' ? '높음' : '낮음'; if (tie > 3) return ''; return tie > 1 ? `<li><b>${esc(f.l)}</b>: ${esc(show(b.p, f))} — ${xs.filter(o => o.v === b.v).map(o => esc(o.p.name)).join(', ')} (${xs.length}개 중 공동으로 가장 ${w})</li>` : `<li><b>${esc(f.l)}</b>: ${esc(b.p.name)} ${esc(show(b.p, f))} — ${xs.length}개 중 가장 ${w}</li>`; }).filter(Boolean);
@@ -189,6 +196,33 @@ ${catList.map(([c, l]) => `<h2>${esc(c.name)}</h2><ul>${l.map(p => `<li><a href=
 <h2>계산기</h2><ul><li><a href="/tools/humidifier-electricity/">가습기 전기요금 계산기</a></li></ul>${crumbs([['홈', '/'], ['상품 비교', '/products/']])}`);
   page('tools', '생활비 계산기', '가전제품 전기요금과 유지비를 내 사용 조건으로 계산하는 도구 모음입니다.',
     `<p>입력값을 바꿔 가며 계산할 수 있고, 계산식과 가정을 함께 보여 줍니다.</p><ul><li><a href="/tools/humidifier-electricity/">가습기 전기요금 계산기</a> — 소비자원 시험 제품 또는 소비전력으로 계산</li></ul><p>공기청정기 연간 유지비, 정수기 구매·렌탈 비교 계산기는 준비 중입니다.</p><p><a href="/products/">상품 비교 전체 보기</a></p>${crumbs([['홈', '/'], ['계산기', '/tools/']])}`);
+
+  // ----- PRODUCT LAB (/lab/) — 2026-12-11: 조건을 고르면 공개 시험값으로 정렬한 상위 제품을 보여 줌 -----
+  {
+    const total = labData.reduce((s, c) => s + c.N, 0);
+    const J = JSON.stringify(labData.map(c => ({ s: c.slug, n: c.name, tl: c.tl, src: c.src, a: c.assumption, r: c.rows, d: c.data }))).replace(/</g, '\\u003c');
+    page('lab', `PRODUCT LAB — 공식 시험 데이터로 고르는 제품 비교 (${labData.length}개 분류 ${total}개 제품)`,
+      `한국소비자원 비교시험 등 공개된 시험값으로 ${labData.map(c => c.name).join('·')} ${total}개 제품을 조건별로 정렬해 보여 줍니다. 직접 시험이 아닌 공개 수치 비교입니다.`,
+      `<p>한국소비자원 비교시험 등 <b>공개된 시험값</b>만으로 제품을 정렬해 보여 주는 도구입니다. 직접 시험하거나 써 본 결과가 아니며, 같은 기준으로 잰 숫자를 나란히 놓고 비교합니다. 가격은 시험 당시 구입가라 지금 판매가와 다를 수 있습니다.</p>
+<h2>조건으로 고르기</h2>
+<div class="lab-pick"><label for="lb-c">1. 어떤 제품을 찾나요?</label><select id="lb-c">${labData.map(c => `<option value="${esc(c.slug)}">${esc(c.name)} (${c.N}개)</option>`).join('')}</select>
+<label for="lb-k">2. 무엇이 가장 중요한가요?</label><select id="lb-k"></select>
+<span id="lb-tw" hidden style="display:grid;gap:10px"><label for="lb-t">3. 종류</label><select id="lb-t"></select></span></div>
+<ol class="lab-out" id="lb-out"></ol><p class="pf-note" id="lb-src"></p>
+<noscript><p>조건 고르기는 자바스크립트가 필요합니다. 아래 분류별 비교표를 이용해 주세요.</p></noscript>
+<h2>분류별 비교표</h2>
+<div class="lab-cats">${labData.map(c => `<a href="/compare/${esc(c.slug)}/"><b>${esc(c.name)} ${c.N}개 비교 →</b><span>${esc(c.src)}</span>${c.top ? `<span>${esc(c.top)}</span>` : ''}</a>`).join('')}</div>
+<h2>계산기와 할인 정보</h2><ul><li><a href="/tools/">생활비 계산기</a> — 전기요금·유지비를 내 사용 조건으로 계산</li><li><a href="/hotdeals/">오늘의 핫딜</a> — 제휴몰 할인 상품 모음(제휴 링크, 성능 평가 아님)</li><li><a href="/products/">제품 전체 목록</a></li></ul>
+<h2>이 도구를 읽는 법</h2><ul><li>순위는 한 가지 기준으로 정렬한 결과입니다. 다른 기준에서는 순서가 달라집니다.</li><li>같은 값이면 같은 순위로 보여 줍니다.</li><li>값이 확인되지 않은 제품은 그 기준의 순위에서 뺍니다.</li><li>데이터 출처와 확인일은 각 비교표와 제품 페이지 끝에 있습니다.</li></ul>
+<script>(function(){var D=${J},$=function(i){return document.getElementById(i)};function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function cat(){for(var i=0;i<D.length;i++)if(D[i].s===$('lb-c').value)return D[i]}
+function opts(){var c=cat();$('lb-k').innerHTML=c.r.map(function(r){return '<option value="'+r.k+'">'+e(r.l)+' — '+(r.dir==='high'?'높은(많은) 순':'낮은(적은) 순')+'</option>'}).join('');var ts=[];c.d.forEach(function(d){if(d.t&&ts.indexOf(d.t)<0)ts.push(d.t)});$('lb-tw').hidden=ts.length<2;$('lb-t').innerHTML='<option value="">전체</option>'+ts.map(function(t){return '<option>'+e(t)+'</option>'}).join('');$('lb-src').innerHTML='출처: '+e(c.src)+(c.a?' · '+e(c.a):'')+' · <a href="/compare/'+c.s+'/">전체 비교표 보기</a>';draw()}
+function draw(){var c=cat(),k=$('lb-k').value,t=$('lb-t').value,r;for(var i=0;i<c.r.length;i++)if(c.r[i].k===k)r=c.r[i];if(!r){$('lb-out').innerHTML='';return}
+var xs=c.d.filter(function(d){return d.x[k]!=null&&(!t||d.t===t)}).sort(function(a,b){return r.dir==='high'?b.x[k]-a.x[k]:a.x[k]-b.x[k]}),rank=0,prev=null;
+$('lb-out').innerHTML=xs.slice(0,5).map(function(d,i){if(d.x[k]!==prev){rank=i+1;prev=d.x[k]}return '<li><b>'+rank+'</b><span><a href="/products/'+d.s+'/">'+e(d.n)+'</a>'+(d.t?'<small>'+e(d.t)+'</small>':'')+'</span><em>'+e(d.v[k])+'</em></li>'}).join('')||'<li><span>조건에 맞는 제품이 없습니다.</span></li>'}
+$('lb-c').onchange=opts;$('lb-k').onchange=draw;$('lb-t').onchange=draw;opts()})();</script>${crumbs([['홈', '/'], ['PRODUCT LAB', '/lab/']])}`);
+  }
+  urls.lab = labData.map(c => ({ slug: c.slug, name: c.name, N: c.N, src: c.src, top: c.top }));
 
   // 비교·추천 엔진이 쓸 데이터 (공개 사양만, 제휴 URL 없음)
   fs.writeFileSync(path.join(OUT, 'products.json'), JSON.stringify(prods.map(p => ({ slug: p.slug, name: p.name, brand: p.brand, model: p.model, category: p.category_id, spec: p.specifications, price: (p.offers[0] || {}).price || null, price_at: (p.offers[0] || {}).last_checked_at || '', status: p.verification_status }))));
