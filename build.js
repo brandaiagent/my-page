@@ -575,6 +575,8 @@ function postPage(p) {
   @media (max-width: 520px) { article a.cta-box { flex-wrap: wrap; padding: 20px; } article a.cta-box .cta-btn { width: 100%; text-align: center; } }
   @media (prefers-color-scheme: dark) { article a.cta-box { border-color: var(--line) !important; } article a.cta-box .cta-btn { background: var(--accent) !important; color: #0e0e0f !important; } }
   .sticky-cta { position: fixed; left: 16px; right: 16px; bottom: 14px; z-index: 50; display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; border-radius: 4px; background: var(--navy); color: #fff !important; font-weight: 650; font-size: .95rem; letter-spacing: .01em; text-decoration: none; box-shadow: 0 10px 30px rgba(16,29,48,.28); }
+  .sticky-cta { opacity: 0; transform: translateY(24px); pointer-events: none; transition: opacity .25s, transform .25s; }
+  .sticky-cta.on { opacity: 1; transform: none; pointer-events: auto; }
   .sticky-cta small { font-weight: 400; font-size: .72rem; opacity: .7; }
   @media (min-width: 900px) { .sticky-cta { display: none; } }
   .pk-cards { display: grid; gap: 0; margin: 22px 0 30px; border-top: 1px solid var(--navy); }
@@ -641,7 +643,7 @@ function postPage(p) {
       ${relatedHtml(p)}
       ${crossHtml(p)}
     </article>
-    ${(() => { const m = p.affiliate && p.html.match(/<a href="([^"]*)" rel="sponsored nofollow noopener" target="_blank" class="cta-box">/); return m ? `<a class="sticky-cta" href="${m[1]}" rel="sponsored nofollow noopener" target="_blank">추천 제품 보러 가기 <small>제휴 링크 &rarr;</small></a>` : ''; })()}
+    ${(() => { const m = p.affiliate && p.html.match(/<a href="([^"]*)" rel="sponsored nofollow noopener" target="_blank" class="cta-box">/); return m ? `<a class="sticky-cta" href="${m[1]}" rel="sponsored nofollow noopener" target="_blank">추천 제품 보러 가기 <small>제휴 링크 &rarr;</small></a><script>(function(){var b=document.querySelector('.sticky-cta');if(!b)return;function f(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;b.classList.toggle('on',m>0&&h.scrollTop/m>=.3)}addEventListener('scroll',f,{passive:true});f()})();</script>` : ''; })()}
   </div>
   <footer class="site-footer"><span class="f-logo">${SITE_NAME}</span><span>${esc(FOOTER_TAGLINE)}</span></footer>
   ${trustNav()}
