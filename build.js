@@ -654,7 +654,7 @@ function postPage(p) {
 const HUB = require('./hub.js')({ OUT, SITE_URL, posts, esc, formatDate, getField });
 const PF = fs.existsSync('platform.js') ? require('./platform.js')({ OUT, SITE_URL, SITE_NAME, esc, trustPage, posts }) : null;
 TRUST.push({ slug: 'trust', nav: '신뢰 데이터', title: '신뢰 데이터 센터 — 글별 근거·출처·기준일·제휴 현황', desc: `${SITE_NAME}에 공개한 글의 근거 종류, 원문 출처 수, 정보 기준일, 제휴 여부를 글 파일에서 자동으로 모은 표입니다.`,
-  body: HUB.trustBody(TRUST.filter(t => ['editorial', 'disclosure'].includes(t.slug)).map(t => [`/${t.slug}/`, t.title])), last: new Date().toISOString() });
+  body: HUB.trustBody(TRUST.filter(t => ['editorial', 'disclosure'].includes(t.slug)).map(t => [`/${t.slug}/`, t.title])) });
 for (const p of posts) {
   const dir = path.join(OUT, 'p', p.slug);
   fs.mkdirSync(dir, { recursive: true });
@@ -804,6 +804,16 @@ const urls = [`<url><loc>${SITE_URL}/</loc></url>`].concat(posts.filter(p => !p.
 // BRANDAI HUB 2.0 새 경로(/products/ /compare/ /tools/) — 기존 주소는 그대로 두고 덧붙이기만 합니다.
 let PF_SEARCH = [];
 if (PF) { const pf = PF; PF_SEARCH = pf.search || []; for (const u of pf) { if (/\/products\/[^/]+\/$/.test(u)) continue; urls.push(`<url><loc>${u}</loc></url>`); } }  // 상품 상세는 사이트맵 제외(2026-12-10 사장님 승인: 얇은 자동 페이지로 색인 안 됨 114개) — 페이지는 그대로 열림
+{ // 사이트맵 수정일 보강(2026-12-11): 홈·신뢰 데이터·카테고리 = 해당 글 중 가장 최근 수정일. 근거 없는 날짜는 넣지 않습니다.
+  const lm = list => { const d = list.map(p => kstIso(p.updated || p.date)).filter(Boolean).sort().pop(); return d ? d.slice(0, 10) : ''; };
+  const live = posts.filter(p => !p.noindex), ALL = lm(live);
+  const catOf = new Map(CAT_PAGES.map(t => [`${SITE_URL}/${t.slug}/`, lm(live.filter(p => p.category === t.title))]));
+  // 비교표·LAB: 그 분류 근거 글(guides) 중 가장 최근 수정일 (비교표 내용이 그 글과 같은 자료라서)
+  if (fs.existsSync('data/categories.json')) { const bySlug = new Map(live.map(p => [p.slug, p])); const ds = [];
+    for (const c of JSON.parse(fs.readFileSync('data/categories.json', 'utf8'))) { const d = lm([].concat(c.guides || []).map(g => bySlug.get(typeof g === 'string' ? g : g && g.slug)).filter(Boolean)); if (d) { catOf.set(`${SITE_URL}/compare/${c.slug}/`, d); ds.push(d); } }
+    const top = ds.sort().pop(); if (top) for (const u of ['lab', 'products', 'tools']) catOf.set(`${SITE_URL}/${u}/`, top); }
+  for (let i = 0; i < urls.length; i++) { if (urls[i].includes('<lastmod>')) continue; const loc = (urls[i].match(/<loc>([^<]+)<\/loc>/) || [])[1]; const d = loc === `${SITE_URL}/` || loc === `${SITE_URL}/trust/` ? ALL : catOf.get(loc); if (d) urls[i] = urls[i].replace('</loc>', `</loc><lastmod>${d}</lastmod>`); }
+}
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 // 검색용 크롤러는 허용, AI 학습용 크롤러는 차단

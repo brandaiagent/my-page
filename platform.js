@@ -208,6 +208,7 @@ ${catList.map(([c, l]) => `<h2>${esc(c.name)}</h2><ul>${l.map(p => `<li><a href=
     page('lab', `PRODUCT LAB — 공식 시험 데이터로 고르는 제품 비교 (${labData.length}개 분류 ${total}개 제품)`,
       `한국소비자원 비교시험 등 공개된 시험값으로 ${labData.map(c => c.name).join('·')} ${total}개 제품을 조건별로 정렬해 보여 줍니다. 직접 시험이 아닌 공개 수치 비교입니다.`,
       `<p>한국소비자원 비교시험 등 <b>공개된 시험값</b>만으로 제품을 정렬해 보여 주는 도구입니다. 직접 시험하거나 써 본 결과가 아니며, 같은 기준으로 잰 숫자를 나란히 놓고 비교합니다. 가격은 시험 당시 구입가라 지금 판매가와 다를 수 있습니다.</p>
+${ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: 'PRODUCT LAB 분류별 시험 데이터 비교표', itemListElement: labData.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE_URL}/compare/${c.slug}/`, name: `${c.name} ${c.N}개 비교 — ${c.src}` })) })}
 <h2>조건으로 고르기</h2>
 <div class="lab-pick"><label for="lb-c">1. 어떤 제품을 찾나요?</label><select id="lb-c">${labData.map(c => `<option value="${esc(c.slug)}">${esc(c.name)} (${c.N}개)</option>`).join('')}</select>
 <label for="lb-k">2. 무엇이 가장 중요한가요?</label><select id="lb-k"></select>

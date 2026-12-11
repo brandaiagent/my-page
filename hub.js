@@ -111,7 +111,7 @@ ${kw.length ? `<p class="hero-kw" aria-label="추천 검색어">${kw.map(k => `<
 
   // 첫 화면 C안(2026-12-11): 오늘의 커버 글 + 검색 + 추천 검색어 3개. x = { u, t, d, i, c }
   const coverCard = (x, label) => `<a class="hc-card" id="rd-pick" href="${esc(x.u)}"><span class="im">${x.i ? `<img src="${esc(x.i)}" alt="" fetchpriority="high" decoding="async">` : ''}</span><span class="tx"><span class="tg">${esc(label)}${x.c ? ' · ' + esc(x.c) : ''}</span><strong>${esc(x.t)}</strong>${x.d ? `<span class="ds">${esc(x.d)}</span>` : ''}</span></a>`;
-  const cover = (title, card) => `<section class="hub-cover" id="promo-section"><div class="hc-top"><h1><span class="sr-only">${esc(me.brand)} </span>${esc(title)}</h1><time id="hc-date"></time></div>
+  const cover = (title, card) => `<section class="hub-cover" id="promo-section"><p class="hc-kick">${esc(me.desc)}</p><div class="hc-top"><h1><span class="sr-only">${esc(me.brand)} — </span>${esc(title)}</h1><time id="hc-date"></time></div>
 ${card}
 ${heroExtra}</section>
 <script>(function(){var t=document.getElementById('hc-date');if(!t)return;var d=new Date(Date.now()+324e5);t.textContent=d.getUTCFullYear()+'.'+String(d.getUTCMonth()+1).padStart(2,'0')+'.'+String(d.getUTCDate()).padStart(2,'0')})();</script>`;
