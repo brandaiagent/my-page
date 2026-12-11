@@ -32,7 +32,11 @@ export async function onRequestGet() {
   const hit = await cache.match(KEY);
   const age = hit ? Date.now() - Number(hit.headers.get('x-fetched') || 0) : Infinity;
   const send = (body, fetched) => new Response(body, { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=600', 'x-fetched': String(fetched), 'x-robots-tag': 'noindex' } });
-  if (hit && age < FRESH_MS) return send(await hit.text(), hit.headers.get('x-fetched'));
+  if (hit && age < FRESH_MS) { // 저장본에서도 제외 판매처(이유몰 등)를 거릅니다.
+    let body = await hit.text();
+    try { const j = JSON.parse(body); j.items = (j.items || []).filter(p => !/크몽|kmong|이유몰|eyoumall/i.test((p.mall || '') + ' ' + (p.buyurl || '') + ' ' + (p.photo || ''))); body = JSON.stringify(j); } catch (e) {}
+    return send(body, hit.headers.get('x-fetched'));
+  }
   try {
     const res = await Promise.all(FEEDS.map(u => fetch(u, { headers: { 'user-agent': 'brandaihub-hotdeal-cache/1.0' }, cf: { cacheTtl: 0 } }).then(r => r.ok ? r.json() : null).catch(() => null)));
     const seen = new Set(), items = [], now0 = Date.now();
