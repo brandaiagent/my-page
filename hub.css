@@ -405,6 +405,7 @@ a.post-card { color: inherit; text-decoration: none; min-width: 0; }
   .gnb-q { height: 40px; padding-left: 14px; }
   .gnb-q input { font-size: 16px; }
 }
+.hub-faq { padding: 28px; background: var(--surface-soft); }
 .hub-faq h2 { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; letter-spacing: -.03em; margin-bottom: 12px; }
 .hub-faq details { border-top: 1px solid var(--line, #e5e0d6); padding: 14px 4px; }
 .hub-faq details:last-child { border-bottom: 1px solid var(--line, #e5e0d6); }
