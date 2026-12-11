@@ -39,8 +39,9 @@
   {
    "slug": "winter-laundry-dehumidifier-tips",
    "hint": "소방청 건조기·제습기 화재 통계, 소비자원 제습기 시험",
-   "status": "no-official",
-   "note": "소방청 품목별(건조기·제습기) 화재 통계 원문 미확인. 다우니 홍보 문장은 12/11 삭제. 소비자원·공정위 2025-12 난방용품 안전주의보 원문 주소 확보 시 보강"
+   "status": "done",
+   "note": "소방청 2024 화재통계연감 표 AB10(사장님 확인) 반영",
+   "done": "2026-12-11"
   },
   {
    "slug": "sweet-potato-air-fryer-moisture-guide",
