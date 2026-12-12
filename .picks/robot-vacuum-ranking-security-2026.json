@@ -1,0 +1,135 @@
+{
+ "_설명": "KISA·한국소비자원 로봇청소기 6개 보안 실태조사 보도자료(2025-09-02) 원문의 영역별 지적 사항을 단계로 바꾼 값. 청소 성능 시험 수치는 공식 자료가 없어 넣지 않음.",
+ "listName": "로봇청소기 보안 점수 순위 (KISA·한국소비자원 2025 조사 기준)",
+ "top": 6,
+ "formula": "KISA·한국소비자원 보안 실태조사(2025-09-02) 발표문의 영역별 결과를 단계로 바꿨습니다. 앱 보안(사용자 인증 미비 지적 여부)과 기기 보안(하드웨어 보안 낮음 지적 여부)은 '문제 없음 1·지적 0', 정책·개인정보 관리는 '비교적 잘 마련(상대적 우수) 2·지적 없음 1·개인정보 관리 미흡 0'으로 두고, 항목마다 6개 중 가장 좋은 값 100점, 가장 나쁜 값 50점으로 환산해 가중 평균했습니다. 펌웨어 보안은 6개 모두 '충분하지 않음'이라 점수에 넣지 않았습니다. 청소 성능(흡입력·먼지 제거율·소음)은 공식 비교 시험이 없어 점수에 들어 있지 않으니, 성능은 아래 제조사 스펙을 함께 보세요. 지적된 문제는 업체 조치로 개선됐습니다.",
+ "criteria": [
+  {
+   "key": "app",
+   "label": "앱 보안",
+   "weight": 40,
+   "better": "high"
+  },
+  {
+   "key": "hw",
+   "label": "기기 보안",
+   "weight": 30,
+   "better": "high"
+  },
+  {
+   "key": "pol",
+   "label": "정책·개인정보",
+   "weight": 30,
+   "better": "high"
+  }
+ ],
+ "specs": [
+  {
+   "key": "appTxt",
+   "label": "앱 사용자 인증",
+   "short": "앱 인증"
+  },
+  {
+   "key": "hwTxt",
+   "label": "하드웨어 보안",
+   "short": "기기"
+  },
+  {
+   "key": "polTxt",
+   "label": "정책·개인정보 관리",
+   "short": "정책"
+  }
+ ],
+ "items": [
+  {
+   "brand": "삼성전자",
+   "model": "비스포크 AI 스팀",
+   "app": 1,
+   "appTxt": "문제 없음",
+   "hw": 1,
+   "hwTxt": "문제 없음",
+   "pol": 2,
+   "polTxt": "상대적 우수",
+   "note": "정책 관리 비교적 잘 마련, 종합 평가 상대적 우수",
+   "link": "https://link.coupang.com/a/joFqK4tw4W",
+   "image": "/images/robot-vacuum-pick-samsung.webp",
+   "fit": "집 안 카메라 보안과 스팀 물걸레 살균을 함께 보는 집",
+   "con": "조사는 2025년 판매 제품 기준, 2026년형은 따로 평가되지 않았음"
+  },
+  {
+   "brand": "LG전자",
+   "model": "코드제로 로보킹 AI 올인원",
+   "app": 1,
+   "appTxt": "문제 없음",
+   "hw": 1,
+   "hwTxt": "문제 없음",
+   "pol": 2,
+   "polTxt": "상대적 우수",
+   "note": "정책 관리 비교적 잘 마련, 종합 평가 상대적 우수",
+   "link": "https://link.coupang.com/a/joFsq17BeL",
+   "image": "/images/robot-vacuum-pick-lg.webp",
+   "fit": "먼지 비움부터 물걸레 세척까지 스테이션에 맡기고 싶은 집",
+   "con": "흡입력은 모터 진공도 표기라 다른 회사 Pa와 바로 비교 불가"
+  },
+  {
+   "brand": "로보락",
+   "model": "S9 MaxV Ultra",
+   "app": 1,
+   "appTxt": "문제 없음",
+   "hw": 1,
+   "hwTxt": "문제 없음",
+   "pol": 1,
+   "polTxt": "보통",
+   "note": "발표문에서 개별 취약점 지적 없음",
+   "link": "https://link.coupang.com/a/joFtLtHPZ6",
+   "image": "/images/robot-vacuum-pick-roborock.webp",
+   "fit": "낮은 가구 밑과 문턱이 많은 집",
+   "con": "종합 평가 '상대적 우수'로 꼽힌 제품은 아님"
+  },
+  {
+   "brand": "나르왈",
+   "model": "프레오 Z 울트라",
+   "app": 0,
+   "appTxt": "지적",
+   "hw": 1,
+   "hwTxt": "문제 없음",
+   "pol": 1,
+   "polTxt": "보통",
+   "note": "앱 사용자 인증 미비(조치 완료)",
+   "link": "https://link.coupang.com/a/jqeSa0ZSN3",
+   "image": "/images/robot-vacuum-pick-narwal.webp",
+   "fit": "지적 1개를 알고 앱 설정을 직접 챙길 수 있는 분",
+   "con": "집 안 사진 노출 우려가 있던 앱 인증 문제가 확인됐던 제품"
+  },
+  {
+   "brand": "에코백스",
+   "model": "디봇 X8 프로 옴니",
+   "app": 0,
+   "appTxt": "지적",
+   "hw": 0,
+   "hwTxt": "지적",
+   "pol": 1,
+   "polTxt": "보통",
+   "note": "앱 인증 미비, 하드웨어 보안 상대적으로 낮음",
+   "link": "https://link.coupang.com/a/jqeVPYSA2K",
+   "image": "/images/robot-vacuum-pick-ecovacs.webp",
+   "fit": "롤러형 물걸레(오즈모 롤러) 방식을 원하는 분",
+   "con": "지적 항목 2개로 보안 평가는 아래쪽"
+  },
+  {
+   "brand": "드리미",
+   "model": "X50 울트라",
+   "app": 0,
+   "appTxt": "지적",
+   "hw": 0,
+   "hwTxt": "지적",
+   "pol": 0,
+   "polTxt": "미흡",
+   "note": "앱 인증 미비, 하드웨어 보안 낮음, 개인정보 관리 미흡",
+   "link": "https://link.coupang.com/a/jqeYbc0FFI",
+   "image": "/images/robot-vacuum-pick-dreame.webp",
+   "fit": "보안 지적을 알고도 이 모델을 원하고 계정 보안을 직접 관리할 분",
+   "con": "6개 중 보안 지적이 가장 많음(업체 조치로 개선)"
+  }
+ ]
+}
