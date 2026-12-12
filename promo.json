@@ -1,6 +1,16 @@
 {
  "items": [
   {
+   "name": "[무료배송]고메 샤오롱바오 141g, 3개+고메 새우하가우 135g, 3개 (총6개)",
+   "photo": "https://img.cjthemarket.com/images/file/product/665/20261008103936151.png",
+   "mall": "CJ 더 마켓",
+   "sale": 27361,
+   "org": 55840,
+   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=f5ff7&url=https%3A%2F%2Fwww.cjthemarket.com%2Fthe%2Fproduct%2Fproduct-main%3FprdCd%3D40227864",
+   "pin": "12/12 12시",
+   "until": "2026-12-15T12:42:28.359762+09:00"
+  },
+  {
    "name": "[인기상품] 바브키즈 겨울 티셔츠/아노락/후리스 68종택1 행사가",
    "photo": "https://cdn2.halfclub.com/cdn/product/A6702/P445227399/2_P445227399_basic_1795415938093.jpg",
    "mall": "보리보리",
@@ -19,26 +29,6 @@
    "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=4d9b1&url=https%3A%2F%2Fwww.eyoumall.co.kr%2Fshop%2Fgoods%2Fitem_view.php%3Fno%3D659705",
    "pin": "12/10 13시",
    "until": "2026-12-13T13:15:04.063773+09:00"
-  },
-  {
-   "name": "더마펌 이퍼스 디바이스 (피부탄력 홈케어)",
-   "photo": "https://eyoumall.godohosting.com/pages/asu/261125/b/14.jpg",
-   "mall": "이유몰",
-   "sale": 59999,
-   "org": 445000,
-   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=4d9b1&url=https%3A%2F%2Fwww.eyoumall.co.kr%2Fshop%2Fgoods%2Fitem_view.php%3Fno%3D659873",
-   "pin": "12/9 12시",
-   "until": "2026-12-12T12:42:16.954857+09:00"
-  },
-  {
-   "name": "[홈쇼핑상품] H2 옴므 올인원 남성화장품 200mlx2개+(파우치10장증정)",
-   "photo": "https://eyoumall.godohosting.com/pages/asu/251017/b/105.jpg",
-   "mall": "이유몰",
-   "sale": 19999,
-   "org": 59600,
-   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=4d9b1&url=https%3A%2F%2Fwww.eyoumall.co.kr%2Fshop%2Fgoods%2Fitem_view.php%3Fno%3D606824",
-   "pin": "12/9 1시",
-   "until": "2026-12-12T01:13:06.920257+09:00"
   }
  ]
 }
