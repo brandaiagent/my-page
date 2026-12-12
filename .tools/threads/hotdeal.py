@@ -160,8 +160,8 @@ def apply_copy(r, cp):
         m = re.search(BANNED, t)
         if m:
             raise SystemExit(f"금지 표현 '{m.group(0)}' — 근거 없는 품절·인기·최저가 표현 금지")
-    if len(text) > 440:
-        raise SystemExit(f"본문이 너무 길어요({len(text)}자, 440자 이하 — 광고 표시가 붙음)")
+    if len(text) > 220:  # 사장님 지시 2026-12-12: 간결하게
+        raise SystemExit(f"본문이 너무 길어요({len(text)}자, 220자 이하)")
     now = r['now']
     url = 'https://brandaihub.com/hotdeals/?q=' + urllib.parse.quote(r['kw'])
     lead = cp.get('reply', '').strip()

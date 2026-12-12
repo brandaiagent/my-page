@@ -102,7 +102,9 @@ def run(path):
         digits = n.replace(',', '').replace('원', '').strip()
         if digits not in known.replace(',', '') and n.strip() not in known:
             raise SystemExit(f"자료에 없는 금액 '{n}' — 시험 수치에 있는 것만 쓰세요")
-    card = g.get('card') or {}
+    if g.get('card') == 'none':  # 텍스트만 올리는 회차 (사장님 지시 2026-12-12: 매번 같은 카드 금지)
+        f['image'] = ''
+    card = g.get('card') if isinstance(g.get('card'), dict) else {}
     if f['image'] and not (card.get('title') and len(card.get('stats') or []) == 3):
         raise SystemExit('card 가 필요해요: {"title": "제목(줄바꿈 \\n, 2줄 이하)", "stats": [["값","항목"]x3]}')
     ctext = card.get('title', '') + ' ' + ' '.join(v for v, _ in card.get('stats', []))
@@ -113,8 +115,12 @@ def run(path):
         m = re.search(BANNED, t)
         if m:
             raise SystemExit(f"금지 표현 '{m.group(0)}'")
-    if len(text) > 440:
-        raise SystemExit(f'본문이 너무 길어요({len(text)}자)')
+    if len(text) > 220:  # 사장님 지시 2026-12-12: 간결하게
+        raise SystemExit(f'본문이 너무 길어요({len(text)}자) — 220자 이하로')
+    if re.search(r'소비자원|시험|\d+개', text.splitlines()[0]):
+        raise SystemExit('첫 줄에 소비자원·시험·N개 금지 — 사람 말로 호기심부터')
+    if re.search(r"'(우수|양호|보통)'", text):
+        raise SystemExit("'우수'·'양호' 같은 시험 등급 인용 금지 — 쉬운 말로 풀어 쓰기")
     now = datetime.now(KST)
     img = ''
     if f['image']:
@@ -139,8 +145,6 @@ def run(path):
             raise SystemExit('이미지 배포 확인 실패 — 게시하지 않았어요')
     lead = g.get('reply', '').strip()
     reply = (lead + '\n\n' if lead else '') + f"쿠팡에서 보기 👉 {f['coupang']}\n{NOTICE}"
-    if f['post']:
-        reply += f"\n\n시험 수치 전체 비교 👉 {f['post']}"
     post = {'text': text, 'replies': [reply], 'ad': True, 'topic': '쇼핑, 살림템, 추천'}
     if img:
         post['image_url'] = img
