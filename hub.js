@@ -12,6 +12,7 @@ const path = require('path');
 const crypto = require('crypto');
 const cp = require('child_process');
 
+const MARK = { shop: 'B', edu: 'E', sports: 'S', digital: 'D' }; // 사이트별 로고 글자(파비콘과 같음)
 const SITES = [
   { key: 'shop', en: 'SHOPPING', name: '쇼핑·생활', brand: 'Brand Ai Hub', url: 'https://brandaihub.com', dir: 'my-page', desc: '생활가전·식품·생활 안전을 공식 시험 자료로 비교' },
   { key: 'edu', en: 'EDUCATION', name: '교육', brand: 'Brand Ai Edu', url: 'https://edu.brandaihub.com', dir: 'brand-ai-edu', desc: '입시·자격증·장학금 일정과 제도 정리' },
@@ -149,11 +150,18 @@ ${newList}</section>
     const rx = /(<div class="gnb-top">\s*<a class="logo"[^>]*>[^<]*<\/a>)(\s*<a class="gnb-search"[\s\S]*?<\/a>)?/;
     let n = 0;
     const walk = d => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const q = path.join(d, f.name); if (f.isDirectory()) walk(q); else if (f.name.endsWith('.html')) { const h = fs.readFileSync(q, 'utf8'); if (h.includes('class="gnb-q"') || !rx.test(h)) continue; fs.writeFileSync(q, h.replace(rx, (m, a) => a + GNB_Q)); n++; } } };
-    walk(OUT); return n;
+    walk(OUT); headerMark(); return n;
+  };
+
+  // 헤더 로고 글자(2026-12-12): 사이트별 B·E·S·D. hub.css 의 .logo[data-mark]::before 가 이 글자를 씀
+  const headerMark = () => {
+    const m = MARK[me.key] || 'B';
+    const walk = d => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const q = path.join(d, f.name); if (f.isDirectory()) walk(q); else if (f.name.endsWith('.html')) { const h = fs.readFileSync(q, 'utf8'); const t = h.replace(/<a class="logo"(?! data-mark)/g, `<a class="logo" data-mark="${m}"`); if (t !== h) fs.writeFileSync(q, t); } } };
+    walk(OUT);
   };
 
   const services = `<section class="hub-sec" aria-labelledby="hub-svc-h"><div class="hub-h"><div><small>4 SITES</small><h2 id="hub-svc-h">분야별로 찾기</h2></div></div>
-<nav class="hub-svc">${SITES.map(s => { const d = data[s.key]; return `<a href="${s === me ? '/' : s.url + '/'}"${s === me ? ' class="on" aria-current="page"' : ''}><b>${esc(s.name)}</b><span>${esc(s.desc)}</span><i>보러 가기 →</i></a>`; }).join('')}</nav></section>`;
+<nav class="hub-svc">${SITES.map(s => { const d = data[s.key]; return `<a href="${s === me ? '/' : s.url + '/'}"${s === me ? ' class="on" aria-current="page"' : ''}><b><span class="svc-mk" aria-hidden="true">${MARK[s.key]}</span>${esc(s.name)}</b><span>${esc(s.desc)}</span><i>보러 가기 →</i></a>`; }).join('')}</nav></section>`;
 
   const insight = (() => {
     const pool = [];
