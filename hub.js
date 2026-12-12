@@ -115,17 +115,17 @@ ${kw.length ? `<p class="hero-kw" aria-label="추천 검색어">${kw.map(k => `<
     const slug = String(x.u).replace(/^\/p\/|\/$/g, ''), p = live.find(q => q.slug === slug), pk = p && fs.existsSync(path.join('.picks', slug + '.json')) ? pickInfo(p) : null;
     const t = String(x.t), cut = t.indexOf(','), head = cut > 0 ? t.slice(0, cut) : t, sub = cut > 0 ? t.slice(cut + 1).trim() : '';
     return `<div class="hc-card" id="rd-pick"><a class="hc-top2" href="${esc(x.u)}">${x.i ? `<img src="${esc(x.i)}" alt="${esc(t)} 대표 이미지" fetchpriority="high" decoding="async" width="112" height="140">` : ''}<span class="tx"><span class="tg">${esc(label)}${x.c ? ' · ' + esc(x.c) : ''}</span><strong>${esc(head)}</strong>${sub ? `<span class="ds">${esc(sub)}</span>` : ''}</span></a>`
-      + (pk ? `<a class="hc-win" href="${esc(x.u)}">${pk.timg ? `<img src="${esc(pk.timg)}" alt="" loading="lazy" width="52" height="52">` : ''}<span class="w"><i>1위</i><b>${esc(pk.top)}</b></span><span class="s">${pk.sc}<small>점</small></span></a>` : '')
-      + `<a class="hc-cta" href="${esc(x.u)}">${pk ? '점수표 전체 보기' : '글 보기'}</a></div>`;
+      + (pk ? `<a class="hc-win" href="${esc(x.u)}"><span class="no">01</span>${pk.timg ? `<img src="${esc(pk.timg)}" alt="" loading="lazy" width="52" height="52">` : ''}<span class="w"><i>BEST SCORE · 1위</i><b>${esc(pk.top)}</b></span><span class="s"><b>${pk.sc}</b><small>/ 100</small><em><u style="width:${Math.round(pk.sc)}%"></u></em></span></a>` : '')
+      + `<a class="hc-cta" href="${esc(x.u)}"><span>${pk ? '점수표 전체 보기' : '글 읽기'}</span><span aria-hidden="true">→</span></a></div>`;
   };
   const newList = (() => {
     const L = live.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 3);
     if (!L.length) return '';
-    return `<div class="hc-new"><div class="hc-sh"><h2>오늘 새 글</h2><a href="#app">전체 보기</a></div>${L.map(p => `<a href="/p/${esc(p.slug)}/">${p.thumb ? `<img src="${esc(p.thumb)}" alt="" loading="lazy" width="76" height="76">` : ''}<span><b>${esc(p.title)}</b><small><em>${esc(p.category || '')}</em>${esc(formatDate(p.date))}</small></span></a>`).join('')}</div>`;
+    return `<div class="hc-new"><div class="hc-sh"><div><small>LATEST</small><h2>오늘 새 글</h2></div><a href="#app">전체 보기 →</a></div>${L.map((p, k) => `<a href="/p/${esc(p.slug)}/"><span class="n">${k + 1}</span>${p.thumb ? `<img src="${esc(p.thumb)}" alt="" loading="lazy" width="76" height="76">` : ''}<span><b>${esc(p.title)}</b><small><em>${esc(p.category || '')}</em>${esc(formatDate(p.date))}</small></span></a>`).join('')}</div>`;
   })();
   const cover = (title, card) => `<section class="hub-cover" id="promo-section"><p class="hc-kick">${esc(me.desc)}</p><div class="hc-top"><h1><span class="sr-only">${esc(me.brand)} — </span>${esc(title)}</h1><time id="hc-date"></time></div>
 ${card}
-${kw.length ? '<div class="hc-sh"><h2>추천 검색어</h2></div>' : ''}${heroExtra}
+${kw.length ? '<div class="hc-sh"><div><small>KEYWORDS</small><h2>추천 검색어</h2></div></div>' : ''}${heroExtra}
 ${newList}</section>
 <script>(function(){var t=document.getElementById('hc-date');if(!t)return;var d=new Date(Date.now()+324e5);t.textContent=d.getUTCFullYear()+'.'+String(d.getUTCMonth()+1).padStart(2,'0')+'.'+String(d.getUTCDate()).padStart(2,'0')})();</script>`;
 

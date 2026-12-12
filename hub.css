@@ -459,3 +459,45 @@ a.post-card { color: inherit; text-decoration: none; min-width: 0; }
   .hc-new { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 18px; }
   .hc-new .hc-sh { grid-column: 1 / -1; }
 }
+/* 첫 화면 B안 (2026-12-12 사장님 선택): 블랙+골드 카드, 명조 제목, 01·BEST SCORE·/100 막대 */
+.hub-cover .hc-top { padding-bottom: 14px; border-bottom: 1px solid var(--ink); margin-bottom: 18px; }
+.hub-cover .hc-top h1 { font-family: var(--serif); font-weight: 700; font-size: 1.6rem; letter-spacing: -.04em; }
+.hub-cover .hc-top time { font-size: .76rem; letter-spacing: .08em; }
+.hc-card { background: var(--charcoal); color: #fff; border: 0; border-top: 3px solid var(--gold); border-radius: 0; padding: 20px 18px 18px; }
+.hc-top2 { gap: 16px; }
+.hc-top2 img { width: 108px; height: 135px; flex-basis: 108px; border-radius: 0; box-shadow: 0 10px 24px rgba(0,0,0,.4); }
+.hc-card .tg { font-size: .68rem; letter-spacing: .18em; color: var(--gold); }
+.hc-card strong { font-family: var(--serif); font-size: 1.25rem; font-weight: 700; letter-spacing: -.04em; line-height: 1.38; color: #fff; margin-top: 8px; }
+.hc-card .ds { color: #B9B5AC; font-size: .8rem; }
+.hc-win { background: none; border-radius: 0; margin-top: 18px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.14); border-bottom: 1px solid rgba(255,255,255,.14); gap: 14px; }
+.hc-win .no { font-family: var(--serif); font-size: 1.9rem; font-weight: 700; color: var(--gold); line-height: 1; flex: 0 0 auto; }
+.hc-win img { width: 50px; height: 50px; flex-basis: 50px; border-radius: 50%; padding: 4px; }
+.hc-win i { background: none; color: #9B978F; padding: 0; font-size: .64rem; letter-spacing: .14em; }
+.hc-win b { color: #fff; }
+.hc-win .s { flex: 0 0 auto; text-align: right; font-family: var(--font); font-size: inherit; }
+.hc-win .s b { display: block; margin: 0; font-family: var(--serif); font-size: 1.75rem; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; white-space: nowrap; }
+.hc-win .s small { display: block; color: #9B978F; font-size: .66rem; letter-spacing: .1em; margin: 2px 0 0; }
+.hc-win .s em { display: block; width: 84px; height: 3px; margin: 8px 0 0 auto; background: rgba(255,255,255,.15); }
+.hc-win .s u { display: block; height: 100%; background: var(--gold); }
+.hc-cta { display: flex; justify-content: space-between; align-items: center; border-radius: 0; background: var(--gold); color: var(--charcoal) !important; padding: 15px 18px; font-size: .92rem; letter-spacing: .02em; }
+.hc-cta:hover { background: #D4B381; }
+.hc-sh { margin: 34px 0 12px; }
+.hc-sh small { display: block; margin-bottom: 4px; font-size: .66rem; font-weight: 700; letter-spacing: .18em; color: var(--gold-ink); }
+.hc-sh h2 { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; letter-spacing: -.04em; }
+.hub-cover .hero-kw { gap: 18px; }
+.hub-cover .hero-kw a { border: 0; background: none; padding: 0; border-radius: 0; font-size: .9rem; font-weight: 600; color: var(--ink-sub); }
+.hub-cover .hero-kw a::before { content: "#"; color: var(--gold); margin-right: 2px; }
+.hub-cover .hero-kw a:hover { color: var(--ink); }
+.hc-new > a { align-items: center; gap: 14px; padding: 14px 0; border-bottom: 0; border-top: 1px solid var(--line); }
+.hc-new > a:last-child { border-bottom: 1px solid var(--line); }
+.hc-new .n { flex: 0 0 18px; font-family: var(--serif); font-size: 1.1rem; font-weight: 700; color: var(--gold); }
+.hc-new img { width: 64px; height: 64px; flex-basis: 64px; border-radius: 0; }
+.hc-new b { font-weight: 600; font-size: .92rem; }
+@media (min-width: 760px) {
+  .hc-card { padding: 26px 28px; gap: 0 32px; }
+  .hc-top2 img { width: 150px; height: 188px; flex-basis: 150px; }
+  .hc-card strong { font-size: 1.55rem; }
+  .hc-win { margin-top: 0; }
+  .hc-new > a:last-child { border-bottom: 0; }
+  .hc-new > a { border-bottom: 1px solid var(--line); }
+}
