@@ -501,3 +501,11 @@ a.post-card { color: inherit; text-decoration: none; min-width: 0; }
   .hc-new > a:last-child { border-bottom: 0; }
   .hc-new > a { border-bottom: 1px solid var(--line); }
 }
+/* 첫 화면 C2 (2026-12-12 사장님 선택): 스모크 유리 블랙 + 금빛 번짐 + 금색 테두리 버튼 */
+.hc-card { position: relative; background: linear-gradient(135deg, rgba(40,42,48,.80), rgba(20,21,25,.92)); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.16); border-top: 1px solid rgba(255,255,255,.16); border-radius: 14px; box-shadow: 0 20px 44px rgba(20,20,24,.25), inset 0 1px 0 rgba(255,255,255,.18); }
+.hc-card::before { content: ""; position: absolute; inset: 0; border-radius: 14px; background: radial-gradient(120% 60% at 0% 0%, rgba(197,161,107,.22), transparent 60%); pointer-events: none; }
+.hc-card > * { position: relative; }
+.hc-top2 img { border-radius: 4px; }
+.hc-win img { background: #fff; }
+.hc-cta { border-radius: 10px; background: transparent; border: 1px solid rgba(197,161,107,.8) !important; color: #E8CFA6 !important; }
+.hc-cta:hover { background: rgba(197,161,107,.12); }
