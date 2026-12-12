@@ -24,7 +24,9 @@ subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',f"{W}/
 subprocess.run(['rm','-rf',f"{W}/frames"]); subprocess.run(['node',f"{HERE}/kinetic.js",spec_path,f"{W}/frames"],check=True)
 # 나레이션: 장면에 "say" 가 있으면 Typecast 로 음성 트랙을 만들고, 없으면 무음 트랙
 NARR = any(sc.get('say') for sc in SP['scenes'])
-if NARR:
+if NARR and SP.get('narr'):  # fast.py 로 이미 만든 음성(무공백·배속)이 있으면 그대로
+    subprocess.run(['cp',SP['narr'],f"{W}/narration.m4a"],check=True)
+elif NARR:
     subprocess.run(['python3',f"{HERE}/narration.py",'tts',spec_path,W],check=True)
 # 배경음악: spec 에 "bgm": "upbeat|calm|curious|urgent" 가 있으면 Freesound CC0 보관함(.music)에서 골라 깔고,
 # 나레이션이 나올 때 음악을 낮춘다(덕킹). 보관함에 곡이 없으면 음악 없이 (직접 합성 bgm.py 는 품질 문제로 기본 제외)

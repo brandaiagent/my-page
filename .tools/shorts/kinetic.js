@@ -1,6 +1,7 @@
 // 키네틱 자막 오버레이 (스펙 JSON 버전)
 // 사용법: node kinetic.js spec.json 프레임폴더
 // spec.style: classic(기본) | box(색 상자) | serif(아래쪽 명조) | pop(굵은 글씨·색 테두리) — 같은 틀 반복을 피하려고 편마다 바꿔 쓴다
+// spec.caps: [{s,e,txt,scene}] 나레이션 전체 자막(fast.py 가 만듦), 위치 spec.capTop / scenes[i].capTop
 // spec: {total, tag, tagEnd, scenes:[{s,e,items:[{txt,top,size,at,shake}],rows:[{k,v,top,at}],small:{txt,top,at},arrow:{at}}]}
 const { chromium } = require('playwright');
 const FPS = 30;
@@ -43,6 +44,8 @@ const html = `<html><head><link href="https://fonts.googleapis.com/css2?family=N
 .row{position:absolute;left:0;right:0;text-align:center;opacity:0;font-weight:900;letter-spacing:-3px;-webkit-text-stroke:14px #000;paint-order:stroke fill;text-shadow:0 8px 22px rgba(0,0,0,.55)}
 .row .k{color:#fff;font-size:92px}.row .a{color:#fff;font-size:80px;margin:0 18px}.row .v{color:#ffe033;font-size:110px}
 .small{position:absolute;left:0;right:0;text-align:center;color:#fff;font-weight:700;font-size:44px;opacity:0;-webkit-text-stroke:8px #000;paint-order:stroke fill}
+.cap{position:absolute;left:40px;right:40px;text-align:center;color:#fff;font-weight:900;font-size:84px;letter-spacing:-3px;line-height:1.2;-webkit-text-stroke:14px #000;paint-order:stroke fill;text-shadow:0 6px 18px rgba(0,0,0,.6);word-break:keep-all}
+.cap b{color:#ffe033}
 .tag{position:absolute;top:170px;left:0;right:0;text-align:center;color:#ff5a4d;font-weight:900;font-size:70px;opacity:0;-webkit-text-stroke:12px #000;paint-order:stroke fill;letter-spacing:-2px}
 ${THEMES[STYLE]||''}
 </style></head><body><div class="dim" id="dim"></div><div class="flash" id="flash"></div><div class="tag" id="tag"></div><div id="stage"></div></body></html>`;
@@ -69,6 +72,8 @@ const SCENES = SPEC.scenes;
       h += `<div style="position:absolute;left:150px;top:${1250 + bob}px;opacity:${k};font-size:230px;font-weight:900;color:#ffe033;-webkit-text-stroke:14px #000;paint-order:stroke fill;transform:rotate(25deg);line-height:1">↓</div>`;
       h += `<div style="position:absolute;left:330px;top:${1330}px;opacity:${k};font-size:58px;font-weight:900;color:#fff;-webkit-text-stroke:10px #000;paint-order:stroke fill;letter-spacing:-2px">여기 눌러보세요</div>`; }
     if (sc.small) { const x = Math.max(0, Math.min(1, (t - sc.small.at) / 0.3)); h += `<div class="small" style="top:${sc.small.top + SHIFT}px;opacity:${x}">${sc.small.txt}</div>`; }
+    (SPEC.caps || []).filter(c => t >= c.s && t < c.e).forEach(c => { const x = Math.min(1, (t - c.s) / 0.07); const top = (SCENES[c.scene] || {}).capTop ?? SPEC.capTop ?? 1200;
+      h += `<div class="cap" style="top:${top}px;transform:scale(${0.86 + 0.14 * x})">${c.txt}</div>`; });
     const fl = SCENES.some(s => t >= s.s && t < s.s + 0.07) ? 0.55 : 0;  // 장면 전환 순간 짧은 플래시
     const tagO = t < (SPEC.tagEnd || SCENES[0].e) ? 1 : 0;
     await p.evaluate(([h, fl, tagO]) => { document.getElementById('stage').innerHTML = h; document.getElementById('flash').style.opacity = fl; document.getElementById('tag').style.opacity = tagO; }, [h, fl, tagO]);
