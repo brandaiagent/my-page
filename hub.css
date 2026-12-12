@@ -416,3 +416,46 @@ a.post-card { color: inherit; text-decoration: none; min-width: 0; }
 .hub-faq details:last-child { border-bottom: 1px solid var(--line, #e5e0d6); }
 .hub-faq summary { cursor: pointer; font-weight: 600; font-size: .95rem; }
 .hub-faq details p { font-size: .9rem; line-height: 1.7; color: var(--ink-sub); margin-top: 8px; }
+/* 첫 화면 D안 (2026-12-12): 작은 썸네일 + 1위 박스 + 버튼, 고딕 통일 */
+.hub-cover .hc-top h1 { font-family: var(--font); font-weight: 800; font-size: 1.35rem; letter-spacing: -.02em; }
+.hc-card { display: block; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+.hc-card a { text-decoration: none !important; color: inherit; border: 0; }
+.hc-top2 { display: flex; gap: 14px; align-items: flex-start; }
+.hc-top2 img { width: 112px; height: 140px; flex: 0 0 112px; object-fit: cover; border-radius: 6px; background: var(--surface-soft); }
+.hc-top2 .tx { display: block; min-width: 0; padding: 0; }
+.hc-card .tg { display: block; font-size: .78rem; font-weight: 700; letter-spacing: 0; color: var(--gold-ink); }
+.hc-card strong { display: block; margin-top: 6px; font-family: var(--font); font-size: 1.08rem; font-weight: 800; line-height: 1.42; letter-spacing: -.02em; color: var(--ink); }
+.hc-card .ds { display: block; margin-top: 6px; font-size: .84rem; line-height: 1.5; color: var(--ink-muted); -webkit-line-clamp: unset; }
+.hc-card:hover strong { text-decoration: none; }
+.hc-top2:hover strong { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+.hc-win { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 10px 12px; background: var(--surface-soft); border-radius: 8px; }
+.hc-win img { width: 52px; height: 52px; flex: 0 0 52px; object-fit: contain; background: #fff; border-radius: 6px; }
+.hc-win .w { flex: 1; min-width: 0; }
+.hc-win i { font-style: normal; font-size: .7rem; font-weight: 700; background: var(--charcoal); color: #fff; padding: 2px 6px; border-radius: 3px; }
+.hc-win b { display: block; margin-top: 4px; font-size: .95rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hc-win .s { font-family: Georgia, serif; font-size: 1.4rem; font-weight: 700; }
+.hc-win .s small { font-family: var(--font); font-size: .72rem; font-weight: 500; color: var(--ink-muted); margin-left: 2px; }
+.hc-cta { display: block; margin-top: 12px; padding: 13px; text-align: center; background: var(--charcoal); color: #fff !important; font-weight: 700; font-size: .98rem; border-radius: 8px; }
+.hc-cta:hover { background: #000; }
+.hc-sh { display: flex; justify-content: space-between; align-items: baseline; margin: 24px 0 10px; }
+.hc-sh h2 { font-size: 1.15rem; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+.hc-sh a { font-size: .82rem; color: var(--ink-muted); text-decoration: none; }
+.hub-cover .hero-kw { margin-top: 0; }
+.hub-cover .hero-kw a { border-radius: 999px; font-weight: 600; color: var(--ink-sub); }
+.hc-new > a { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.hc-new img { width: 76px; height: 76px; flex: 0 0 76px; object-fit: cover; border-radius: 6px; background: var(--surface-soft); }
+.hc-new span { min-width: 0; }
+.hc-new b { font-size: .96rem; font-weight: 700; line-height: 1.42; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hc-new small { display: block; margin-top: 6px; font-size: .78rem; color: var(--ink-muted); }
+.hc-new small em { font-style: normal; font-weight: 700; color: var(--gold-ink); margin-right: 6px; }
+.hc-new a:hover b { text-decoration: underline; text-decoration-color: var(--gold); }
+@media (min-width: 760px) {
+  .hc-card { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0 20px; padding: 18px; align-items: center; }
+  .hc-card .im { display: none; }
+  .hc-top2 { grid-row: span 2; }
+  .hc-top2 img { width: 160px; height: 200px; flex-basis: 160px; }
+  .hc-card strong { font-size: 1.35rem; }
+  .hc-win { margin-top: 0; }
+  .hc-new { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 18px; }
+  .hc-new .hc-sh { grid-column: 1 / -1; }
+}

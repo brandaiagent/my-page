@@ -110,10 +110,23 @@ module.exports = function hub(ctx) {
 ${kw.length ? `<p class="hero-kw" aria-label="추천 검색어">${kw.map(k => `<a href="/search/?q=${encodeURIComponent(k)}">${esc(k)}</a>`).join('')}</p>` : ''}`;
 
   // 첫 화면 C안(2026-12-11): 오늘의 커버 글 + 검색 + 추천 검색어 3개. x = { u, t, d, i, c }
-  const coverCard = (x, label) => `<a class="hc-card" id="rd-pick" href="${esc(x.u)}"><span class="im">${x.i ? `<img src="${esc(x.i)}" alt="${esc(x.t)} 대표 이미지" fetchpriority="high" decoding="async">` : ''}</span><span class="tx"><span class="tg">${esc(label)}${x.c ? ' · ' + esc(x.c) : ''}</span><strong>${esc(x.t)}</strong>${x.d ? `<span class="ds">${esc(x.d)}</span>` : ''}</span></a>`;
+  // 첫 화면 D안(2026-12-12 사장님 확인): 왼쪽 작은 썸네일 + 제목, 1위 제품·점수 박스, 점수표 버튼 → 추천 검색어 → 오늘 새 글
+  const coverCard = (x, label) => {
+    const slug = String(x.u).replace(/^\/p\/|\/$/g, ''), p = live.find(q => q.slug === slug), pk = p && fs.existsSync(path.join('.picks', slug + '.json')) ? pickInfo(p) : null;
+    const t = String(x.t), cut = t.indexOf(','), head = cut > 0 ? t.slice(0, cut) : t, sub = cut > 0 ? t.slice(cut + 1).trim() : '';
+    return `<div class="hc-card" id="rd-pick"><a class="hc-top2" href="${esc(x.u)}">${x.i ? `<img src="${esc(x.i)}" alt="${esc(t)} 대표 이미지" fetchpriority="high" decoding="async" width="112" height="140">` : ''}<span class="tx"><span class="tg">${esc(label)}${x.c ? ' · ' + esc(x.c) : ''}</span><strong>${esc(head)}</strong>${sub ? `<span class="ds">${esc(sub)}</span>` : ''}</span></a>`
+      + (pk ? `<a class="hc-win" href="${esc(x.u)}">${pk.timg ? `<img src="${esc(pk.timg)}" alt="" loading="lazy" width="52" height="52">` : ''}<span class="w"><i>1위</i><b>${esc(pk.top)}</b></span><span class="s">${pk.sc}<small>점</small></span></a>` : '')
+      + `<a class="hc-cta" href="${esc(x.u)}">${pk ? '점수표 전체 보기' : '글 보기'}</a></div>`;
+  };
+  const newList = (() => {
+    const L = live.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 3);
+    if (!L.length) return '';
+    return `<div class="hc-new"><div class="hc-sh"><h2>오늘 새 글</h2><a href="#app">전체 보기</a></div>${L.map(p => `<a href="/p/${esc(p.slug)}/">${p.thumb ? `<img src="${esc(p.thumb)}" alt="" loading="lazy" width="76" height="76">` : ''}<span><b>${esc(p.title)}</b><small><em>${esc(p.category || '')}</em>${esc(formatDate(p.date))}</small></span></a>`).join('')}</div>`;
+  })();
   const cover = (title, card) => `<section class="hub-cover" id="promo-section"><p class="hc-kick">${esc(me.desc)}</p><div class="hc-top"><h1><span class="sr-only">${esc(me.brand)} — </span>${esc(title)}</h1><time id="hc-date"></time></div>
 ${card}
-${heroExtra}</section>
+${kw.length ? '<div class="hc-sh"><h2>추천 검색어</h2></div>' : ''}${heroExtra}
+${newList}</section>
 <script>(function(){var t=document.getElementById('hc-date');if(!t)return;var d=new Date(Date.now()+324e5);t.textContent=d.getUTCFullYear()+'.'+String(d.getUTCMonth()+1).padStart(2,'0')+'.'+String(d.getUTCDate()).padStart(2,'0')})();</script>`;
 
   // 하단 '오늘의 추천 글' 제목 목록(2026-12-11). 조회수 자료가 없어 '인기'라고 쓰지 않습니다.
@@ -155,7 +168,7 @@ ${heroExtra}</section>
 
   // 홈 PRODUCT LAB (2026-12-12 사장님 지시: 가독성 + 비교글 발행 때마다 자동 추가)
   // .picks/<글주소>.json 이 있는 공개 글을 최근 수정순으로 카드화 — 비교글을 올리면 자동으로 맨 앞에 붙습니다.
-  const pickCards = () => live.filter(p => fs.existsSync(path.join('.picks', p.slug + '.json'))).map(p => {
+  const pickInfo = p => {
     let d; try { d = JSON.parse(fs.readFileSync(path.join('.picks', p.slug + '.json'), 'utf8')); } catch (e) { return null; }
     const crit = d.criteria || [], ws = crit.reduce((a, c) => a + c.weight, 0) || 1, items = (d.items || []).filter(i => !i.discontinued);
     if (!items.length) return null;
@@ -163,8 +176,9 @@ ${heroExtra}</section>
     const sc = (i, c) => { const [lo, hi] = rg[c.key]; if (hi === lo) return 100; return 50 + 50 * (c.better === 'low' ? (hi - i[c.key]) / (hi - lo) : (i[c.key] - lo) / (hi - lo)); };
     const top = items.map(i => ({ i, t: crit.reduce((a, c) => a + sc(i, c) * c.weight, 0) / ws })).sort((a, b) => b.t - a.t)[0];
     const name = d.homeName || String(p.title).split(',')[0].replace(/\s*\(\d{4}년\)|\s*TOP\s*\d+|\s*20\d\d|\s*(추천|비교|순위)/g, '').trim();
-    return { u: `/p/${p.slug}/`, name, n: items.length, img: top.i.image || p.thumb || '', top: `${top.i.brand} ${top.i.model}`, sc: top.t.toFixed(1), d: String(p.updated || p.date) };
-  }).filter(Boolean).sort((a, b) => b.d.localeCompare(a.d));
+    return { u: `/p/${p.slug}/`, name, n: items.length, img: top.i.image || p.thumb || '', timg: top.i.image || '', top: `${top.i.brand} ${top.i.model}`, sc: top.t.toFixed(1), d: String(p.updated || p.date) };
+  };
+  const pickCards = () => live.filter(p => fs.existsSync(path.join('.picks', p.slug + '.json'))).map(pickInfo).filter(Boolean).sort((a, b) => b.d.localeCompare(a.d));
 
   const labTeaser = lab => {
     const cards = pickCards();
