@@ -891,3 +891,8 @@ fs.writeFileSync(path.join(OUT, 'posts.json'), JSON.stringify(posts.map(p => ({ 
 HUB.headerSearch(); // 모든 페이지 상단 검색창(2026-12-11)
 console.log(`빌드 완료: 글 ${posts.length}개, 신뢰 페이지 ${TRUST.length}개, 카테고리 페이지 ${CAT_PAGES.length}개 → ${OUT}/ (sitemap.xml, robots.txt, posts.json 포함)`);
 if (!CONTACT) console.log('주의: site.config.json의 contactEmail이 비어 있어 문의 페이지를 만들지 않았습니다.');
+// CSS 캐시 버전 자동(2026-12-12): hub.css 내용 해시로 ?v= 를 바꿔 휴대폰이 옛 CSS를 쓰지 않게 함
+(() => { const fs2 = require('fs'), p2 = require('path'), cr = require('crypto'); const OUTD = typeof OUT !== 'undefined' ? OUT : 'dist';
+  const css = p2.join(OUTD, 'hub.css'); if (!fs2.existsSync(css)) return; const v = cr.createHash('md5').update(fs2.readFileSync(css)).digest('hex').slice(0, 10);
+  const walk = d => { for (const n of fs2.readdirSync(d)) { const f = p2.join(d, n); if (fs2.statSync(f).isDirectory()) walk(f); else if (n.endsWith('.html')) { const s = fs2.readFileSync(f, 'utf8'); const t = s.replace(/hub\.css\?v=[\w-]+/g, 'hub.css?v=' + v); if (t !== s) fs2.writeFileSync(f, t); } } };
+  walk(OUTD); })();
