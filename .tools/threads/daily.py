@@ -20,8 +20,12 @@ def git(*a):
 def run(path):
     g = load(path, {})
     text, reply = g.get('text', '').strip(), g.get('reply', '').strip()
-    if not 20 <= len(text) <= 300:
-        raise SystemExit(f'본문 길이 {len(text)}자 — 20~300자로')
+    CLICHE = ['알람', '이불', '냉장고', '점심 뭐', '메뉴 고민', '장바구니', '배달비', '최소주문', '월요일', '다이어트', '단톡방', '5분만']
+    hit = [w for w in CLICHE if w in text]
+    if hit:
+        raise SystemExit(f'클리셰 소재 {hit} — 금지 소재(DAILY_PROMPT.md 개편안). 다른 소재로')
+    if not 12 <= len(text) <= 160:
+        raise SystemExit(f'본문 길이 {len(text)}자 — 12~160자로(짧게)')
     if len(reply) > 120:
         raise SystemExit('댓글은 120자 이하로')
     for t in (text, reply):
