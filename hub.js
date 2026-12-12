@@ -153,12 +153,26 @@ ${heroExtra}</section>
 <ul class="hub-ins">${pick.slice(0, 8).map(x => `<li><a href="${x.s === me ? '' : x.s.url}${esc(x.u)}"><span class="tg">${esc(x.s.name)}<i>${esc(x.c || '')} · ${esc(formatDate(x.d))}</i></span><strong>${esc(x.t)}</strong></a></li>`).join('')}</ul></section>`;
   })();
 
+  // 홈 PRODUCT LAB (2026-12-12 사장님 지시: 가독성 + 비교글 발행 때마다 자동 추가)
+  // .picks/<글주소>.json 이 있는 공개 글을 최근 수정순으로 카드화 — 비교글을 올리면 자동으로 맨 앞에 붙습니다.
+  const pickCards = () => live.filter(p => fs.existsSync(path.join('.picks', p.slug + '.json'))).map(p => {
+    let d; try { d = JSON.parse(fs.readFileSync(path.join('.picks', p.slug + '.json'), 'utf8')); } catch (e) { return null; }
+    const crit = d.criteria || [], ws = crit.reduce((a, c) => a + c.weight, 0) || 1, items = (d.items || []).filter(i => !i.discontinued);
+    if (!items.length) return null;
+    const rg = Object.fromEntries(crit.map(c => { const v = items.map(i => i[c.key]); return [c.key, [Math.min(...v), Math.max(...v)]]; }));
+    const sc = (i, c) => { const [lo, hi] = rg[c.key]; if (hi === lo) return 100; return 50 + 50 * (c.better === 'low' ? (hi - i[c.key]) / (hi - lo) : (i[c.key] - lo) / (hi - lo)); };
+    const top = items.map(i => ({ i, t: crit.reduce((a, c) => a + sc(i, c) * c.weight, 0) / ws })).sort((a, b) => b.t - a.t)[0];
+    const name = d.homeName || String(p.title).split(',')[0].replace(/\s*\(\d{4}년\)|\s*TOP\s*\d+|\s*20\d\d|\s*(추천|비교|순위)/g, '').trim();
+    return { u: `/p/${p.slug}/`, name, n: items.length, img: top.i.image || p.thumb || '', top: `${top.i.brand} ${top.i.model}`, sc: top.t.toFixed(1), d: String(p.updated || p.date) };
+  }).filter(Boolean).sort((a, b) => b.d.localeCompare(a.d));
+
   const labTeaser = lab => {
-    if (!lab || !lab.length) {
-      return `<section class="hub-sec" aria-labelledby="hub-lab-h"><div class="hub-h"><div><small>PRODUCT LAB</small><h2 id="hub-lab-h">공식 시험 데이터로 제품 비교</h2><p>한국소비자원 시험값으로 가습기·탄소매트 등을 같은 기준으로 비교합니다.</p></div><a class="hub-more" href="${SITES[0].url}/lab/">PRODUCT LAB 열기</a></div></section>`;
-    }
-    return `<section class="hub-sec" aria-labelledby="hub-lab-h"><div class="hub-h"><div><small>PRODUCT LAB</small><h2 id="hub-lab-h">공식 시험 데이터로 제품 비교</h2><p>${lab.length}개 분류 ${lab.reduce((s, c) => s + c.N, 0)}개 제품 · 한국소비자원 시험값 기준</p></div><a class="hub-more" href="/lab/">전체 보기</a></div>
-<div class="hub-lab">${lab.slice(0, 6).map(c => `<a href="/compare/${esc(c.slug)}/"><b>${esc(c.name)} ${c.N}개 비교</b><span>${esc(c.src)}</span>${c.top ? `<span class="k">${esc(c.top)}</span>` : ''}</a>`).join('')}</div></section>`;
+    const cards = pickCards();
+    const nP = cards.reduce((a, c) => a + c.n, 0);
+    const head = `<div class="hub-h"><div><small>PRODUCT LAB</small><h2 id="hub-lab-h">${cards.length ? '시험 점수로 고른 1위' : '공식 시험 데이터로 제품 비교'}</h2><p>${cards.length ? `비교글 ${cards.length}개 · 제품 ${nP}개 · 공식 시험값으로 계산` : '한국소비자원 시험값으로 같은 기준 비교'}</p></div><a class="hub-more" href="${cards.length ? '/lab/' : SITES[0].url + '/lab/'}">전체 보기</a></div>`;
+    if (!cards.length) return `<section class="hub-sec" aria-labelledby="hub-lab-h">${head}</section>`;
+    return `<section class="hub-sec" aria-labelledby="hub-lab-h">${head}
+<div class="hub-lab">${cards.slice(0, 6).map(c => `<a href="${esc(c.u)}">${c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy" width="96" height="96">` : ''}<div><b>${esc(c.name)} <em>${c.n}개 비교</em></b><span class="k"><i>1위</i>${esc(c.top)}</span><span class="s">${c.sc}<small>점</small></span></div></a>`).join('')}</div></section>`;
   };
 
   // ---- 신뢰 데이터 ----
