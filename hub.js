@@ -127,6 +127,7 @@ ${kw.length ? `<p class="hero-kw" aria-label="추천 검색어">${kw.map(k => `<
 ${card}
 ${kw.length ? '<div class="hc-sh"><div><small>KEYWORDS</small><h2>추천 검색어</h2></div></div>' : ''}${heroExtra}
 ${newList}</section>
+<script>(function(){function f(){document.querySelectorAll('#app .post-grid').forEach(function(g){if(g.dataset.more)return;var c=g.querySelectorAll('.post-card');if(c.length<=6)return;g.dataset.more=1;g.classList.add('clip');var b=document.createElement('button');b.type='button';b.className='more-btn';b.innerHTML='전체 '+c.length+'편 보기 <i>↓</i>';b.onclick=function(){g.classList.remove('clip');b.remove()};g.parentNode.insertBefore(b,g.nextSibling)})}function go(){f();var a=document.getElementById('app');if(a&&window.MutationObserver)new MutationObserver(f).observe(a,{childList:true,subtree:true})}document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})();</script>
 <script>(function(){var t=document.getElementById('hc-date');if(!t)return;var d=new Date(Date.now()+324e5);t.textContent=d.getUTCFullYear()+'.'+String(d.getUTCMonth()+1).padStart(2,'0')+'.'+String(d.getUTCDate()).padStart(2,'0')})();</script>`;
 
   // 하단 '오늘의 추천 글' 제목 목록(2026-12-11). 조회수 자료가 없어 '인기'라고 쓰지 않습니다.

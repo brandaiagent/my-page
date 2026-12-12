@@ -105,7 +105,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, .post-card:focus-vis
 .hub-lab b em { font-style: normal; font-weight: 500; font-size: .85rem; color: var(--ink-muted); }
 .hub-lab .k { display: block; margin-top: 8px; font-size: .9rem; color: var(--ink); line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hub-lab .k i { font-style: normal; font-weight: 700; font-size: .75rem; color: #fff; background: var(--charcoal); padding: 2px 6px; margin-right: 6px; vertical-align: 1px; }
-.hub-lab .s { display: block; margin-top: 4px; font-family: Georgia, serif; font-size: 1.25rem; font-weight: 700; color: var(--ink); }
+.hub-lab .s { display: block; margin-top: 4px; font-family: var(--serif); font-variant-numeric: lining-nums tabular-nums; font-size: 1.25rem; font-weight: 700; color: var(--ink); }
 .hub-lab .s small { font-family: inherit; font-size: .75rem; font-weight: 500; color: var(--ink-muted); margin-left: 2px; }
 
 /* 4-7 TRUST DATA 요약 */
@@ -433,7 +433,7 @@ a.post-card { color: inherit; text-decoration: none; min-width: 0; }
 .hc-win .w { flex: 1; min-width: 0; }
 .hc-win i { font-style: normal; font-size: .7rem; font-weight: 700; background: var(--charcoal); color: #fff; padding: 2px 6px; border-radius: 3px; }
 .hc-win b { display: block; margin-top: 4px; font-size: .95rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hc-win .s { font-family: Georgia, serif; font-size: 1.4rem; font-weight: 700; }
+.hc-win .s { font-family: var(--serif); font-variant-numeric: lining-nums tabular-nums; font-size: 1.4rem; font-weight: 700; }
 .hc-win .s small { font-family: var(--font); font-size: .72rem; font-weight: 500; color: var(--ink-muted); margin-left: 2px; }
 .hc-cta { display: block; margin-top: 12px; padding: 13px; text-align: center; background: var(--charcoal); color: #fff !important; font-weight: 700; font-size: .98rem; border-radius: 8px; }
 .hc-cta:hover { background: #000; }
@@ -535,3 +535,8 @@ a.post-card { color: inherit; text-decoration: none; min-width: 0; }
 .hc-card:has(.hc-win) .hc-top2 .tx { display: flex; flex-direction: column; }
 .hc-card:has(.hc-win) .hc-row.stack { margin-top: auto; padding-top: 10px; }
 @media (min-width: 760px) { .hc-card:has(.hc-win) .hc-top2 img { width: 160px; height: 200px; flex-basis: 160px; } }
+/* 홈 글 목록: 최신 6개만, 나머지는 '전체 보기' (2026-12-12) */
+#app .post-grid.clip > .post-card:nth-child(n+7) { display: none !important; }
+.more-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin: 14px 0 6px; padding: 13px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: .9rem; font-weight: 600; color: var(--ink); cursor: pointer; }
+.more-btn:hover { border-color: var(--charcoal); }
+.more-btn i { font-style: normal; color: var(--gold-ink); }
