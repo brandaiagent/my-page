@@ -1,0 +1,45 @@
+{
+ "_설명": "한국소비자원 전동 모션데스크 7개 품질비교 보도자료(2026-12-07, KDI 경제교육·정보센터 게재 원문) 수치. 가격은 2026년 5~6월 온라인 구입가(배송·설치비 제외). 하중·끼임·감전·유해물질은 7개 모두 이상 없어 점수에서 뺌. 1년 전기요금 차이는 최대 약 1,250원이라 뺌. 우수=2, 양호=1. 기능 = 높이 기억 + 높이 표시 개수.",
+ "listName": "전동 모션데스크 순위 (한국소비자원 시험 결과 기준)",
+ "top": 7,
+ "formula": "한국소비자원 시험 결과를 항목마다 7개 제품 중 가장 좋은 값 100점, 가장 나쁜 값 50점으로 바꾼 뒤 가중 평균했습니다(조절범위 25%, 내구성 20%, 소음 20%, 가격 15%, 작동속도 10%, 기능 10%). 내구성·소음은 소비자원 등급 우수·양호를 2·1단계로, 기능은 높이 기억·높이 표시가 있는지 개수로 셌습니다. 무게 지지·끼임·감전·유해물질은 7개 모두 이상이 없어 점수에 넣지 않았고, 1년 전기요금은 차이가 최대 약 1,250원이라 뺐습니다. 가격은 2026년 5~6월 구입가라 지금 판매가와 다를 수 있습니다.",
+ "criteria": [
+  {"key": "range", "label": "높이 조절범위", "weight": 25, "better": "high"},
+  {"key": "dur", "label": "내구성", "weight": 20, "better": "high"},
+  {"key": "noise", "label": "소음", "weight": 20, "better": "high"},
+  {"key": "price", "label": "가격", "weight": 15, "better": "low"},
+  {"key": "speed", "label": "작동속도", "weight": 10, "better": "high"},
+  {"key": "func", "label": "기능", "weight": 10, "better": "high"}
+ ],
+ "specs": [
+  {"key": "price", "label": "가격(2026년 5~6월)", "unit": "원", "short": "가격"},
+  {"key": "heightTxt", "label": "최저~최고 높이", "short": "높이"},
+  {"key": "range", "label": "조절범위", "unit": "cm", "short": "범위", "digits": 1},
+  {"key": "speed", "label": "작동속도", "unit": "mm/s", "short": "속도"},
+  {"key": "durTxt", "label": "내구성", "short": "내구"},
+  {"key": "noiseTxt", "label": "소음", "short": "소음"}
+ ],
+ "items": [
+  {"brand": "데스커", "model": "모션데스크 알파", "range": 44.8, "heightTxt": "68.2~113.0cm", "speed": 32, "dur": 2, "durTxt": "우수", "noise": 2, "noiseTxt": "우수", "func": 2, "price": 695000,
+   "note": "끝까지 올리는 시간 약 14.0초로 가장 짧음", "link": "https://link.coupang.com/a/jkkhIm52lg", "image": "/images/motion-desk-pick-desker.webp",
+   "fit": "내구성·소음 모두 우수에 빨리 오르내리는 책상을 찾는 분", "con": "상판 세로 696mm로 7개 중 가장 짧고 최고 높이 113.0cm로 낮은 편"},
+  {"brand": "롱코", "model": "모션데스크 듀얼플러스", "range": 49.9, "heightTxt": "71.4~121.3cm", "speed": 33, "dur": 1, "durTxt": "양호", "noise": 1, "noiseTxt": "양호", "func": 2, "price": 314000,
+   "note": "7개 중 가장 저렴·가장 가벼움(41.3kg)", "link": "https://link.coupang.com/a/jkkqU8Cn0u", "image": "/images/motion-desk-pick-longko.webp",
+   "fit": "30만 원대 초반 예산으로 높이 기억·표시까지 원하는 분", "con": "내구성·소음 둘 다 양호로 유일, 시험 제품은 단종(재고 소진 중)이고 사양을 바꾼 신제품이 판매 중"},
+  {"brand": "루나랩", "model": "듀얼모터 모션데스크", "range": 64.0, "heightTxt": "63.7~127.7cm", "speed": 34, "dur": 2, "durTxt": "우수", "noise": 2, "noiseTxt": "우수", "func": 2, "price": 598000,
+   "note": "최고 높이 127.7cm·조절범위 공동 1위, USB 포트 유일", "link": "https://link.coupang.com/a/jkksmELcYK", "image": "/images/motion-desk-pick-lunalab.webp",
+   "fit": "키가 커서 서서 오래 일하는 분, 책상에서 휴대폰 충전하는 분", "con": "끝까지 올리는 데 약 18.8초로 가장 오래 걸리고 무게 51.2kg"},
+  {"brand": "리바트", "model": "듀얼모터 모션데스크 프로", "range": 48.8, "heightTxt": "72.5~121.3cm", "speed": 32, "dur": 2, "durTxt": "우수", "noise": 2, "noiseTxt": "우수", "func": 2, "price": 544000,
+   "note": "기능 가장 많음, 앱 조작 가능", "link": "https://link.coupang.com/a/jkkpeoDocu", "image": "/images/motion-desk-pick-livart.webp",
+   "fit": "앱으로 높이 조절·사용 시간 알림까지 쓰고 싶은 분", "con": "앱은 블루투스 리시버 별도 구매, 무게 51.3kg으로 가장 무거움"},
+  {"brand": "이케아", "model": "밋손", "range": 64.0, "heightTxt": "62.1~126.1cm", "speed": 38, "dur": 2, "durTxt": "우수", "noise": 1, "noiseTxt": "양호", "func": 1, "price": 499000,
+   "note": "최저 높이 62.1cm·작동속도 1위·전기요금 가장 적음", "link": "https://link.coupang.com/a/jkknd0DDfE", "image": "/images/motion-desk-pick-ikea.webp",
+   "fit": "키가 작거나 아이와 같이 써서 낮게 내려가야 하는 분", "con": "소음 양호(평균 56dB)이고 높이 표시 화면이 없음"},
+  {"brand": "핏쳐", "model": "모션데스크 E2", "range": 39.7, "heightTxt": "67.2~106.9cm", "speed": 26, "dur": 2, "durTxt": "우수", "noise": 2, "noiseTxt": "우수", "func": 2, "price": 339000,
+   "note": "30만 원대에 내구성·소음 모두 우수", "link": "https://bitl.bz/mMiM20", "image": "/images/motion-desk-pick-fitcher.webp",
+   "fit": "저렴하면서 조용하고 튼튼한 책상을 원하는 분(서서 쓸 높이가 107cm 이하)", "con": "최고 높이 106.9cm·조절범위 39.7cm·속도 26mm/s 모두 7개 중 가장 작음"},
+  {"brand": "한샘", "model": "조이A 모션데스크", "range": 48.7, "heightTxt": "72.6~121.3cm", "speed": 32, "dur": 2, "durTxt": "우수", "noise": 2, "noiseTxt": "우수", "func": 1, "price": 749000,
+   "note": "상판 세로 796mm로 깊은 편", "link": "https://link.coupang.com/a/jkklFi3BK0", "image": "/images/motion-desk-pick-hanssem.webp",
+   "fit": "깊은 상판에 모니터를 멀리 두고 싶은 분", "con": "749,000원으로 가장 비싸고 가로 1,397mm로 가장 짧으며 높이 기억 기능 없음"}
+ ]
+}
