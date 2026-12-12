@@ -114,9 +114,9 @@ ${kw.length ? `<p class="hero-kw" aria-label="추천 검색어">${kw.map(k => `<
   const coverCard = (x, label) => {
     const slug = String(x.u).replace(/^\/p\/|\/$/g, ''), p = live.find(q => q.slug === slug), pk = p && fs.existsSync(path.join('.picks', slug + '.json')) ? pickInfo(p) : null;
     const t = String(x.t), cut = t.indexOf(','), head = cut > 0 ? t.slice(0, cut) : t, sub = cut > 0 ? t.slice(cut + 1).trim() : '';
-    return `<div class="hc-card" id="rd-pick"><a class="hc-top2" href="${esc(x.u)}">${x.i ? `<img src="${esc(x.i)}" alt="${esc(t)} 대표 이미지" fetchpriority="high" decoding="async" width="112" height="140">` : ''}<span class="tx"><span class="tg">${esc(label)}${x.c ? ' · ' + esc(x.c) : ''}</span><strong>${esc(head)}</strong>${sub ? `<span class="ds">${esc(sub)}</span>` : ''}${pk ? '' : '<span class="hc-cta in"><span>글 읽기</span><span aria-hidden="true">→</span></span>'}</span></a>`
+    return `<div class="hc-card" id="rd-pick"><a class="hc-top2" href="${esc(x.u)}">${x.i ? `<img src="${esc(x.i)}" alt="${esc(t)} 대표 이미지" fetchpriority="high" decoding="async" width="112" height="140">` : ''}<span class="tx"><span class="tg">${esc(label)}${x.c ? ' · ' + esc(x.c) : ''}</span><strong>${esc(head)}</strong><span class="hc-row${pk ? ' stack' : ''}">${sub ? `<span class="ds">${esc(sub)}</span>` : ''}<span class="hc-cta in"><span>${pk ? '점수표 전체 보기' : '글 읽기'}</span><span aria-hidden="true">→</span></span></span></span></a>`
       + (pk ? `<a class="hc-win" href="${esc(x.u)}"><span class="no">01</span>${pk.timg ? `<img src="${esc(pk.timg)}" alt="" loading="lazy" width="52" height="52">` : ''}<span class="w"><i>BEST SCORE · 1위</i><b>${esc(pk.top)}</b></span><span class="s"><b>${pk.sc}</b><small>/ 100</small><em><u style="width:${Math.round(pk.sc)}%"></u></em></span></a>` : '')
-      + (pk ? `<a class="hc-cta" href="${esc(x.u)}"><span>점수표 전체 보기</span><span aria-hidden="true">→</span></a>` : '') + `</div>`;
+      + `</div>`;
   };
   const newList = (() => {
     const L = live.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 3);
