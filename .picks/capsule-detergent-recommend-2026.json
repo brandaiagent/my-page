@@ -61,7 +61,8 @@
    "load": "6kg 미만",
    "fit": "1회 세탁비가 가장 싸면서 세척 4항목 모두 양호",
    "con": "세척 '상대적 우수' 항목은 없음",
-   "link": "https://link.coupang.com/a/jr40Qs3aKG"
+   "link": "https://link.coupang.com/a/jr40Qs3aKG",
+   "image": "/images/capsule-detergent-pick-kirkland.webp"
   },
   {
    "brand": "비트",
@@ -76,7 +77,8 @@
    "load": "7kg 미만",
    "fit": "기름·단백질 얼룩이 많은 옷(유일한 상대적 우수)",
    "con": "1회 세탁비가 두 번째로 비쌈",
-   "link": "https://link.coupang.com/a/jr42ZCUmU8"
+   "link": "https://link.coupang.com/a/jr42ZCUmU8",
+   "image": "/images/capsule-detergent-pick-beat.webp"
   },
   {
    "brand": "리큐",
@@ -91,7 +93,8 @@
    "load": "4kg 미만",
    "fit": "혈액·잉크 얼룩, 소량 세탁이 잦은 집",
    "con": "1캡슐 권장량이 4kg 미만이라 많이 빨면 2개 필요",
-   "link": "https://link.coupang.com/a/jr4943YwRE"
+   "link": "https://link.coupang.com/a/jr4943YwRE",
+   "image": "/images/capsule-detergent-pick-liq.webp"
   },
   {
    "brand": "퍼실",
@@ -106,7 +109,8 @@
    "load": "7kg",
    "fit": "혈액·잉크 얼룩, 찬물 세탁, 7kg 한 번에",
    "con": "소량만 빨 때도 1개라 4kg 기준 비용은 중간",
-   "link": "https://link.coupang.com/a/jr5cx5Efro"
+   "link": "https://link.coupang.com/a/jr5cx5Efro",
+   "image": "/images/capsule-detergent-pick-persil.webp"
   },
   {
    "brand": "테크",
@@ -121,7 +125,8 @@
    "load": "7kg",
    "fit": "찬물 세탁, 7kg를 한 번에 빠는 집",
    "con": "세척 '상대적 우수' 항목은 없음",
-   "link": "https://link.coupang.com/a/jr5eq89Xyu"
+   "link": "https://link.coupang.com/a/jr5eq89Xyu",
+   "image": "/images/capsule-detergent-pick-tech.webp"
   },
   {
    "brand": "액츠",
@@ -167,7 +172,8 @@
    "load": "7kg",
    "fit": "재활용 용이성까지 따지는 분(8개 중 유일한 우수)",
    "con": "1회 세탁비가 가장 비쌈, 혈액·잉크 보통",
-   "link": "https://link.coupang.com/a/jr5mP3oGzs"
+   "link": "https://link.coupang.com/a/jr5mP3oGzs",
+   "image": "/images/capsule-detergent-pick-snuggle.webp"
   }
  ]
 }
