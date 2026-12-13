@@ -1,0 +1,52 @@
+{
+ "id": "capsule-detergent-saenghwal",
+ "slug": "capsule-detergent-saenghwal",
+ "name": "생활공작소 고농축 캡슐형 세탁세제 라벤더향",
+ "brand": "생활공작소",
+ "model": "고농축 캡슐형 세탁세제 라벤더향",
+ "category_id": "capsule_detergent",
+ "description": "생활공작소 고농축 캡슐형 세탁세제 라벤더향은 한국소비자원이 2026년 비교한 캡슐형 세탁세제 8개 중 하나입니다.",
+ "image_url": "",
+ "specifications": {
+  "load_kg": "4kg",
+  "cost_4kg_krw": 189,
+  "cost_7kg_krw": 378,
+  "wash_oil": "보통",
+  "wash_blood": "보통",
+  "wash_sebum": "보통",
+  "wash_pepper": "보통",
+  "cold_dissolve": "보통",
+  "recycle": "보통",
+  "safety_pass": true
+ },
+ "notes": [
+  "알레르기 유발 성분 표시 누락 지적(9월 중순부터 개선품 판매 예정이라고 회신)"
+ ],
+ "official_url": "",
+ "offers": [],
+ "price_history": [],
+ "sources": [
+  {
+   "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156774819",
+   "source_type": "public_test",
+   "title": "한국소비자원 '캡슐형 세탁세제 비교정보'(비교공감 2026-13호) 정책브리핑 게재 보도자료",
+   "published": "2026-08-19",
+   "checked_at": "2026-12-13",
+   "verification_status": "verified"
+  }
+ ],
+ "related_posts": [
+  "capsule-detergent-recommend-2026"
+ ],
+ "verification_status": "verified",
+ "created_at": "2026-12-13",
+ "updated_at": "2026-12-13",
+ "affiliate": {
+  "label": "생활공작소 고농축 캡슐형 세탁세제 라벤더향 (쿠팡)",
+  "url": "https://link.coupang.com/a/jr5hsID0eb",
+  "go": "capsule-saenghwal",
+  "merchant": "쿠팡",
+  "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+  "added_at": "2026-12-13"
+ }
+}

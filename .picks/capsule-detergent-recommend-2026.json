@@ -1,0 +1,173 @@
+{
+ "_설명": "한국소비자원 비교공감 2026-13호 캡슐형 세탁세제(2026-08-19). 세척력은 기름·단백질/혈액·잉크/피지/고추색소 4항목 등급 합(상대적 우수3·양호2·보통1). 냉수 용해 양호2·보통1. 세탁비는 4kg·7kg 1회 세탁비 평균.",
+ "listName": "캡슐세제 추천 순위 (한국소비자원 시험 결과 기준)",
+ "top": 5,
+ "formula": "한국소비자원 시험 결과를 항목마다 8개 제품 중 가장 좋은 값 100점, 가장 나쁜 값 50점으로 바꾼 뒤 가중 평균했습니다. 세척력은 4개 오염(기름·단백질, 혈액·잉크, 피지, 고추색소) 등급을 상대적 우수 3, 양호 2, 보통 1로 더한 값, 찬물 용해는 8℃ 물 용해성 등급, 세탁비는 소비자원이 계산한 4kg·7kg 1회 세탁비의 평균입니다. 세탁비는 각 사 공식몰 가격 기준이라 지금 판매가와 다를 수 있습니다.",
+ "criteria": [
+  {
+   "key": "wash",
+   "label": "세척력",
+   "weight": 50,
+   "better": "high"
+  },
+  {
+   "key": "cold",
+   "label": "찬물 용해",
+   "weight": 15,
+   "better": "high"
+  },
+  {
+   "key": "cost",
+   "label": "1회 세탁비",
+   "weight": 35,
+   "better": "low"
+  }
+ ],
+ "specs": [
+  {
+   "key": "washTxt",
+   "label": "세척력 등급 합",
+   "short": "세척력"
+  },
+  {
+   "key": "c4",
+   "label": "4kg 1회 세탁비",
+   "unit": "원",
+   "short": "4kg 1회"
+  },
+  {
+   "key": "c7",
+   "label": "7kg 1회 세탁비",
+   "unit": "원",
+   "short": "7kg 1회"
+  },
+  {
+   "key": "load",
+   "label": "1캡슐 권장 세탁량",
+   "short": "1캡슐"
+  }
+ ],
+ "items": [
+  {
+   "brand": "커클랜드",
+   "model": "시그니춰 울트라 클린 팩세제",
+   "wash": 8,
+   "washTxt": "8/12",
+   "cold": 2,
+   "coldTxt": "양호",
+   "cost": 235.5,
+   "c4": 157,
+   "c7": 314,
+   "load": "6kg 미만",
+   "fit": "1회 세탁비가 가장 싸면서 세척 4항목 모두 양호",
+   "con": "세척 '상대적 우수' 항목은 없음",
+   "link": "https://link.coupang.com/a/jr40Qs3aKG"
+  },
+  {
+   "brand": "비트",
+   "model": "라벤더 클린 캡슐세제",
+   "wash": 9,
+   "washTxt": "9/12",
+   "cold": 2,
+   "coldTxt": "양호",
+   "cost": 807.0,
+   "c4": 807,
+   "c7": 807,
+   "load": "7kg 미만",
+   "fit": "기름·단백질 얼룩이 많은 옷(유일한 상대적 우수)",
+   "con": "1회 세탁비가 두 번째로 비쌈",
+   "link": "https://link.coupang.com/a/jr42ZCUmU8"
+  },
+  {
+   "brand": "리큐",
+   "model": "미니파워캡슐 프레시코튼",
+   "wash": 9,
+   "washTxt": "9/12",
+   "cold": 1,
+   "coldTxt": "보통",
+   "cost": 550.5,
+   "c4": 367,
+   "c7": 734,
+   "load": "4kg 미만",
+   "fit": "혈액·잉크 얼룩, 소량 세탁이 잦은 집",
+   "con": "1캡슐 권장량이 4kg 미만이라 많이 빨면 2개 필요",
+   "link": "https://link.coupang.com/a/jr4943YwRE"
+  },
+  {
+   "brand": "퍼실",
+   "model": "디스크 프로",
+   "wash": 9,
+   "washTxt": "9/12",
+   "cold": 2,
+   "coldTxt": "양호",
+   "cost": 525.0,
+   "c4": 525,
+   "c7": 525,
+   "load": "7kg",
+   "fit": "혈액·잉크 얼룩, 찬물 세탁, 7kg 한 번에",
+   "con": "소량만 빨 때도 1개라 4kg 기준 비용은 중간",
+   "link": "https://link.coupang.com/a/jr5cx5Efro"
+  },
+  {
+   "brand": "테크",
+   "model": "수퍼볼 캡슐세제 알파",
+   "wash": 8,
+   "washTxt": "8/12",
+   "cold": 2,
+   "coldTxt": "양호",
+   "cost": 510.0,
+   "c4": 510,
+   "c7": 510,
+   "load": "7kg",
+   "fit": "찬물 세탁, 7kg를 한 번에 빠는 집",
+   "con": "세척 '상대적 우수' 항목은 없음",
+   "link": "https://link.coupang.com/a/jr5eq89Xyu"
+  },
+  {
+   "brand": "액츠",
+   "model": "퍼펙트 딥클린 캡슐세제",
+   "wash": 8,
+   "washTxt": "8/12",
+   "cold": 1,
+   "coldTxt": "보통",
+   "cost": 637.5,
+   "c4": 425,
+   "c7": 850,
+   "load": "5kg",
+   "fit": "따뜻한 물 세탁(상온수 용해 상대적 우수)",
+   "con": "찬물 용해는 보통, 7kg 기준 비용은 높은 편",
+   "link": "https://link.coupang.com/a/jr5kmvM3Jk"
+  },
+  {
+   "brand": "생활공작소",
+   "model": "고농축 캡슐형 세탁세제 라벤더향",
+   "wash": 4,
+   "washTxt": "4/12",
+   "cold": 1,
+   "coldTxt": "보통",
+   "cost": 283.5,
+   "c4": 189,
+   "c7": 378,
+   "load": "4kg",
+   "fit": "가벼운 오염 위주 소량 세탁, 비용 최우선",
+   "con": "세척 4항목 모두 보통, 알레르기 성분 표시 누락 지적",
+   "link": "https://link.coupang.com/a/jr5hsID0eb",
+   "note": "알레르기 성분 표시 누락 지적"
+  },
+  {
+   "brand": "스너글",
+   "model": "캡슐 세탁세제 허거블 코튼 클린 앤 케어",
+   "wash": 7,
+   "washTxt": "7/12",
+   "cold": 1,
+   "coldTxt": "보통",
+   "cost": 950.0,
+   "c4": 950,
+   "c7": 950,
+   "load": "7kg",
+   "fit": "재활용 용이성까지 따지는 분(8개 중 유일한 우수)",
+   "con": "1회 세탁비가 가장 비쌈, 혈액·잉크 보통",
+   "link": "https://link.coupang.com/a/jr5mP3oGzs"
+  }
+ ]
+}

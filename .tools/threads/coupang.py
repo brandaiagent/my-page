@@ -21,9 +21,9 @@ BANNED = r'품절|재고|마감\s*임박|한정\s*수량|역대급|버그|사고
 # 철에 맞는 분류 먼저(겨울: 가습기·탄소매트·보습·바디워시·필터)
 # 사장님 지시(2026-12-10 "필터는 ㄴㄴ 구매 전환률 높은 것만"): 실제 전환 데이터가 없어 '싸고 누구나 쓰는 소모품 + 겨울 수요' 분류만 올림.
 # 필터(기종 한정), 모션데스크·리클라이너·의류관리기(고가) 제외. 쿠팡 파트너스 실적을 받으면 이 목록을 실적 순으로 바꿀 것.
-ALLOW = ['bodywash', 'moisturizer', 'humidifier', 'carbon_mat', 'induction_pot']
+ALLOW = ['bodywash', 'moisturizer', 'humidifier', 'carbon_mat', 'induction_pot', 'capsule_detergent']
 REPEAT_DAYS = 6
-SEASON = {m: ['humidifier', 'carbon_mat', 'moisturizer', 'bodywash', 'air_filter', 'induction_pot'] for m in (11, 12, 1, 2)}
+SEASON = {m: ['humidifier', 'carbon_mat', 'moisturizer', 'bodywash', 'air_filter', 'induction_pot', 'capsule_detergent'] for m in (11, 12, 1, 2)}
 TRAILER = "\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015aMWXsEAiWVuTqZ8JitoDD"
 
 

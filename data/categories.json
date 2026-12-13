@@ -995,5 +995,103 @@
    "induction-pot-recommend-2026"
   ],
   "type_key": "heat_rating"
+ },
+ {
+  "id": "capsule_detergent",
+  "name": "캡슐세제",
+  "slug": "capsule-detergent",
+  "parent_id": null,
+  "unit_word": "제품",
+  "intro": "한국소비자원이 2026년 비교한 캡슐형 세탁세제 8개를 1회 세탁비, 오염별 세척력, 찬물 용해성으로 비교합니다. 유해물질·어린이보호포장 등 안전성은 8개 모두 기준에 맞았습니다.",
+  "assumption": "세척력·용해성은 소비자원 등급(상대적 우수·양호·보통). 1회 세탁비는 각 사 공식몰 가격과 1캡슐 권장 세탁량으로 소비자원이 계산한 값.",
+  "fields": [
+   {
+    "k": "load_kg",
+    "l": "1캡슐 권장 세탁량",
+    "card": 1
+   },
+   {
+    "k": "cost_4kg_krw",
+    "l": "4kg 1회 세탁비",
+    "u": "원",
+    "dir": "low",
+    "w": [
+     "저렴한",
+     "비싼"
+    ],
+    "card": 1,
+    "hero": 1
+   },
+   {
+    "k": "cost_7kg_krw",
+    "l": "7kg 1회 세탁비",
+    "u": "원",
+    "dir": "low",
+    "w": [
+     "저렴한",
+     "비싼"
+    ],
+    "card": 1
+   },
+   {
+    "k": "wash_oil",
+    "l": "기름·단백질 세척",
+    "grade": 1,
+    "dir": "high",
+    "w": [
+     "뛰어난",
+     "낮은"
+    ],
+    "card": 1
+   },
+   {
+    "k": "wash_blood",
+    "l": "혈액·잉크 세척",
+    "grade": 1,
+    "dir": "high",
+    "w": [
+     "뛰어난",
+     "낮은"
+    ],
+    "card": 1
+   },
+   {
+    "k": "wash_sebum",
+    "l": "피지 세척",
+    "grade": 1,
+    "dir": "high",
+    "w": [
+     "뛰어난",
+     "낮은"
+    ]
+   },
+   {
+    "k": "wash_pepper",
+    "l": "고추색소 세척",
+    "grade": 1,
+    "dir": "high",
+    "w": [
+     "뛰어난",
+     "낮은"
+    ]
+   },
+   {
+    "k": "cold_dissolve",
+    "l": "찬물(8℃) 용해성",
+    "grade": 1,
+    "dir": "high",
+    "w": [
+     "잘 녹는",
+     "덜 녹는"
+    ]
+   },
+   {
+    "k": "recycle",
+    "l": "재활용 용이성"
+   }
+  ],
+  "guides": [
+   "capsule-detergent-recommend-2026"
+  ]
  }
 ]

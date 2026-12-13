@@ -1,0 +1,50 @@
+{
+ "id": "capsule-detergent-kirkland",
+ "slug": "capsule-detergent-kirkland",
+ "name": "커클랜드 시그니춰 울트라 클린 팩세제",
+ "brand": "커클랜드",
+ "model": "시그니춰 울트라 클린 팩세제",
+ "category_id": "capsule_detergent",
+ "description": "커클랜드 시그니춰 울트라 클린 팩세제은 한국소비자원이 2026년 비교한 캡슐형 세탁세제 8개 중 하나입니다.",
+ "image_url": "",
+ "specifications": {
+  "load_kg": "6kg 미만",
+  "cost_4kg_krw": 157,
+  "cost_7kg_krw": 314,
+  "wash_oil": "양호",
+  "wash_blood": "양호",
+  "wash_sebum": "양호",
+  "wash_pepper": "양호",
+  "cold_dissolve": "양호",
+  "recycle": "보통",
+  "safety_pass": true
+ },
+ "notes": [],
+ "official_url": "",
+ "offers": [],
+ "price_history": [],
+ "sources": [
+  {
+   "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156774819",
+   "source_type": "public_test",
+   "title": "한국소비자원 '캡슐형 세탁세제 비교정보'(비교공감 2026-13호) 정책브리핑 게재 보도자료",
+   "published": "2026-08-19",
+   "checked_at": "2026-12-13",
+   "verification_status": "verified"
+  }
+ ],
+ "related_posts": [
+  "capsule-detergent-recommend-2026"
+ ],
+ "verification_status": "verified",
+ "created_at": "2026-12-13",
+ "updated_at": "2026-12-13",
+ "affiliate": {
+  "label": "커클랜드 시그니춰 울트라 클린 팩세제 (쿠팡)",
+  "url": "https://link.coupang.com/a/jr40Qs3aKG",
+  "go": "capsule-kirkland",
+  "merchant": "쿠팡",
+  "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+  "added_at": "2026-12-13"
+ }
+}
