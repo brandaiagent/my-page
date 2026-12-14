@@ -1,0 +1,55 @@
+{
+ "id": "fabric-deodorizer-aura",
+ "slug": "fabric-deodorizer-aura",
+ "name": "엘지 아우라 섬유탈취제 홀리데이판타지",
+ "brand": "엘지 아우라",
+ "model": "섬유탈취제 홀리데이판타지",
+ "category_id": "fabric_deodorizer",
+ "description": "엘지 아우라 섬유탈취제 홀리데이판타지은 한국소비자원이 2026년 비교한 섬유탈취제 8개 중 하나입니다.",
+ "image_url": "",
+ "specifications": {
+  "meat_odor": "상대적 우수",
+  "ammonia": "상대적 우수",
+  "trimethylamine": "상대적 우수",
+  "price_per_100ml_krw": 1375,
+  "scent_score": 2.9,
+  "recycle": "어려움",
+  "safety_pass": true
+ },
+ "notes": [],
+ "official_url": "",
+ "offers": [],
+ "price_history": [],
+ "sources": [
+  {
+   "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=156775694",
+   "source_type": "public_test",
+   "title": "한국소비자원 섬유탈취제 8종 품질 비교정보(정책브리핑, 2026-08-27)",
+   "published": "2026-08-27",
+   "checked_at": "2026-12-14",
+   "verification_status": "verified"
+  },
+  {
+   "source_url": "https://m.dailian.co.kr/news/view/1682984",
+   "source_type": "news",
+   "title": "데일리안 '섬유탈취제 비싼 게 답일까…가격·성능 따져보니 제각각'(제품별 수치)",
+   "published": "2026-08-27",
+   "checked_at": "2026-12-14",
+   "verification_status": "verified"
+  }
+ ],
+ "related_posts": [
+  "fabric-deodorizer-recommend-2026"
+ ],
+ "verification_status": "verified",
+ "created_at": "2026-12-14",
+ "updated_at": "2026-12-14",
+ "affiliate": {
+  "label": "엘지 아우라 섬유탈취제 홀리데이판타지 (쿠팡)",
+  "url": "https://link.coupang.com/a/jsKiSiMk56",
+  "go": "deo-aura",
+  "merchant": "쿠팡",
+  "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+  "added_at": "2026-12-14"
+ }
+}

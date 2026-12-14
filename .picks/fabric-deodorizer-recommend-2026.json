@@ -1,0 +1,146 @@
+{
+ "_설명": "한국소비자원 섬유탈취제 8종 비교(2026-08-27). 탈취력 = 고기구이(상대적 우수3·양호2·보통1)+암모니아+트리메틸아민(상대적 우수3·보통1) 합. 가격 100mL당(2026년 3월 온라인 구입가). 제품별 값은 데일리안 2026-08-27 보도로 확인.",
+ "listName": "섬유탈취제 추천 순위 (한국소비자원 시험 결과 기준)",
+ "top": 5,
+ "formula": "한국소비자원 시험 결과를 항목마다 8개 제품 중 가장 좋은 값 100점, 가장 나쁜 값 50점으로 바꾼 뒤 가중 평균했습니다. 탈취력은 고기구이·암모니아(소변)·트리메틸아민(생선 비린내) 세 냄새의 등급을 상대적 우수 3, 양호 2, 보통 1로 더한 값, 가격은 100mL당 가격(2026년 3월 온라인 구입가)으로 낮을수록 높은 점수입니다. 황화수소·메틸머캅탄은 8개 모두 보통이라 뺐고, 잔향은 취향이라 점수에 넣지 않았습니다.",
+ "criteria": [
+  {
+   "key": "odor",
+   "label": "탈취력",
+   "weight": 60,
+   "better": "high"
+  },
+  {
+   "key": "price",
+   "label": "100mL당 가격",
+   "weight": 40,
+   "better": "low"
+  }
+ ],
+ "specs": [
+  {
+   "key": "odorTxt",
+   "label": "탈취 등급 합",
+   "short": "탈취력"
+  },
+  {
+   "key": "meatTxt",
+   "label": "고기구이 냄새",
+   "short": "고기 냄새"
+  },
+  {
+   "key": "price",
+   "label": "100mL당 가격",
+   "unit": "원",
+   "short": "100mL당"
+  },
+  {
+   "key": "scent",
+   "label": "잔향(3점 만점)",
+   "unit": "점",
+   "short": "잔향",
+   "digits": 1
+  }
+ ],
+ "items": [
+  {
+   "brand": "스너글",
+   "model": "섬유탈취제 허거블 코튼 더블 소프트",
+   "odor": 9,
+   "odorTxt": "9/9",
+   "price": 1479,
+   "meatTxt": "상대적 우수",
+   "scent": 2.8,
+   "fit": "고기·생선·소변 냄새를 다 잡고 향이 진하게 남는 걸 원하는 분",
+   "con": "100mL당 1,479원으로 가장 비쌈",
+   "link": "https://link.coupang.com/a/jsKe5LoAOO"
+  },
+  {
+   "brand": "엘지 아우라",
+   "model": "섬유탈취제 홀리데이판타지",
+   "odor": 9,
+   "odorTxt": "9/9",
+   "price": 1375,
+   "meatTxt": "상대적 우수",
+   "scent": 2.9,
+   "fit": "고기구이 냄새가 고민이고 향이 오래 남는 걸 좋아하는 분",
+   "con": "잔향 2.9점으로 가장 진함, 가격 높은 편",
+   "link": "https://link.coupang.com/a/jsKiSiMk56"
+  },
+  {
+   "brand": "페브리즈",
+   "model": "섬유탈취제 강력탈취 상쾌한향-에이",
+   "odor": 8,
+   "odorTxt": "8/9",
+   "price": 1395,
+   "meatTxt": "양호",
+   "scent": 1.7,
+   "fit": "소변·비린내 냄새 위주, 향은 은은하게",
+   "con": "100mL당 1,395원으로 두 번째로 비쌈",
+   "link": "https://link.coupang.com/a/jsKkHRh2v6"
+  },
+  {
+   "brand": "피죤",
+   "model": "스프레이 피죤 섬유탈취제 강력탈취 블루비앙카",
+   "odor": 4,
+   "odorTxt": "4/9",
+   "price": 1186,
+   "meatTxt": "양호",
+   "scent": 2.4,
+   "fit": "재활용 쉬운 용기를 따지는 분(8개 중 유일한 우수)",
+   "con": "암모니아·트리메틸아민 탈취 보통",
+   "link": "https://link.coupang.com/a/jsKmdjN8iO"
+  },
+  {
+   "brand": "엘지 샤프란케어",
+   "model": "섬유탈취제 상쾌한향",
+   "odor": 7,
+   "odorTxt": "7/9",
+   "price": 656,
+   "meatTxt": "보통",
+   "scent": 1.0,
+   "fit": "가성비, 향이 거의 안 남는 걸 원하는 분",
+   "con": "고기구이 냄새 제거는 보통",
+   "link": "https://link.coupang.com/a/jsKqM6Nl6G",
+   "image": "/images/fabric-deodorizer-pick-saffron.webp"
+  },
+  {
+   "brand": "더블유드레스룸",
+   "model": "페브클린 97번 에이프릴코튼",
+   "odor": 8,
+   "odorTxt": "8/9",
+   "price": 1260,
+   "meatTxt": "양호",
+   "scent": 2.4,
+   "fit": "향수 같은 향과 탈취를 같이 원하는 분",
+   "con": "100mL당 1,260원",
+   "link": "https://link.coupang.com/a/jsKtc1YuM8"
+  },
+  {
+   "brand": "살림백서",
+   "model": "깨끗한 리프레쉬 섬유탈취제 깨끗한향",
+   "odor": 4,
+   "odorTxt": "4/9",
+   "price": 927,
+   "meatTxt": "양호",
+   "scent": 1.3,
+   "fit": "가볍게 자주 뿌리는 용도, 저렴한 가격",
+   "con": "암모니아·트리메틸아민 탈취 보통",
+   "link": "https://link.coupang.com/a/jsKuLvIo2u",
+   "image": "/images/fabric-deodorizer-pick-salim.webp"
+  },
+  {
+   "brand": "부케가르니",
+   "model": "섬유탈취제 소프트코튼",
+   "odor": 4,
+   "odorTxt": "4/9",
+   "price": 990,
+   "meatTxt": "양호",
+   "scent": 1.7,
+   "fit": "가격 대비 무난한 향",
+   "con": "암모니아·트리메틸아민 보통, 주의 문구 누락 지적(10월부터 개선품)",
+   "link": "https://link.coupang.com/a/jsKwh7Zp12",
+   "note": "주의 문구 누락 지적"
+  }
+ ]
+}
