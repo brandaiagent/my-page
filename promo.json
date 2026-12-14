@@ -1,6 +1,16 @@
 {
  "items": [
   {
+   "name": "이지와이드팬츠",
+   "photo": "https://cdn2.halfclub.com/cdn/product/A6029/P436849147/2_P436849147_basic_1788412418983.jpg",
+   "mall": "보리보리",
+   "sale": 11700,
+   "org": 46900,
+   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=0c2d4&url=https%3A%2F%2Fm.boribori.co.kr%2Fproduct%2F436849147",
+   "pin": "12/14 15시",
+   "until": "2026-12-17T15:42:00.311543+09:00"
+  },
+  {
    "name": "LED 엘사 플레이크 여아 겨울 털 슬립온",
    "photo": "https://cdn2.halfclub.com/cdn/product/B0179/P376437575/2_P376437575_basic_1730089407165.jpg",
    "mall": "보리보리",
@@ -19,16 +29,6 @@
    "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=f5ff7&url=https%3A%2F%2Fwww.cjthemarket.com%2Fthe%2Fproduct%2Fproduct-main%3FprdCd%3D40227864",
    "pin": "12/12 12시",
    "until": "2026-12-15T12:42:28.359762+09:00"
-  },
-  {
-   "name": "[인기상품] 바브키즈 겨울 티셔츠/아노락/후리스 68종택1 행사가",
-   "photo": "https://cdn2.halfclub.com/cdn/product/A6702/P445227399/2_P445227399_basic_1795415938093.jpg",
-   "mall": "보리보리",
-   "sale": 13960,
-   "org": 65900,
-   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=0c2d4&url=https%3A%2F%2Fm.boribori.co.kr%2Fproduct%2F445227399",
-   "pin": "12/11 12시",
-   "until": "2026-12-14T12:42:34.435044+09:00"
   }
  ]
 }
