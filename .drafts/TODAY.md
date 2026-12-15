@@ -187,3 +187,8 @@
 | 스포츠 | 김상수 KT 2+1년 18억 | https://sports.brandaihub.com/p/kim-sangsu-kt-fa-2-plus-1-18-billion/ | 새 글 + FA 현황 갱신 | 없음 |
 | 교육 | 2027 정시 학생부 반영 대학 | https://edu.brandaihub.com/p/2027-jeongsi-school-record-reflection-universities/ | 새 글 | 없음 |
 - 링크 필요(음식물처리기, 애드픽 후보): 1) Hmall 미닉스 더플렌더 mini MNFD-300G 295,160원 2) 보리보리 락앤락 제로웨이스트 3.5L 338,400원 3) GS SHOP 쿠쿠 에코웨일 큐브 2L 415,120원 4) W컨셉 쿠쿠 에코웨일 메가 3L 393,300원 5) 예스24 신일 SFW-550SG 459,000원 (모두 소비자원 시험 모델 아님)
+
+## 2026-12-15 2차 보강 (사장님 "보강 ㄱ ㄱ") — 2,500자 미만 25개 전부 2,800자 이상
+- 쇼핑 9, 교육 11, 스포츠 3, 디지털 2 전부 ✅ (라이브·indexnow 확인). 제휴 링크 추가 없음
+- 확인 필요: 토익 AI 안경 글 noindex 유지 중 / winter-indoor-humidity ad_notice 있음(affiliate:false) / electric-blanket-low-temperature-burn 기존 제휴 링크 / 빨래 글 소방청 통계 원문 404
+- 세무사 글 오기 정정(그해 1차 430명, 전년도 276명)

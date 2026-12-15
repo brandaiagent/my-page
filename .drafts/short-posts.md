@@ -15,15 +15,15 @@
 - [ ] my-page / honey-apple-failure-guide.md — 2067자
 - [ ] my-page / vacuum-cleaner-hair-problem-solution.md — 2070자
 - [ ] my-page / coway-air-purifier-safety-award.md — 2074자
-- [ ] my-page / winter-laundry-dehumidifier-tips.md — 2085자
-- [ ] my-page / roborock-vacuum-market-1st.md — 2140자
-- [ ] my-page / kiturami-kcpi-6-years-consecutive.md — 2146자
-- [ ] my-page / electric-blanket-low-temperature-burn.md — 2178자
+- [x] my-page / winter-laundry-dehumidifier-tips.md — 2085자 ✅ 2026-12-15 3577자
+- [x] my-page / roborock-vacuum-market-1st.md — 2140자 ✅ 2026-12-15 3944자
+- [x] my-page / kiturami-kcpi-6-years-consecutive.md — 2146자 ✅ 2026-12-15 3842자
+- [x] my-page / electric-blanket-low-temperature-burn.md — 2178자 ✅ 2026-12-15 3717자
 - [ ] my-page / daebangeo-buying-guide.md — 2195자
-- [ ] my-page / cat-hair-wireless-vacuum-review.md — 2217자
-- [ ] my-page / winter-indoor-humidity-humidifier.md — 2252자
+- [x] my-page / cat-hair-wireless-vacuum-review.md — 2217자 ✅ 2026-12-15 3470자
+- [x] my-page / winter-indoor-humidity-humidifier.md — 2252자 ✅ 2026-12-15 3522자
 - [ ] my-page / sweet-potato-air-fryer-moisture-guide.md — 2261자
-- [ ] my-page / toeic-ai-glasses-cheating-reality.md — 2267자
+- [x] my-page / toeic-ai-glasses-cheating-reality.md — 2267자 ✅ 2026-12-15 4321자
 - [ ] my-page / carbon-electric-mat-buying-guide.md — 2277자
 
 ### brand-ai-edu
@@ -120,3 +120,24 @@
 - [x] apple-ai-agent-impact-on-claude.md — 2356자 ✅ 2026-12-09 3457자
 - [x] perplexity-free-vs-pro-limits.md — 2483자 ✅ 2026-12-09 3,309자
 
+
+
+## 2026-12-15 2차 보강 (목록에 없던 글)
+- [x] gas-stove-fire-prevention.md ✅ 2026-12-15 3236자
+- [x] electric-blanket-fire-causes.md ✅ 2026-12-15 3047자
+- [x] 2027-real-estate-agent-exam-schedule.md ✅ 2026-12-15 3143자
+- [x] 2027-industrial-safety-engineer-schedule.md ✅ 2026-12-15 3231자
+- [x] 2027-electrical-engineer-schedule.md ✅ 2026-12-15 3343자
+- [x] 2027-tax-accountant-exam-schedule.md ✅ 2026-12-15 3293자
+- [x] 2027-labor-attorney-exam-schedule.md ✅ 2026-12-15 3227자
+- [x] 2027-korean-cook-exam-schedule.md ✅ 2026-12-15 3181자
+- [x] 2027-info-processing-engineer-schedule.md ✅ 2026-12-15 3390자
+- [x] 2027-computer-literacy-exam-schedule.md ✅ 2026-12-15 3183자
+- [x] 2027-national-professional-exam-schedule.md ✅ 2026-12-15 3617자
+- [x] 2027-forklift-operator-exam-schedule.md ✅ 2026-12-15 3571자
+- [x] 2027-gineungsa-exam-schedule.md ✅ 2026-12-15 3448자
+- [x] ham-deokju-kiwoom-fa-2-year-12-billion.md ✅ 2026-12-15 3090자
+- [x] asian-games-military-exemption-abolition-recommendation.md ✅ 2026-12-15 3035자
+- [x] kim-doyoung-2027-salary-8-billion.md ✅ 2026-12-15 3129자
+- [x] naver-membership-twenty-club-free.md ✅ 2026-12-15 2900자
+- [x] google-2-step-verification-turn-off.md ✅ 2026-12-15 3060자
