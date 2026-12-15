@@ -1,1507 +1,1547 @@
 {
- "_설명": "상품별 제휴 링크 목록. 사장님이 보내준 링크만 저장합니다. 점(.)으로 시작해서 사이트에는 안 올라갑니다. go 값이 있으면 사이트에서는 /go/<go값>/ 주소로 바꿔 보여주고 검색엔진이 따라가지 않게 막습니다.",
- "links": [
-  {
-   "name": "가습기",
-   "url": "https://bitl.bz/UK0aHQ",
-   "keywords": [
-    "가습기",
-    "초음파식 가습기",
-    "가열식 가습기",
-    "복합식 가습기",
-    "기화식 가습기"
-   ],
-   "usedIn": [],
-   "addedAt": "2026-11-26",
-   "ended": "2026-12-04 시험 모델(HY704)과 다른 모델(HY706)이라 글에서 뺌. 일반 가습기 글은 허브 내부 링크로 대체"
-  },
-  {
-   "name": "듀플렉스 전기요SS (SSG)",
-   "url": "https://bitl.bz/N0CscY",
-   "go": "carbon-mat-duplex",
-   "original": "http://m.ssg.com/item/itemView.ssg?itemId=1000584485985",
-   "keywords": [
-    "탄소매트"
-   ],
-   "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
-   "usedIn": [
-    "carbon-mat-recommend-2026"
-   ],
-   "addedAt": "2026-12-04",
-   "source": "애드픽 API 발급"
-  },
-  {
-   "name": "경동나비엔 EME510-SP (W컨셉)",
-   "url": "https://bitl.bz/lAokyb",
-   "go": "carbon-mat-navien",
-   "original": "https://www.wconcept.co.kr/Product/307641131",
-   "keywords": [
-    "탄소매트"
-   ],
-   "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
-   "usedIn": [
-    "carbon-mat-recommend-2026"
-   ],
-   "addedAt": "2026-12-04",
-   "source": "애드픽 API 발급"
-  },
-  {
-   "name": "한일의료기 HL-S205 (G마켓)",
-   "url": "https://bitl.bz/tDNzHe",
-   "go": "carbon-mat-hanil",
-   "original": "https://item.gmarket.co.kr/Item?goodscode=4397151950",
-   "keywords": [
-    "탄소매트"
-   ],
-   "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
-   "usedIn": [
-    "carbon-electric-mat-buying-guide",
-    "carbon-mat-recommend-2026",
-    "electric-blanket-low-temperature-burn"
-   ],
-   "addedAt": "2026-12-04",
-   "source": "애드픽 API 발급"
-  },
-  {
-   "name": "무선청소기",
-   "url": "https://bitl.bz/Wq9kGs",
-   "go": "cordless-vacuum",
-   "keywords": [
-    "무선청소기",
-    "고양이 털 청소기"
-   ],
-   "usedIn": [],
-   "addedAt": "2026-12-04",
-   "note": "기존 글에 있던 링크를 목록에 등록 · 2026-12-11 진단 반영: 글 주제·시험 모델과 맞지 않아 글에서 뺌(재사용 금지)",
-   "ended": "2026-12-11 진단 반영: 시험 모델·글 주제와 맞지 않아 글에서 뺌"
-  },
-  {
-   "name": "탈모 샴푸",
-   "url": "https://bitl.bz/PNNDQ6",
-   "go": "hair-loss-shampoo",
-   "keywords": [
-    "탈모 샴푸"
-   ],
-   "usedIn": [],
-   "addedAt": "2026-12-04",
-   "note": "기존 글에 있던 링크를 목록에 등록 · 2026-12-11 진단 반영: 글 주제·시험 모델과 맞지 않아 글에서 뺌(재사용 금지)",
-   "ended": "2026-12-11 진단 반영: 시험 모델·글 주제와 맞지 않아 글에서 뺌"
-  },
-  {
-   "name": "로봇청소기",
-   "url": "https://bitl.bz/XL8qtk",
-   "go": "robot-vacuum",
-   "keywords": [
-    "로봇청소기"
-   ],
-   "usedIn": [],
-   "addedAt": "2026-12-04",
-   "note": "기존 글에 있던 링크를 목록에 등록 · 2026-12-11 진단 반영: 글 주제·시험 모델과 맞지 않아 글에서 뺌(재사용 금지)",
-   "ended": "2026-12-11 진단 반영: 시험 모델·글 주제와 맞지 않아 글에서 뺌"
-  },
-  {
-   "name": "에어메이드 AMH-9002 (G마켓)",
-   "url": "https://bitl.bz/pNZ0uH",
-   "go": "humidifier-airmade",
-   "original": "https://item.gmarket.co.kr/Item?goodscode=4628149229",
-   "keywords": [
-    "가습기"
-   ],
-   "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
-   "usedIn": [
-    "humidifier-recommend-2026"
-   ],
-   "addedAt": "2026-12-04",
-   "source": "애드픽 API 발급 (후보 중 최저가 157,900원, 본체+무빙휠)"
-  },
-  {
-   "name": "샤오미 미지아 가습기3 CJSJSQ02XY 해외직구 (G마켓)",
-   "url": "https://bitl.bz/EEWMas",
-   "go": "humidifier-xiaomi",
-   "original": "https://item.gmarket.co.kr/Item?goodscode=3213564523",
-   "keywords": [
-    "가습기"
-   ],
-   "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
-   "usedIn": [],
-   "addedAt": "2026-12-04",
-   "source": "애드픽 API 발급 (85,420원, 해외직구판 — 시험 모델은 국내판 CJSJSQ02XYKR)",
-   "note": "2026-12-11 진단 반영: 글 주제·시험 모델과 맞지 않아 글에서 뺌(재사용 금지)",
-   "ended": "2026-12-11 진단 반영: 시험 모델·글 주제와 맞지 않아 글에서 뺌"
-  },
-  {
-   "name": "LG 스타일러 SC5MSR82S (롯데홈쇼핑)",
-   "url": "https://bitl.bz/Fi9B0O",
-   "go": "clothing-care-lg",
-   "original": "https://www.lotteimall.com/goods/viewGoodsDetail.lotte?goods_no=3378605164",
-   "keywords": [
-    "의류관리기",
-    "스타일러"
-   ],
-   "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
-   "usedIn": [
-    "clothing-care-recommend-2026"
-   ],
-   "addedAt": "2026-12-04",
-   "source": "애드픽 API 발급 (후보 중 최저가 2,028,110원, 사장님 선택 ①)"
-  },
-  {
-   "name": "자연산 8~10kg급 대방어회 필렛 500g (G마켓)",
-   "url": "https://bitl.bz/kPfQst",
-   "go": "daebangeo-gmarket",
-   "original": "https://item.gmarket.co.kr/Item?goodscode=4903515752",
-   "keywords": [
-    "대방어",
-    "대방어회",
-    "방어회"
-   ],
-   "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
-   "usedIn": [],
-   "addedAt": "2026-12-05",
-   "source": "애드픽 API 발급",
-   "note": "2026-12-05 대방어 정보 글에서 뺌(정보 글은 제휴 없이). 대방어 추천 글 만들면 사용"
-  },
-  {
-   "name": "산지직송 자연산 대방어회 1kg 내외 (SSG)",
-   "url": "https://bitl.bz/qW3Jyj",
-   "go": "daebangeo-ssg",
-   "original": "http://m.ssg.com/item/itemView.ssg?itemId=1000575061701",
-   "keywords": [
-    "대방어",
-    "대방어회",
-    "방어회"
-   ],
-   "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
-   "usedIn": [],
-   "addedAt": "2026-12-05",
-   "source": "애드픽 API 발급",
-   "note": "2026-12-05 대방어 정보 글에서 뺌(정보 글은 제휴 없이). 대방어 추천 글 만들면 사용"
-  },
-  {
-   "name": "대명필터 삼성 큐브 호환필터 CFX-H170D (G마켓)",
-   "url": "https://bitl.bz/WXitQR",
-   "go": "air-filter-daemyung",
-   "original": "https://item.gmarket.co.kr/Item?goodscode=2460396908",
-   "keywords": [
-    "공기청정기 호환필터"
-   ],
-   "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
-   "usedIn": [
-    "air-purifier-compatible-filter-recommend-2026"
-   ],
-   "addedAt": "2026-12-05",
-   "source": "애드픽 API 발급"
-  },
-  {
-   "name": "꽃을든남자 우유 바디샤워 1000ml (Hmall)",
-   "url": "https://bitl.bz/tIOe4R",
-   "go": "bodywash-flower-milk",
-   "original": "https://www.hmall.com/md/pda/itemPtc?slitmCd=2248884922",
-   "keywords": [
-    "바디워시"
-   ],
-   "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
-   "usedIn": [
-    "bodywash-recommend-2026"
-   ],
-   "addedAt": "2026-12-07",
-   "source": "애드픽 API 발급 (사장님 선택 1번)"
-  },
-  {
-   "name": "세타필 모이스춰라이징 크림 453g 기획 (SSG)",
-   "url": "https://bitl.bz/1uDP8x",
-   "go": "moisturizer-cetaphil",
-   "original": "http://m.ssg.com/item/itemView.ssg?itemId=1000880210863",
-   "keywords": [
-    "보습크림"
-   ],
-   "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
-   "usedIn": [
-    "moisturizer-recommend-2026"
-   ],
-   "addedAt": "2026-12-07",
-   "source": "애드픽 API 발급 (사장님 선택 6번). 시험 제품은 226g, 링크 상품은 같은 제품 453g"
-  },
-  {
-   "name": "메이저필터 위닉스 제로4.0용 (쿠팡)",
-   "url": "https://link.coupang.com/a/jgUPyOe9M4",
-   "go": "air-filter-major",
-   "keywords": [
-    "공기청정기 호환필터"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "air-purifier-compatible-filter-recommend-2026"
-   ],
-   "addedAt": "2026-12-07",
-   "source": "사장님 제공 쿠팡 파트너스 링크(1-2)"
-  },
-  {
-   "name": "베스트필터 위닉스 제로4.0용 필터세트 (쿠팡)",
-   "url": "https://link.coupang.com/a/jgUUbfw7q0",
-   "go": "air-filter-best",
-   "keywords": [
-    "공기청정기 호환필터"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "air-purifier-compatible-filter-recommend-2026"
-   ],
-   "addedAt": "2026-12-07",
-   "source": "사장님 제공 쿠팡 파트너스 링크(1-3)"
-  },
-  {
-   "name": "필터119 삼성 큐브용 CFX-H170D 프리미엄형 (쿠팡)",
-   "url": "https://link.coupang.com/a/jgUWJjj2fk",
-   "go": "air-filter-filter119",
-   "keywords": [
-    "공기청정기 호환필터"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "air-purifier-compatible-filter-recommend-2026"
-   ],
-   "addedAt": "2026-12-07",
-   "source": "사장님 제공 쿠팡 파트너스 링크(1-4)"
-  },
-  {
-   "name": "한국필터 LG 퓨리케어 360용 V펫/G펫 필터 (쿠팡)",
-   "url": "https://link.coupang.com/a/jgUZENRYLQ",
-   "go": "air-filter-hanguk",
-   "keywords": [
-    "공기청정기 호환필터"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "air-purifier-compatible-filter-recommend-2026"
-   ],
-   "addedAt": "2026-12-07",
-   "source": "사장님 제공 쿠팡 파트너스 링크(1-5)"
-  },
-  {
-   "name": "도브 뷰티 너리싱 바디워시 1,000g (쿠팡)",
-   "url": "https://link.coupang.com/a/jgU3mrAlUW",
-   "go": "bodywash-dove",
-   "keywords": [
-    "바디워시"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "bodywash-recommend-2026"
-   ],
-   "addedAt": "2026-12-07",
-   "source": "사장님 제공 링크(2-2)"
-  },
-  {
-   "name": "일리윤 프레쉬 모이스춰 바디워시 500ml 1개 (토스쇼핑)",
-   "url": "https://toss.shopping/_m/N4KYakUC",
-   "go": "bodywash-illiyoon",
-   "keywords": [
-    "바디워시"
-   ],
-   "notice": "이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "bodywash-recommend-2026"
-   ],
-   "addedAt": "2026-12-07",
-   "source": "사장님 제공 링크(2-3)"
-  },
-  {
-   "name": "쿤달 허니 앤드 마카다미아 퓨어 바디워시 베이비파우더 (쿠팡)",
-   "url": "https://link.coupang.com/a/jgVmqeGPV6",
-   "go": "bodywash-kundal",
-   "keywords": [
-    "바디워시"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "bodywash-recommend-2026"
-   ],
-   "addedAt": "2026-12-07",
-   "source": "사장님 제공 링크(2-4)"
-  },
-  {
-   "name": "더바디샵 샤워 젤 핑크 그레이프후룻 750mL (쿠팡)",
-   "url": "https://link.coupang.com/a/jgVoHgcTzo",
-   "go": "bodywash-bodyshop",
-   "keywords": [
-    "바디워시"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "bodywash-recommend-2026"
-   ],
-   "addedAt": "2026-12-07",
-   "source": "사장님 제공 링크(2-5)"
-  },
-  {
-   "name": "곰표한일전자 MSP-C100GY (쿠팡)",
-   "url": "https://link.coupang.com/a/jgVuO05YIe",
-   "go": "carbon-mat-gompyo",
-   "keywords": [
-    "탄소매트"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "carbon-mat-recommend-2026"
-   ],
-   "addedAt": "2026-12-07",
-   "source": "사장님 제공 쿠팡 파트너스 링크(3-5)"
-  },
-  {
-   "name": "신일전자 SEB-ECOP110SW (쿠팡)",
-   "url": "https://link.coupang.com/a/jgVsGyyu5I",
-   "go": "carbon-mat-shinil",
-   "keywords": [
-    "탄소매트"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "carbon-mat-recommend-2026"
-   ],
-   "addedAt": "2026-12-07",
-   "source": "사장님 제공 쿠팡 파트너스 링크(3-4)"
-  },
-  {
-   "name": "코웨이 FAD-02S (쿠팡)",
-   "url": "https://link.coupang.com/a/jgVxlSGGdM",
-   "go": "clothing-care-coway",
-   "keywords": [
-    "의류관리기"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "clothing-care-recommend-2026"
-   ],
-   "addedAt": "2026-12-07",
-   "source": "사장님 제공 쿠팡 파트너스 링크(4-2)"
-  },
-  {
-   "name": "삼성전자 DF90H24R4D (쿠팡)",
-   "url": "https://link.coupang.com/a/jgVzc7BlsG",
-   "go": "clothing-care-samsung",
-   "keywords": [
-    "의류관리기"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "clothing-care-recommend-2026"
-   ],
-   "addedAt": "2026-12-07",
-   "source": "사장님 제공 쿠팡 파트너스 링크(4-3)"
-  },
-  {
-   "name": "신일전자 SUH-CLR4L (쿠팡)",
-   "url": "https://link.coupang.com/a/jgVDuKAtiu",
-   "go": "humidifier-shinil",
-   "keywords": [
-    "가습기"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "humidifier-recommend-2026"
-   ],
-   "addedAt": "2026-12-07",
-   "source": "사장님 제공 쿠팡 파트너스 링크(5-4)"
-  },
-  {
-   "name": "미로 MH7000 (쿠팡)",
-   "url": "https://link.coupang.com/a/jgVFhXN6S4",
-   "go": "humidifier-miro",
-   "keywords": [
-    "가습기"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "humidifier-recommend-2026"
-   ],
-   "addedAt": "2026-12-07",
-   "source": "사장님 제공 쿠팡 파트너스 링크(5-5)"
-  },
-  {
-   "name": "르젠 LZHD-H85 (쿠팡)",
-   "url": "https://link.coupang.com/a/jgVBQdzza0",
-   "go": "humidifier-lezen",
-   "keywords": [
-    "가습기"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "humidifier-recommend-2026"
-   ],
-   "addedAt": "2026-12-07",
-   "source": "사장님 제공 쿠팡 파트너스 링크(5-2)"
-  },
-  {
-   "name": "에스트라 아토베리어 365크림 80mL (쿠팡)",
-   "url": "https://link.coupang.com/a/jgVJkXVmMe",
-   "go": "moisturizer-aestura",
-   "keywords": [
-    "보습크림"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "moisturizer-recommend-2026"
-   ],
-   "addedAt": "2026-12-07",
-   "source": "사장님 제공 쿠팡 파트너스 링크(6-3)"
-  },
-  {
-   "name": "이니스프리 그린티 세라마이드 크림 80mL (쿠팡)",
-   "url": "https://link.coupang.com/a/jgVG29AiLQ",
-   "go": "moisturizer-innisfree",
-   "keywords": [
-    "보습크림"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "moisturizer-recommend-2026"
-   ],
-   "addedAt": "2026-12-07",
-   "source": "사장님 제공 쿠팡 파트너스 링크(6-2)"
-  },
-  {
-   "name": "일리윤 세라마이드 아토 집중 크림 230mL (쿠팡)",
-   "url": "https://link.coupang.com/a/jgVLoAZ2aG",
-   "go": "moisturizer-illiyoon",
-   "keywords": [
-    "보습크림"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "moisturizer-recommend-2026"
-   ],
-   "addedAt": "2026-12-07",
-   "source": "사장님 제공 쿠팡 파트너스 링크(6-4)"
-  },
-  {
-   "name": "피지오겔 데일리 모이스처 테라피 페이셜 크림 150mL (쿠팡)",
-   "url": "https://link.coupang.com/a/jgVNT6bTeC",
-   "go": "moisturizer-physiogel",
-   "keywords": [
-    "보습크림"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "moisturizer-recommend-2026"
-   ],
-   "addedAt": "2026-12-07",
-   "source": "사장님 제공 쿠팡 파트너스 링크(6-5)"
-  },
-  {
-   "name": "크림하우스 프리2 폴더매트 (쿠팡)",
-   "url": "https://link.coupang.com/a/jg5gAIoBeS",
-   "go": "kids-mat-creamhouse",
-   "keywords": [
-    "층간소음 매트"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "kids-floor-noise-mat-comparison-2026"
-   ],
-   "addedAt": "2026-12-07",
-   "source": "사장님 제공 쿠팡 파트너스 링크(1)"
-  },
-  {
-   "name": "파크론 빅 베어베베 논슬립 폴더매트 (쿠팡)",
-   "url": "https://link.coupang.com/a/jg5kajtJE4",
-   "go": "kids-mat-parklon",
-   "keywords": [
-    "층간소음 매트"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "kids-floor-noise-mat-comparison-2026"
-   ],
-   "addedAt": "2026-12-07",
-   "source": "사장님 제공 쿠팡 파트너스 링크(2)"
-  },
-  {
-   "name": "도담도담 아리 5단 폴더매트 (쿠팡)",
-   "url": "https://link.coupang.com/a/jg5mJXZByS",
-   "go": "kids-mat-dodam",
-   "keywords": [
-    "층간소음 매트"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "kids-floor-noise-mat-comparison-2026"
-   ],
-   "addedAt": "2026-12-07",
-   "source": "사장님 제공 쿠팡 파트너스 링크(3)"
-  },
-  {
-   "name": "알집매트 알집 더블 제로매트 (쿠팡)",
-   "url": "https://link.coupang.com/a/jg5oxXyGLA",
-   "go": "kids-mat-alzip",
-   "keywords": [
-    "층간소음 매트"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "kids-floor-noise-mat-comparison-2026"
-   ],
-   "addedAt": "2026-12-07",
-   "source": "사장님 제공 쿠팡 파트너스 링크(4)"
-  },
-  {
-   "name": "쿠쿠 CH-GS301FW (11번가)",
-   "url": "https://bitl.bz/oLRRBl",
-   "go": "humidifier-cuckoo-gs301",
-   "original": "http://www.11st.co.kr/products/8809763343",
-   "keywords": [
-    "가습기"
-   ],
-   "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
-   "usedIn": [],
-   "addedAt": "2026-12-08",
-   "source": "애드픽 API 발급"
-  },
-  {
-   "name": "다이슨 PH05 (G마켓)",
-   "url": "https://bitl.bz/jyK95W",
-   "go": "humidifier-dyson-ph05",
-   "original": "https://item.gmarket.co.kr/Item?goodscode=4845675241",
-   "keywords": [
-    "가습기"
-   ],
-   "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
-   "usedIn": [],
-   "addedAt": "2026-12-08",
-   "source": "애드픽 API 발급"
-  },
-  {
-   "name": "클렙튼 K05M 1인용 전동 리클라이너 (G마켓)",
-   "url": "https://bitl.bz/ErG5Mx",
-   "go": "recliner-klepton-k05m",
-   "original": "https://item.gmarket.co.kr/Item?goodscode=2153669190",
-   "keywords": [
-    "리클라이너"
-   ],
-   "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
-   "usedIn": [],
-   "addedAt": "2026-12-08",
-   "source": "애드픽 API 발급"
-  },
-  {
-   "name": "핏쳐 모션데스크 E2 1200mm (11번가)",
-   "url": "https://bitl.bz/mMiM20",
-   "go": "motion-desk-fitcher-e2",
-   "original": "http://www.11st.co.kr/products/7853368237",
-   "keywords": [
-    "모션데스크"
-   ],
-   "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
-   "usedIn": [],
-   "addedAt": "2026-12-08",
-   "source": "애드픽 API 발급"
-  },
-  {
-   "name": "삼양 불닭볶음면 140g×5개입 (Hmall)",
-   "url": "https://bitl.bz/5F7jYQ",
-   "go": "spicy-ramen-samyang-buldak",
-   "original": "https://www.hmall.com/md/pda/itemPtc?slitmCd=2256450797",
-   "keywords": [
-    "매운맛 라면",
-    "불닭볶음면"
-   ],
-   "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
-   "usedIn": [],
-   "addedAt": "2026-12-08",
-   "source": "애드픽 API 발급"
-  },
-  {
-   "name": "팔도 틈새라면 빨계떡 5개입 (GS SHOP)",
-   "url": "https://bitl.bz/LzC6uL",
-   "go": "spicy-ramen-paldo-teumsae",
-   "original": "https://www.gsshop.com/prd/prd.gs?prdid=1039143531",
-   "keywords": [
-    "매운맛 라면",
-    "틈새라면 빨계떡"
-   ],
-   "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
-   "usedIn": [],
-   "addedAt": "2026-12-08",
-   "source": "애드픽 API 발급"
-  },
-  {
-   "name": "에보니아 이오 1인용 전동 리클라이너 (쿠팡)",
-   "url": "https://link.coupang.com/a/jkjPHYxoKi",
-   "go": "recliner-evonia-io",
-   "keywords": [
-    "리클라이너"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "recliner-recommend-2026"
-   ],
-   "addedAt": "2026-12-09",
-   "source": "사장님 제공 쿠팡 파트너스 링크(A-1)"
-  },
-  {
-   "name": "장인가구 코모아 1인용 전동 리클라이너 (쿠팡)",
-   "url": "https://link.coupang.com/a/jkjUVC6CJg",
-   "go": "recliner-jangin-comoa",
-   "keywords": [
-    "리클라이너"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "recliner-recommend-2026"
-   ],
-   "addedAt": "2026-12-09",
-   "source": "사장님 제공 쿠팡 파트너스 링크(A-2)"
-  },
-  {
-   "name": "클라젠 R130 1인용 전동 리클라이너 (쿠팡)",
-   "url": "https://link.coupang.com/a/jkjW3l5rQi",
-   "go": "recliner-klazen-r130",
-   "keywords": [
-    "리클라이너"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "recliner-recommend-2026"
-   ],
-   "addedAt": "2026-12-09",
-   "source": "사장님 제공 쿠팡 파트너스 링크(A-3)"
-  },
-  {
-   "name": "라자가구 슬로우 1인용 전동 리클라이너 (쿠팡)",
-   "url": "https://link.coupang.com/a/jkjYWttyXR",
-   "go": "recliner-raja-slow",
-   "keywords": [
-    "리클라이너"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "recliner-recommend-2026"
-   ],
-   "addedAt": "2026-12-09",
-   "source": "사장님 제공 쿠팡 파트너스 링크(A-4)"
-  },
-  {
-   "name": "삼익가구 버겐 1인용 전동 리클라이너 (쿠팡)",
-   "url": "https://link.coupang.com/a/jkj0FB2hrM",
-   "go": "recliner-samik-bergen",
-   "keywords": [
-    "리클라이너"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "recliner-recommend-2026"
-   ],
-   "addedAt": "2026-12-09",
-   "source": "사장님 제공 쿠팡 파트너스 링크(A-5)"
-  },
-  {
-   "name": "바네스데코 디어 1인용 전동 리클라이너 (쿠팡)",
-   "url": "https://link.coupang.com/a/jkkc8OecFw",
-   "go": "recliner-vanesdeco-deer",
-   "keywords": [
-    "리클라이너"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "recliner-recommend-2026"
-   ],
-   "addedAt": "2026-12-09",
-   "source": "사장님 제공 쿠팡 파트너스 링크(A-7)"
-  },
-  {
-   "name": "데스커 모션데스크 알파 (쿠팡)",
-   "url": "https://link.coupang.com/a/jkkhIm52lg",
-   "go": "motion-desk-desker-alpha",
-   "keywords": [
-    "모션데스크"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "motion-desk-comparison-2026"
-   ],
-   "addedAt": "2026-12-09",
-   "source": "사장님 제공 쿠팡 파트너스 링크(B-8)"
-  },
-  {
-   "name": "한샘 조이A 모션데스크 (쿠팡)",
-   "url": "https://link.coupang.com/a/jkklFi3BK0",
-   "go": "motion-desk-hanssem-joy-a",
-   "keywords": [
-    "모션데스크"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "motion-desk-comparison-2026"
-   ],
-   "addedAt": "2026-12-09",
-   "source": "사장님 제공 쿠팡 파트너스 링크(B-9)"
-  },
-  {
-   "name": "이케아 밋손 (쿠팡)",
-   "url": "https://link.coupang.com/a/jkknd0DDfE",
-   "go": "motion-desk-ikea-mittzon",
-   "keywords": [
-    "모션데스크"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "motion-desk-comparison-2026"
-   ],
-   "addedAt": "2026-12-09",
-   "source": "사장님 제공 쿠팡 파트너스 링크(B-10)"
-  },
-  {
-   "name": "리바트 듀얼모터 모션데스크 프로 (쿠팡)",
-   "url": "https://link.coupang.com/a/jkkpeoDocu",
-   "go": "motion-desk-livart-dual-motor-pro",
-   "keywords": [
-    "모션데스크"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "motion-desk-comparison-2026"
-   ],
-   "addedAt": "2026-12-09",
-   "source": "사장님 제공 쿠팡 파트너스 링크(B-11)"
-  },
-  {
-   "name": "롱코 모션데스크 듀얼플러스 (쿠팡)",
-   "url": "https://link.coupang.com/a/jkkqU8Cn0u",
-   "go": "motion-desk-longko-dual-plus",
-   "keywords": [
-    "모션데스크"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "motion-desk-comparison-2026"
-   ],
-   "addedAt": "2026-12-09",
-   "source": "사장님 제공 쿠팡 파트너스 링크(B-12)"
-  },
-  {
-   "name": "루나랩 듀얼모터 모션데스크 (쿠팡)",
-   "url": "https://link.coupang.com/a/jkksmELcYK",
-   "go": "motion-desk-lunalab-dual-motor",
-   "keywords": [
-    "모션데스크"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "motion-desk-comparison-2026"
-   ],
-   "addedAt": "2026-12-09",
-   "source": "사장님 제공 쿠팡 파트너스 링크(B-13)"
-  },
-  {
-   "name": "농심 신라면 5개입 (Hmall)",
-   "url": "https://bitl.bz/0kxTZn",
-   "go": "spicy-ramen-nongshim-shin",
-   "original": "https://www.hmall.com/md/pda/itemPtc?slitmCd=2251606483",
-   "keywords": [
-    "매운맛 라면",
-    "신라면"
-   ],
-   "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
-   "usedIn": [
-    "spicy-ramen-comparison-2026"
-   ],
-   "addedAt": "2026-12-09",
-   "source": "애드픽 API 발급"
-  },
-  {
-   "name": "듀플렉스 DP-P590SH 가습기 (G마켓)",
-   "url": "https://bitl.bz/nuHRhn",
-   "go": "humidifier-dp-p590sh",
-   "original": "https://item.gmarket.co.kr/Item?goodscode=4856815879",
-   "keywords": [
-    "가습기",
-    "듀플렉스",
-    "DP-P590SH"
-   ],
-   "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
-   "usedIn": [
-    "humidifier-recommend-2026"
-   ],
-   "addedAt": "2026-12-09",
-   "source": "애드픽 API 발급"
-  },
-  {
-   "name": "키친아트 올데이 스텐 양수냄비 20cm (롯데홈쇼핑)",
-   "url": "https://bitl.bz/xgBRM1",
-   "go": "induction-pot-kitchenart-allday",
-   "original": "https://www.lotteimall.com/goods/viewGoodsDetail.lotte?goods_no=3187763767",
-   "keywords": [
-    "인덕션 냄비",
-    "키친아트",
-    "양수냄비"
-   ],
-   "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
-   "usedIn": [
-    "induction-pot-recommend-2026"
-   ],
-   "addedAt": "2026-12-09",
-   "source": "애드픽 API 발급"
-  },
-  {
-   "name": "네오플램 이녹스 스텐 냄비 (쿠팡)",
-   "url": "https://link.coupang.com/a/jl2wZkXWqO",
-   "go": "induction-pot-neoflam",
-   "original": "https://www.coupang.com/vp/products/7762280805",
-   "keywords": [
-    "네오플램"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "induction-pot-recommend-2026"
-   ],
-   "addedAt": "2026-12-10",
-   "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
-  },
-  {
-   "name": "바겐슈타이거 티프 양수냄비 20cm (쿠팡)",
-   "url": "https://link.coupang.com/a/jl2zEvSCDA",
-   "go": "induction-pot-wagenstaiger",
-   "original": "https://www.coupang.com/vp/products/7802578430",
-   "keywords": [
-    "바겐슈타이거"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "induction-pot-recommend-2026"
-   ],
-   "addedAt": "2026-12-10",
-   "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
-  },
-  {
-   "name": "쿡에버 마스터 셀렉트 양수 20cm (쿠팡)",
-   "url": "https://link.coupang.com/a/jl2DWOsCse",
-   "go": "induction-pot-cookever",
-   "original": "https://www.coupang.com/vp/products/9555693901",
-   "keywords": [
-    "쿡에버"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "induction-pot-recommend-2026"
-   ],
-   "addedAt": "2026-12-10",
-   "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
-  },
-  {
-   "name": "퀸센스 빅토리아 센스 냄비 (쿠팡)",
-   "url": "https://link.coupang.com/a/jl2FGAhuVM",
-   "go": "induction-pot-queensense",
-   "original": "https://www.coupang.com/vp/products/6892471822",
-   "keywords": [
-    "퀸센스"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "induction-pot-recommend-2026"
-   ],
-   "addedAt": "2026-12-10",
-   "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
-  },
-  {
-   "name": "네이처리퍼블릭 쉐어버터 스팀 크림(모이스트) (쿠팡)",
-   "url": "https://link.coupang.com/a/jl2Hm7L80W",
-   "go": "moisturizer-nature-republic",
-   "original": "https://www.coupang.com/vp/products/7749162738",
-   "keywords": [
-    "네이처리퍼블릭"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "moisturizer-recommend-2026"
-   ],
-   "addedAt": "2026-12-10",
-   "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
-  },
-  {
-   "name": "라로슈포제 시카플라스트 멀티 리페어 크림 B5 (쿠팡)",
-   "url": "https://link.coupang.com/a/jl2I4G8xmC",
-   "go": "moisturizer-la-roche-posay",
-   "original": "https://www.coupang.com/vp/products/8421170361",
-   "keywords": [
-    "라로슈포제"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "moisturizer-recommend-2026"
-   ],
-   "addedAt": "2026-12-10",
-   "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
-  },
-  {
-   "name": "바이오더마 아토덤 크림 울트라 (쿠팡)",
-   "url": "https://link.coupang.com/a/jl2KwXLUHI",
-   "go": "moisturizer-bioderma",
-   "original": "https://www.coupang.com/vp/products/6940564791",
-   "keywords": [
-    "바이오더마"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "moisturizer-recommend-2026"
-   ],
-   "addedAt": "2026-12-10",
-   "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
-  },
-  {
-   "name": "필터모아 LG 퓨리케어 360용 (프리미엄형) (쿠팡)",
-   "url": "https://link.coupang.com/a/jl2M2WrtsG",
-   "go": "air-filter-filtermoa",
-   "original": "https://www.coupang.com/vp/products/9246757473",
-   "keywords": [
-    "필터모아"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "air-purifier-compatible-filter-recommend-2026"
-   ],
-   "addedAt": "2026-12-10",
-   "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
-  },
-  {
-   "name": "메가필터 LG 퓨리케어 360용 (스페셜) (쿠팡)",
-   "url": "https://link.coupang.com/a/jl2PlGGH0e",
-   "go": "air-filter-megafilter",
-   "original": "https://www.coupang.com/vp/products/1656814555",
-   "keywords": [
-    "메가필터"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "air-purifier-compatible-filter-recommend-2026"
-   ],
-   "addedAt": "2026-12-10",
-   "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
-  },
-  {
-   "name": "필터왕국 LG 퓨리케어 360용 (스페셜) (쿠팡)",
-   "url": "https://link.coupang.com/a/jl2QWx9tg4",
-   "go": "air-filter-filter-kingdom",
-   "original": "https://www.coupang.com/vp/products/9826313198",
-   "keywords": [
-    "필터왕국"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "air-purifier-compatible-filter-recommend-2026"
-   ],
-   "addedAt": "2026-12-10",
-   "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
-  },
-  {
-   "name": "스타더스트필터 LG 퓨리케어 360용 (프리미엄형) (쿠팡)",
-   "url": "https://link.coupang.com/a/jl2U2ps1TM",
-   "go": "air-filter-stardust",
-   "original": "https://www.coupang.com/vp/products/8663367753",
-   "keywords": [
-    "스타더스트필터"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "air-purifier-compatible-filter-recommend-2026"
-   ],
-   "addedAt": "2026-12-10",
-   "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
-  },
-  {
-   "name": "뉴트로지나 데일리 바디 워시 (쿠팡)",
-   "url": "https://link.coupang.com/a/jl2W3e92c0",
-   "go": "bodywash-neutrogena",
-   "original": "https://www.coupang.com/vp/products/5393700666",
-   "keywords": [
-    "뉴트로지나"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "bodywash-recommend-2026"
-   ],
-   "addedAt": "2026-12-10",
-   "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
-  },
-  {
-   "name": "록시땅 버베나 샤워 젤 (쿠팡)",
-   "url": "https://link.coupang.com/a/jl20t7AeAK",
-   "go": "bodywash-loccitane",
-   "original": "https://www.coupang.com/vp/products/8298315445",
-   "keywords": [
-    "록시땅"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "bodywash-recommend-2026"
-   ],
-   "addedAt": "2026-12-10",
-   "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
-  },
-  {
-   "name": "일월 IW-KM59S-SP10 (쿠팡)",
-   "url": "https://link.coupang.com/a/jl22mOKbNQ",
-   "go": "carbon-mat-ilwol",
-   "original": "https://www.coupang.com/vp/products/9850985761",
-   "keywords": [
-    "일월"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "carbon-mat-recommend-2026"
-   ],
-   "addedAt": "2026-12-10",
-   "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
-  },
-  {
-   "name": "장수돌침대 JSKH-1000SS (쿠팡)",
-   "url": "https://link.coupang.com/a/jl24dqIl2W",
-   "go": "carbon-mat-jangsu",
-   "original": "https://www.coupang.com/vp/products/9804811312",
-   "keywords": [
-    "장수돌침대"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "carbon-mat-recommend-2026"
-   ],
-   "addedAt": "2026-12-10",
-   "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
-  },
-  {
-   "name": "한일전기 GHSP-3300RR (쿠팡)",
-   "url": "https://link.coupang.com/a/jl25LWnRvg",
-   "go": "humidifier-ghsp-3300rr",
-   "original": "https://www.coupang.com/vp/products/9136345782",
-   "keywords": [
-    "한일전기"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "humidifier-recommend-2026"
-   ],
-   "addedAt": "2026-12-10",
-   "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
-  },
-  {
-   "name": "썬퍼니처 EV7104 (쿠팡)",
-   "url": "https://link.coupang.com/a/jl273aiGyq",
-   "go": "recliner-sunfurniture-ev7104",
-   "original": "https://www.coupang.com/vp/products/7139193777",
-   "keywords": [
-    "썬퍼니처"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "recliner-recommend-2026"
-   ],
-   "addedAt": "2026-12-10",
-   "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
-  },
-  {
-   "name": "벨라쿠진 엘리제 20cm 물코 양수냄비 (쿠팡)",
-   "url": "https://link.coupang.com/a/jmcfWbKbOC",
-   "go": "induction-pot-bellacucine",
-   "original": "https://www.coupang.com/vp/products/6581218099",
-   "keywords": [
-    "벨라쿠진",
-    "엘리제"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "induction-pot-recommend-2026"
-   ],
-   "addedAt": "2026-12-10",
-   "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
-  },
-  {
-   "name": "삼성 비스포크 AI 스팀 (쿠팡)",
-   "url": "https://link.coupang.com/a/joFqK4tw4W",
-   "go": "robot-vacuum-samsung-bespoke-ai-steam",
-   "original": "https://www.coupang.com/vp/products/9578814713",
-   "keywords": [
-    "비스포크 AI 스팀"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "robot-vacuum-ranking-security-2026"
-   ],
-   "addedAt": "2026-12-11",
-   "source": "사장님 제공 쿠팡 파트너스 링크(12-11)"
-  },
-  {
-   "name": "LG 코드제로 로보킹 AI 올인원 (쿠팡)",
-   "url": "https://link.coupang.com/a/joFsq17BeL",
-   "go": "robot-vacuum-lg-roboking-ai-allinone",
-   "original": "https://www.coupang.com/vp/products/8825604493",
-   "keywords": [
-    "로보킹 AI 올인원"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "robot-vacuum-ranking-security-2026"
-   ],
-   "addedAt": "2026-12-11",
-   "source": "사장님 제공 쿠팡 파트너스 링크(12-11)"
-  },
-  {
-   "name": "로보락 S9 MaxV Ultra (쿠팡)",
-   "url": "https://link.coupang.com/a/joFtLtHPZ6",
-   "go": "robot-vacuum-roborock-s9-maxv-ultra",
-   "original": "https://www.coupang.com/vp/products/8591381045",
-   "keywords": [
-    "S9 MaxV Ultra"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "robot-vacuum-ranking-security-2026"
-   ],
-   "addedAt": "2026-12-11",
-   "source": "사장님 제공 쿠팡 파트너스 링크(12-11)"
-  },
-  {
-   "name": "커클랜드 시그니춰 울트라 클린 팩세제 (쿠팡)",
-   "url": "https://link.coupang.com/a/jr40Qs3aKG",
-   "go": "capsule-kirkland",
-   "keywords": [
-    "캡슐세제",
-    "캡슐형 세탁세제",
-    "커클랜드"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "capsule-detergent-recommend-2026"
-   ],
-   "addedAt": "2026-12-13",
-   "source": "사장님 제공 쿠팡 파트너스"
-  },
-  {
-   "name": "비트 라벤더 클린 캡슐세제 (쿠팡)",
-   "url": "https://link.coupang.com/a/jr42ZCUmU8",
-   "go": "capsule-beat",
-   "keywords": [
-    "캡슐세제",
-    "캡슐형 세탁세제",
-    "비트"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "capsule-detergent-recommend-2026"
-   ],
-   "addedAt": "2026-12-13",
-   "source": "사장님 제공 쿠팡 파트너스"
-  },
-  {
-   "name": "리큐 미니파워캡슐 프레시코튼 (쿠팡)",
-   "url": "https://link.coupang.com/a/jr4943YwRE",
-   "go": "capsule-liq",
-   "keywords": [
-    "캡슐세제",
-    "캡슐형 세탁세제",
-    "리큐"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "capsule-detergent-recommend-2026"
-   ],
-   "addedAt": "2026-12-13",
-   "source": "사장님 제공 쿠팡 파트너스"
-  },
-  {
-   "name": "퍼실 디스크 프로 (쿠팡)",
-   "url": "https://link.coupang.com/a/jr5cx5Efro",
-   "go": "capsule-persil",
-   "keywords": [
-    "캡슐세제",
-    "캡슐형 세탁세제",
-    "퍼실"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "capsule-detergent-recommend-2026"
-   ],
-   "addedAt": "2026-12-13",
-   "source": "사장님 제공 쿠팡 파트너스"
-  },
-  {
-   "name": "테크 수퍼볼 캡슐세제 알파 (쿠팡)",
-   "url": "https://link.coupang.com/a/jr5eq89Xyu",
-   "go": "capsule-tech",
-   "keywords": [
-    "캡슐세제",
-    "캡슐형 세탁세제",
-    "테크"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "capsule-detergent-recommend-2026"
-   ],
-   "addedAt": "2026-12-13",
-   "source": "사장님 제공 쿠팡 파트너스"
-  },
-  {
-   "name": "액츠 퍼펙트 딥클린 캡슐세제 (쿠팡)",
-   "url": "https://link.coupang.com/a/jr5kmvM3Jk",
-   "go": "capsule-acts",
-   "keywords": [
-    "캡슐세제",
-    "캡슐형 세탁세제",
-    "액츠"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "capsule-detergent-recommend-2026"
-   ],
-   "addedAt": "2026-12-13",
-   "source": "사장님 제공 쿠팡 파트너스"
-  },
-  {
-   "name": "생활공작소 고농축 캡슐형 세탁세제 라벤더향 (쿠팡)",
-   "url": "https://link.coupang.com/a/jr5hsID0eb",
-   "go": "capsule-saenghwal",
-   "keywords": [
-    "캡슐세제",
-    "캡슐형 세탁세제",
-    "생활공작소"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "capsule-detergent-recommend-2026"
-   ],
-   "addedAt": "2026-12-13",
-   "source": "사장님 제공 쿠팡 파트너스"
-  },
-  {
-   "name": "스너글 캡슐 세탁세제 허거블 코튼 클린 앤 케어 (쿠팡)",
-   "url": "https://link.coupang.com/a/jr5mP3oGzs",
-   "go": "capsule-snuggle",
-   "keywords": [
-    "캡슐세제",
-    "캡슐형 세탁세제",
-    "스너글"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "capsule-detergent-recommend-2026"
-   ],
-   "addedAt": "2026-12-13",
-   "source": "사장님 제공 쿠팡 파트너스"
-  },
-  {
-   "name": "스너글 섬유탈취제 허거블 코튼 더블 소프트 (쿠팡)",
-   "url": "https://link.coupang.com/a/jsKe5LoAOO",
-   "go": "deo-snuggle",
-   "keywords": [
-    "섬유탈취제",
-    "스너글"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "fabric-deodorizer-recommend-2026"
-   ],
-   "addedAt": "2026-12-14",
-   "source": "사장님 제공 쿠팡 파트너스"
-  },
-  {
-   "name": "엘지 아우라 섬유탈취제 홀리데이판타지 (쿠팡)",
-   "url": "https://link.coupang.com/a/jsKiSiMk56",
-   "go": "deo-aura",
-   "keywords": [
-    "섬유탈취제",
-    "엘지 아우라"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "fabric-deodorizer-recommend-2026"
-   ],
-   "addedAt": "2026-12-14",
-   "source": "사장님 제공 쿠팡 파트너스"
-  },
-  {
-   "name": "페브리즈 섬유탈취제 강력탈취 상쾌한향-에이 (쿠팡)",
-   "url": "https://link.coupang.com/a/jsKkHRh2v6",
-   "go": "deo-febreze",
-   "keywords": [
-    "섬유탈취제",
-    "페브리즈"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "fabric-deodorizer-recommend-2026"
-   ],
-   "addedAt": "2026-12-14",
-   "source": "사장님 제공 쿠팡 파트너스"
-  },
-  {
-   "name": "스프레이 피죤 섬유탈취제 강력탈취 블루비앙카 (쿠팡)",
-   "url": "https://link.coupang.com/a/jsKmdjN8iO",
-   "go": "deo-pigeon",
-   "keywords": [
-    "섬유탈취제",
-    "피죤"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "fabric-deodorizer-recommend-2026"
-   ],
-   "addedAt": "2026-12-14",
-   "source": "사장님 제공 쿠팡 파트너스"
-  },
-  {
-   "name": "엘지 샤프란케어 섬유탈취제 상쾌한향 (쿠팡)",
-   "url": "https://link.coupang.com/a/jsKqM6Nl6G",
-   "go": "deo-saffron",
-   "keywords": [
-    "섬유탈취제",
-    "엘지 샤프란케어"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "fabric-deodorizer-recommend-2026"
-   ],
-   "addedAt": "2026-12-14",
-   "source": "사장님 제공 쿠팡 파트너스"
-  },
-  {
-   "name": "더블유드레스룸 페브클린 97번 에이프릴코튼 (쿠팡)",
-   "url": "https://link.coupang.com/a/jsKtc1YuM8",
-   "go": "deo-wdressroom",
-   "keywords": [
-    "섬유탈취제",
-    "더블유드레스룸"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "fabric-deodorizer-recommend-2026"
-   ],
-   "addedAt": "2026-12-14",
-   "source": "사장님 제공 쿠팡 파트너스"
-  },
-  {
-   "name": "살림백서 깨끗한 리프레쉬 섬유탈취제 깨끗한향 (쿠팡)",
-   "url": "https://link.coupang.com/a/jsKuLvIo2u",
-   "go": "deo-salim",
-   "keywords": [
-    "섬유탈취제",
-    "살림백서"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "fabric-deodorizer-recommend-2026"
-   ],
-   "addedAt": "2026-12-14",
-   "source": "사장님 제공 쿠팡 파트너스"
-  },
-  {
-   "name": "부케가르니 섬유탈취제 소프트코튼 (쿠팡)",
-   "url": "https://link.coupang.com/a/jsKwh7Zp12",
-   "go": "deo-bouquet",
-   "keywords": [
-    "섬유탈취제",
-    "부케가르니"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [
-    "fabric-deodorizer-recommend-2026"
-   ],
-   "addedAt": "2026-12-14",
-   "source": "사장님 제공 쿠팡 파트너스"
-  },
-  {
-   "name": "에스트라 아토베리어365 크림 (쿠팡)",
-   "url": "https://link.coupang.com/a/jsKBsw0pJk",
-   "go": "hot-aestura",
-   "keywords": [
-    "에스트라",
-    "아토베리어365",
-    "보습크림"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [],
-   "addedAt": "2026-12-14",
-   "source": "사장님 제공 쿠팡 파트너스 (쓰레드 핫템용, 소비자원 데이터 없음)",
-   "note": ""
-  },
-  {
-   "name": "달바 퍼스트 스프레이 세럼 (쿠팡)",
-   "url": "https://link.coupang.com/a/jsKExlg45Y",
-   "go": "hot-dalba-mist",
-   "keywords": [
-    "달바",
-    "미스트세럼"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [],
-   "addedAt": "2026-12-14",
-   "source": "사장님 제공 쿠팡 파트너스 (쓰레드 핫템용, 소비자원 데이터 없음)",
-   "note": ""
-  },
-  {
-   "name": "토리든 다이브인 세럼 (쿠팡)",
-   "url": "https://link.coupang.com/a/jsKGubUvcq",
-   "go": "hot-torriden",
-   "keywords": [
-    "토리든",
-    "다이브인"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [],
-   "addedAt": "2026-12-14",
-   "source": "사장님 제공 쿠팡 파트너스 (쓰레드 핫템용, 소비자원 데이터 없음)",
-   "note": ""
-  },
-  {
-   "name": "넘버즈인 3번 결세럼팩 (쿠팡)",
-   "url": "https://link.coupang.com/a/jsKHKc8pSC",
-   "go": "hot-numbuzin-3",
-   "keywords": [
-    "넘버즈인",
-    "3번"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [],
-   "addedAt": "2026-12-14",
-   "source": "사장님 제공 쿠팡 파트너스 (쓰레드 핫템용, 소비자원 데이터 없음)",
-   "note": ""
-  },
-  {
-   "name": "경량패딩 (사장님 선택 상품, 상품명 확인 필요) (쿠팡)",
-   "url": "https://link.coupang.com/a/jsKL9Rc4l2",
-   "go": "hot-light-padding",
-   "keywords": [
-    "경량패딩"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [],
-   "addedAt": "2026-12-14",
-   "source": "사장님 제공 쿠팡 파트너스 (쓰레드 핫템용, 소비자원 데이터 없음)",
-   "note": ""
-  },
-  {
-   "name": "니트·카디건 (사장님 선택 상품, 상품명 확인 필요) (쿠팡)",
-   "url": "https://link.coupang.com/a/jsKNZ1JF5E",
-   "go": "hot-knit",
-   "keywords": [
-    "니트",
-    "카디건"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [],
-   "addedAt": "2026-12-14",
-   "source": "사장님 제공 쿠팡 파트너스 (쓰레드 핫템용, 소비자원 데이터 없음)",
-   "note": ""
-  },
-  {
-   "name": "넘버즈인 5번 흔적앰플 (쿠팡)",
-   "url": "https://link.coupang.com/a/jsKRy1Ji9I",
-   "go": "hot-numbuzin-5",
-   "keywords": [
-    "넘버즈인",
-    "5번"
-   ],
-   "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-   "usedIn": [],
-   "addedAt": "2026-12-14",
-   "source": "사장님 제공 쿠팡 파트너스 (쓰레드 핫템용, 소비자원 데이터 없음)"
-  }
- ]
+  "_설명": "상품별 제휴 링크 목록. 사장님이 보내준 링크만 저장합니다. 점(.)으로 시작해서 사이트에는 안 올라갑니다. go 값이 있으면 사이트에서는 /go/<go값>/ 주소로 바꿔 보여주고 검색엔진이 따라가지 않게 막습니다.",
+  "links": [
+    {
+      "name": "가습기",
+      "url": "https://bitl.bz/UK0aHQ",
+      "keywords": [
+        "가습기",
+        "초음파식 가습기",
+        "가열식 가습기",
+        "복합식 가습기",
+        "기화식 가습기"
+      ],
+      "usedIn": [],
+      "addedAt": "2026-11-26",
+      "ended": "2026-12-04 시험 모델(HY704)과 다른 모델(HY706)이라 글에서 뺌. 일반 가습기 글은 허브 내부 링크로 대체"
+    },
+    {
+      "name": "듀플렉스 전기요SS (SSG)",
+      "url": "https://bitl.bz/N0CscY",
+      "go": "carbon-mat-duplex",
+      "original": "http://m.ssg.com/item/itemView.ssg?itemId=1000584485985",
+      "keywords": [
+        "탄소매트"
+      ],
+      "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+      "usedIn": [
+        "carbon-mat-recommend-2026"
+      ],
+      "addedAt": "2026-12-04",
+      "source": "애드픽 API 발급"
+    },
+    {
+      "name": "경동나비엔 EME510-SP (W컨셉)",
+      "url": "https://bitl.bz/lAokyb",
+      "go": "carbon-mat-navien",
+      "original": "https://www.wconcept.co.kr/Product/307641131",
+      "keywords": [
+        "탄소매트"
+      ],
+      "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+      "usedIn": [
+        "carbon-mat-recommend-2026"
+      ],
+      "addedAt": "2026-12-04",
+      "source": "애드픽 API 발급"
+    },
+    {
+      "name": "한일의료기 HL-S205 (G마켓)",
+      "url": "https://bitl.bz/tDNzHe",
+      "go": "carbon-mat-hanil",
+      "original": "https://item.gmarket.co.kr/Item?goodscode=4397151950",
+      "keywords": [
+        "탄소매트"
+      ],
+      "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+      "usedIn": [
+        "carbon-electric-mat-buying-guide",
+        "carbon-mat-recommend-2026",
+        "electric-blanket-low-temperature-burn"
+      ],
+      "addedAt": "2026-12-04",
+      "source": "애드픽 API 발급"
+    },
+    {
+      "name": "무선청소기",
+      "url": "https://bitl.bz/Wq9kGs",
+      "go": "cordless-vacuum",
+      "keywords": [
+        "무선청소기",
+        "고양이 털 청소기"
+      ],
+      "usedIn": [],
+      "addedAt": "2026-12-04",
+      "note": "기존 글에 있던 링크를 목록에 등록 · 2026-12-11 진단 반영: 글 주제·시험 모델과 맞지 않아 글에서 뺌(재사용 금지)",
+      "ended": "2026-12-11 진단 반영: 시험 모델·글 주제와 맞지 않아 글에서 뺌"
+    },
+    {
+      "name": "탈모 샴푸",
+      "url": "https://bitl.bz/PNNDQ6",
+      "go": "hair-loss-shampoo",
+      "keywords": [
+        "탈모 샴푸"
+      ],
+      "usedIn": [],
+      "addedAt": "2026-12-04",
+      "note": "기존 글에 있던 링크를 목록에 등록 · 2026-12-11 진단 반영: 글 주제·시험 모델과 맞지 않아 글에서 뺌(재사용 금지)",
+      "ended": "2026-12-11 진단 반영: 시험 모델·글 주제와 맞지 않아 글에서 뺌"
+    },
+    {
+      "name": "로봇청소기",
+      "url": "https://bitl.bz/XL8qtk",
+      "go": "robot-vacuum",
+      "keywords": [
+        "로봇청소기"
+      ],
+      "usedIn": [],
+      "addedAt": "2026-12-04",
+      "note": "기존 글에 있던 링크를 목록에 등록 · 2026-12-11 진단 반영: 글 주제·시험 모델과 맞지 않아 글에서 뺌(재사용 금지)",
+      "ended": "2026-12-11 진단 반영: 시험 모델·글 주제와 맞지 않아 글에서 뺌"
+    },
+    {
+      "name": "에어메이드 AMH-9002 (G마켓)",
+      "url": "https://bitl.bz/pNZ0uH",
+      "go": "humidifier-airmade",
+      "original": "https://item.gmarket.co.kr/Item?goodscode=4628149229",
+      "keywords": [
+        "가습기"
+      ],
+      "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+      "usedIn": [
+        "humidifier-recommend-2026"
+      ],
+      "addedAt": "2026-12-04",
+      "source": "애드픽 API 발급 (후보 중 최저가 157,900원, 본체+무빙휠)"
+    },
+    {
+      "name": "샤오미 미지아 가습기3 CJSJSQ02XY 해외직구 (G마켓)",
+      "url": "https://bitl.bz/EEWMas",
+      "go": "humidifier-xiaomi",
+      "original": "https://item.gmarket.co.kr/Item?goodscode=3213564523",
+      "keywords": [
+        "가습기"
+      ],
+      "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+      "usedIn": [],
+      "addedAt": "2026-12-04",
+      "source": "애드픽 API 발급 (85,420원, 해외직구판 — 시험 모델은 국내판 CJSJSQ02XYKR)",
+      "note": "2026-12-11 진단 반영: 글 주제·시험 모델과 맞지 않아 글에서 뺌(재사용 금지)",
+      "ended": "2026-12-11 진단 반영: 시험 모델·글 주제와 맞지 않아 글에서 뺌"
+    },
+    {
+      "name": "LG 스타일러 SC5MSR82S (롯데홈쇼핑)",
+      "url": "https://bitl.bz/Fi9B0O",
+      "go": "clothing-care-lg",
+      "original": "https://www.lotteimall.com/goods/viewGoodsDetail.lotte?goods_no=3378605164",
+      "keywords": [
+        "의류관리기",
+        "스타일러"
+      ],
+      "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+      "usedIn": [
+        "clothing-care-recommend-2026"
+      ],
+      "addedAt": "2026-12-04",
+      "source": "애드픽 API 발급 (후보 중 최저가 2,028,110원, 사장님 선택 ①)"
+    },
+    {
+      "name": "자연산 8~10kg급 대방어회 필렛 500g (G마켓)",
+      "url": "https://bitl.bz/kPfQst",
+      "go": "daebangeo-gmarket",
+      "original": "https://item.gmarket.co.kr/Item?goodscode=4903515752",
+      "keywords": [
+        "대방어",
+        "대방어회",
+        "방어회"
+      ],
+      "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+      "usedIn": [],
+      "addedAt": "2026-12-05",
+      "source": "애드픽 API 발급",
+      "note": "2026-12-05 대방어 정보 글에서 뺌(정보 글은 제휴 없이). 대방어 추천 글 만들면 사용"
+    },
+    {
+      "name": "산지직송 자연산 대방어회 1kg 내외 (SSG)",
+      "url": "https://bitl.bz/qW3Jyj",
+      "go": "daebangeo-ssg",
+      "original": "http://m.ssg.com/item/itemView.ssg?itemId=1000575061701",
+      "keywords": [
+        "대방어",
+        "대방어회",
+        "방어회"
+      ],
+      "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+      "usedIn": [],
+      "addedAt": "2026-12-05",
+      "source": "애드픽 API 발급",
+      "note": "2026-12-05 대방어 정보 글에서 뺌(정보 글은 제휴 없이). 대방어 추천 글 만들면 사용"
+    },
+    {
+      "name": "대명필터 삼성 큐브 호환필터 CFX-H170D (G마켓)",
+      "url": "https://bitl.bz/WXitQR",
+      "go": "air-filter-daemyung",
+      "original": "https://item.gmarket.co.kr/Item?goodscode=2460396908",
+      "keywords": [
+        "공기청정기 호환필터"
+      ],
+      "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+      "usedIn": [
+        "air-purifier-compatible-filter-recommend-2026"
+      ],
+      "addedAt": "2026-12-05",
+      "source": "애드픽 API 발급"
+    },
+    {
+      "name": "꽃을든남자 우유 바디샤워 1000ml (Hmall)",
+      "url": "https://bitl.bz/tIOe4R",
+      "go": "bodywash-flower-milk",
+      "original": "https://www.hmall.com/md/pda/itemPtc?slitmCd=2248884922",
+      "keywords": [
+        "바디워시"
+      ],
+      "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+      "usedIn": [
+        "bodywash-recommend-2026"
+      ],
+      "addedAt": "2026-12-07",
+      "source": "애드픽 API 발급 (사장님 선택 1번)"
+    },
+    {
+      "name": "세타필 모이스춰라이징 크림 453g 기획 (SSG)",
+      "url": "https://bitl.bz/1uDP8x",
+      "go": "moisturizer-cetaphil",
+      "original": "http://m.ssg.com/item/itemView.ssg?itemId=1000880210863",
+      "keywords": [
+        "보습크림"
+      ],
+      "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+      "usedIn": [
+        "moisturizer-recommend-2026"
+      ],
+      "addedAt": "2026-12-07",
+      "source": "애드픽 API 발급 (사장님 선택 6번). 시험 제품은 226g, 링크 상품은 같은 제품 453g"
+    },
+    {
+      "name": "메이저필터 위닉스 제로4.0용 (쿠팡)",
+      "url": "https://link.coupang.com/a/jgUPyOe9M4",
+      "go": "air-filter-major",
+      "keywords": [
+        "공기청정기 호환필터"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "air-purifier-compatible-filter-recommend-2026"
+      ],
+      "addedAt": "2026-12-07",
+      "source": "사장님 제공 쿠팡 파트너스 링크(1-2)"
+    },
+    {
+      "name": "베스트필터 위닉스 제로4.0용 필터세트 (쿠팡)",
+      "url": "https://link.coupang.com/a/jgUUbfw7q0",
+      "go": "air-filter-best",
+      "keywords": [
+        "공기청정기 호환필터"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "air-purifier-compatible-filter-recommend-2026"
+      ],
+      "addedAt": "2026-12-07",
+      "source": "사장님 제공 쿠팡 파트너스 링크(1-3)"
+    },
+    {
+      "name": "필터119 삼성 큐브용 CFX-H170D 프리미엄형 (쿠팡)",
+      "url": "https://link.coupang.com/a/jgUWJjj2fk",
+      "go": "air-filter-filter119",
+      "keywords": [
+        "공기청정기 호환필터"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "air-purifier-compatible-filter-recommend-2026"
+      ],
+      "addedAt": "2026-12-07",
+      "source": "사장님 제공 쿠팡 파트너스 링크(1-4)"
+    },
+    {
+      "name": "한국필터 LG 퓨리케어 360용 V펫/G펫 필터 (쿠팡)",
+      "url": "https://link.coupang.com/a/jgUZENRYLQ",
+      "go": "air-filter-hanguk",
+      "keywords": [
+        "공기청정기 호환필터"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "air-purifier-compatible-filter-recommend-2026"
+      ],
+      "addedAt": "2026-12-07",
+      "source": "사장님 제공 쿠팡 파트너스 링크(1-5)"
+    },
+    {
+      "name": "도브 뷰티 너리싱 바디워시 1,000g (쿠팡)",
+      "url": "https://link.coupang.com/a/jgU3mrAlUW",
+      "go": "bodywash-dove",
+      "keywords": [
+        "바디워시"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "bodywash-recommend-2026"
+      ],
+      "addedAt": "2026-12-07",
+      "source": "사장님 제공 링크(2-2)"
+    },
+    {
+      "name": "일리윤 프레쉬 모이스춰 바디워시 500ml 1개 (토스쇼핑)",
+      "url": "https://toss.shopping/_m/N4KYakUC",
+      "go": "bodywash-illiyoon",
+      "keywords": [
+        "바디워시"
+      ],
+      "notice": "이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "bodywash-recommend-2026"
+      ],
+      "addedAt": "2026-12-07",
+      "source": "사장님 제공 링크(2-3)"
+    },
+    {
+      "name": "쿤달 허니 앤드 마카다미아 퓨어 바디워시 베이비파우더 (쿠팡)",
+      "url": "https://link.coupang.com/a/jgVmqeGPV6",
+      "go": "bodywash-kundal",
+      "keywords": [
+        "바디워시"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "bodywash-recommend-2026"
+      ],
+      "addedAt": "2026-12-07",
+      "source": "사장님 제공 링크(2-4)"
+    },
+    {
+      "name": "더바디샵 샤워 젤 핑크 그레이프후룻 750mL (쿠팡)",
+      "url": "https://link.coupang.com/a/jgVoHgcTzo",
+      "go": "bodywash-bodyshop",
+      "keywords": [
+        "바디워시"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "bodywash-recommend-2026"
+      ],
+      "addedAt": "2026-12-07",
+      "source": "사장님 제공 링크(2-5)"
+    },
+    {
+      "name": "곰표한일전자 MSP-C100GY (쿠팡)",
+      "url": "https://link.coupang.com/a/jgVuO05YIe",
+      "go": "carbon-mat-gompyo",
+      "keywords": [
+        "탄소매트"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "carbon-mat-recommend-2026"
+      ],
+      "addedAt": "2026-12-07",
+      "source": "사장님 제공 쿠팡 파트너스 링크(3-5)"
+    },
+    {
+      "name": "신일전자 SEB-ECOP110SW (쿠팡)",
+      "url": "https://link.coupang.com/a/jgVsGyyu5I",
+      "go": "carbon-mat-shinil",
+      "keywords": [
+        "탄소매트"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "carbon-mat-recommend-2026"
+      ],
+      "addedAt": "2026-12-07",
+      "source": "사장님 제공 쿠팡 파트너스 링크(3-4)"
+    },
+    {
+      "name": "코웨이 FAD-02S (쿠팡)",
+      "url": "https://link.coupang.com/a/jgVxlSGGdM",
+      "go": "clothing-care-coway",
+      "keywords": [
+        "의류관리기"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "clothing-care-recommend-2026"
+      ],
+      "addedAt": "2026-12-07",
+      "source": "사장님 제공 쿠팡 파트너스 링크(4-2)"
+    },
+    {
+      "name": "삼성전자 DF90H24R4D (쿠팡)",
+      "url": "https://link.coupang.com/a/jgVzc7BlsG",
+      "go": "clothing-care-samsung",
+      "keywords": [
+        "의류관리기"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "clothing-care-recommend-2026"
+      ],
+      "addedAt": "2026-12-07",
+      "source": "사장님 제공 쿠팡 파트너스 링크(4-3)"
+    },
+    {
+      "name": "신일전자 SUH-CLR4L (쿠팡)",
+      "url": "https://link.coupang.com/a/jgVDuKAtiu",
+      "go": "humidifier-shinil",
+      "keywords": [
+        "가습기"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "humidifier-recommend-2026"
+      ],
+      "addedAt": "2026-12-07",
+      "source": "사장님 제공 쿠팡 파트너스 링크(5-4)"
+    },
+    {
+      "name": "미로 MH7000 (쿠팡)",
+      "url": "https://link.coupang.com/a/jgVFhXN6S4",
+      "go": "humidifier-miro",
+      "keywords": [
+        "가습기"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "humidifier-recommend-2026"
+      ],
+      "addedAt": "2026-12-07",
+      "source": "사장님 제공 쿠팡 파트너스 링크(5-5)"
+    },
+    {
+      "name": "르젠 LZHD-H85 (쿠팡)",
+      "url": "https://link.coupang.com/a/jgVBQdzza0",
+      "go": "humidifier-lezen",
+      "keywords": [
+        "가습기"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "humidifier-recommend-2026"
+      ],
+      "addedAt": "2026-12-07",
+      "source": "사장님 제공 쿠팡 파트너스 링크(5-2)"
+    },
+    {
+      "name": "에스트라 아토베리어 365크림 80mL (쿠팡)",
+      "url": "https://link.coupang.com/a/jgVJkXVmMe",
+      "go": "moisturizer-aestura",
+      "keywords": [
+        "보습크림"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "moisturizer-recommend-2026"
+      ],
+      "addedAt": "2026-12-07",
+      "source": "사장님 제공 쿠팡 파트너스 링크(6-3)"
+    },
+    {
+      "name": "이니스프리 그린티 세라마이드 크림 80mL (쿠팡)",
+      "url": "https://link.coupang.com/a/jgVG29AiLQ",
+      "go": "moisturizer-innisfree",
+      "keywords": [
+        "보습크림"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "moisturizer-recommend-2026"
+      ],
+      "addedAt": "2026-12-07",
+      "source": "사장님 제공 쿠팡 파트너스 링크(6-2)"
+    },
+    {
+      "name": "일리윤 세라마이드 아토 집중 크림 230mL (쿠팡)",
+      "url": "https://link.coupang.com/a/jgVLoAZ2aG",
+      "go": "moisturizer-illiyoon",
+      "keywords": [
+        "보습크림"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "moisturizer-recommend-2026"
+      ],
+      "addedAt": "2026-12-07",
+      "source": "사장님 제공 쿠팡 파트너스 링크(6-4)"
+    },
+    {
+      "name": "피지오겔 데일리 모이스처 테라피 페이셜 크림 150mL (쿠팡)",
+      "url": "https://link.coupang.com/a/jgVNT6bTeC",
+      "go": "moisturizer-physiogel",
+      "keywords": [
+        "보습크림"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "moisturizer-recommend-2026"
+      ],
+      "addedAt": "2026-12-07",
+      "source": "사장님 제공 쿠팡 파트너스 링크(6-5)"
+    },
+    {
+      "name": "크림하우스 프리2 폴더매트 (쿠팡)",
+      "url": "https://link.coupang.com/a/jg5gAIoBeS",
+      "go": "kids-mat-creamhouse",
+      "keywords": [
+        "층간소음 매트"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "kids-floor-noise-mat-comparison-2026"
+      ],
+      "addedAt": "2026-12-07",
+      "source": "사장님 제공 쿠팡 파트너스 링크(1)"
+    },
+    {
+      "name": "파크론 빅 베어베베 논슬립 폴더매트 (쿠팡)",
+      "url": "https://link.coupang.com/a/jg5kajtJE4",
+      "go": "kids-mat-parklon",
+      "keywords": [
+        "층간소음 매트"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "kids-floor-noise-mat-comparison-2026"
+      ],
+      "addedAt": "2026-12-07",
+      "source": "사장님 제공 쿠팡 파트너스 링크(2)"
+    },
+    {
+      "name": "도담도담 아리 5단 폴더매트 (쿠팡)",
+      "url": "https://link.coupang.com/a/jg5mJXZByS",
+      "go": "kids-mat-dodam",
+      "keywords": [
+        "층간소음 매트"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "kids-floor-noise-mat-comparison-2026"
+      ],
+      "addedAt": "2026-12-07",
+      "source": "사장님 제공 쿠팡 파트너스 링크(3)"
+    },
+    {
+      "name": "알집매트 알집 더블 제로매트 (쿠팡)",
+      "url": "https://link.coupang.com/a/jg5oxXyGLA",
+      "go": "kids-mat-alzip",
+      "keywords": [
+        "층간소음 매트"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "kids-floor-noise-mat-comparison-2026"
+      ],
+      "addedAt": "2026-12-07",
+      "source": "사장님 제공 쿠팡 파트너스 링크(4)"
+    },
+    {
+      "name": "쿠쿠 CH-GS301FW (11번가)",
+      "url": "https://bitl.bz/oLRRBl",
+      "go": "humidifier-cuckoo-gs301",
+      "original": "http://www.11st.co.kr/products/8809763343",
+      "keywords": [
+        "가습기"
+      ],
+      "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+      "usedIn": [],
+      "addedAt": "2026-12-08",
+      "source": "애드픽 API 발급"
+    },
+    {
+      "name": "다이슨 PH05 (G마켓)",
+      "url": "https://bitl.bz/jyK95W",
+      "go": "humidifier-dyson-ph05",
+      "original": "https://item.gmarket.co.kr/Item?goodscode=4845675241",
+      "keywords": [
+        "가습기"
+      ],
+      "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+      "usedIn": [],
+      "addedAt": "2026-12-08",
+      "source": "애드픽 API 발급"
+    },
+    {
+      "name": "클렙튼 K05M 1인용 전동 리클라이너 (G마켓)",
+      "url": "https://bitl.bz/ErG5Mx",
+      "go": "recliner-klepton-k05m",
+      "original": "https://item.gmarket.co.kr/Item?goodscode=2153669190",
+      "keywords": [
+        "리클라이너"
+      ],
+      "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+      "usedIn": [],
+      "addedAt": "2026-12-08",
+      "source": "애드픽 API 발급"
+    },
+    {
+      "name": "핏쳐 모션데스크 E2 1200mm (11번가)",
+      "url": "https://bitl.bz/mMiM20",
+      "go": "motion-desk-fitcher-e2",
+      "original": "http://www.11st.co.kr/products/7853368237",
+      "keywords": [
+        "모션데스크"
+      ],
+      "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+      "usedIn": [],
+      "addedAt": "2026-12-08",
+      "source": "애드픽 API 발급"
+    },
+    {
+      "name": "삼양 불닭볶음면 140g×5개입 (Hmall)",
+      "url": "https://bitl.bz/5F7jYQ",
+      "go": "spicy-ramen-samyang-buldak",
+      "original": "https://www.hmall.com/md/pda/itemPtc?slitmCd=2256450797",
+      "keywords": [
+        "매운맛 라면",
+        "불닭볶음면"
+      ],
+      "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+      "usedIn": [],
+      "addedAt": "2026-12-08",
+      "source": "애드픽 API 발급"
+    },
+    {
+      "name": "팔도 틈새라면 빨계떡 5개입 (GS SHOP)",
+      "url": "https://bitl.bz/LzC6uL",
+      "go": "spicy-ramen-paldo-teumsae",
+      "original": "https://www.gsshop.com/prd/prd.gs?prdid=1039143531",
+      "keywords": [
+        "매운맛 라면",
+        "틈새라면 빨계떡"
+      ],
+      "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+      "usedIn": [],
+      "addedAt": "2026-12-08",
+      "source": "애드픽 API 발급"
+    },
+    {
+      "name": "에보니아 이오 1인용 전동 리클라이너 (쿠팡)",
+      "url": "https://link.coupang.com/a/jkjPHYxoKi",
+      "go": "recliner-evonia-io",
+      "keywords": [
+        "리클라이너"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "recliner-recommend-2026"
+      ],
+      "addedAt": "2026-12-09",
+      "source": "사장님 제공 쿠팡 파트너스 링크(A-1)"
+    },
+    {
+      "name": "장인가구 코모아 1인용 전동 리클라이너 (쿠팡)",
+      "url": "https://link.coupang.com/a/jkjUVC6CJg",
+      "go": "recliner-jangin-comoa",
+      "keywords": [
+        "리클라이너"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "recliner-recommend-2026"
+      ],
+      "addedAt": "2026-12-09",
+      "source": "사장님 제공 쿠팡 파트너스 링크(A-2)"
+    },
+    {
+      "name": "클라젠 R130 1인용 전동 리클라이너 (쿠팡)",
+      "url": "https://link.coupang.com/a/jkjW3l5rQi",
+      "go": "recliner-klazen-r130",
+      "keywords": [
+        "리클라이너"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "recliner-recommend-2026"
+      ],
+      "addedAt": "2026-12-09",
+      "source": "사장님 제공 쿠팡 파트너스 링크(A-3)"
+    },
+    {
+      "name": "라자가구 슬로우 1인용 전동 리클라이너 (쿠팡)",
+      "url": "https://link.coupang.com/a/jkjYWttyXR",
+      "go": "recliner-raja-slow",
+      "keywords": [
+        "리클라이너"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "recliner-recommend-2026"
+      ],
+      "addedAt": "2026-12-09",
+      "source": "사장님 제공 쿠팡 파트너스 링크(A-4)"
+    },
+    {
+      "name": "삼익가구 버겐 1인용 전동 리클라이너 (쿠팡)",
+      "url": "https://link.coupang.com/a/jkj0FB2hrM",
+      "go": "recliner-samik-bergen",
+      "keywords": [
+        "리클라이너"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "recliner-recommend-2026"
+      ],
+      "addedAt": "2026-12-09",
+      "source": "사장님 제공 쿠팡 파트너스 링크(A-5)"
+    },
+    {
+      "name": "바네스데코 디어 1인용 전동 리클라이너 (쿠팡)",
+      "url": "https://link.coupang.com/a/jkkc8OecFw",
+      "go": "recliner-vanesdeco-deer",
+      "keywords": [
+        "리클라이너"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "recliner-recommend-2026"
+      ],
+      "addedAt": "2026-12-09",
+      "source": "사장님 제공 쿠팡 파트너스 링크(A-7)"
+    },
+    {
+      "name": "데스커 모션데스크 알파 (쿠팡)",
+      "url": "https://link.coupang.com/a/jkkhIm52lg",
+      "go": "motion-desk-desker-alpha",
+      "keywords": [
+        "모션데스크"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "motion-desk-comparison-2026"
+      ],
+      "addedAt": "2026-12-09",
+      "source": "사장님 제공 쿠팡 파트너스 링크(B-8)"
+    },
+    {
+      "name": "한샘 조이A 모션데스크 (쿠팡)",
+      "url": "https://link.coupang.com/a/jkklFi3BK0",
+      "go": "motion-desk-hanssem-joy-a",
+      "keywords": [
+        "모션데스크"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "motion-desk-comparison-2026"
+      ],
+      "addedAt": "2026-12-09",
+      "source": "사장님 제공 쿠팡 파트너스 링크(B-9)"
+    },
+    {
+      "name": "이케아 밋손 (쿠팡)",
+      "url": "https://link.coupang.com/a/jkknd0DDfE",
+      "go": "motion-desk-ikea-mittzon",
+      "keywords": [
+        "모션데스크"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "motion-desk-comparison-2026"
+      ],
+      "addedAt": "2026-12-09",
+      "source": "사장님 제공 쿠팡 파트너스 링크(B-10)"
+    },
+    {
+      "name": "리바트 듀얼모터 모션데스크 프로 (쿠팡)",
+      "url": "https://link.coupang.com/a/jkkpeoDocu",
+      "go": "motion-desk-livart-dual-motor-pro",
+      "keywords": [
+        "모션데스크"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "motion-desk-comparison-2026"
+      ],
+      "addedAt": "2026-12-09",
+      "source": "사장님 제공 쿠팡 파트너스 링크(B-11)"
+    },
+    {
+      "name": "롱코 모션데스크 듀얼플러스 (쿠팡)",
+      "url": "https://link.coupang.com/a/jkkqU8Cn0u",
+      "go": "motion-desk-longko-dual-plus",
+      "keywords": [
+        "모션데스크"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "motion-desk-comparison-2026"
+      ],
+      "addedAt": "2026-12-09",
+      "source": "사장님 제공 쿠팡 파트너스 링크(B-12)"
+    },
+    {
+      "name": "루나랩 듀얼모터 모션데스크 (쿠팡)",
+      "url": "https://link.coupang.com/a/jkksmELcYK",
+      "go": "motion-desk-lunalab-dual-motor",
+      "keywords": [
+        "모션데스크"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "motion-desk-comparison-2026"
+      ],
+      "addedAt": "2026-12-09",
+      "source": "사장님 제공 쿠팡 파트너스 링크(B-13)"
+    },
+    {
+      "name": "농심 신라면 5개입 (Hmall)",
+      "url": "https://bitl.bz/0kxTZn",
+      "go": "spicy-ramen-nongshim-shin",
+      "original": "https://www.hmall.com/md/pda/itemPtc?slitmCd=2251606483",
+      "keywords": [
+        "매운맛 라면",
+        "신라면"
+      ],
+      "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+      "usedIn": [
+        "spicy-ramen-comparison-2026"
+      ],
+      "addedAt": "2026-12-09",
+      "source": "애드픽 API 발급"
+    },
+    {
+      "name": "듀플렉스 DP-P590SH 가습기 (G마켓)",
+      "url": "https://bitl.bz/nuHRhn",
+      "go": "humidifier-dp-p590sh",
+      "original": "https://item.gmarket.co.kr/Item?goodscode=4856815879",
+      "keywords": [
+        "가습기",
+        "듀플렉스",
+        "DP-P590SH"
+      ],
+      "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+      "usedIn": [
+        "humidifier-recommend-2026"
+      ],
+      "addedAt": "2026-12-09",
+      "source": "애드픽 API 발급"
+    },
+    {
+      "name": "키친아트 올데이 스텐 양수냄비 20cm (롯데홈쇼핑)",
+      "url": "https://bitl.bz/xgBRM1",
+      "go": "induction-pot-kitchenart-allday",
+      "original": "https://www.lotteimall.com/goods/viewGoodsDetail.lotte?goods_no=3187763767",
+      "keywords": [
+        "인덕션 냄비",
+        "키친아트",
+        "양수냄비"
+      ],
+      "notice": "본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.",
+      "usedIn": [
+        "induction-pot-recommend-2026"
+      ],
+      "addedAt": "2026-12-09",
+      "source": "애드픽 API 발급"
+    },
+    {
+      "name": "네오플램 이녹스 스텐 냄비 (쿠팡)",
+      "url": "https://link.coupang.com/a/jl2wZkXWqO",
+      "go": "induction-pot-neoflam",
+      "original": "https://www.coupang.com/vp/products/7762280805",
+      "keywords": [
+        "네오플램"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "induction-pot-recommend-2026"
+      ],
+      "addedAt": "2026-12-10",
+      "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
+    },
+    {
+      "name": "바겐슈타이거 티프 양수냄비 20cm (쿠팡)",
+      "url": "https://link.coupang.com/a/jl2zEvSCDA",
+      "go": "induction-pot-wagenstaiger",
+      "original": "https://www.coupang.com/vp/products/7802578430",
+      "keywords": [
+        "바겐슈타이거"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "induction-pot-recommend-2026"
+      ],
+      "addedAt": "2026-12-10",
+      "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
+    },
+    {
+      "name": "쿡에버 마스터 셀렉트 양수 20cm (쿠팡)",
+      "url": "https://link.coupang.com/a/jl2DWOsCse",
+      "go": "induction-pot-cookever",
+      "original": "https://www.coupang.com/vp/products/9555693901",
+      "keywords": [
+        "쿡에버"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "induction-pot-recommend-2026"
+      ],
+      "addedAt": "2026-12-10",
+      "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
+    },
+    {
+      "name": "퀸센스 빅토리아 센스 냄비 (쿠팡)",
+      "url": "https://link.coupang.com/a/jl2FGAhuVM",
+      "go": "induction-pot-queensense",
+      "original": "https://www.coupang.com/vp/products/6892471822",
+      "keywords": [
+        "퀸센스"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "induction-pot-recommend-2026"
+      ],
+      "addedAt": "2026-12-10",
+      "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
+    },
+    {
+      "name": "네이처리퍼블릭 쉐어버터 스팀 크림(모이스트) (쿠팡)",
+      "url": "https://link.coupang.com/a/jl2Hm7L80W",
+      "go": "moisturizer-nature-republic",
+      "original": "https://www.coupang.com/vp/products/7749162738",
+      "keywords": [
+        "네이처리퍼블릭"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "moisturizer-recommend-2026"
+      ],
+      "addedAt": "2026-12-10",
+      "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
+    },
+    {
+      "name": "라로슈포제 시카플라스트 멀티 리페어 크림 B5 (쿠팡)",
+      "url": "https://link.coupang.com/a/jl2I4G8xmC",
+      "go": "moisturizer-la-roche-posay",
+      "original": "https://www.coupang.com/vp/products/8421170361",
+      "keywords": [
+        "라로슈포제"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "moisturizer-recommend-2026"
+      ],
+      "addedAt": "2026-12-10",
+      "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
+    },
+    {
+      "name": "바이오더마 아토덤 크림 울트라 (쿠팡)",
+      "url": "https://link.coupang.com/a/jl2KwXLUHI",
+      "go": "moisturizer-bioderma",
+      "original": "https://www.coupang.com/vp/products/6940564791",
+      "keywords": [
+        "바이오더마"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "moisturizer-recommend-2026"
+      ],
+      "addedAt": "2026-12-10",
+      "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
+    },
+    {
+      "name": "필터모아 LG 퓨리케어 360용 (프리미엄형) (쿠팡)",
+      "url": "https://link.coupang.com/a/jl2M2WrtsG",
+      "go": "air-filter-filtermoa",
+      "original": "https://www.coupang.com/vp/products/9246757473",
+      "keywords": [
+        "필터모아"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "air-purifier-compatible-filter-recommend-2026"
+      ],
+      "addedAt": "2026-12-10",
+      "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
+    },
+    {
+      "name": "메가필터 LG 퓨리케어 360용 (스페셜) (쿠팡)",
+      "url": "https://link.coupang.com/a/jl2PlGGH0e",
+      "go": "air-filter-megafilter",
+      "original": "https://www.coupang.com/vp/products/1656814555",
+      "keywords": [
+        "메가필터"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "air-purifier-compatible-filter-recommend-2026"
+      ],
+      "addedAt": "2026-12-10",
+      "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
+    },
+    {
+      "name": "필터왕국 LG 퓨리케어 360용 (스페셜) (쿠팡)",
+      "url": "https://link.coupang.com/a/jl2QWx9tg4",
+      "go": "air-filter-filter-kingdom",
+      "original": "https://www.coupang.com/vp/products/9826313198",
+      "keywords": [
+        "필터왕국"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "air-purifier-compatible-filter-recommend-2026"
+      ],
+      "addedAt": "2026-12-10",
+      "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
+    },
+    {
+      "name": "스타더스트필터 LG 퓨리케어 360용 (프리미엄형) (쿠팡)",
+      "url": "https://link.coupang.com/a/jl2U2ps1TM",
+      "go": "air-filter-stardust",
+      "original": "https://www.coupang.com/vp/products/8663367753",
+      "keywords": [
+        "스타더스트필터"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "air-purifier-compatible-filter-recommend-2026"
+      ],
+      "addedAt": "2026-12-10",
+      "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
+    },
+    {
+      "name": "뉴트로지나 데일리 바디 워시 (쿠팡)",
+      "url": "https://link.coupang.com/a/jl2W3e92c0",
+      "go": "bodywash-neutrogena",
+      "original": "https://www.coupang.com/vp/products/5393700666",
+      "keywords": [
+        "뉴트로지나"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "bodywash-recommend-2026"
+      ],
+      "addedAt": "2026-12-10",
+      "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
+    },
+    {
+      "name": "록시땅 버베나 샤워 젤 (쿠팡)",
+      "url": "https://link.coupang.com/a/jl20t7AeAK",
+      "go": "bodywash-loccitane",
+      "original": "https://www.coupang.com/vp/products/8298315445",
+      "keywords": [
+        "록시땅"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "bodywash-recommend-2026"
+      ],
+      "addedAt": "2026-12-10",
+      "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
+    },
+    {
+      "name": "일월 IW-KM59S-SP10 (쿠팡)",
+      "url": "https://link.coupang.com/a/jl22mOKbNQ",
+      "go": "carbon-mat-ilwol",
+      "original": "https://www.coupang.com/vp/products/9850985761",
+      "keywords": [
+        "일월"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "carbon-mat-recommend-2026"
+      ],
+      "addedAt": "2026-12-10",
+      "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
+    },
+    {
+      "name": "장수돌침대 JSKH-1000SS (쿠팡)",
+      "url": "https://link.coupang.com/a/jl24dqIl2W",
+      "go": "carbon-mat-jangsu",
+      "original": "https://www.coupang.com/vp/products/9804811312",
+      "keywords": [
+        "장수돌침대"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "carbon-mat-recommend-2026"
+      ],
+      "addedAt": "2026-12-10",
+      "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
+    },
+    {
+      "name": "한일전기 GHSP-3300RR (쿠팡)",
+      "url": "https://link.coupang.com/a/jl25LWnRvg",
+      "go": "humidifier-ghsp-3300rr",
+      "original": "https://www.coupang.com/vp/products/9136345782",
+      "keywords": [
+        "한일전기"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "humidifier-recommend-2026"
+      ],
+      "addedAt": "2026-12-10",
+      "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
+    },
+    {
+      "name": "썬퍼니처 EV7104 (쿠팡)",
+      "url": "https://link.coupang.com/a/jl273aiGyq",
+      "go": "recliner-sunfurniture-ev7104",
+      "original": "https://www.coupang.com/vp/products/7139193777",
+      "keywords": [
+        "썬퍼니처"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "recliner-recommend-2026"
+      ],
+      "addedAt": "2026-12-10",
+      "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
+    },
+    {
+      "name": "벨라쿠진 엘리제 20cm 물코 양수냄비 (쿠팡)",
+      "url": "https://link.coupang.com/a/jmcfWbKbOC",
+      "go": "induction-pot-bellacucine",
+      "original": "https://www.coupang.com/vp/products/6581218099",
+      "keywords": [
+        "벨라쿠진",
+        "엘리제"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "induction-pot-recommend-2026"
+      ],
+      "addedAt": "2026-12-10",
+      "source": "사장님 제공 쿠팡 파트너스 링크(12-10)"
+    },
+    {
+      "name": "삼성 비스포크 AI 스팀 (쿠팡)",
+      "url": "https://link.coupang.com/a/joFqK4tw4W",
+      "go": "robot-vacuum-samsung-bespoke-ai-steam",
+      "original": "https://www.coupang.com/vp/products/9578814713",
+      "keywords": [
+        "비스포크 AI 스팀"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "robot-vacuum-ranking-security-2026"
+      ],
+      "addedAt": "2026-12-11",
+      "source": "사장님 제공 쿠팡 파트너스 링크(12-11)"
+    },
+    {
+      "name": "LG 코드제로 로보킹 AI 올인원 (쿠팡)",
+      "url": "https://link.coupang.com/a/joFsq17BeL",
+      "go": "robot-vacuum-lg-roboking-ai-allinone",
+      "original": "https://www.coupang.com/vp/products/8825604493",
+      "keywords": [
+        "로보킹 AI 올인원"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "robot-vacuum-ranking-security-2026"
+      ],
+      "addedAt": "2026-12-11",
+      "source": "사장님 제공 쿠팡 파트너스 링크(12-11)"
+    },
+    {
+      "name": "로보락 S9 MaxV Ultra (쿠팡)",
+      "url": "https://link.coupang.com/a/joFtLtHPZ6",
+      "go": "robot-vacuum-roborock-s9-maxv-ultra",
+      "original": "https://www.coupang.com/vp/products/8591381045",
+      "keywords": [
+        "S9 MaxV Ultra"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "robot-vacuum-ranking-security-2026"
+      ],
+      "addedAt": "2026-12-11",
+      "source": "사장님 제공 쿠팡 파트너스 링크(12-11)"
+    },
+    {
+      "name": "커클랜드 시그니춰 울트라 클린 팩세제 (쿠팡)",
+      "url": "https://link.coupang.com/a/jr40Qs3aKG",
+      "go": "capsule-kirkland",
+      "keywords": [
+        "캡슐세제",
+        "캡슐형 세탁세제",
+        "커클랜드"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "capsule-detergent-recommend-2026"
+      ],
+      "addedAt": "2026-12-13",
+      "source": "사장님 제공 쿠팡 파트너스"
+    },
+    {
+      "name": "비트 라벤더 클린 캡슐세제 (쿠팡)",
+      "url": "https://link.coupang.com/a/jr42ZCUmU8",
+      "go": "capsule-beat",
+      "keywords": [
+        "캡슐세제",
+        "캡슐형 세탁세제",
+        "비트"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "capsule-detergent-recommend-2026"
+      ],
+      "addedAt": "2026-12-13",
+      "source": "사장님 제공 쿠팡 파트너스"
+    },
+    {
+      "name": "리큐 미니파워캡슐 프레시코튼 (쿠팡)",
+      "url": "https://link.coupang.com/a/jr4943YwRE",
+      "go": "capsule-liq",
+      "keywords": [
+        "캡슐세제",
+        "캡슐형 세탁세제",
+        "리큐"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "capsule-detergent-recommend-2026"
+      ],
+      "addedAt": "2026-12-13",
+      "source": "사장님 제공 쿠팡 파트너스"
+    },
+    {
+      "name": "퍼실 디스크 프로 (쿠팡)",
+      "url": "https://link.coupang.com/a/jr5cx5Efro",
+      "go": "capsule-persil",
+      "keywords": [
+        "캡슐세제",
+        "캡슐형 세탁세제",
+        "퍼실"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "capsule-detergent-recommend-2026"
+      ],
+      "addedAt": "2026-12-13",
+      "source": "사장님 제공 쿠팡 파트너스"
+    },
+    {
+      "name": "테크 수퍼볼 캡슐세제 알파 (쿠팡)",
+      "url": "https://link.coupang.com/a/jr5eq89Xyu",
+      "go": "capsule-tech",
+      "keywords": [
+        "캡슐세제",
+        "캡슐형 세탁세제",
+        "테크"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "capsule-detergent-recommend-2026"
+      ],
+      "addedAt": "2026-12-13",
+      "source": "사장님 제공 쿠팡 파트너스"
+    },
+    {
+      "name": "액츠 퍼펙트 딥클린 캡슐세제 (쿠팡)",
+      "url": "https://link.coupang.com/a/jr5kmvM3Jk",
+      "go": "capsule-acts",
+      "keywords": [
+        "캡슐세제",
+        "캡슐형 세탁세제",
+        "액츠"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "capsule-detergent-recommend-2026"
+      ],
+      "addedAt": "2026-12-13",
+      "source": "사장님 제공 쿠팡 파트너스"
+    },
+    {
+      "name": "생활공작소 고농축 캡슐형 세탁세제 라벤더향 (쿠팡)",
+      "url": "https://link.coupang.com/a/jr5hsID0eb",
+      "go": "capsule-saenghwal",
+      "keywords": [
+        "캡슐세제",
+        "캡슐형 세탁세제",
+        "생활공작소"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "capsule-detergent-recommend-2026"
+      ],
+      "addedAt": "2026-12-13",
+      "source": "사장님 제공 쿠팡 파트너스"
+    },
+    {
+      "name": "스너글 캡슐 세탁세제 허거블 코튼 클린 앤 케어 (쿠팡)",
+      "url": "https://link.coupang.com/a/jr5mP3oGzs",
+      "go": "capsule-snuggle",
+      "keywords": [
+        "캡슐세제",
+        "캡슐형 세탁세제",
+        "스너글"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "capsule-detergent-recommend-2026"
+      ],
+      "addedAt": "2026-12-13",
+      "source": "사장님 제공 쿠팡 파트너스"
+    },
+    {
+      "name": "스너글 섬유탈취제 허거블 코튼 더블 소프트 (쿠팡)",
+      "url": "https://link.coupang.com/a/jsKe5LoAOO",
+      "go": "deo-snuggle",
+      "keywords": [
+        "섬유탈취제",
+        "스너글"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "fabric-deodorizer-recommend-2026"
+      ],
+      "addedAt": "2026-12-14",
+      "source": "사장님 제공 쿠팡 파트너스"
+    },
+    {
+      "name": "엘지 아우라 섬유탈취제 홀리데이판타지 (쿠팡)",
+      "url": "https://link.coupang.com/a/jsKiSiMk56",
+      "go": "deo-aura",
+      "keywords": [
+        "섬유탈취제",
+        "엘지 아우라"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "fabric-deodorizer-recommend-2026"
+      ],
+      "addedAt": "2026-12-14",
+      "source": "사장님 제공 쿠팡 파트너스"
+    },
+    {
+      "name": "페브리즈 섬유탈취제 강력탈취 상쾌한향-에이 (쿠팡)",
+      "url": "https://link.coupang.com/a/jsKkHRh2v6",
+      "go": "deo-febreze",
+      "keywords": [
+        "섬유탈취제",
+        "페브리즈"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "fabric-deodorizer-recommend-2026"
+      ],
+      "addedAt": "2026-12-14",
+      "source": "사장님 제공 쿠팡 파트너스"
+    },
+    {
+      "name": "스프레이 피죤 섬유탈취제 강력탈취 블루비앙카 (쿠팡)",
+      "url": "https://link.coupang.com/a/jsKmdjN8iO",
+      "go": "deo-pigeon",
+      "keywords": [
+        "섬유탈취제",
+        "피죤"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "fabric-deodorizer-recommend-2026"
+      ],
+      "addedAt": "2026-12-14",
+      "source": "사장님 제공 쿠팡 파트너스"
+    },
+    {
+      "name": "엘지 샤프란케어 섬유탈취제 상쾌한향 (쿠팡)",
+      "url": "https://link.coupang.com/a/jsKqM6Nl6G",
+      "go": "deo-saffron",
+      "keywords": [
+        "섬유탈취제",
+        "엘지 샤프란케어"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "fabric-deodorizer-recommend-2026"
+      ],
+      "addedAt": "2026-12-14",
+      "source": "사장님 제공 쿠팡 파트너스"
+    },
+    {
+      "name": "더블유드레스룸 페브클린 97번 에이프릴코튼 (쿠팡)",
+      "url": "https://link.coupang.com/a/jsKtc1YuM8",
+      "go": "deo-wdressroom",
+      "keywords": [
+        "섬유탈취제",
+        "더블유드레스룸"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "fabric-deodorizer-recommend-2026"
+      ],
+      "addedAt": "2026-12-14",
+      "source": "사장님 제공 쿠팡 파트너스"
+    },
+    {
+      "name": "살림백서 깨끗한 리프레쉬 섬유탈취제 깨끗한향 (쿠팡)",
+      "url": "https://link.coupang.com/a/jsKuLvIo2u",
+      "go": "deo-salim",
+      "keywords": [
+        "섬유탈취제",
+        "살림백서"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "fabric-deodorizer-recommend-2026"
+      ],
+      "addedAt": "2026-12-14",
+      "source": "사장님 제공 쿠팡 파트너스"
+    },
+    {
+      "name": "부케가르니 섬유탈취제 소프트코튼 (쿠팡)",
+      "url": "https://link.coupang.com/a/jsKwh7Zp12",
+      "go": "deo-bouquet",
+      "keywords": [
+        "섬유탈취제",
+        "부케가르니"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [
+        "fabric-deodorizer-recommend-2026"
+      ],
+      "addedAt": "2026-12-14",
+      "source": "사장님 제공 쿠팡 파트너스"
+    },
+    {
+      "name": "에스트라 아토베리어365 크림 (쿠팡)",
+      "url": "https://link.coupang.com/a/jsKBsw0pJk",
+      "go": "hot-aestura",
+      "keywords": [
+        "에스트라",
+        "아토베리어365",
+        "보습크림"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [],
+      "addedAt": "2026-12-14",
+      "source": "사장님 제공 쿠팡 파트너스 (쓰레드 핫템용, 소비자원 데이터 없음)",
+      "note": ""
+    },
+    {
+      "name": "달바 퍼스트 스프레이 세럼 (쿠팡)",
+      "url": "https://link.coupang.com/a/jsKExlg45Y",
+      "go": "hot-dalba-mist",
+      "keywords": [
+        "달바",
+        "미스트세럼"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [],
+      "addedAt": "2026-12-14",
+      "source": "사장님 제공 쿠팡 파트너스 (쓰레드 핫템용, 소비자원 데이터 없음)",
+      "note": ""
+    },
+    {
+      "name": "토리든 다이브인 세럼 (쿠팡)",
+      "url": "https://link.coupang.com/a/jsKGubUvcq",
+      "go": "hot-torriden",
+      "keywords": [
+        "토리든",
+        "다이브인"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [],
+      "addedAt": "2026-12-14",
+      "source": "사장님 제공 쿠팡 파트너스 (쓰레드 핫템용, 소비자원 데이터 없음)",
+      "note": ""
+    },
+    {
+      "name": "넘버즈인 3번 결세럼팩 (쿠팡)",
+      "url": "https://link.coupang.com/a/jsKHKc8pSC",
+      "go": "hot-numbuzin-3",
+      "keywords": [
+        "넘버즈인",
+        "3번"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [],
+      "addedAt": "2026-12-14",
+      "source": "사장님 제공 쿠팡 파트너스 (쓰레드 핫템용, 소비자원 데이터 없음)",
+      "note": ""
+    },
+    {
+      "name": "경량패딩 (사장님 선택 상품, 상품명 확인 필요) (쿠팡)",
+      "url": "https://link.coupang.com/a/jsKL9Rc4l2",
+      "go": "hot-light-padding",
+      "keywords": [
+        "경량패딩"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [],
+      "addedAt": "2026-12-14",
+      "source": "사장님 제공 쿠팡 파트너스 (쓰레드 핫템용, 소비자원 데이터 없음)",
+      "note": ""
+    },
+    {
+      "name": "니트·카디건 (사장님 선택 상품, 상품명 확인 필요) (쿠팡)",
+      "url": "https://link.coupang.com/a/jsKNZ1JF5E",
+      "go": "hot-knit",
+      "keywords": [
+        "니트",
+        "카디건"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [],
+      "addedAt": "2026-12-14",
+      "source": "사장님 제공 쿠팡 파트너스 (쓰레드 핫템용, 소비자원 데이터 없음)",
+      "note": ""
+    },
+    {
+      "name": "넘버즈인 5번 흔적앰플 (쿠팡)",
+      "url": "https://link.coupang.com/a/jsKRy1Ji9I",
+      "go": "hot-numbuzin-5",
+      "keywords": [
+        "넘버즈인",
+        "5번"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [],
+      "addedAt": "2026-12-14",
+      "source": "사장님 제공 쿠팡 파트너스 (쓰레드 핫템용, 소비자원 데이터 없음)"
+    },
+    {
+      "name": "못난이 치즈 1kg (쿠팡)",
+      "url": "https://link.coupang.com/a/juCkStdBE4",
+      "go": "hot-ugly-cheese-1kg",
+      "keywords": [
+        "치즈",
+        "못난이치즈"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [],
+      "addedAt": "2026-12-15",
+      "source": "사장님 제공 쿠팡 파트너스 (쓰레드 검색수요·할인 상품용)"
+    },
+    {
+      "name": "쟌슨빌 치즈 소시지 (쿠팡)",
+      "url": "https://link.coupang.com/a/juCpCk90Me",
+      "go": "hot-johnsonville-cheese",
+      "keywords": [
+        "쟌슨빌",
+        "소시지"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [],
+      "addedAt": "2026-12-15",
+      "source": "사장님 제공 쿠팡 파트너스 (쓰레드 검색수요·할인 상품용)"
+    },
+    {
+      "name": "육개장 12개 (쿠팡)",
+      "url": "https://link.coupang.com/a/juCBq2FUvk",
+      "go": "hot-yukgaejang-12",
+      "keywords": [
+        "육개장"
+      ],
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "usedIn": [],
+      "addedAt": "2026-12-15",
+      "source": "사장님 제공 쿠팡 파트너스 (쓰레드 검색수요·할인 상품용)",
+      "user_price": 10190,
+      "user_price_at": "2026-12-15"
+    }
+  ]
 }

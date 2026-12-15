@@ -57,6 +57,12 @@ def candidates():
     for l in load(os.path.join(ROOT, '.affiliate-links.json'), {'links': []})['links']:
         if 'link.coupang' in l.get('url', '') and l.get('go') and l['url'] in prods:
             out.append((l, prods[l['url']]))
+    # 사장님 지시 2026-12-15: 쿠팡글은 '많이 찾는 것·할인 상품'을 사장님이 준 링크로 우선 (go 가 hot- 로 시작, 시험 자료 없음)
+    for l in load(os.path.join(ROOT, '.affiliate-links.json'), {'links': []})['links']:
+        if 'link.coupang' in l.get('url', '') and str(l.get('go', '')).startswith('hot-'):
+            out.append((l, {'name': l['name'].replace(' (쿠팡)', ''), 'category_id': 'hot', 'hot': True,
+                            'description': '사장님이 준 쿠팡 링크. 시험·후기 자료 없음 — 상품명과 사장님이 알려 준 가격만 사실로 씀',
+                            'specifications': {k: l[k] for k in ('user_price', 'user_price_at') if k in l}}))
     return out
 
 
@@ -79,7 +85,7 @@ def pick():
     cut = (datetime.now(KST) - timedelta(days=REPEAT_DAYS)).isoformat()
     used = {x['go'] for x in log if x.get('at', '') > cut}
     last_cat = log[-1].get('category') if log else ''
-    c = [(l, p) for l, p in candidates() if l['go'] not in used and p['category_id'] in ALLOW]
+    c = [(l, p) for l, p in candidates() if l['go'] not in used and (p.get('hot') or p['category_id'] in ALLOW)]
     if not c:
         raise SystemExit('올릴 쿠팡 상품이 없어요(최근 %d일 모두 사용' % REPEAT_DAYS + ')')
     count = {}
@@ -87,7 +93,7 @@ def pick():
         count[x['go']] = count.get(x['go'], 0) + 1
     month = datetime.now(KST).month
     season = SEASON.get(month, [])
-    c.sort(key=lambda lp: (lp[1]['category_id'] == last_cat, lp[1]['category_id'] not in season, count.get(lp[0]['go'], 0), not lp[1].get('image_url')))
+    c.sort(key=lambda lp: (not lp[1].get('hot'), lp[0].get('addedAt', '') and -int(lp[0].get('addedAt', '0').replace('-', '')), lp[1]['category_id'] == last_cat, lp[1]['category_id'] not in season, count.get(lp[0]['go'], 0), not lp[1].get('image_url')))
     return facts(*c[0])
 
 
