@@ -178,3 +178,12 @@
 - 22:07 제휴: induction-pot-recommend-2026 키친아트 20cm 롯데홈쇼핑 링크 부착(사장님 지시)
 - 22:08 속보(갱신): 디지털 modu-ai-launch-skt-kt-kakao — 모두의 AI 14일 오후 파이팩토리 공개 행사·15일 정식 출시, KT 이음큐브·카카오 톡톡박사 확정(파이낸셜뉴스·세계일보·AI타임스). 새 글 아님, 제휴 없음, 3,216자
 - 22:50 보강(재신청 전 목록 시작): 쇼핑 how-to-spot-fake-k-beauty-sunscreen (2,034→3,902자) — 지식재산처 12/9 발표·관세청 8~9월 단속 표, 구매 전 확인표, 내부 링크 2개, FAQ +2. 제휴 없음
+
+## 2026-12-15 14시대 사장님 "글하나씩 발행" (새 글 4)
+| 사이트 | 제목 | 주소 | 구분 | 제휴 |
+|---|---|---|---|---|
+| 쇼핑 | 음식물처리기 방식 비교 | https://brandaihub.com/p/food-waste-disposer-type-comparison/ | 새 글(비교) | 없음 |
+| 디지털 | 챗GPT 스카이다이브 | https://digital.brandaihub.com/p/chatgpt-skydive-mac-voice-control/ | 새 글 | 없음 |
+| 스포츠 | 김상수 KT 2+1년 18억 | https://sports.brandaihub.com/p/kim-sangsu-kt-fa-2-plus-1-18-billion/ | 새 글 + FA 현황 갱신 | 없음 |
+| 교육 | 2027 정시 학생부 반영 대학 | https://edu.brandaihub.com/p/2027-jeongsi-school-record-reflection-universities/ | 새 글 | 없음 |
+- 링크 필요(음식물처리기, 애드픽 후보): 1) Hmall 미닉스 더플렌더 mini MNFD-300G 295,160원 2) 보리보리 락앤락 제로웨이스트 3.5L 338,400원 3) GS SHOP 쿠쿠 에코웨일 큐브 2L 415,120원 4) W컨셉 쿠쿠 에코웨일 메가 3L 393,300원 5) 예스24 신일 SFW-550SG 459,000원 (모두 소비자원 시험 모델 아님)
