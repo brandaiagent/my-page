@@ -62,7 +62,7 @@ def candidates():
         if 'link.coupang' in l.get('url', '') and str(l.get('go', '')).startswith('hot-'):
             out.append((l, {'name': l['name'].replace(' (쿠팡)', ''), 'category_id': 'hot', 'hot': True,
                             'description': '사장님이 준 쿠팡 링크. 시험·후기 자료 없음 — 상품명과 사장님이 알려 준 가격만 사실로 씀',
-                            'specifications': {k: l[k] for k in ('user_price', 'user_price_at') if k in l}}))
+                            'specifications': {k: l[k] for k in ('user_price', 'user_price_note', 'user_price_at') if k in l}}))
     return out
 
 
