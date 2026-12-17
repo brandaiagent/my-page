@@ -252,6 +252,11 @@ for (const dir of SOURCE_DIRS) {
   }
 }
 posts.sort((a, b) => (new Date(b.date) || 0) - (new Date(a.date) || 0));
+// 2026-12-17 사장님 지시 "당분간 제휴링크 ㄴㄴ": site.config.json 의 affiliatePause 가 true 면
+// 제휴 글(affiliate 칸이 false 가 아닌 글)을 빌드에서 빼고(.md 파일은 그대로 보관), 남은 페이지의 제휴 링크·핫딜도 지웁니다. 되돌리려면 false.
+const AFF_PAUSE = CONFIG.affiliatePause === true;
+const PAUSED = AFF_PAUSE ? posts.filter(p => p.affiliate).map(p => p.slug) : [];
+if (AFF_PAUSE) for (let i = posts.length - 1; i >= 0; i--) if (posts[i].affiliate) posts.splice(i, 1);
 // 카테고리 페이지는 글이 2개 이상인 카테고리만 만듭니다. (내용이 빈약한 페이지 방지)
 const catSlug = c => 'cat-' + crypto.createHash('sha1').update(String(c).normalize('NFC')).digest('hex').slice(0, 8);
 const catCount = new Map();
@@ -683,7 +688,7 @@ for (const t of CAT_PAGES) {
 
 // ---------- 오늘의 핫딜(/hotdeals/): 애드픽 공개 핫딜 피드 ----------
 // 상품 목록은 /api/hotdeals(Pages Function, 1시간 캐시)에서 받아 브라우저에서 그립니다. 가격만 보여 주고 성능 평가는 하지 않습니다.
-{
+if (!AFF_PAUSE) {
   const css = `.fd-note{font-size:.8rem;line-height:1.4;color:var(--ink-muted);margin:0 0 8px!important}.hd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:8px!important}.hd-item{border:1px solid var(--line);border-radius:14px;padding:10px;text-decoration:none;color:var(--ink)!important;display:flex;flex-direction:column;gap:6px}.hd-item img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:10px;margin:0!important;box-shadow:none!important}.hd-item .nm{font-size:.92rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.hd-item .pr{font-weight:800;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 4px}.hd-item .pr s{color:var(--ink-muted);font-weight:400;font-size:.82rem}.hd-item .off{color:#d0021b;font-weight:800;margin-right:4px}.hd-item .ml{font-size:.8rem;color:var(--ink-muted)}.hd-item .cpn{font-size:.72rem;line-height:1.35;color:var(--ink-muted);border-top:1px dashed var(--line);padding-top:5px}.hd-msg{color:var(--ink-sub)}.detail-container>*{margin-top:0!important}.detail-container>.detail-title{font-size:1.4rem;margin:0 0 8px!important;padding-bottom:0;border:0}.detail-container>.detail-title+*{margin-top:0}.back-btn{margin-bottom:4px!important;margin-top:-8px}.cp-card{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #f0c9c9;background:linear-gradient(135deg,#fff6f4,#fff);border-radius:14px;padding:10px 12px;margin:0 0 10px;text-decoration:none;color:var(--ink)!important;transition:transform .15s,box-shadow .15s}.cp-card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(208,2,27,.10)}.cp-l{display:flex;flex-direction:column;gap:2px}.cp-eye{color:#d0021b}.cp-title{font-size:.98rem}.cp-note{font-size:.74rem;line-height:1.35;color:var(--ink-muted)}.cp-arrow{flex:none;width:30px;height:30px;border-radius:50%;background:#d0021b;color:#fff;display:grid;place-items:center;font-weight:800}.tg-card{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#e8f4fd;border:1px solid #b9dcf5;border-radius:12px;padding:9px 12px;margin:0 0 10px;font-size:.86rem;text-decoration:none;color:#0b4f7c!important}.tg-card b{color:#0b4f7c}.hd-q{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:1rem;background:var(--bg,#fff);color:var(--ink);margin:0 0 6px!important}.hd-q:focus{outline:2px solid var(--accent);outline-offset:1px}.hd-tabs{display:flex;gap:6px;margin:0!important;padding-bottom:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.hd-tabs::-webkit-scrollbar{display:none}.hd-tabs button{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;font-size:.86rem;cursor:pointer}.hd-tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}.hd-tabs small{opacity:.75;margin-left:3px}`;
   const script = `(function(){var g=document.getElementById('hd-grid');var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};var ok=function(u){return /^https?:\\/\\//.test(u)};var won=function(n){return Number(n).toLocaleString('ko-KR')+'원'};
 var CATS=[['food','식품'],['life','생활·주방'],['health','건강'],['digital','가전·디지털'],['leisure','스포츠·레저'],['travel','여행·티켓'],['etc','기타'],['fashion','명품·패션']];
@@ -780,7 +785,7 @@ const pickHtml = x => `<a class="rd-pick" id="rd-pick" href="${esc(x.u)}"><span 
 // 첫 화면 C안(2026-12-11): 오늘의 비교 = 추천 글 커버(날짜마다 1개씩 돌아가며) → 오늘의 핫딜(쿠팡 포함) → 분야 → LAB → 최신 글
 const CARDS = PICKS.map(x => HUB.coverCard(x, "EDITOR'S PICK"));
 const COVER = PICKS.length ? HUB.cover('오늘의 비교', CARDS[0]) + (CARDS.length > 1 ? `<script>(function(){var H=${JSON.stringify(CARDS).replace(/</g, '\\u003c')},d=Math.floor((Date.now()+324e5)/864e5)%H.length,a=document.getElementById('rd-pick');if(a&&d)a.outerHTML=H[d]})();</script>` : '') : '';
-const HAS_DEALS = fs.existsSync('functions/api/hotdeals.js');
+const HAS_DEALS = !AFF_PAUSE && fs.existsSync('functions/api/hotdeals.js');
 const CP_CARD = '<a class="rd-d rd-cp" href="https://link.coupang.com/a/jc7uS9d7n2" rel="sponsored nofollow noopener" target="_blank"><span class="im">쿠팡<br>골드박스</span><span class="m">쿠팡</span><span class="n">오늘의 골드박스 특가 모음</span><span class="p">보러가기</span><s style="text-decoration:none">매일 새로 열려요</s></a>';
 const DEALS = HAS_DEALS ? `<section class="hub-sec hub-deal" aria-labelledby="hub-deal-h"><div class="hub-h"><div><small>TODAY'S DEAL · 제휴</small><h2 id="hub-deal-h">오늘의 핫딜</h2><p>할인 폭이 큰 순서입니다. 가격은 저장된 값이라 판매처에서 확인하세요.<span class="tm" id="rd-tm" hidden> 다음 갱신까지 <i id="rd-tmv"></i></span></p></div><a class="hub-more" href="/hotdeals/">전체 보기</a></div>
 <div class="rd-grid" id="rd-grid">${CP_CARD}</div>
@@ -839,7 +844,7 @@ fs.writeFileSync(path.join(OUT, 'robots.txt'),
 // 2026-12-07 사장님 지시("애매하면 안전하게"): 바로 넘기지 않고, 제휴 고지·구매 전 확인 사항을 보여 준 뒤 이동(3초 뒤 자동 이동)
 const mallOf = l => /coupang\.com|coupa\.ng/.test(l.url) ? '쿠팡' : /toss\.shopping|toss\.im/.test(l.url) ? '토스쇼핑' : ((l.name.match(/\(([^()]+)\)\s*$/) || [])[1] || '판매처');
 const progOf = l => /coupang\.com|coupa\.ng/.test(l.url) ? '쿠팡 파트너스' : /toss\.shopping|toss\.im/.test(l.url) ? '토스쇼핑 쉐어링크' : '애드픽(쇼핑메이트)';
-for (const l of AFF_LINKS) {
+for (const l of AFF_PAUSE ? [] : AFF_LINKS) {
   const dir = path.join(OUT, 'go', l.go); fs.mkdirSync(dir, { recursive: true });
   const mall = mallOf(l), notice = l.notice || '본 게시글의 링크를 통해 구매 시 수수료를 제공받습니다.';
   fs.writeFileSync(path.join(dir, 'index.html'), `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>${esc(mall)}(으)로 이동 중 | ${esc(SITE_NAME)}</title>
@@ -897,6 +902,13 @@ fs.writeFileSync(path.join(OUT, 'posts.json'), JSON.stringify(posts.map(p => ({ 
     .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, follow" />')); // 검색 결과 페이지는 색인하지 않음(구글 권장)
 }
 HUB.headerSearch(); // 모든 페이지 상단 검색창(2026-12-11)
+if (AFF_PAUSE) { // 제휴 일시 중지: 빠진 주소는 홈으로 임시 이동(302), 남은 페이지에서 제휴 링크는 지우고 빠진 글·핫딜로 가는 링크는 글자만 남김
+  fs.writeFileSync(path.join(OUT, '_redirects'), ['/finder/', '/finder', '/hotdeals/', '/hotdeals', '/go/*'].concat(PAUSED.map(s => `/p/${s}/`)).map(u => `${u} / 302`).join('\n') + '\n');
+  const dead = new RegExp(`<a [^>]*href="(?:${SITE_URL})?/(?:hotdeals/|p/(?:${PAUSED.map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') || '-'})/)"[^>]*>([\\s\\S]*?)<\\/a>`, 'g');
+  const walk = d => { for (const n of fs.readdirSync(d)) { const f = path.join(d, n); if (fs.statSync(f).isDirectory()) walk(f); else if (n.endsWith('.html')) {
+    const s0 = fs.readFileSync(f, 'utf8'); const s1 = s0.replace(/<a [^>]*rel="sponsored[^"]*"[^>]*>[\s\S]*?<\/a>/g, '').replace(dead, '$1').replace(/<p class="pf-disc">[\s\S]*?<\/p>/g, '').replace(/<li>오늘의 핫딜 — [^<]*<\/li>/g, '').replace('<h2>계산기와 할인 정보</h2>', '<h2>계산기</h2>'); if (s1 !== s0) fs.writeFileSync(f, s1); } } };
+  walk(OUT);
+}
 console.log(`빌드 완료: 글 ${posts.length}개, 신뢰 페이지 ${TRUST.length}개, 카테고리 페이지 ${CAT_PAGES.length}개 → ${OUT}/ (sitemap.xml, robots.txt, posts.json 포함)`);
 if (!CONTACT) console.log('주의: site.config.json의 contactEmail이 비어 있어 문의 페이지를 만들지 않았습니다.');
 // CSS 캐시 버전 자동(2026-12-12): hub.css 내용 해시로 ?v= 를 바꿔 휴대폰이 옛 CSS를 쓰지 않게 함
