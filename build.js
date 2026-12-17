@@ -820,6 +820,14 @@ if (PF) { const pf = PF; PF_SEARCH = pf.search || []; for (const u of pf) { if (
     const top = ds.sort().pop(); if (top) for (const u of ['lab', 'products', 'tools']) catOf.set(`${SITE_URL}/${u}/`, top); }
   for (let i = 0; i < urls.length; i++) { if (urls[i].includes('<lastmod>')) continue; const loc = (urls[i].match(/<loc>([^<]+)<\/loc>/) || [])[1]; const d = loc === `${SITE_URL}/` || loc === `${SITE_URL}/trust/` ? ALL : catOf.get(loc); if (d) urls[i] = urls[i].replace('</loc>', `</loc><lastmod>${d}</lastmod>`); }
 }
+// 애드센스 2차 '가치가 별로 없는 콘텐츠' 거절 대응(2026-12-17 사장님 승인 "싹다 진행"):
+// 얇거나 제휴 링크 위주인 목록 페이지(/c/ 카테고리, /compare/ 비교표, /tools/, /products/)는 검색 제외(noindex) + 사이트맵 제외.
+// 페이지 자체는 그대로 열리고 내부 링크·핫딜 버튼도 그대로 작동합니다. 승인 후 되돌리려면 THIN_DIRS 를 비우면 됩니다.
+const THIN_DIRS = ['c', 'compare', 'tools', 'products'];
+{ const isThin = loc => THIN_DIRS.some(d => loc.startsWith(`${SITE_URL}/${d}/`));
+  for (let i = urls.length - 1; i >= 0; i--) { const loc = (urls[i].match(/<loc>([^<]+)<\/loc>/) || [])[1] || ''; if (isThin(loc)) urls.splice(i, 1); }
+  const walk = dir => { if (!fs.existsSync(dir)) return; for (const f of fs.readdirSync(dir)) { const fp = path.join(dir, f); if (fs.statSync(fp).isDirectory()) walk(fp); else if (f === 'index.html') { const h = fs.readFileSync(fp, 'utf8'); const n = /<meta name="robots"[^>]*>/.test(h) ? h.replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, follow" />') : h.replace('<head>', '<head><meta name="robots" content="noindex, follow" />'); if (n !== h) fs.writeFileSync(fp, n); } } };
+  for (const d of THIN_DIRS) walk(path.join(OUT, d)); }
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 // 검색용 크롤러는 허용, AI 학습용 크롤러는 차단
