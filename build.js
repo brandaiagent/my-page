@@ -107,8 +107,9 @@ function buildPicks(slug) {
   const ranked = live.map(i => { const sub = crit.map(c => scoreOf(i, c)); return { ...i, sub, total: sub.reduce((a, s, k) => a + s * crit[k].weight, 0) / wsum }; })
     .sort((a, b) => b.total - a.total);
   const f1 = n => n.toFixed(1);
+  const hasLink = ranked.some(i => i.link); // 링크 없는 비교 글(2026-12-17~)이면 판매처 칸 자체를 뺌
   const linkCell = i => i.link ? `<a href="${esc(GO_OF.get(i.link) || i.link)}">판매처 보기</a>` : '';
-  const rows = ranked.map((i, k) => `<tr${k < (d.top || 5) ? ' class="pick-top"' : ''}><td>${k + 1}</td><td><strong>${esc(i.brand)}</strong><br>${esc(i.model)}${i.note ? `<br><small>${esc(i.note)}</small>` : ''}</td><td class="pick-total">${f1(i.total)}</td>${i.sub.map(s => `<td>${f1(s)}</td>`).join('')}<td>${linkCell(i)}</td></tr>`).join('');
+  const rows = ranked.map((i, k) => `<tr${k < (d.top || 5) ? ' class="pick-top"' : ''}><td>${k + 1}</td><td><strong>${esc(i.brand)}</strong><br>${esc(i.model)}${i.note ? `<br><small>${esc(i.note)}</small>` : ''}</td><td class="pick-total">${f1(i.total)}</td>${i.sub.map(s => `<td>${f1(s)}</td>`).join('')}${hasLink ? `<td>${linkCell(i)}</td>` : ''}</tr>`).join('');
   const bar = (label, s) => `<div class="pk-bar"><span>${esc(label)}</span><i><b style="width:${Math.round(s)}%"></b></i><em>${Math.round(s)}</em></div>`;
   const cards = ranked.slice(0, d.top || 5).map((i, k) => `<div class="pk-card${k === 0 ? ' pk-first' : ''}">
 <div class="pk-head"><span class="pk-rank">${String(k + 1).padStart(2, '0')}</span>${i.image ? `<img src="${esc(i.image)}" alt="${esc(i.brand + ' ' + i.model)}" loading="lazy">` : ''}<div class="pk-name"><strong>${esc(i.brand)}</strong><span>${esc(i.model)}</span>${i.note ? `<small>${esc(i.note)}</small>` : ''}</div><div class="pk-score"><b>${f1(i.total)}</b><small>SCORE</small></div></div>
@@ -120,7 +121,7 @@ ${i.link ? `<a class="pk-cta" href="${esc(GO_OF.get(i.link) || i.link)}">판매�
   const off = d.items.filter(i => i.discontinued).map(i => `${esc(i.brand)} ${esc(i.model)}`).join(', ');
   const html = `<div class="pk-cards" id="picks">${cards}</div>
 <p class="pk-sub"><strong>전체 순위표</strong> (점수가 높을수록 좋아요)</p>
-<div class="table-wrap picks"><table><thead><tr><th>순위</th><th>제품</th><th>종합</th>${crit.map(c => `<th>${esc(c.label)}<br><small>${Math.round(c.weight / wsum * 100)}%</small></th>`).join('')}<th>판매처</th></tr></thead><tbody>${rows}</tbody></table></div>
+<div class="table-wrap picks"><table><thead><tr><th>순위</th><th>제품</th><th>종합</th>${crit.map(c => `<th>${esc(c.label)}<br><small>${Math.round(c.weight / wsum * 100)}%</small></th>`).join('')}${hasLink ? '<th>판매처</th>' : ''}</tr></thead><tbody>${rows}</tbody></table></div>
 <p class="picks-formula"><strong>점수 계산법</strong> ${esc(d.formula)} 가중치: ${crit.map(c => `${esc(c.label)} ${Math.round(c.weight / wsum * 100)}%`).join(', ')}.${off ? ` 단종 제품(${off})은 순위에서 뺐습니다.` : ''}</p>`;
   const ld = { '@type': 'ItemList', name: d.listName, itemListOrder: 'https://schema.org/ItemListOrderDescending', numberOfItems: ranked.length,
     itemListElement: ranked.map((i, k) => ({ '@type': 'ListItem', position: k + 1, item: { '@type': 'Thing', name: `${i.brand} ${i.model}` } })) };
