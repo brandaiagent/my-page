@@ -321,7 +321,7 @@ function brandHome(src) {
 }
 const indexSrc = brandHome(fs.readFileSync('index.html', 'utf8'));
 const style = (indexSrc.match(/<style>[\s\S]*?<\/style>/) || [''])[0];
-const fontLinks = (indexSrc.match(/<link rel="stylesheet"[^>]*>/g) || []).join('\n  ');
+const fontLinks = (indexSrc.match(/<link rel="preconnect"[^>]*>|<link rel="preload" as="style"[^>]*><noscript>[\s\S]*?<\/noscript>|<link rel="stylesheet"[^>]*>/g) || []).join('\n  ');
 
 // ---------- 신뢰 페이지 (소개·편집 원칙·광고 정책·개인정보·약관·문의) ----------
 const CONTACT = (CONFIG.contactEmail || '').trim();
@@ -338,6 +338,7 @@ const TRUST = [
     body: `<h2>어떤 곳인가요</h2>${paraHtml(CONFIG.aboutParagraphs && CONFIG.aboutParagraphs.length ? CONFIG.aboutParagraphs : [SITE_DESC])}
 <h2>글은 어떻게 만드나요</h2><p>글 작성과 확인 방식은 <a href="/editorial/">편집 원칙</a>에 자세히 적어 두었습니다.</p>${HAS_AFFILIATE ? '<p>제휴 링크가 있는 글에는 맨 위에 수수료 안내가 표시됩니다. 자세한 내용은 <a href="/disclosure/">광고·제휴 정책</a>을 확인해 주세요.</p>' : ''}
 ${CONFIG.aboutTopics && CONFIG.aboutTopics.length ? `<h2>무엇을 다루나요</h2>${listHtml(CONFIG.aboutTopics)}` : ''}
+${(CONFIG.aboutSections || []).map(sec => `<h2>${esc(sec.h)}</h2>${paraHtml(sec.p)}${sec.links ? '<ul>' + sec.links.map(([u, t, d]) => `<li><a href="${esc(u)}">${esc(t)}</a>${d ? ' — ' + esc(d) : ''}</li>`).join('') + '</ul>' : ''}`).join('\n')}
 <h2>운영</h2>${CONFIG.operatorParagraphs && CONFIG.operatorParagraphs.length ? paraHtml(CONFIG.operatorParagraphs) : `<p>이 사이트의 운영 주체는 ${esc(SITE_NAME)}입니다.</p>`}${ADSENSE_HEAD || HAS_AFFILIATE ? `<p>사이트 운영비는 ${[ADSENSE_HEAD ? 'Google AdSense 광고' : '', HAS_AFFILIATE ? '일부 글의 제휴 링크' : ''].filter(Boolean).join('와 ')}로 충당합니다.</p>` : ''}${CONTACT ? '<p>문의는 <a href="/contact/">문의 페이지</a>를 이용해 주세요.</p>' : ''}` },
   { slug: 'editorial', nav: '편집 원칙', title: '편집 원칙', desc: `${SITE_NAME}가 글을 쓰고 확인하는 방식입니다.`,
     body: `<h2>글 작성 방식</h2><ul><li>AI 도구로 초안을 만들고, 공식 자료·기사 원문과 대조해 발행합니다. 운영자가 발행된 글을 점검하고, 틀린 내용은 확인 즉시 정정합니다.</li>${(CONFIG.editorialPoints || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
