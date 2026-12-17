@@ -305,7 +305,7 @@ function brandHome(src) {
   const jsStr = v => String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
   const swaps = [
     ['<title>Brand Ai Agent - 쇼핑 큐레이션</title>', `<title>${esc(SITE_NAME)} - ${esc(HOME_OG_SUFFIX)}</title>`],
-    ['<a class="logo" onclick="goHome()">Brand Ai Agent</a>', `<a class="logo" onclick="goHome()">${esc(SITE_NAME)}</a>`],
+    ['<a class="logo" onclick="goHome()">Brand Ai Agent</a>', `<a class="logo" href="/" onclick="goHome();return false">${esc(SITE_NAME)}</a>`],
     ['<h1>오래 쓸 물건을,<br>합리적인 가격에.</h1>', `<h1>${HERO_TITLE_HTML}</h1>`],
     ['<p>Brand Ai Agent가 가격 대비 만족도가 높은 제품만 골라 정리합니다.</p>', `<p>${esc(HERO_DESC)}</p>`],
     ['<span class="f-logo">Brand Ai Agent</span><span>가격 대비 만족도 높은 제품 큐레이션</span>', `<span class="f-logo">${esc(SITE_NAME)}</span><span>${esc(FOOTER_TAGLINE)}</span>`],
@@ -787,7 +787,7 @@ const CARDS = PICKS.map(x => HUB.coverCard(x, "EDITOR'S PICK"));
 const COVER = PICKS.length ? HUB.cover('오늘의 비교', CARDS[0]) + (CARDS.length > 1 ? `<script>(function(){var H=${JSON.stringify(CARDS).replace(/</g, '\\u003c')},d=Math.floor((Date.now()+324e5)/864e5)%H.length,a=document.getElementById('rd-pick');if(a&&d)a.outerHTML=H[d]})();</script>` : '') : '';
 const HAS_DEALS = !AFF_PAUSE && fs.existsSync('functions/api/hotdeals.js');
 const CP_CARD = '<a class="rd-d rd-cp" href="https://link.coupang.com/a/jc7uS9d7n2" rel="sponsored nofollow noopener" target="_blank"><span class="im">쿠팡<br>골드박스</span><span class="m">쿠팡</span><span class="n">오늘의 골드박스 특가 모음</span><span class="p">보러가기</span><s style="text-decoration:none">매일 새로 열려요</s></a>';
-const DEALS = HAS_DEALS ? `<section class="hub-sec hub-deal" aria-labelledby="hub-deal-h"><div class="hub-h"><div><small>TODAY'S DEAL · 제휴</small><h2 id="hub-deal-h">오늘의 핫딜</h2><p>할인 폭이 큰 순서입니다. 가격은 저장된 값이라 판매처에서 확인하세요.<span class="tm" id="rd-tm" hidden> 다음 갱신까지 <i id="rd-tmv"></i></span></p></div><a class="hub-more" href="/hotdeals/">전체 보기</a></div>
+const DEALS = HAS_DEALS ? `<section class="hub-sec hub-deal" aria-labelledby="hub-deal-h"><div class="hub-h"><div><small>TODAY'S DEAL · 제휴</small><h2 id="hub-deal-h">오늘의 핫딜</h2><p>할인 폭이 큰 순서입니다. 가격은 저장된 값이라 판매처에서 확인하세요.<span class="tm" id="rd-tm" hidden> 다음 갱신까지 <i id="rd-tmv"></i></span></p></div><a class="hub-more" href="/hotdeals/">핫딜 전체 보기</a></div>
 <div class="rd-grid" id="rd-grid">${CP_CARD}</div>
 <p class="hub-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 핫딜의 모든 상품 링크는 제휴 링크라 구매하면 운영자가 수수료를 받습니다. 가격만 보여 주고 성능 평가는 하지 않습니다.</p></section>
 ${HOME_DEALS.replace(/<section class="rd-deals"[\s\S]*?<\/section>\s*/, '')}` : '';
@@ -902,6 +902,18 @@ fs.writeFileSync(path.join(OUT, 'posts.json'), JSON.stringify(posts.map(p => ({ 
     .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, follow" />')); // 검색 결과 페이지는 색인하지 않음(구글 권장)
 }
 HUB.headerSearch(); // 모든 페이지 상단 검색창(2026-12-11)
+// 2026-12-17 7일 복구: 홈·카테고리 카드가 1080px 원본 썸네일을 받아 모바일이 느렸음(Lighthouse 930KiB 낭비).
+// images/sm/ 의 600px 썸네일로 바꿔 줍니다. 글 본문·공유 이미지(og:image)는 원본 그대로.
+try { require('child_process').execSync('python3 .tools/small-thumbs.py images', { stdio: 'ignore' }); } catch (e) { console.warn('작은 썸네일 생성 건너뜀:', e.message); }
+if (fs.existsSync('images/sm')) {
+  fs.cpSync('images/sm', path.join(OUT, 'images', 'sm'), { recursive: true });
+  const SM = new Set(fs.readdirSync('images/sm'));
+  const smallify = f => { if (!fs.existsSync(f)) return; const s0 = fs.readFileSync(f, 'utf8');
+    const s1 = s0.replace(/(src="|"thumb":"|thumb: ?'|thumb: ?")(?:https:\/\/[^"'\/]+)?\.?\/images\/([^"'\/]+-thumb-p\.webp)/g, (m, pre, name) => SM.has(name) ? `${pre}/images/sm/${name}` : m);
+    if (s1 !== s0) fs.writeFileSync(f, s1); };
+  smallify(path.join(OUT, 'index.html'));
+  if (fs.existsSync(path.join(OUT, 'c'))) for (const d of fs.readdirSync(path.join(OUT, 'c'))) smallify(path.join(OUT, 'c', d, 'index.html'));
+}
 if (AFF_PAUSE) { // 제휴 일시 중지: 빠진 주소는 홈으로 임시 이동(302), 남은 페이지에서 제휴 링크는 지우고 빠진 글·핫딜로 가는 링크는 글자만 남김
   fs.writeFileSync(path.join(OUT, '_redirects'), ['/finder/', '/finder', '/hotdeals/', '/hotdeals', '/go/*'].concat(PAUSED.map(s => `/p/${s}/`)).map(u => `${u} / 302`).join('\n') + '\n');
   const dead = new RegExp(`<a [^>]*href="(?:${SITE_URL})?/(?:hotdeals/|p/(?:${PAUSED.map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') || '-'})/)"[^>]*>([\\s\\S]*?)<\\/a>`, 'g');

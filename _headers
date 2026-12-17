@@ -27,3 +27,12 @@
 
 /hub-summary.json
   Access-Control-Allow-Origin: *
+
+/m/*
+  X-Robots-Tag: noindex, nofollow
+
+/google*.html
+  X-Robots-Tag: noindex
+
+/naver*.html
+  X-Robots-Tag: noindex

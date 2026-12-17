@@ -192,7 +192,7 @@ ${newList}</section>
   const labTeaser = lab => {
     const cards = pickCards();
     const nP = cards.reduce((a, c) => a + c.n, 0);
-    const head = `<div class="hub-h"><div><small>PRODUCT LAB</small><h2 id="hub-lab-h">${cards.length ? '시험 점수로 고른 1위' : '공식 시험 데이터로 제품 비교'}</h2><p>${cards.length ? `비교글 ${cards.length}개 · 제품 ${nP}개 · 공식 시험값으로 계산` : '한국소비자원 시험값으로 같은 기준 비교'}</p></div><a class="hub-more" href="${cards.length ? '/lab/' : SITES[0].url + '/lab/'}">전체 보기</a></div>`;
+    const head = `<div class="hub-h"><div><small>PRODUCT LAB</small><h2 id="hub-lab-h">${cards.length ? '시험 점수로 고른 1위' : '공식 시험 데이터로 제품 비교'}</h2><p>${cards.length ? `비교글 ${cards.length}개 · 제품 ${nP}개 · 공식 시험값으로 계산` : '한국소비자원 시험값으로 같은 기준 비교'}</p></div><a class="hub-more" href="${cards.length ? '/lab/' : SITES[0].url + '/lab/'}">PRODUCT LAB 전체 보기</a></div>`;
     if (!cards.length) return `<section class="hub-sec" aria-labelledby="hub-lab-h">${head}</section>`;
     return `<section class="hub-sec" aria-labelledby="hub-lab-h">${head}
 <div class="hub-lab">${cards.slice(0, 6).map(c => `<a href="${esc(c.u)}">${c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy" width="96" height="96">` : ''}<div><b>${esc(c.name)} <em>${c.n}개 비교</em></b><span class="k"><i>1위</i>${esc(c.top)}</span><span class="s">${c.sc}<small>점</small></span></div></a>`).join('')}</div></section>`;
