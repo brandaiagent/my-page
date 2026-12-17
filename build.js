@@ -120,7 +120,7 @@ ${i.link ? `<a class="pk-cta" href="${esc(GO_OF.get(i.link) || i.link)}">판매�
   const off = d.items.filter(i => i.discontinued).map(i => `${esc(i.brand)} ${esc(i.model)}`).join(', ');
   const html = `<div class="pk-cards" id="picks">${cards}</div>
 <p class="pk-sub"><strong>전체 순위표</strong> (점수가 높을수록 좋아요)</p>
-<div class="table-wrap picks"><table><thead><tr><th>순위</th><th>제품</th><th>종합</th>${crit.map(c => `<th>${esc(c.label)}<br><small>${Math.round(c.weight / wsum * 100)}%</small></th>`).join('')}<th></th></tr></thead><tbody>${rows}</tbody></table></div>
+<div class="table-wrap picks"><table><thead><tr><th>순위</th><th>제품</th><th>종합</th>${crit.map(c => `<th>${esc(c.label)}<br><small>${Math.round(c.weight / wsum * 100)}%</small></th>`).join('')}<th>판매처</th></tr></thead><tbody>${rows}</tbody></table></div>
 <p class="picks-formula"><strong>점수 계산법</strong> ${esc(d.formula)} 가중치: ${crit.map(c => `${esc(c.label)} ${Math.round(c.weight / wsum * 100)}%`).join(', ')}.${off ? ` 단종 제품(${off})은 순위에서 뺐습니다.` : ''}</p>`;
   const ld = { '@type': 'ItemList', name: d.listName, itemListOrder: 'https://schema.org/ItemListOrderDescending', numberOfItems: ranked.length,
     itemListElement: ranked.map((i, k) => ({ '@type': 'ListItem', position: k + 1, item: { '@type': 'Thing', name: `${i.brand} ${i.model}` } })) };
@@ -619,7 +619,7 @@ function postPage(p) {
   .trust-card dd { margin: 0; padding-top: 8px; }
   @media (max-width: 600px) { .trust-card dl { grid-template-columns: 1fr; } .trust-card dd { padding-top: 2px; padding-bottom: 4px; } }
   .picks td, .picks th { text-align: center; vertical-align: middle; } .picks td:nth-child(2) { text-align: left; }
-  .picks .pick-top .pick-total { font-weight: 800; color: var(--accent); } .picks small { color: var(--ink-sub); font-weight: 400; }
+  .picks .pick-top .pick-total { font-weight: 800; color: var(--accent); } .picks small { color: var(--ink-sub); font-weight: 400; } .picks thead small { color: inherit; }
   .picks-formula { font-size: .88rem; color: var(--ink-sub); line-height: 1.6; }
   .crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .85rem; color: var(--ink-muted); margin-bottom: 8px; } .crumbs a { color: var(--ink-sub); text-decoration: none; padding: 6px 0; } .crumbs a:hover { color: var(--accent); }
   .byline { font-size: .84rem; color: var(--ink-muted); margin: -10px 0 26px; line-height: 1.6; } .byline a { color: var(--ink-sub); }

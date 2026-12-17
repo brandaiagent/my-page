@@ -122,7 +122,7 @@ ${kw.length ? `<p class="hero-kw" aria-label="추천 검색어">${kw.map(k => `<
   const newList = (() => {
     const L = live.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 3);
     if (!L.length) return '';
-    return `<div class="hc-new"><div class="hc-sh"><div><small>LATEST</small><h2>오늘 새 글</h2></div><a href="#app">전체 보기 →</a></div>${L.map((p, k) => `<a href="/p/${esc(p.slug)}/"><span class="n">${k + 1}</span>${p.thumb ? `<img src="${esc(p.thumb)}" alt="" loading="lazy" width="76" height="76">` : ''}<span><b>${esc(p.title)}</b><small><em>${esc(p.category || '')}</em>${esc(formatDate(p.date))}</small></span></a>`).join('')}</div>`;
+    return `<div class="hc-new"><div class="hc-sh"><div><small>LATEST</small><h2>오늘 새 글</h2></div><a href="#app">오늘 새 글 전체 보기 →</a></div>${L.map((p, k) => `<a href="/p/${esc(p.slug)}/"><span class="n">${k + 1}</span>${p.thumb ? `<img src="${esc(p.thumb)}" alt="" loading="lazy" width="76" height="76">` : ''}<span><b>${esc(p.title)}</b><small><em>${esc(p.category || '')}</em>${esc(formatDate(p.date))}</small></span></a>`).join('')}</div>`;
   })();
   const cover = (title, card) => `<section class="hub-cover" id="promo-section"><p class="hc-kick">${esc(me.desc)}</p><div class="hc-top"><h1><span class="sr-only">${esc(me.brand)} — </span>${esc(title)}</h1><time id="hc-date"></time></div>
 ${card}
