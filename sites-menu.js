@@ -13,7 +13,6 @@
     { k: 'edu', n: '교육', d: '초등부터 입시·장학금·자격증까지, 배움에 필요한 정보', u: 'https://edu.brandaihub.com/', tab: true },
     { k: 'sports', n: '스포츠', d: '야구·축구부터 운동 입문까지, 스포츠를 더 재밌게', u: 'https://sports.brandaihub.com/', tab: true },
     { k: 'digital', n: '디지털', d: 'AI·앱·구독 서비스까지, 디지털 생활 가이드', u: 'https://digital.brandaihub.com/', tab: true },
-    { k: 'city', n: '짓는도시', d: '브라우저에서 직접 짓는 3D 도시 게임', u: 'https://brandaihub.com/city/', tab: false }
   ];
   if (location.pathname.indexOf('/admin') === 0) return;
   var svg = function (k, s) { return '<svg viewBox="0 0 24 24" width="' + s + '" height="' + s + '" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[k] + '</svg>'; };
