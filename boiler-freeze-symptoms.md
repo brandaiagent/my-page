@@ -1,7 +1,7 @@
 ---
 title: "보일러 동파 증상 3가지, 온수·냉수·바닥으로 어디가 얼었는지 구별하기"
 date: 2026-12-18T10:50:00
-updated: 2026-12-18T10:50:00
+updated: 2026-12-18T14:20:00
 category: "생활"
 description: "보일러 동파 증상은 온수만 안 나옴, 냉수도 안 나옴, 난방해도 바닥이 차가움 세 가지로 나뉘고, 증상마다 언 곳과 할 일이 다릅니다. 귀뚜라미·경동나비엔 안내와 서울시 한파 대처요령을 모아 증상별 표, 제조사별 동파 방지·외출모드 비교표, 녹이는 물 온도 차이까지 정리했습니다."
 affiliate: false
@@ -31,6 +31,21 @@ basis: "귀뚜라미 혹한기 보일러 관리 안내(메트로신문·뉴데�
 | 난방을 켜도 바닥이 차가움 | 보일러 내부 또는 난방 배관 | 자가 조치가 어려움, 제조사 고객센터 연락 |
 
 헷갈릴 때는 **찬물부터 틀어 보면** 범위가 좁혀집니다. 찬물은 나오는데 온수만 안 나오면 보일러 쪽 배관 문제이고, 찬물도 안 나오면 집으로 들어오는 수도 쪽이 막힌 것입니다. 귀뚜라미는 냉수가 안 나오는 증상을 "수도 배관과 수도계량기가 얼면서 물 공급이 차단됐기 때문"이라고 설명했습니다.
+
+### 증상 체크: 어디가 얼었는지 바로 확인
+
+지금 집 상태를 고르면 위 표 기준으로 언 곳과 할 일을 보여 줍니다. 이 페이지 안에서만 계산하고 입력값은 저장하지 않습니다.
+
+<div class="calc" id="bf-tool" style="border:1px solid #ddd;border-radius:4px;padding:16px;margin:16px 0;background:#f3f7fb">
+<p style="margin:0 0 6px;font-weight:700">1. 찬물(냉수)이 나오나요?</p>
+<label><input type="radio" name="bf-c" value="1" checked> 나옴</label> &nbsp; <label><input type="radio" name="bf-c" value="0"> 안 나옴</label>
+<p style="margin:12px 0 6px;font-weight:700">2. 온수가 나오나요?</p>
+<label><input type="radio" name="bf-h" value="1" checked> 나옴</label> &nbsp; <label><input type="radio" name="bf-h" value="0"> 안 나옴</label>
+<p style="margin:12px 0 6px;font-weight:700">3. 난방을 켰을 때 바닥이 따뜻해지나요?</p>
+<label><input type="radio" name="bf-f" value="1" checked> 따뜻해짐</label> &nbsp; <label><input type="radio" name="bf-f" value="0"> 계속 차가움</label>
+<div id="bf-out" style="margin:14px 0 0;line-height:1.7"></div>
+</div>
+<script>(function(){var b=document.getElementById('bf-tool'),o=document.getElementById('bf-out');function v(n){return b.querySelector('input[name="'+n+'"]:checked').value==='1'}function r(){var c=v('bf-c'),h=v('bf-h'),f=v('bf-f'),a=[];if(!c)a.push('<b>수도 배관·수도계량기</b>가 얼었을 가능성이 높습니다. 계량기가 깨졌으면 시·군·구 수도사업소(서울 120)에 신고하고, 밸브·파이프가 얼었으면 관리사무소나 설비업체에 연락하세요. 녹일 때는 미지근한 물부터, 50℃ 이상 뜨거운 물은 쓰지 마세요(서울시).');if(c&&!h)a.push('<b>보일러에 연결된 직수·온수 배관</b>이 얼었을 가능성이 높습니다. 보온재를 벗기고 따뜻한 물수건으로 반복해 감싸 녹이세요(귀뚜라미 안내).');if(!c&&!h)a.push('찬물이 안 나오면 온수도 함께 안 나올 수 있어, 수도 쪽부터 해결하는 게 순서입니다.');if(!f)a.push('<b>보일러 내부 또는 난방 배관</b>이 얼었을 가능성이 높습니다. 집에서 고치기 어려우니 제조사 고객센터에 연락하세요.');if(!a.length)a.push('세 가지 모두 정상이면 동결 증상은 아닙니다. 한파 전에는 보일러 <b>전원 플러그</b>가 꽂혀 있고 <b>가스 중간밸브·분배기 밸브</b>가 열려 있는지 확인해 두세요. 그래야 동파 방지 기능이 작동합니다.');o.innerHTML=a.map(function(x){return '<p style="margin:0 0 8px">→ '+x+'</p>'}).join('')}b.addEventListener('change',r);r()})();</script>
 
 ![보일러 동파 증상 3가지와 언 곳을 정리한 요약 카드](/images/boiler-freeze-symptoms-05-card.webp)
 
