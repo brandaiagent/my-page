@@ -16,7 +16,7 @@
 - https://brandaihub.com/p/toeic-ai-glasses-cheating-reality/ (최종 크롤링 12-04)
 
 ## 교육
-- https://edu.brandaihub.com/p/2027-electrician-craftsman-exam-schedule/ (최종 크롤링 12-14)
+- ✅ 12-19 https://edu.brandaihub.com/p/2027-electrician-craftsman-exam-schedule/ (최종 크롤링 12-14)
 - https://edu.brandaihub.com/p/2027-jeongsi-university-fair-coex/ (최종 크롤링 12-10)
 - https://edu.brandaihub.com/p/public-agency-exam-ai-cheating-guideline/ (최종 크롤링 12-09)
 - https://edu.brandaihub.com/p/school-visit-reservation-mandatory-2026/ (최종 크롤링 12-08)
