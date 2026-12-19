@@ -24,7 +24,7 @@
 - https://edu.brandaihub.com/p/2027-korean-history-exam-schedule/ (최종 크롤링 12-04)
 
 ## 스포츠
-- https://sports.brandaihub.com/p/an-seyoung-world-tour-finals-2026/ (최종 크롤링 12-14)
+- ✅ 12-19 https://sports.brandaihub.com/p/an-seyoung-world-tour-finals-2026/ (최종 크롤링 12-14)
 - https://sports.brandaihub.com/p/emmanuel-clase-pitch-fixing-guilty-verdict/ (최종 크롤링 12-10)
 - https://sports.brandaihub.com/p/basketball-all-star-2027-kbl-wkbl-fan-vote/ (최종 크롤링 12-09)
 - https://sports.brandaihub.com/p/park-jisu-3000-rebounds-youngest-record/ (최종 크롤링 12-09)
