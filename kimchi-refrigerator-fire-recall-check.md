@@ -1,7 +1,7 @@
 ---
 title: "김치냉장고 화재, 2005년 9월 이전 딤채 리콜 확인법"
 date: 2026-12-05T11:40:00
-updated: 2026-12-05T11:40:00
+updated: 2026-12-19T14:50:00
 category: "생활"
 description: "오래된 김치냉장고 화재는 대부분 2005년 9월 이전에 만든 뚜껑형 딤채에서 났습니다. 제조연월일로 리콜 대상인지 확인하는 법, 무상 부품 교체·수거, 10년 넘은 제품 점검 순서를 공식 발표로 정리했습니다."
 affiliate: false
@@ -13,6 +13,14 @@ type: "정리"
 basis: "한국소비자원·국가기술표준원 위니아 노후 김치냉장고 화재 주의 발표(2025-01-24 한국경제 보도)·소비자 안전주의보(2023-02 YTN 보도)·대구소방안전본부(2025-12-02)·대구동부소방서(2026-02-28) 발표"
 ---
 **2005년 9월 이전에 만든 위니아 뚜껑형 '딤채' 김치냉장고 412개 모델은 제조사가 2020년 12월부터 자발적 리콜을 하고 있는 제품입니다.** 제품 옆이나 뒤에 붙은 표시사항의 제조연월일이 2005년 9월 이전이면 위니아 고객상담실에 연락해 무상 부품 교체나 무상 수거를 받으면 됩니다. ==한국소비자원과 국가기술표준원에 따르면 이 리콜 대상 제품에서 2024년 한 해에만 121건의 화재가 접수됐습니다.==
+
+## 30초 요약
+
+- **리콜 대상**: 위니아가 **2005년 9월 이전**에 생산한 **뚜껑형 딤채** 412개 모델(2020년 12월부터 자발적 리콜).
+- **확인법**: 제품 옆·뒤 **표시사항의 제조연월일**. 아래 확인기에 넣으면 바로 판정합니다.
+- **조치**: 노후 부품 **무상 교체** 또는 **무상 방문 수거**(한국소비자원). 창구는 위니아 고객센터 1588-9588, 리콜 핫라인 080-400-0001.
+- **화재 기록**: 2020~2024년 659건, 2024년만 121건(소비자원·국가기술표준원).
+- **리콜 대상이 아니어도**: 10년 넘게 썼다면 안전점검, 플러그 단독 사용, 뒤쪽 먼지 제거(대구동부소방서).
 
 ![접시에 담긴 배추김치](/images/kimchi-refrigerator-fire-recall-check-p1-kimchi.webp)
 
@@ -34,11 +42,48 @@ basis: "한국소비자원·국가기술표준원 위니아 노후 김치냉장�
 | 2023년 | 156건 |
 | 2024년 | 121건 |
 
-출처는 한국소비자원·국가기술표준원 2025년 1월 24일 발표(한국경제 보도)이며, 다섯 해를 더하면 659건입니다. 리콜 시행 뒤 난 화재 가운데 457건(69.3%)은 60대 이상 소유자 가정이었습니다. 정부는 2021년 5월에 이어 2023년 2월에도 이 제품에 소비자 안전주의보를 냈고, 당시 아직 가정에서 쓰일 것으로 추정된 물량은 4만 7천여 대였습니다(YTN 보도).
+출처는 한국소비자원·국가기술표준원 2025년 1월 24일 발표(한국경제 보도)이며, 다섯 해를 더하면 659건입니다. 리콜 시행 뒤 난 화재 가운데 457건(69.3%)은 60대 소유자 가정이었습니다(한국경제 보도 표현). 정부는 2021년 5월에 이어 2023년 2월에도 이 제품에 소비자 안전주의보를 냈고, 당시 아직 가정에서 쓰일 것으로 추정된 물량은 4만 7천여 대였습니다(YTN 보도).
 
 지역 통계도 같은 흐름입니다. 대구소방안전본부에 따르면 2021년부터 2025년 10월까지 대구 김치냉장고 화재 57건 가운데 위니아 제품이 51건(89.5%), 그중 리콜 대상인 2005년 9월 이전 모델이 40건이었습니다. 57건 중 40건이면 전체의 약 70%가 리콜 대상 제품이었다는 뜻입니다(직접 계산). 이 기간 대구에서만 8명이 다쳤고 재산 피해는 약 24억 원이었습니다. 2026년 3월 31일에도 경기 부천의 한 아파트 발코니에서 2003년식 딤채 김치냉장고가 과열돼 불이 났고, 부천소방서는 그해에만 부천에서 리콜 대상 김치냉장고 화재가 2건이라고 밝혔습니다(뉴시스 보도).
 
 ![벽 콘센트에 꽂힌 전원 플러그](/images/kimchi-refrigerator-fire-recall-check-p2-outlet.webp)
+
+## 직접 만든 확인기: 우리 집 김치냉장고 리콜 대상일까
+
+표시사항에서 본 **제조연월**과 **모양(뚜껑형·스탠드형)**, **제조사**를 고르면 리콜 대상 가능성과 사용 연수를 계산합니다. 판정 기준은 한국소비자원·국가기술표준원 발표의 "2005년 9월 이전 생산 뚜껑형 딤채"와 대구동부소방서의 "10년 이상 사용 제품 안전점검 권고" 두 가지입니다. 사용 연수는 "오늘(한국 시간) − 제조연월"로 계산합니다. 최종 대상 여부는 형명으로 위니아에 확인해야 합니다.
+
+<div class="calc" id="kr-tool" style="border:1px solid #ddd;border-radius:4px;padding:16px;margin:16px 0;background:#f5f7fb">
+<p style="margin:0 0 8px"><label>제조 연도 <select id="kr-y" style="font-size:16px;padding:4px"></select></label> <label>월 <select id="kr-m" style="font-size:16px;padding:4px"></select></label></p>
+<p style="margin:0 0 6px;font-weight:700">제조사</p>
+<p style="margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px" id="kr-mk"></p>
+<p style="margin:0 0 6px;font-weight:700">모양</p>
+<p style="margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px" id="kr-sh"></p>
+<div id="kr-out" style="background:#fff;border:1px solid #e3e7ef;border-radius:4px;padding:12px;font-size:16px;line-height:1.6"></div>
+<p style="margin:8px 0 0;font-size:13px;color:#666">기준: 한국소비자원·국가기술표준원 2025-01-24 발표(한국경제 보도), 대구소방안전본부 2025-12-02·대구동부소방서 2026-03 안내(FPN 보도). 참고용이며 리콜 대상 확정은 제조사 확인이 필요합니다.</p>
+</div>
+<script>(function(){
+var ys=document.getElementById('kr-y'),ms=document.getElementById('kr-m'),out=document.getElementById('kr-out');
+var now=new Date(Date.now()+9*3600*1000),cy=now.getUTCFullYear(),cm=now.getUTCMonth()+1,i,st={mk:'w',sh:'lid'};
+for(i=cy;i>=1995;i--){var o=document.createElement('option');o.value=i;o.textContent=i+'년';ys.appendChild(o);}
+for(i=1;i<13;i++){var p=document.createElement('option');p.value=i;p.textContent=i+'월';ms.appendChild(p);}
+ys.value=2004;ms.value=6;
+function chips(id,key,list){var box=document.getElementById(id);list.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c[1];b.setAttribute('data-v',c[0]);b.style.cssText='padding:6px 12px;font-size:15px;border-radius:16px;border:1px solid #3b5bdb;cursor:pointer';box.appendChild(b);});
+box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st[key]=b.getAttribute('data-v');calc();});}
+chips('kr-mk','mk',[['w','위니아(딤채)'],['o','다른 제조사']]);chips('kr-sh','sh',[['lid','뚜껑형'],['std','스탠드형'],['unk','모르겠음']]);
+function paint(){[['kr-mk','mk'],['kr-sh','sh']].forEach(function(a){var bs=document.getElementById(a[0]).querySelectorAll('button');for(var k=0;k<bs.length;k++){var on=!(bs[k].getAttribute('data-v')!=st[a[1]]);bs[k].style.background=on?'#3b5bdb':'#fff';bs[k].style.color=on?'#fff':'#3b5bdb';}});}
+function calc(){paint();var y=+ys.value,m=+ms.value,mon=(cy*12+cm)-(y*12+m);if(mon<0)mon=0;
+var age=Math.floor(mon/12)+'년 '+(mon%12)+'개월',early=(y*12+m)<(2005*12+10);
+var s='사용 연수(제조 후): <b>'+age+'</b><br>';
+var w=!(st.mk!='w');
+if(w&&early&&!(st.sh!='lid')){s+='<span style="color:#c92a2a;font-weight:700">리콜 대상일 가능성이 높습니다.</span> 2005년 9월 이전 뚜껑형 딤채는 412개 모델이 자발적 리콜 중입니다. 사용을 멈추고 위니아 고객센터(1588-9588)·리콜 핫라인(080-400-0001)에 형명으로 확인하세요. 부품 교체·방문 수거는 무상입니다.';}
+else if(w&&early){s+='<span style="color:#e67700;font-weight:700">모양부터 확인하세요.</span> 리콜 대상은 2005년 9월 이전 <b>뚜껑형</b> 딤채입니다. 모양이 헷갈리면 표시사항의 형명을 위니아에 알려 확인받으세요.';}
+else if(mon>=120){s+='<span style="color:#e67700;font-weight:700">발표된 리콜 기준에는 해당하지 않지만 10년을 넘겼습니다.</span> 대구동부소방서는 10년 이상 쓴 김치냉장고는 리콜 여부와 관계없이 안전점검을 받으라고 권고했습니다. 제조사 서비스센터에 점검을 문의하세요.';}
+else{s+='발표된 리콜 기준(2005년 9월 이전 뚜껑형 딤채)에는 해당하지 않습니다. 플러그 단독 사용, 뒤쪽 먼지 제거 같은 기본 수칙은 그대로 지키세요.';}
+out.innerHTML=s;}
+ys.onchange=calc;ms.onchange=calc;calc();
+})();</script>
+
+![김치냉장고 리콜 확인 순서와 기준을 정리한 요약 카드](/images/kimchi-refrigerator-fire-recall-check-04-card.webp)
 
 ## 리콜 대상인지 확인하고 신청하는 순서
 
@@ -92,12 +137,12 @@ basis: "한국소비자원·국가기술표준원 위니아 노후 김치냉장�
 
 ## 참고한 자료
 
-- [부모님 김치냉장고 바꿔드려야겠어요…주의보 떴다](https://www.hankyung.com/article/202501237161i) — 한국경제, 한국소비자원·국가기술표준원 발표 보도, 2025-01-24, 확인일 2026-12-05
-- ['툭하면 불' 위니아 노후 김치냉장고 안전주의보 발령](https://www.ytn.co.kr/_ln/0102_202302232204456319) — YTN, 2023-02-23, 확인일 2026-12-05
-- [잇단 김치냉장고 화재에… 대구소방 "리콜 대상 철저히 확인해야"](https://www.fpn119.co.kr/243501) — FPN 소방방재신문, 대구소방안전본부 발표, 2025-12-02, 확인일 2026-12-05
-- [대구동부소방서, 노후 김치냉장고 화재 예방 집중 홍보](https://www.fpn119.co.kr/247713) — FPN 소방방재신문, 2026-03-03, 확인일 2026-12-05
-- [김치냉장고 화재, 작은 점검으로 막자](https://www.fpn119.co.kr/243689) — FPN 소방방재신문, 김해서부소방서 소방관 기고, 2025-12-05, 확인일 2026-12-05
-- [부천 리콜 대상 김치냉장고 화재…올해 2번째](https://www.newsis.com/view/NISX20260331_0003572093) — 뉴시스, 2026-03-31, 확인일 2026-12-05
+- [부모님 김치냉장고 바꿔드려야겠어요…주의보 떴다](https://www.hankyung.com/article/202501237161i) — 한국경제, 한국소비자원·국가기술표준원 발표 보도, 2025-01-24, 확인일 2026-12-19
+- ['툭하면 불' 위니아 노후 김치냉장고 안전주의보 발령](https://www.ytn.co.kr/_ln/0102_202302232204456319) — YTN, 2023-02-23, 확인일 2026-12-19
+- [잇단 김치냉장고 화재에… 대구소방 "리콜 대상 철저히 확인해야"](https://www.fpn119.co.kr/243501) — FPN 소방방재신문, 대구소방안전본부 발표, 2025-12-02, 확인일 2026-12-19
+- [대구동부소방서, 노후 김치냉장고 화재 예방 집중 홍보](https://www.fpn119.co.kr/247713) — FPN 소방방재신문, 2026-03-03, 확인일 2026-12-19
+- [김치냉장고 화재, 작은 점검으로 막자](https://www.fpn119.co.kr/243689) — FPN 소방방재신문, 김해서부소방서 소방관 기고, 2025-12-05, 확인일 2026-12-19
+- [부천 리콜 대상 김치냉장고 화재…올해 2번째](https://www.newsis.com/view/NISX20260331_0003572093) — 뉴시스, 2026-03-31, 확인일 2026-12-19
 - 사진 일부: Pixabay (무료 이용 허가 이미지)
 
-정보 기준일: 2026년 12월 5일. 정부 사이트(산업통상부) 원문은 이 환경에서 열리지 않아 발표를 보도한 기사 원문으로 확인했습니다. 리콜 접수 창구는 바뀔 수 있으니 위니아 공식 안내를 함께 확인하세요.
+정보 기준일: 2026년 12월 19일(보도 수치·안내 창구 재확인, 변동 없음). 정부 사이트(산업통상부) 원문은 이 환경에서 열리지 않아 발표를 보도한 기사 원문으로 확인했습니다. 리콜 접수 창구는 바뀔 수 있으니 위니아 공식 안내를 함께 확인하세요.
