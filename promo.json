@@ -1,6 +1,16 @@
 {
  "items": [
   {
+   "name": "[무료배송]비비고 통새우만두 200g, 6개",
+   "photo": "https://img.cjthemarket.com/images/file/product/20260204/353_211353_1.jpg",
+   "mall": "CJ 더 마켓",
+   "sale": 26340,
+   "org": 52680,
+   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=f5ff7&url=https%3A%2F%2Fwww.cjthemarket.com%2Fthe%2Fproduct%2Fproduct-main%3FprdCd%3D40214656",
+   "pin": "12/19 15시",
+   "until": "2026-12-22T15:42:30.924474+09:00"
+  },
+  {
    "name": "이너비 콜렉티브 콜라겐 84정(4주), 2개+[사은품]이너비 PDRN 젤리 2포",
    "photo": "https://img.cjthemarket.com/images/file/product/088/20261120075634501.jpg",
    "mall": "CJ 더 마켓",
@@ -28,26 +38,6 @@
    "org": 0,
    "buyurl": "https://link.coupang.com/a/jxYsbDJqN2",
    "until": "2027-01-17T23:59:00+09:00"
-  },
-  {
-   "name": "[박스특가]햇반 흑미밥 210g, 36개",
-   "photo": "https://img.cjthemarket.com/images/file/product/810/20260318154946394.jpg",
-   "mall": "CJ 더 마켓",
-   "sale": 45540,
-   "org": 99000,
-   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=f5ff7&url=https%3A%2F%2Fm.cjthemarket.com%2Fthe%2Fproduct%2Fproduct-main%3FprdCd%3D40189151",
-   "pin": "12/16 15시",
-   "until": "2026-12-19T15:42:17.232829+09:00"
-  },
-  {
-   "name": "[박스특가]비비고 저염 사골곰탕 500g, 18개",
-   "photo": "https://img.cjthemarket.com/images/file/product/905/20261112104935997.png",
-   "mall": "CJ 더 마켓",
-   "sale": 21513,
-   "org": 44820,
-   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=f5ff7&url=https%3A%2F%2Fwww.cjthemarket.com%2Fthe%2Fproduct%2Fproduct-main%3FprdCd%3D40192135%26ctgrId%3D%26plnId%3D300001%26giftSetEvntId%3D%26areaNum%3D41%26code%3DLP1",
-   "pin": "12/15 15시",
-   "until": "2026-12-18T15:42:09.561664+09:00"
   }
  ]
 }
