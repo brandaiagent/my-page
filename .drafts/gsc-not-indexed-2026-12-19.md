@@ -35,7 +35,7 @@
 - https://sports.brandaihub.com/p/war-meaning-baseball/ (최종 크롤링 12-03)
 
 ## 디지털
-- https://digital.brandaihub.com/p/prompt-injection-corporate-security-reasons/ (최종 크롤링 12-15)
+- ✅ 12-19 https://digital.brandaihub.com/p/prompt-injection-corporate-security-reasons/ (최종 크롤링 12-15)
 - https://digital.brandaihub.com/p/soop-data-breach-668-what-to-check/ (최종 크롤링 12-13)
 - https://digital.brandaihub.com/p/gemini-student-free-ai-plus/ (최종 크롤링 12-10)
 - https://digital.brandaihub.com/p/ai-assistant-call-kca-guideline/ (최종 크롤링 12-09)
