@@ -1,6 +1,16 @@
 {
  "items": [
   {
+   "name": "[무료배송]백설 1분링 멸치디포리 200g, 2개+사골 80g",
+   "photo": "https://img.cjthemarket.com/images/file/product/984/20260318223622037.jpg",
+   "mall": "CJ 더 마켓",
+   "sale": 17457,
+   "org": 45940,
+   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=f5ff7&url=https%3A%2F%2Fwww.cjthemarket.com%2Fthe%2Fproduct%2Fproduct-main%3FprdCd%3D40215993%26ctgrId%3D%26plnId%3D300001%26giftSetEvntId%3D%26areaNum%3D9",
+   "pin": "12/20 15시",
+   "until": "2026-12-23T15:42:14.147054+09:00"
+  },
+  {
    "name": "[무료배송]비비고 통새우만두 200g, 6개",
    "photo": "https://img.cjthemarket.com/images/file/product/20260204/353_211353_1.jpg",
    "mall": "CJ 더 마켓",
@@ -19,16 +29,6 @@
    "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=f5ff7&url=https%3A%2F%2Fwww.cjthemarket.com%2Fthe%2Fproduct%2Fproduct-main%3FprdCd%3D40213803%26spclCtgrId%3D%26ctgrId%3D%26plnId%3D300001%26areaNum%3D10",
    "pin": "12/18 15시",
    "until": "2026-12-21T15:42:03.594781+09:00"
-  },
-  {
-   "name": "[박스특가]햇반 찰잡곡밥 210g, 36개",
-   "photo": "https://img.cjthemarket.com/images/file/product/062/20260318163210828.jpg",
-   "mall": "CJ 더 마켓",
-   "sale": 45540,
-   "org": 99000,
-   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=f5ff7&url=https%3A%2F%2Fwww.cjthemarket.com%2Fthe%2Fproduct%2Fproduct-main%3FprdCd%3D40189156",
-   "pin": "12/17 15시",
-   "until": "2026-12-20T15:42:09.468538+09:00"
   },
   {
    "name": "바겐슈타이거 무타공 습기차단 스텐304 나이프 랙",
