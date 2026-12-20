@@ -38,6 +38,6 @@
 - ✅ 12-19 https://digital.brandaihub.com/p/prompt-injection-corporate-security-reasons/ (최종 크롤링 12-15)
 - ✅ 12-20 https://digital.brandaihub.com/p/soop-data-breach-668-what-to-check/ (최종 크롤링 12-13)
 - ✅ 12-20 https://digital.brandaihub.com/p/gemini-student-free-ai-plus/ (최종 크롤링 12-10)
-- https://digital.brandaihub.com/p/ai-assistant-call-kca-guideline/ (최종 크롤링 12-09)
-- https://digital.brandaihub.com/p/ebs-ai-isop-free-chatgpt-claude-gemini/ (최종 크롤링 12-08)
+- ✅ 12-20 https://digital.brandaihub.com/p/ai-assistant-call-kca-guideline/ (최종 크롤링 12-09)
+- ✅ 12-20 https://digital.brandaihub.com/p/ebs-ai-isop-free-chatgpt-claude-gemini/ (최종 크롤링 12-08)
 - https://digital.brandaihub.com/p/claude-code-pro-plan-usage-tips/ (최종 크롤링 12-04)
