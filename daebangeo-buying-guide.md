@@ -1,7 +1,7 @@
 ---
 title: "대방어 기준 무게 8kg, 크기·몇 인분과 방어·부시리 구별"
 date: 2026-12-02T21:35:00
-updated: 2026-12-11T13:40:00
+updated: 2026-12-20T18:40:00
 category: "식품"
 description: "대방어는 식약처 기준 무게 8kg 이상인 방어입니다. 소방어 3~6kg, 중방어 6~8kg이고 길이(cm) 기준은 없습니다. 가게마다 다른 대방어 기준, 10kg 대방어에서 회가 몇 kg·몇 인분 나오는지, 방어·부시리 구별법, 뱃살·배꼽살·등살·사잇살 부위별 맛을 정리했습니다."
 affiliate: false
@@ -18,6 +18,7 @@ basis: "식품의약품안전처 방어·부시리 구별 안내(2021-12-06, 아
 > - 대방어 기준은 **길이(cm)가 아니라 무게(kg)**. 식약처는 8kg 이상을 대방어로 안내했습니다.
 > - 시장·가게마다 **6kg·7kg·10kg 이상** 등 기준이 달라, "대방어"라는 이름보다 **몇 kg짜리인지** 묻는 게 정확합니다.
 > - 통째 무게의 **절반 안팎(45~50%)**만 회로 나옵니다. 10kg 대방어면 회는 약 4.5~5kg입니다.
+> - **2026년 12월 시세**: 노량진 방어 평균 경락가는 12월 둘째 주 kg당 1만6100원으로 1년 전보다 29.4% 낮았지만, 대방어는 15일 유통업체 판매가 기준 8kg 이상 kg당 2만3000원, 10kg 이상 2만7000원이었습니다(한국경제).
 
 ![붉은 등살과 기름이 오른 하얀 뱃살이 함께 담긴 방어회 한 접시](/images/daebangeo-buying-guide-p3-sashimi.webp)
 
@@ -78,6 +79,45 @@ basis: "식품의약품안전처 방어·부시리 구별 안내(2021-12-06, 아
 | 사잇살 | 척추뼈 주변 | 육회처럼 쫀득하고 진한 맛 | 참기름·소금 |
 
 **뱃살 고를 때:** 다나와 기획전은 지방이 하얗고 결이 선명한 것을, 등 쪽 붉은 살은 거무튀튀하지 않고 색이 선명한 것을 고르라고 안내했습니다. 앞의 '피할 부위'와 함께 보세요. 먹는 순서는 해양수산부 소개처럼 담백한 등살·사잇살부터 시작해 기름진 뱃살·배꼽살을 번갈아 먹는 방식이 무난합니다.
+
+## 직접 계산해 보니: 2026년 12월 시세로 대방어 한 마리 값
+
+올겨울은 강원 동해안 방어 어획량이 12월 8일까지 4508t으로 1년 전보다 66% 늘면서 도매가가 내려갔습니다(위키트리, 강원특별자치도 자료). 수협노량진수산 집계를 보도한 기사들의 숫자를 한 표로 모았습니다.
+
+| 구분 | kg당 가격 | 비교 | 출처 |
+| --- | --- | --- | --- |
+| 노량진 방어 평균 경락가(12월 1주, 11/30~12/5) | 1만5100원 | 1년 전 2만6600원보다 43.2% 낮음 | 위키트리·한국경제 |
+| 노량진 방어 평균 경락가(12월 2주, 12/7~12) | 1만6100원 | 1년 전 2만2800원보다 29.4% 낮음 | 한국경제 |
+| 양식 광어 평균 경락가(12월 2주) | 2만5900원 | 방어보다 9800원 비쌈 | 한국경제 |
+| 국내산 자연산 방어 8kg 이상(12/15 노량진 유통업체 판매가) | 2만3000원 | 평균 경락가의 약 1.4배(직접 계산) | 한국경제 |
+| 국내산 자연산 방어 10kg 이상(같은 날) | 2만7000원 | 평균 경락가의 약 1.7배(직접 계산) | 한국경제 |
+
+평균 경락가는 크기를 섞은 손질 전 원물 평균이라, 대방어 규격 가격과는 차이가 큽니다. SBS는 임대료·인건비 때문에 손님상에 오를 때는 도매가의 2배를 훌쩍 넘는다는 상인 말을 전했습니다. 아래 계산기는 원물 가격만 계산하며, 손질비·자릿세·상차림비는 포함하지 않습니다.
+
+<div class="calc" id="db-tool" style="border:1px solid #ddd;border-radius:4px;padding:16px;margin:16px 0;background:#f5f7fb">
+<p style="margin:0 0 8px"><b>원물 무게</b> <input id="db-w" type="number" min="1" max="20" step="0.5" value="10" style="width:70px;padding:4px"> kg · <b>kg당 가격</b> <input id="db-p" type="number" min="1000" step="500" value="27000" style="width:100px;padding:4px"> 원</p>
+<p style="margin:0 0 10px">시세 넣기:
+<button type="button" class="db-c" data-v="16100" style="padding:6px 12px;font-size:15px;border-radius:16px;border:1px solid #3b5bdb;background:#fff;cursor:pointer">평균 경락 16,100</button>
+<button type="button" class="db-c" data-v="23000" style="padding:6px 12px;font-size:15px;border-radius:16px;border:1px solid #3b5bdb;background:#fff;cursor:pointer">8kg↑ 23,000</button>
+<button type="button" class="db-c" data-v="27000" style="padding:6px 12px;font-size:15px;border-radius:16px;border:1px solid #3b5bdb;background:#fff;cursor:pointer">10kg↑ 27,000</button></p>
+<p style="margin:0 0 10px"><b>나눌 사람 수</b> <input id="db-n" type="number" min="1" max="60" value="15" style="width:60px;padding:4px"> 명</p>
+<div id="db-out" style="background:#fff;border-radius:4px;padding:12px;line-height:1.7"></div>
+</div>
+<script>(function(){
+var w=document.getElementById('db-w'),p=document.getElementById('db-p'),n=document.getElementById('db-n'),o=document.getElementById('db-out');
+function f(x){return Math.round(x).toLocaleString('ko-KR');}
+function run(){
+var ww=parseFloat(w.value)||0,pp=parseFloat(p.value)||0,nn=parseFloat(n.value)||1;
+var tot=ww*pp,lo=ww*0.45,hi=ww*0.5;
+var g1=Math.round(lo*1000/nn),g2=Math.round(hi*1000/nn);
+o.innerHTML='원물 값 <b>약 '+f(tot)+'원</b><br>회로 나오는 순살 <b>약 '+(Math.round(lo*10)/10)+'~'+(Math.round(hi*10)/10)+'kg</b> (수율 45~50%)<br>순살 kg당 실질 가격 <b>약 '+f(pp/0.5)+'~'+f(pp/0.45)+'원</b><br>'+nn+'명이면 1인 <b>약 '+g1+'~'+g2+'g</b>, 1인 원물 값 약 '+f(tot/nn)+'원<br><span style="font-size:14px;color:#555">손질비·상차림비·자릿세는 빠진 값입니다. 가게 판매가는 크기·자연산 여부에 따라 다릅니다.</span>';
+}
+[w,p,n].forEach(function(e){e.addEventListener('input',run);});
+Array.prototype.forEach.call(document.querySelectorAll('.db-c'),function(b){b.addEventListener('click',function(){p.value=b.getAttribute('data-v');run();});});
+run();
+})();</script>
+
+예를 들어 10kg 이상 대방어를 kg당 2만7000원에 사면 원물 값은 27만 원이고, 순살로 따지면 kg당 5만4000~6만 원꼴입니다. 2025년 11월 고성 경매에서 10kg 이상 특대방어가 마리당 37만1000원이었던 것과 비교하면 올해는 원물 기준으로 더 낮은 수준입니다(경매가와 소매 판매가는 거래 단계가 달라 단순 비교는 어렵습니다).
 
 ## 방어와 부시리, 5곳으로 구별하기
 
@@ -143,6 +183,14 @@ basis: "식품의약품안전처 방어·부시리 구별 안내(2021-12-06, 아
 
 네. 식약처는 8kg 이상으로 안내했지만 시장·업체에 따라 6kg, 7kg, 10kg 이상을 대방어로 부르기도 합니다. 몇 kg짜리인지 직접 물어보세요.
 
+**올해 대방어 가격은 얼마인가요?**
+
+한국경제 보도에 따르면 12월 15일 노량진 유통업체 판매가 기준 국내산 자연산 방어 8kg 이상은 kg당 2만3000원, 10kg 이상은 2만7000원이었습니다. 노량진 방어 평균 경락가는 12월 둘째 주 kg당 1만6100원으로 1년 전보다 29.4% 낮았습니다.
+
+**도매가가 내렸는데 횟집 가격은 왜 그대로인가요?**
+
+경락가는 손질 전 원물 평균 가격이고, 회로 먹는 살은 절반 안팎이며 손질·운송비와 인건비·임차료가 더해지기 때문입니다(한국경제·SBS).
+
 **방어 제철은 언제인가요?**
 
 해양수산부는 12월부터 1월까지 가장 맛이 좋다고 안내했습니다.
@@ -190,6 +238,9 @@ basis: "식품의약품안전처 방어·부시리 구별 안내(2021-12-06, 아
 - [피를 맑게 해준다… 슬슬 추워질 때 꼭 챙겨 먹으면 몸에 좋은 '제철 생선'](https://www.wikitree.co.kr/articles/1171056) — 위키트리, 2026-11-02 (부위별 맛)
 - [방어는 이렇게 먹어야](https://www.esquirekorea.co.kr/article/35753) — 에스콰이어 코리아, 2017-12-20 (부위 구분)
 - [지금 맛있는! 겨울 횟감 고르기](https://plan.danawa.com/info/?nPlanSeq=13429) — 다나와 기획전 (부위별 곁들이기·고르기)
+- [광어보다 1만원이나 싸다니…몸값 떨어진 '겨울 별미' [박상경의 영수증 리뷰]](https://www.hankyung.com/article/202612175296g) — 한국경제, 2026-12-17(수협노량진수산 경락가·대방어 규격 판매가), 확인일 2026-12-20
+- [겨울철 대표 횟감인데…1년 사이 몸값 43% 떨어졌다는 '고급 수산물'](https://www.wikitree.co.kr/articles/1183762) — 위키트리, 2026-12-16(어획량 4508t·12월 1주 경락가), 확인일 2026-12-20
+- [광어보다 싸졌다더니 "마찬가지"…'방어 횟값' 왜 그대로?](https://news.sbs.co.kr/news/endPage.do?news_id=N1008900137) — SBS, 2026-12-18, 확인일 2026-12-20
 - 사진: Pixabay (무료 이용 허가 이미지)
 
-정보 기준일: 2026-12-11. 식약처·해양수산부 누리집은 이 환경에서 열리지 않아 발표를 보도·게재한 원문으로 확인했습니다. 가격과 원산지는 판매처마다 다르니 주문 전에 확인하세요.
+정보 기준일: 2026-12-20(12월 시세 반영, 한 마리 값 계산기 추가). 식약처·해양수산부 누리집은 이 환경에서 열리지 않아 발표를 보도·게재한 원문으로 확인했습니다. 가격과 원산지는 판매처마다 다르니 주문 전에 확인하세요.

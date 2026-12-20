@@ -5,8 +5,8 @@
 ## 쇼핑
 - ✅ 12-20 https://brandaihub.com/p/hot-pack-low-temperature-burn/ (최종 크롤링 12-15)
 - ✅ 12-20 https://brandaihub.com/p/winter-laundry-dehumidifier-tips/ (최종 크롤링 12-15)
-- https://brandaihub.com/p/humidifier-type-comparison-guide/ (최종 크롤링 12-15)
-- https://brandaihub.com/p/daebangeo-buying-guide/ (최종 크롤링 12-15)
+- ✅ 12-20 https://brandaihub.com/p/humidifier-type-comparison-guide/ (최종 크롤링 12-15)
+- ✅ 12-20 https://brandaihub.com/p/daebangeo-buying-guide/ (최종 크롤링 12-15)
 - https://brandaihub.com/p/goose-down-padding-real-check/ (최종 크롤링 12-15)
 - https://brandaihub.com/p/moisturizer-recommend-2026/ (최종 크롤링 12-13)
 - https://brandaihub.com/p/induction-pot-recommend-2026/ (최종 크롤링 12-09)
