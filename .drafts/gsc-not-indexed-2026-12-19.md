@@ -3,8 +3,8 @@
 보강 회차는 위에서부터 처리하고, 끝나면 줄 앞에 ✅ 날짜 를 붙인다. 쇼핑 /products/ 50·/compare/ 5 는 12/17부터 noindex라 대상 아님.
 
 ## 쇼핑
-✅ 12-20 - https://brandaihub.com/p/hot-pack-low-temperature-burn/ (최종 크롤링 12-15)
-✅ 12-20 - https://brandaihub.com/p/winter-laundry-dehumidifier-tips/ (최종 크롤링 12-15)
+- ✅ 12-20 https://brandaihub.com/p/hot-pack-low-temperature-burn/ (최종 크롤링 12-15)
+- ✅ 12-20 https://brandaihub.com/p/winter-laundry-dehumidifier-tips/ (최종 크롤링 12-15)
 - https://brandaihub.com/p/humidifier-type-comparison-guide/ (최종 크롤링 12-15)
 - https://brandaihub.com/p/daebangeo-buying-guide/ (최종 크롤링 12-15)
 - https://brandaihub.com/p/goose-down-padding-real-check/ (최종 크롤링 12-15)
