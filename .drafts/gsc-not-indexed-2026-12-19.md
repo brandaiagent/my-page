@@ -17,8 +17,8 @@
 
 ## 교육
 - ✅ 12-19 https://edu.brandaihub.com/p/2027-electrician-craftsman-exam-schedule/ (최종 크롤링 12-14)
-- https://edu.brandaihub.com/p/2027-jeongsi-university-fair-coex/ (최종 크롤링 12-10)
-- https://edu.brandaihub.com/p/public-agency-exam-ai-cheating-guideline/ (최종 크롤링 12-09)
+- ✅ 12-20 https://edu.brandaihub.com/p/2027-jeongsi-university-fair-coex/ (최종 크롤링 12-10)
+- ✅ 12-20 https://edu.brandaihub.com/p/public-agency-exam-ai-cheating-guideline/ (최종 크롤링 12-09)
 - https://edu.brandaihub.com/p/school-visit-reservation-mandatory-2026/ (최종 크롤링 12-08)
 - https://edu.brandaihub.com/p/2027-jeongsi-free-major-selection/ (최종 크롤링 12-08)
 - https://edu.brandaihub.com/p/2027-korean-history-exam-schedule/ (최종 크롤링 12-04)
