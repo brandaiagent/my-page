@@ -1,11 +1,10 @@
 ---
 title: "온습도계 오차 확인법, 소금물로 습도 75% 맞춰 보기"
 date: 2026-11-29T09:05:00
-updated: 2026-12-08T12:45:23
+updated: 2026-12-21T18:40:00
 category: "생활가전"
 description: "포화 소금물을 넣은 밀폐 공간은 습도가 약 75%로 유지돼 집에서 온습도계 오차를 확인할 수 있습니다. 준비물, 1~2시간 측정 순서, 오차를 읽고 보정하는 법을 미국 켄터키대 자료와 바이살라 설명 기준으로 정리했습니다."
 affiliate: false
-ad_notice: "이 글에는 제휴 링크가 포함되어 있으며, 링크를 통한 구매나 가입 등에 따라 Brand Ai Hub가 수수료를 받습니다."
 image: /images/hygrometer-accuracy-salt-test-thumb.webp
 keyword: "온습도계 오차"
 related: "습도계 정확도, 습도계 소금 테스트, 온습도계 보정, 습도계 75%, 디지털 온습도계 오차 범위"
@@ -83,6 +82,31 @@ basis: "University of Kentucky Cooperative Extension·Vaisala 자료"
 
 염화칼슘은 겨울 제설제로 흔히 쓰이는 성분입니다. 같은 방법으로 죽처럼 개어 밀봉하면 실내 온도(약 21도)에서 **약 35%** 기준점을 만들 수 있습니다. 소금(75%)과 염화칼슘(35%) 두 곳에서 오차를 재 두면, 그 사이인 40~60% 구간을 훨씬 믿고 읽을 수 있습니다. 염화칼슘은 녹을 때 열이 나고 피부를 자극할 수 있으니 장갑을 끼고, 제품 포장의 주의 문구를 먼저 확인하세요. 이 방법은 선택 사항이며, 대부분 가정에서는 소금 테스트만으로 충분합니다.
 
+## 직접 만든 보정 계산기: 테스트 값으로 실제 습도 환산
+
+소금 테스트 결과(그리고 해 봤다면 염화칼슘 테스트 결과)를 넣으면, 평소 화면에 보이는 값을 실제 습도로 바꿔 줍니다. 기준값은 켄터키대 표의 소금 75.5%(약 20도), 염화칼슘 35.0%(약 21도)입니다.
+
+<div class="calc" id="hy-tool" style="border:1px solid #d0d7e6;background:#f5f7fb;border-radius:12px;padding:16px;margin:16px 0">
+<label style="display:block;margin-bottom:8px">소금 테스트 때 화면 값(%) <input id="hy-s" type="number" value="79" min="0" max="100" step="0.1" style="width:90px"></label>
+<label style="display:block;margin-bottom:8px">염화칼슘 테스트 때 화면 값(%, 안 했으면 비우기) <input id="hy-c" type="number" value="" min="0" max="100" step="0.1" style="width:90px"></label>
+<label style="display:block;margin-bottom:8px">평소 화면에 보이는 값(%) <input id="hy-r" type="number" value="45" min="0" max="100" step="0.1" style="width:90px"></label>
+<div id="hy-out" style="margin-top:10px;line-height:1.8"></div>
+</div>
+<script>
+(function(){
+function run(){var s=parseFloat(document.getElementById('hy-s').value),c=parseFloat(document.getElementById('hy-c').value),r=parseFloat(document.getElementById('hy-r').value);
+var o=document.getElementById('hy-out');if(isNaN(s)||isNaN(r)){o.innerHTML='값을 넣으세요.';return;}
+var off=s-75.5,h='소금 테스트 오차: <b>'+(off>0?'+':'')+off.toFixed(1)+'%포인트</b> ('+(Math.abs(off)>5?'켄터키대 자료의 새 제품 오차 ±2~5%를 넘음':'±2~5% 범위 안')+')<br>';
+var t1=r-off;h+='한 점 보정(소금만): 실제 약 <b>'+t1.toFixed(1)+'%</b>';
+if(!isNaN(c)&&Math.abs(s-c)>1){var t2=35+(r-c)*(75.5-35)/(s-c);h+='<br>두 점 보정(소금+염화칼슘): 실제 약 <b>'+t2.toFixed(1)+'%</b>';}
+if(r<60.5&&isNaN(c))h+='<br><small>75%에서 잰 오차는 위아래 10~15%포인트(약 60~90%)에서 믿을 만합니다. 40%대를 정확히 보려면 염화칼슘 값도 넣으세요.</small>';
+o.innerHTML=h;}
+['hy-s','hy-c','hy-r'].forEach(function(id){document.getElementById(id).addEventListener('input',run);});run();
+})();
+</script>
+
+**계산 방법:** 한 점 보정은 '표시값 − (소금 테스트 값 − 75.5)'입니다. 두 점 보정은 35.0%와 75.5% 두 기준점을 잇는 직선으로 환산합니다. 실제 습도 = 35 + (표시값 − 염화칼슘 값) × 40.5 ÷ (소금 값 − 염화칼슘 값). 예를 들어 소금 79%, 염화칼슘 38%로 나온 기기가 45%를 보이면 실제는 35 + 7 × 40.5 ÷ 41 ≈ 41.9%입니다. 두 점 사이를 직선으로 잇는 것은 이 글의 계산 방법이며, 센서마다 오차가 직선으로 변하지 않을 수 있습니다.
+
 ## 평소 읽을 때 놓치기 쉬운 3가지
 
 1. **자리를 옮기면 15~30분 기다리기.** 켄터키대 자료는 대부분의 습도계가 새 환경에 맞춰지는 데 15~30분이 걸린다고 설명합니다. 방을 옮긴 직후 1~2분 만에 읽은 값은 정확하지 않습니다.
@@ -126,8 +150,8 @@ basis: "University of Kentucky Cooperative Extension·Vaisala 자료"
 
 ## 참고한 자료
 
-- [Measuring Relative Humidity in Agricultural Environments (AEN-87)](https://publications.ca.uky.edu/sites/publications.ca.uky.edu/files/aen87.pdf) — University of Kentucky Cooperative Extension, 확인일 2026-12-08
+- [Measuring Relative Humidity in Agricultural Environments (AEN-87)](https://publications.ca.uky.edu/sites/publications.ca.uky.edu/files/aen87.pdf) — University of Kentucky Cooperative Extension, 확인일 2026-12-21(원문 PDF에서 75.5%·35.0%·30~60분·10~15%포인트·15~30분 재확인)
 - [Using the HMK15 Saturated Salt Calibration Device: A Practical Guide](https://vaisala.com/en/blog/2025-04/using-hmk15-saturated-salt-calibration-device-practical-guide) — Vaisala, 2025-04-26 게시, 확인일 2026-11-29
 - 사진 일부: Pixabay (무료 이용 허가 이미지)
 
-정보 기준일: 2026-12-08. 보정 기능과 방법은 제품마다 다르니 설명서를 함께 확인하세요.
+정보 기준일: 2026-12-21. 보정 기능과 방법은 제품마다 다르니 설명서를 함께 확인하세요.
