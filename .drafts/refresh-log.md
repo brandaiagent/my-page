@@ -20,3 +20,7 @@
 - 2026-12-20 스포츠 /p/babip-meaning-calculation/ — 타자/투수 전환 BABIP 계산기(KBO·MLB 평균 차이, 표본 800/2000 판정, 통산 비교), 입력 예시 표, 투수 FAQ, 팬그래프·MLB 재확인
 - 2026-12-20 디지털 /p/ai-assistant-call-kca-guideline/ — 기관별 AI 비서 전화 대응표(건보·교육청·금감원·은행·보험), 정부 임시 가이드라인 12월 말 예정·과기부 정책포럼, FAQ 2·출처 3 추가
 - 2026-12-20 디지털 /p/ebs-ai-isop-free-chatgpt-claude-gemini/ — AI이솦 vs 모두의 AI 비교표, 강의 질문 합산·6건 소진 사례, 이벤트 마감 반영, 공식 홈 재확인, FAQ 2·출처 3 추가
+- 2026-12-21 쇼핑 /p/goose-down-padding-real-check/ — 라벨 두 숫자로 거위 솜털 최소치 직접 계산 표·계산기, QR 시험성적서 공개 판매처 표(FITI·KATRI), FAQ 2·출처 2 추가
+- 2026-12-21 쇼핑 /p/moisturizer-recommend-2026/ — 30초 요약 신설, 1만 원어치 용량·세타필 대비 배수 직접 계산 표, 개봉 후 사용기간 FAQ, KDI 원문 재확인
+- 2026-12-21 쇼핑 /p/induction-pot-recommend-2026/ — 물 1,500mL·만수 70% 담았을 때 무게 직접 계산 표와 냄비별 계산기, FAQ 1, 파이낸셜뉴스 재확인
+- 2026-12-21 쇼핑 /p/carbon-mat-recommend-2026/ — 시간당·하루 6시간·4개월 전기요금 직접 계산 표와 사용시간 계산기, FAQ 1, EBN·시사저널 재확인

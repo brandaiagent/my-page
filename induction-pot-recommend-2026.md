@@ -1,7 +1,7 @@
 ---
 title: "인덕션 냄비 추천 TOP 5 (2026년), 소비자원 10개 제품 시험 점수표"
 date: 2026-12-09T14:40:00
-updated: 2026-12-09T14:40:00
+updated: 2026-12-21T10:50:02
 category: "주방"
 description: "인덕션 냄비 추천 TOP 5를 한국소비자원 시험 수치로 점수를 매겨 골랐습니다. 지름 20cm 스테인리스 양수냄비 10개의 가열성능, 25분 뒤 온도, 연간 전기요금, 무게·용량, 가격을 한 표로 정리하고 쓰는 방식별로 맞는 제품을 나눴습니다."
 affiliate: true
@@ -82,6 +82,40 @@ basis: "한국소비자원 보도자료 '인덕션 냄비 품질비교 결과'(2
 - **전기요금**: 가장 많은 냄비(11,500원)와 가장 적은 냄비(10,600원)의 차이는 1년 900원, ==한 달로 나누면 75원==입니다(직접 계산). 전기요금만 보고 고를 이유는 없습니다.
 - **무게**: 가장 무거운 벨라쿠진(1,585g)은 가장 가벼운 퀸센스(810g)의 약 2배입니다. 물 1.5L를 넣으면 3kg 넘게 들게 됩니다.
 
+## 직접 계산해 보니: 물 담고 들면 몇 kg인가
+
+손목 부담은 빈 냄비 무게보다 **물을 담은 채 들었을 때**가 중요합니다. 소비자원이 잰 뚜껑 포함 무게와 만수용량으로, 물 1,500mL(약 1.5kg으로 계산)를 담았을 때와 만수용량의 70%를 채웠을 때 무게를 계산했습니다. 70%는 국·찌개를 넘치지 않게 끓이는 양을 가늠하려고 이 글에서 정한 값이며, 소비자원 기준은 아닙니다.
+
+| 제품 | 뚜껑 포함 무게 | + 물 1,500mL | + 만수 70% | 만수 70% 양 |
+| --- | --- | --- | --- | --- |
+| 키친아트 | 858g | 2,358g | 2,581g | 1,723mL |
+| 바겐슈타이거 | 868g | 2,368g | 2,685g | 1,817mL |
+| 퀸센스 | 810g | 2,310g | 2,887g | 2,077mL |
+| ELO | 1,114g | 2,614g | 3,587g | 2,473mL |
+| 쿡에버 | 1,216g | 2,716g | 3,339g | 2,123mL |
+| PN풍년 | 1,192g | 2,692g | 3,277g | 2,085mL |
+| 테팔 | 1,332g | 2,832g | 3,514g | 2,182mL |
+| 벨라쿠진 | 1,585g | 3,085g | 3,588g | 2,003mL |
+| 네오플램 | 1,386g | 2,886g | 3,456g | 2,070mL |
+| 키친플라워* | 970g | 2,470g | 3,247g | 2,277mL |
+
+\* 단종 제품. 물 1,500mL를 담으면 가장 가벼운 퀸센스는 약 2.3kg, 가장 무거운 벨라쿠진은 약 3.1kg으로 **약 0.8kg 차이**가 납니다. 만수 70%까지 채우면 벨라쿠진(약 3,588g)과 ELO(약 3,587g)가 약 3.6kg으로 가장 무겁습니다. ELO는 냄비 자체는 중간 무게지만 용량이 커서 많이 담기기 때문입니다. 손목이 약하다면 '빈 냄비 무게'와 '평소 끓이는 양'을 같이 보세요.
+
+<div class="calc" id="ip-tool" style="border:1px solid #ddd;border-radius:4px;padding:16px;margin:16px 0;background:#f5f7fb">
+<label>냄비 <select data-k="pot" style="padding:6px;font-size:15px"><option value="858|2461">키친아트 (858g)</option><option value="868|2596">바겐슈타이거 (868g)</option><option value="810|2967">퀸센스 (810g)</option><option value="1114|3533">ELO (1,114g)</option><option value="1216|3033">쿡에버 (1,216g)</option><option value="1192|2978">PN풍년 (1,192g)</option><option value="1332|3117">테팔 (1,332g)</option><option value="1585|2862">벨라쿠진 (1,585g)</option><option value="1386|2957">네오플램 (1,386g)</option><option value="970|3253">키친플라워* (970g)</option></select></label>
+<label style="margin-left:8px">물 양(mL) <input type="number" min="0" step="100" data-k="ml" value="1500" style="width:110px;padding:6px;font-size:15px"></label>
+<div data-out style="margin-top:12px;line-height:1.7"></div>
+</div>
+<script>(function(){
+var box=document.getElementById('ip-tool');if(!box)return;
+function run(){var sel=box.querySelector('[data-k="pot"]').value.split('|');var w=+sel[0],cap=+sel[1];
+var ml=parseFloat(box.querySelector('[data-k="ml"]').value),out=box.querySelector('[data-out]');
+if(isNaN(ml)||ml<0){out.textContent='물 양을 0 이상으로 넣어 주세요.';return;}
+var t=(w+ml)/1000;var h='<b style="font-size:18px">들 때 약 '+t.toFixed(2)+'kg</b> (냄비 '+w.toLocaleString()+'g + 물 '+ml.toLocaleString()+'mL)<br>';
+h+=ml>cap?'<b>만수용량('+cap.toLocaleString()+'mL)보다 많아 넘칩니다.</b>':'만수용량의 '+Math.round(ml/cap*100)+'%입니다.';
+out.innerHTML=h;}
+box.querySelectorAll('select,input').forEach(function(i){i.addEventListener('input',run);i.addEventListener('change',run);});run();})();</script>
+
 ## 상황별로 이렇게 보세요
 
 ![인덕션 위에 놓인 스테인리스 냄비와 채소](/images/induction-pot-recommend-2026-p2-kitchen.webp)
@@ -132,6 +166,10 @@ basis: "한국소비자원 보도자료 '인덕션 냄비 품질비교 결과'(2
 **손잡이가 뜨거워지지 않나요?**
 물을 만수용량의 70%까지 넣고 끓이는 동안 손잡이 가운데 온도는 10개 모두 48℃ 이하로, 준용 기준(75℃ 이하)을 넘지 않았습니다.
 
+**물을 담으면 냄비 무게가 얼마나 되나요?**
+
+물 1,500mL를 담으면 퀸센스 약 2.3kg, 벨라쿠진 약 3.1kg입니다(뚜껑 포함 무게 + 물 1.5kg으로 직접 계산). 글 안 계산기에 평소 끓이는 양을 넣어 보세요.
+
 ## 핵심 요약
 
 - 소비자원 시험 수치로 점수를 매긴 1위는 키친아트(96.7점), 2위 바겐슈타이거(94.0점), 3위 퀸센스(88.2점)입니다.
@@ -141,7 +179,7 @@ basis: "한국소비자원 보도자료 '인덕션 냄비 품질비교 결과'(2
 ## 참고한 자료
 
 - [인덕션 냄비 품질비교 결과](https://www.kca.go.kr/home/sub.do?menukey=4002&mode=view&no=1004586180) — 한국소비자원 보도자료(2026-11-24, 원문 PDF 붙임 2 세부 시험결과·붙임 3 종합평가표), 확인일 2026-12-09
-- [같은 20㎝ 인덕션 냄비도 무게 약 2배 차이…가열·보온 성능 제각각](https://www.fnnews.com/news/202611241202032620) — 파이낸셜뉴스, 같은 발표 보도, 2026-11-24, 확인일 2026-12-10
+- [같은 20㎝ 인덕션 냄비도 무게 약 2배 차이…가열·보온 성능 제각각](https://www.fnnews.com/news/202611241202032620) — 파이낸셜뉴스, 같은 발표 보도, 2026-11-24, 확인일 2026-12-21(무게 810~1,585g·연간 전기요금 차이 900원 재확인)
 - 사진: Pixabay (무료 이용 허가 이미지, 시험 대상 제품 사진 아님)
 - 제품 이미지(TOP 5 카드): 각 제조사·판매처 상품 페이지(쿡에버몰, BOOVA MALL, GS SHOP), 시험 모델과 같은 이름·같은 크기 제품
 

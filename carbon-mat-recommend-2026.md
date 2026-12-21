@@ -1,7 +1,7 @@
 ---
 title: "탄소매트·전기매트 추천 TOP 5 (2026년), 소비자원 시험 점수표"
 date: 2026-12-04T09:40:00
-updated: 2026-12-07T07:45:00
+updated: 2026-12-21T10:50:50
 category: "생활가전"
 description: "탄소매트(탄소 전기매트) 추천 TOP 5를 한국소비자원 시험 수치로 점수를 매겨 골랐습니다. 10개 제품의 최대 표면온도, 온도편차, 발열속도, 월 전기요금, 가격을 한 표로 정리했습니다. 빨리 데워지는 매트, 고르게 따뜻한 매트, 머리 쪽 열선이 없는 매트를 수치로 골랐습니다."
 affiliate: true
@@ -103,6 +103,43 @@ basis: "한국소비자원 비교공감 제2025-22호 탄소전기매트 시험 
 
 [1위 한일 HL-S205 보러 가기](https://bitl.bz/tDNzHe)
 
+## 직접 계산해 보니: 우리 집 사용 시간으로 바꾸면
+
+소비자원의 월 전기요금은 **최고 온도로 하루 8시간, 30일**(240시간) 쓴 기준입니다. 이를 시간당 요금으로 나누고, 하루 6시간·한 달, 그리고 취침 모드 등으로 절반만 쓴다고 보고 4개월(12~3월로 가정) 요금을 계산했습니다. 계산식은 월 요금 ÷ 240(시간당), 시간당 × 6 × 30, 월 요금 × 4 ÷ 2 입니다.
+
+| 제품 | 월 요금(소비자원) | 시간당 | 하루 6시간·30일 | 절반 사용·4개월 |
+| --- | --- | --- | --- | --- |
+| 한일의료기 HL-S205 | 3,800원 | 약 15.8원 | 약 2,850원 | 약 22,800원 |
+| 곰표한일전자 MSP-C100GY | 3,600원 | 약 15.0원 | 약 2,700원 | 약 21,600원 |
+| 듀플렉스 전기요SS | 4,300원 | 약 17.9원 | 약 3,225원 | 약 25,800원 |
+| 일월 IW-KM59S-SP10 | 2,300원 | 약 9.6원 | 약 1,725원 | 약 13,800원 |
+| 장수돌침대 JSKH-1000SS | 3,500원 | 약 14.6원 | 약 2,625원 | 약 21,000원 |
+| 신일전자 SEB-ECOP110SW | 3,800원 | 약 15.8원 | 약 2,850원 | 약 22,800원 |
+| 보국전자 BKB-DC-221S | 2,700원 | 약 11.2원 | 약 2,025원 | 약 16,200원 |
+| 경동나비엔 EME510-SP | 3,200원 | 약 13.3원 | 약 2,400원 | 약 19,200원 |
+| 귀뚜라미 KDM-921 | 2,300원 | 약 9.6원 | 약 1,725원 | 약 13,800원 |
+| 셀리온 SPC-DCEM-C23-S | 2,200원 | 약 9.2원 | 약 1,650원 | 약 13,200원 |
+
+가장 많이 나오는 제품과 가장 적게 나오는 제품의 시간당 차이는 약 8.8원입니다. **한겨울 4개월을 절반 강도로 써도 차이는 4,200원 정도**라, 이 글의 순위에서 전기요금 비중을 15%로 낮춘 이유이기도 합니다. 다만 집 전체 전기 사용량이 많으면 누진 구간에 따라 실제 단가가 더 높을 수 있습니다. 누진 계산은 [난방기 전기요금 계산법](/p/heater-electricity-bill-calculation/)에 있습니다.
+
+<div class="calc" id="cm-tool" style="border:1px solid #ddd;border-radius:4px;padding:16px;margin:16px 0;background:#f5f7fb">
+<label>제품 <select data-k="m" style="padding:6px;font-size:15px"><option value="3800">한일의료기 HL-S205 (월 3,800원)</option><option value="3600">곰표한일전자 MSP-C100GY (월 3,600원)</option><option value="4300">듀플렉스 전기요SS (월 4,300원)</option><option value="2300">일월 IW-KM59S-SP10 (월 2,300원)</option><option value="3500">장수돌침대 JSKH-1000SS (월 3,500원)</option><option value="3800">신일전자 SEB-ECOP110SW (월 3,800원)</option><option value="2700">보국전자 BKB-DC-221S (월 2,700원)</option><option value="3200">경동나비엔 EME510-SP (월 3,200원)</option><option value="2300">귀뚜라미 KDM-921 (월 2,300원)</option><option value="2200">셀리온 SPC-DCEM-C23-S (월 2,200원)</option></select></label>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:10px">
+<label>하루 사용(시간) <input type="number" min="0" max="24" step="0.5" data-k="h" value="8" style="width:90px;padding:6px;font-size:15px"></label>
+<label>사용 일수 <input type="number" min="0" max="365" data-k="d" value="30" style="width:90px;padding:6px;font-size:15px"></label>
+<label>온도 <select data-k="r" style="padding:6px;font-size:15px"><option value="1">최고 온도</option><option value="0.5">취침·권장 온도(절반가량)</option></select></label>
+</div>
+<div data-out style="margin-top:12px;line-height:1.7"></div>
+</div>
+<script>(function(){
+var box=document.getElementById('cm-tool');if(!box)return;
+function g(k){return parseFloat(box.querySelector('[data-k="'+k+'"]').value);}
+function run(){var m=g('m'),h=g('h'),d=g('d'),r=g('r'),out=box.querySelector('[data-out]');
+if(isNaN(h)||isNaN(d)||h<0||d<0||h>24){out.textContent='하루 0~24시간, 일수 0 이상으로 넣어 주세요.';return;}
+var won=m/240*h*d*r;
+out.innerHTML='<b style="font-size:18px">약 '+Math.round(won).toLocaleString()+'원</b> (시간당 약 '+(m/240*r).toFixed(1)+'원 × '+h+'시간 × '+d+'일)<br>소비자원 측정값을 사용 시간에 비례해 나눈 추정치입니다. 누진 구간에 따라 실제 요금은 달라질 수 있습니다.';}
+box.querySelectorAll('select,input').forEach(function(i){i.addEventListener('input',run);i.addEventListener('change',run);});run();})();</script>
+
 ## 사기 전 안전 체크
 
 ![이불 밖으로 나온 발, 전기매트 저온화상은 엉덩이·다리·발 같은 하체에 많이 생깁니다](/images/carbon-mat-recommend-2026-03-feet.webp)
@@ -133,6 +170,10 @@ basis: "한국소비자원 비교공감 제2025-22호 탄소전기매트 시험 
 
 최고 온도로 하루 8시간씩 한 달 쓰면 2,200~4,300원이었습니다. 취침 모드나 권장 온도로 낮추면 절반가량 줄었습니다.
 
+**하루 4시간만 쓰면 전기요금은 얼마인가요?**
+
+소비자원 값(하루 8시간 기준)을 시간에 비례해 나누면 대략 절반입니다. 예를 들어 월 3,800원 제품은 하루 4시간이면 약 1,900원입니다. 글 안 계산기에 우리 집 사용 시간을 넣어 보세요.
+
 **머리 쪽 열선이 없는 탄소매트는 어떤 제품인가요?**
 
 경동나비엔 EME510-SP, 귀뚜라미 KDM-921, 보국전자 BKB-DC-221S, 셀리온 SPC-DCEM-C23-S 4개 제품입니다.
@@ -146,8 +187,8 @@ basis: "한국소비자원 비교공감 제2025-22호 탄소전기매트 시험 
 ## 참고한 자료
 
 - [비교공감 제2025-22호 탄소전기매트](https://www.consumer.go.kr/user/ftc/consumer/cnsmrBBS/79/selectInfoRptDetail.do?infoId=A1081252&cntntsId=00000566&searchGbn=REGIST_DT) — 한국소비자원(소비자24), 2025-12-11, 확인일 2026-12-04
-- [탄소전기매트 10종 비교, 안전성은 합격·성능은 제각각](https://www.sisajournal.com/news/articleView.html?idxno=356132) — 시사저널, 2025-12 보도, 확인일 2026-12-04
-- [탄소전기매트 제품별 성능 격차](https://www.ebn.co.kr/news/articleView.html?idxno=1690602) — EBN, 2025-12-11 보도, 확인일 2026-12-04
+- [탄소전기매트 10종 비교, 안전성은 합격·성능은 제각각](https://www.sisajournal.com/news/articleView.html?idxno=356132) — 시사저널, 2025-12-11 보도, 확인일 2026-12-21
+- [탄소전기매트 제품별 성능 격차](https://www.ebn.co.kr/news/articleView.html?idxno=1690602) — EBN, 2025-12-11 보도, 확인일 2026-12-21(표면온도 39~64도·발열 12~49분·수면 중 37도 이하 재확인)
 - 사진 일부: Pixabay (무료 이용 허가 이미지), 제품 이미지: 각 판매처 상품 페이지
 
 정보 기준일: 2026-12-04. 가격은 2025년 9월 시험 당시 기준이고, 현재 판매가와 구성은 판매처마다 다르니 구매 전 상품 페이지에서 모델명과 가격을 다시 확인하세요.
