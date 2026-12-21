@@ -1,7 +1,7 @@
 ---
 title: "온풍기 전기세 계산법, 2kW 하루 4시간이면 한 달 얼마일까"
 date: 2026-12-03T09:50:00
-updated: 2026-12-18T16:50:00
+updated: 2026-12-21T19:55:00
 category: "생활가전"
 description: "온풍기 전기세는 소비전력×사용시간으로 사용량을 구한 뒤 한전 주택용 누진 단가를 적용해 계산합니다. 2kW 온풍기를 하루 4시간 쓰면 한 달 240kWh가 늘고, 누진 구간이 바뀌어 기본요금+전력량요금만 약 6만 원 더 나올 수 있습니다."
 affiliate: false
@@ -10,7 +10,7 @@ keyword: "온풍기 전기세"
 related: "온풍기 전기요금, 전기히터 전기세, 누진제 계산, 주택용 전기요금 누진 구간, 겨울 전기요금"
 intent: "정보 탐색형"
 type: "정리"
-basis: "한국전력공사 사이버지점 주택용 전기요금표(저압·고압, 2026-12-07 재확인)"
+basis: "한국전력공사 사이버지점 주택용 전기요금표(저압·고압, 2026-12-21 재확인), 한전 2027년 1분기 연료비조정단가 발표 보도(투데이에너지·경향신문 2026-12-21)"
 ---
 온풍기 전기세는 ==소비전력(kW) × 하루 사용시간 × 사용일수==로 늘어나는 전기 사용량을 구한 뒤, 한국전력의 주택용 누진 단가를 적용해 계산합니다. 핵심은 누진제입니다. 원래 집에서 쓰던 전기 위에 온풍기 사용량이 얹히면 비싼 구간 단가가 붙기 때문에, "1kWh에 120원"으로 단순 계산하면 실제보다 훨씬 적게 나옵니다.
 
@@ -57,9 +57,53 @@ basis: "한국전력공사 사이버지점 주택용 전기요금표(저압·고
 
 1kW 온풍기를 하루 3시간 쓰면 290kWh가 되어 2구간에 머뭅니다. 이때는 1,600 + 200×120.0 + 90×214.6 = **44,914원**으로, 늘어난 금액은 20,004원입니다.
 
-실제 청구서에는 여기에 기후환경요금, 연료비조정요금, 부가가치세, 전력산업기반기금 등이 더해지므로 금액이 조금 더 나옵니다. 정확한 금액은 한전 사이버지점의 요금계산 메뉴에 사용량을 넣어 확인하세요.
+실제 청구서에는 여기에 기후환경요금, 연료비조정요금, 부가가치세, 전력산업기반기금 등이 더해지므로 금액이 조금 더 나옵니다. ==한전은 2026년 12월 21일 2027년 1분기(1~3월) 연료비조정단가를 kWh당 +5원으로 유지한다고 발표했습니다.== 앞의 예처럼 240kWh가 늘면 연료비조정요금만 1,200원(240 × 5원)이 더 붙습니다. 정확한 금액은 한전 사이버지점의 요금계산 메뉴에 사용량을 넣어 확인하세요.
 
 ![벽에 달린 전기 계량기](/images/heater-electricity-bill-calculation-p2-electricity.webp)
+
+## 우리 집 조건으로 바로 계산하기
+
+평소 한 달 사용량과 난방기 소비전력, 하루 사용 시간을 넣으면 한전 주택용 요금표(12월·기타 계절)로 늘어나는 금액을 계산합니다. '연료비조정요금 포함'을 고르면 2027년 1분기까지 유지되는 kWh당 +5원을 더합니다.
+
+<div class="calc" id="hb-tool" style="border:1px solid #dbe3f0;background:#f5f7fb;border-radius:12px;padding:16px;margin:16px 0">
+<label>평소 한 달 사용량(kWh): <input id="hb-base" type="number" value="200" min="0" style="width:90px"></label><br>
+<label>난방기 소비전력(W): <input id="hb-w" type="number" value="2000" min="1" step="100" style="width:90px"></label><br>
+<label>하루 사용 시간: <input id="hb-h" type="number" value="4" min="0" step="0.5" style="width:70px"></label>
+<label>사용 일수: <input id="hb-d" type="number" value="30" min="1" max="31" style="width:60px"></label><br>
+<label>공급 방식: <select id="hb-v"><option value="low">저압(대부분 단독·다세대)</option><option value="high">고압(고지서 계약종별 확인)</option></select></label><br>
+<label><input type="checkbox" id="hb-f" checked> 연료비조정요금(+5원/kWh) 포함</label><br>
+<button type="button" id="hb-b" style="margin-top:8px;border:1px solid #3b5bdb;background:#fff;color:#3b5bdb;border-radius:999px;padding:6px 14px">계산</button>
+<div id="hb-out" style="margin-top:10px"></div>
+</div>
+
+<script>
+(function(){
+var T={low:{b:[910,1600,7300],r:[120.0,214.6,307.3],s:736.2},high:{b:[730,1260,6060],r:[105.0,174.0,242.3],s:593.3}};
+function bill(k,v,f){
+var p=T[v];var base=k<=200?p.b[0]:(k<=400?p.b[1]:p.b[2]);
+var e=Math.min(k,200)*p.r[0]+Math.max(0,Math.min(k,400)-200)*p.r[1]+Math.max(0,Math.min(k,1000)-400)*p.r[2]+Math.max(0,k-1000)*p.s;
+return Math.floor(base+e+(f?k*5:0));
+}
+function won(x){return x.toLocaleString('ko-KR')+'원';}
+function run(){
+var k0=parseFloat(document.getElementById('hb-base').value);
+var w=parseFloat(document.getElementById('hb-w').value);
+var h=parseFloat(document.getElementById('hb-h').value);
+var d=parseFloat(document.getElementById('hb-d').value);
+var v=document.getElementById('hb-v').value;var f=document.getElementById('hb-f').checked;
+var o=document.getElementById('hb-out');
+if(isNaN(k0)||k0<0||!(w>0)||isNaN(h)||h<0||!(d>0)){o.textContent='숫자를 확인해 주세요.';return;}
+var add=Math.round(w/1000*h*d*10)/10;var k1=k0+add;
+var b0=bill(k0,v,f);var b1=bill(k1,v,f);var inc=b1-b0;
+var msg='<strong>한 달 '+add+'kWh 늘어 약 '+won(inc)+' 더 나옵니다.</strong><br>'+k0+'kWh '+won(b0)+' → '+Math.round(k1*10)/10+'kWh '+won(b1);
+if(add>0){msg+='<br>늘어난 1kWh당 약 '+Math.round(inc/add)+'원';}
+if(k0<=400&&k1>400){msg+='<br>400kWh를 넘어 3구간 기본요금과 단가가 적용됐습니다. 하루 사용 시간을 줄이면 증가분이 크게 줄어듭니다.';}
+if(k1>1000){msg+='<br>1,000kWh 초과분에는 동계 슈퍼유저 단가가 붙었습니다.';}
+o.innerHTML=msg+'<br><small>기후환경요금·부가가치세·전력산업기반기금·복지 감면은 빠진 값입니다.</small>';
+}
+document.getElementById('hb-b').addEventListener('click',run);run();
+})();
+</script>
 
 ## 소비전력·사용시간별 한 달 추가 요금표 (직접 계산)
 
@@ -85,7 +129,7 @@ basis: "한국전력공사 사이버지점 주택용 전기요금표(저압·고
 | 400kWh 초과 | 7,300원 / 307.3원 | 6,060원 / 242.3원 |
 | 동계 1,000kWh 초과분 | 736.2원 | 593.3원 |
 
-자료: 한국전력공사 사이버지점 주택용 전기요금표(2026-12-07 확인)
+자료: 한국전력공사 사이버지점 주택용 전기요금표(2026-12-21 재확인)
 
 앞의 예(200kWh → 440kWh)를 고압 단가로 계산하면 21,730원 → 71,552원으로 **49,822원** 늘어, 저압(61,602원)보다 증가분이 작습니다. 우리 집이 어느 쪽인지는 전기요금 고지서의 계약종별에서 확인할 수 있습니다.
 
@@ -126,6 +170,10 @@ basis: "한국전력공사 사이버지점 주택용 전기요금표(저압·고
 
 12월~2월에 한 달 1,000kWh를 넘게 쓰면 초과분에 kWh당 736.2원(고압 593.3원)을 적용하는 제도입니다. 한전 주택용 요금표에 함께 안내돼 있습니다.
 
+**1월부터 전기요금이 오르나요?**
+
+2027년 1분기에는 동결입니다. 투데이에너지 보도에 따르면 한전 계산으로는 연료비조정단가가 kWh당 +12.9원까지 나왔지만, 제도상 상한이 +5원이라 +5원만 적용됩니다. 기본요금·전력량요금·기후환경요금도 별도 인상 발표가 없었습니다. 분기별 기록은 [연료비조정단가 기록](/p/electricity-fuel-cost-adjustment-tracker/)에 있습니다.
+
 **계산한 금액과 고지서 금액이 다른 이유는요?**
 
 이 글의 계산은 기본요금과 전력량요금만 넣었습니다. 실제 고지서에는 기후환경요금, 연료비조정요금, 세금과 기금이 추가되고, 복지 할인이 있으면 빠집니다.
@@ -138,7 +186,9 @@ basis: "한국전력공사 사이버지점 주택용 전기요금표(저압·고
 
 ## 참고한 자료
 
-- [전기요금표 - 주택용(저압/고압)](https://cyber.kepco.co.kr/ckepco/front/jsp/CY/E/E/CYEEHP00101.jsp) — 한국전력공사 사이버지점, 확인일 2026-12-07
+- [전기요금표 - 주택용(저압/고압)](https://cyber.kepco.co.kr/ckepco/front/jsp/CY/E/E/CYEEHP00101.jsp) — 한국전력공사 사이버지점, 확인일 2026-12-21
+- [한전, 2027년 1분기 전기요금 동결](https://www.todayenergy.kr/news/articleView.html?idxno=307319) — 투데이에너지, 2026-12-21, 확인일 2026-12-21
+- [내년 1분기 전기요금 사실상 동결…‘연료비 조정단가’ 인상 가능할까?](https://www.khan.co.kr/article/202612211608001) — 경향신문, 2026-12-21, 확인일 2026-12-21
 - 사진 일부: Pixabay (무료 이용 허가 이미지)
 
-정보 기준일: 2026-12-07. 계산 예시는 기본요금과 전력량요금만 포함한 값이며, 실제 요금은 사용량·할인·추가 요금에 따라 달라집니다.
+정보 기준일: 2026-12-21. 계산 예시는 기본요금과 전력량요금만 포함한 값이며, 실제 요금은 사용량·할인·추가 요금에 따라 달라집니다.

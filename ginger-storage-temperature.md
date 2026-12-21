@@ -1,7 +1,7 @@
 ---
 title: "생강 보관법·보관 기간·유통기한, 냉장은 일주일·오래 두면 냉동"
 date: 2026-12-01T13:30:00
-updated: 2026-12-10T13:40:00
+updated: 2026-12-21T19:45:00
 category: "식품"
 description: "생강은 2~3일, 길어야 일주일 안에 쓸 양만 감싸서 냉장하고, 한 달 이상 둘 양은 다져서 냉동합니다. 연구에서 7도는 저온장해, 20도는 싹이 났고 12도·습도 95%가 가장 좋았습니다. 냉동하면 얼마나 가는지, 다진 생강·생강차 유통기한(소비기한) 보는 법, 곰팡이 대처까지 정리했습니다."
 affiliate: false
@@ -46,6 +46,18 @@ basis: "한국식품저장유통학회지 1998 '저장조건에 따른 생강의
 
 농촌진흥청 자료를 정리한 육아크루 글도 생강 저장 온도를 12~14도로 안내합니다. 비건뉴스 보도에 따르면 농촌진흥청이 곰팡이독소가 가장 적게 생긴 조건으로 제시한 값도 13도·습도 96%였습니다.
 
+### 연구·기관별 생강 저장 조건 비교
+
+자료마다 '적정 온도'가 조금씩 다른 이유는 목적이 달라서입니다. 출처별로 나란히 놓으면 이렇습니다.
+
+| 자료 | 온도 | 습도 | 무엇을 봤나 |
+| --- | --- | --- | --- |
+| 한국식품저장유통학회지(1998) | 12±1도 | 95±2% | 150일 저장 중 무게 감소·부패·발아 |
+| 농촌진흥청(2022, 프레시안 보도) | 13도 | 96% | 6개월 저장 중 곰팡이독소를 만드는 붉은 곰팡이 발생 |
+| 농촌진흥청 농사로(비건뉴스 2026-11 보도) | 15도 | — | 다음 해 심을 씨생강(종강) 보관 |
+
+세 자료 모두 ==12~15도, 습도 95% 안팎==을 가리킵니다. 농진청은 습도 90% 이하에서 부패율이 늘어나는 것이 생강의 특성이라고 설명했습니다. 가정용 냉장실(보통 0~5도)은 이 범위보다 한참 낮고 건조하기 때문에, 냉장은 짧게 하고 감싸서 마르지 않게 하는 것이 핵심입니다.
+
 다만 이 수치는 ==농가에서 수확한 생강을 오래 저장할 때==의 기준입니다. 같은 보도는 이 숫자를 집 냉장고 기준으로 그대로 옮기기보다, 쓰는 기간에 따라 보관법을 나누라고 설명합니다.
 
 ![생강을 쓰는 기간별로 냉장·냉동·건조 보관법을 정리한 선택 기준 카드](/images/ginger-storage-temperature-01-guide.webp)
@@ -73,6 +85,39 @@ basis: "한국식품저장유통학회지 1998 '저장조건에 따른 생강의
 - **다진 생강은 얇게 펴서 얼립니다.** 두껍게 뭉치면 꺼낼 때마다 녹였다 얼리게 되니, 한 번 쓸 양을 생각해 납작하게 폅니다.
 
 ## 한 번에 얼마나 냉동할지 계산하는 법
+
+### 냉장·냉동 나누기 계산기
+
+산 양과 일주일에 쓰는 양, 한 번 꺼내 쓸 양을 넣으면 냉장할 양과 냉동 칸 수, 다 쓰는 데 걸리는 기간을 계산합니다.
+
+<div class="calc" id="gi-tool" style="border:1px solid #dbe3f0;background:#f5f7fb;border-radius:12px;padding:16px;margin:16px 0">
+<label>산 양(g): <input id="gi-a" type="number" value="300" min="1" style="width:90px"></label><br>
+<label>일주일 사용량(g): <input id="gi-w" type="number" value="30" min="1" style="width:90px"></label><br>
+<label>한 칸(한 번 꺼낼 양, g): <input id="gi-c" type="number" value="30" min="1" style="width:90px"></label><br>
+<button type="button" id="gi-b" style="margin-top:8px;border:1px solid #3b5bdb;background:#fff;color:#3b5bdb;border-radius:999px;padding:6px 14px">계산</button>
+<div id="gi-out" style="margin-top:10px"></div>
+</div>
+
+<script>
+(function(){
+function run(){
+var a=parseFloat(document.getElementById('gi-a').value);
+var w=parseFloat(document.getElementById('gi-w').value);
+var c=parseFloat(document.getElementById('gi-c').value);
+var o=document.getElementById('gi-out');
+if(!(a>0)||!(w>0)||!(c>0)){o.textContent='세 칸 모두 0보다 큰 숫자를 넣어 주세요.';return;}
+var fridge=Math.min(a,w);var freeze=a-fridge;
+var cells=Math.ceil(freeze/c);var weeks=Math.ceil(a/w);
+var msg='<strong>냉장 '+Math.round(fridge)+'g · 냉동 '+Math.round(freeze)+'g('+cells+'칸)</strong><br>다 쓰는 데 약 '+weeks+'주 걸립니다.';
+if(freeze<=0){msg+='<br>일주일 안에 다 쓰는 양이라 감싸서 냉장만 해도 됩니다.';}
+else if(weeks>26){msg+='<br>다 쓰는 데 6개월이 넘습니다. 다진 냉동은 6개월 이상 간다는 보도가 있지만 향이 빠질 수 있으니, 일부는 얇게 썰어 말려 가루로 두는 방법도 고려하세요.';}
+o.innerHTML=msg;
+}
+document.getElementById('gi-b').addEventListener('click',run);run();
+})();
+</script>
+
+### 계산 예시
 
 예를 들어 생강 300g을 샀고 일주일에 요리에 30g 정도 쓴다면, 일주일 안에 쓸 30g만 감싸서 냉장하고 나머지 270g은 산 날 바로 다져 냉동하는 식입니다. 270g을 지퍼백에 얇게 펴서 칸을 9개로 눌러 두면 한 칸이 약 30g, 즉 **한 주에 한 칸씩** 꺼내 쓰면 됩니다. 연구에서 7도 냉장은 30일 무렵부터 곰팡이가 나기 시작했으니, 냉장으로 한 달을 버티겠다는 계획보다 이렇게 나누는 편이 안전합니다.
 
@@ -118,7 +163,7 @@ basis: "한국식품저장유통학회지 1998 '저장조건에 따른 생강의
 
 **생강 보관 온도는 몇 도가 좋나요?**
 
-생강 저장 연구에서는 12도·습도 95%가 가장 좋았고, 농촌진흥청 자료도 12~14도를 저장 온도로 안내합니다. 농가 저장 기준이라 가정에서는 기간별 보관법을 따르는 편이 현실적입니다.
+생강 저장 연구에서는 12도·습도 95%가 가장 좋았고, 농촌진흥청은 2022년 곰팡이독소를 가장 적게 만드는 조건으로 13도·습도 96%를 제시했습니다. 농가 저장 기준이라 가정에서는 기간별 보관법을 따르는 편이 현실적입니다.
 
 **생강 얼려도 되나요?**
 
@@ -161,11 +206,13 @@ basis: "한국식품저장유통학회지 1998 '저장조건에 따른 생강의
 
 ## 참고한 자료
 
-- [저장조건에 따른 생강의 품질변화](https://koreascience.kr/article/JAKO199811921431741.page) — 정문철 외, 한국식품저장유통학회지 1998(KoreaScience 초록), 확인일 2026-12-07
-- [“통째로 둘까, 갈아 얼릴까”…생강 보관은 상태별로](https://www.vegannews.co.kr/news/article.html?no=385469) — 비건뉴스(농촌진흥청 농사로 안내), 확인일 2026-12-01
-- [생강청 만들기 (농촌진흥청 '생강 수확 후 관리 및 이용요령' 정리)](https://www.yugacrew.com/crewletter/ginger-syrup-saenggangcheong-recipe) — 육아크루, 확인일 2026-12-01
-- [생강, 이렇게 보관하세요... 최대 1년까지 요리에 쓸 수 있어요](https://www.wikitree.co.kr/articles/1045882) — 위키트리(미국 파인 쿠킹 매거진 인용), 2025-05-01, 확인일 2026-12-10
-- [38년만에 교체…유통기한 대신 '소비기한' 두는 이유는?[식약처가 간다]](https://www.newsis.com/view/NISX20230414_0002267322) — 뉴시스(식품의약품안전처 설명), 2023-04-16, 확인일 2026-12-10
+- [저장조건에 따른 생강의 품질변화](https://koreascience.kr/article/JAKO199811921431741.page) — 정문철 외, 한국식품저장유통학회지 1998(KoreaScience 초록), 확인일 2026-12-21
+- [“통째로 둘까, 갈아 얼릴까”…생강 보관은 상태별로](https://www.vegannews.co.kr/news/article.html?no=385469) — 비건뉴스(농촌진흥청 농사로 안내), 확인일 2026-12-21
+- ['온도 13도·습도 96%'…농촌진흥청, 생강저장 최적환경 찾아](https://www.pressian.com/pages/articles/2022101812505469545) — 프레시안(농촌진흥청 발표), 2022-10-18, 확인일 2026-12-21
+- [“겨울 생강은 어디에 뒀을까”…봉동 구들장 밑 저장굴](https://www.vegannews.co.kr/news/article.html?no=408802) — 비건뉴스(농사로 종강 저장 15도), 2026-11-21, 확인일 2026-12-21
+- [생강청 만들기 (농촌진흥청 '생강 수확 후 관리 및 이용요령' 정리)](https://www.yugacrew.com/crewletter/ginger-syrup-saenggangcheong-recipe) — 육아크루, 확인일 2026-12-21
+- [생강, 이렇게 보관하세요... 최대 1년까지 요리에 쓸 수 있어요](https://www.wikitree.co.kr/articles/1045882) — 위키트리(미국 파인 쿠킹 매거진 인용), 2025-05-01, 확인일 2026-12-21
+- [38년만에 교체…유통기한 대신 '소비기한' 두는 이유는?[식약처가 간다]](https://www.newsis.com/view/NISX20230414_0002267322) — 뉴시스(식품의약품안전처 설명), 2023-04-16, 확인일 2026-12-21
 - 사진 일부: Pixabay (무료 이용 허가 이미지)
 
-정보 기준일: 2026-12-10 (유통기한·소비기한, 냉동 기간 추가).
+정보 기준일: 2026-12-21 (연구·기관별 저장 조건 비교, 냉장·냉동 계산기 추가).
