@@ -1,7 +1,7 @@
 ---
 title: "의류관리기 추천 비교 (2026년), 소비자원 3개 제품 시험 점수표"
 date: 2026-12-04T21:10:00
-updated: 2026-12-07T08:00:00
+updated: 2026-12-21T17:20:00
 category: "생활가전"
 description: "LG 스타일러 SC5MSR82S, 코웨이 FAD-02S, 삼성 에어드레서 DF90H24R4D를 한국소비자원 시험 수치로 비교했습니다. 탈취·살균은 모두 99% 이상으로 같았고, 작동시간·소음·건조 속도·용량에서 차이가 났습니다."
 affiliate: true
@@ -49,9 +49,44 @@ basis: "한국소비자원 비교공감 제2026-15호 의류관리기 시험 결
 | 공기청정 | 없음 | 있음(16.6㎡) | 없음 |
 | 안전성·표시 | 적합 | 적합 | 적합 |
 
-연간 전기요금은 표준 스타일링 코스를 1년에 144회 쓰고 1kWh에 160원으로 계산한 값입니다. 건조는 LG·삼성은 AI건조, 코웨이는 표준건조 코스로 시험했습니다. 제습량은 삼성은 문을 열어 둔 상태, LG·코웨이는 문을 닫은 상태에서 잰 값입니다.
+연간 전기요금은 표준 스타일링 코스를 1년에 144회 쓰고 1kWh에 160원으로 계산한 값입니다. 최대용량 1회 소비전력량은 332~397Wh였습니다(뉴시스 보도). 직접 계산해 보면 하루 한 번씩 1년(365회) 쓸 때도 차이는 약 1,500원 × 365/144 ≈ 3,800원 정도라, ==전기요금은 고르는 기준으로 크지 않습니다.== 건조는 LG·삼성은 AI건조, 코웨이는 표준건조 코스로 시험했습니다. 제습량은 삼성은 문을 열어 둔 상태, LG·코웨이는 문을 닫은 상태에서 잰 값입니다.
 
 ==세 제품 모두 구김제거는 1~5등급 중 2.5~3.0등급으로 '보통' 수준==이었습니다. 셔츠를 다린 것처럼 펴고 싶다면 LG의 핸디스티머나 삼성의 주름집중 코스처럼 따로 마련된 기능을 써야 4.0등급 이상이 나왔습니다.
+
+## 내 조건으로 골라 보기: 직접 만든 선택 도구
+
+소비자원 시험 수치만으로 조건에 맞는 제품을 걸러 줍니다. 조건을 고르면 해당 수치를 함께 보여 줍니다.
+
+<div class="calc" id="cc-tool" style="border:1px solid #d0d7e6;background:#f5f7fb;border-radius:12px;padding:16px;margin:16px 0">
+<p style="margin:0 0 6px;font-weight:700">1. 한 번에 넣을 옷</p>
+<div data-g="n" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+<button type="button" data-v="3" style="border:1px solid #3b5bdb;background:#fff;border-radius:999px;padding:6px 12px">3벌 이하</button>
+<button type="button" data-v="5" style="border:1px solid #3b5bdb;background:#fff;border-radius:999px;padding:6px 12px">4~5벌</button>
+</div>
+<p style="margin:0 0 6px;font-weight:700">2. 가장 중요한 것</p>
+<div data-g="k" style="display:flex;flex-wrap:wrap;gap:8px">
+<button type="button" data-v="t" style="border:1px solid #3b5bdb;background:#fff;border-radius:999px;padding:6px 12px">아침 스타일링 속도</button>
+<button type="button" data-v="q" style="border:1px solid #3b5bdb;background:#fff;border-radius:999px;padding:6px 12px">조용함</button>
+<button type="button" data-v="d" style="border:1px solid #3b5bdb;background:#fff;border-radius:999px;padding:6px 12px">젖은 옷 건조·제습</button>
+<button type="button" data-v="w" style="border:1px solid #3b5bdb;background:#fff;border-radius:999px;padding:6px 12px">셔츠 주름</button>
+</div>
+<div id="cc-out" style="margin-top:12px;line-height:1.7">두 가지를 모두 고르세요.</div>
+</div>
+<script>
+(function(){
+var P=[{n:'LG전자 SC5MSR82S',c:5,t:31,q:48,d:70,m:626,w:'핸디스티머 4.0등급 이상'},
+{n:'코웨이 FAD-02S',c:3,t:45,q:44,d:90,m:567,w:'특화 기능 없음(2.5~3.0등급)'},
+{n:'삼성전자 DF90H24R4D',c:5,t:37,q:48,d:67,m:937,w:'주름집중 코스 4.0등급 이상'}];
+var s={},box=document.getElementById('cc-tool'),out=document.getElementById('cc-out');
+box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var g=b.parentNode;
+Array.prototype.forEach.call(g.children,function(x){x.style.background='#fff';x.style.color='';});
+b.style.background='#3b5bdb';b.style.color='#fff';s[g.getAttribute('data-g')]=b.getAttribute('data-v');
+if(!s.n||!s.k)return;var need=+s.n;var L=P.filter(function(p){return p.c>=need;});
+var key={t:function(p){return p.t;},q:function(p){return p.q;},d:function(p){return p.d;},w:function(p){return p.w.indexOf('없음')>-1?1:0;}}[s.k];
+L.sort(function(a,b){return key(a)-key(b);});
+out.innerHTML=L.map(function(p,i){return (i?'':'<b>')+(i+1)+'. '+p.n+(i?'':'</b>')+' — 용량 '+p.c+'벌, 표준 스타일링 '+p.t+'분, 소음 '+p.q+'dB 이하, 최대용량 건조 '+Math.floor(p.d/60)+'시간 '+(p.d%60)+'분, 2시간 제습 '+p.m+'mL, 주름: '+p.w;}).join('<br>')+'<br><small>소비자원 비교공감 제2026-15호 수치. 같은 값이면 표 순서대로 보여 줍니다.</small>';});
+})();
+</script>
 
 ## 이 순위를 정한 기준
 
@@ -138,9 +173,18 @@ basis: "한국소비자원 비교공감 제2026-15호 의류관리기 시험 결
 **전기요금은 얼마나 나오나요?**
 표준 스타일링을 1년에 144회 쓰는 기준으로 7,600~9,100원이었고, 세 제품 차이는 최대 1,500원이었습니다.
 
+## 핵심 요약
+
+- 소비자원 시험에서 세 제품 모두 탈취·살균 99% 이상, 안전성 적합으로 같았고, 차이는 작동시간(31~45분)·소음(44~48dB)·용량(3~5벌)·건조 속도에서 났습니다.
+- 빠른 스타일링은 LG전자(31분), 조용함은 코웨이(44dB 이하, 3벌), 건조·제습은 삼성전자(최대용량 1시간 7분, 937mL)였습니다.
+- 표준 코스 구김제거는 모두 '보통'이라, 셔츠 주름이 목적이면 LG 핸디스티머나 삼성 주름집중 코스 같은 특화 기능이 있는 제품을 보세요.
+
 ## 참고 자료
 
 - [LG 스타일러 AI 오브제컬렉션 SC5MSR82S](https://www.lge.co.kr/object-collection/sc5msr82s) — LG전자 공식 상품 페이지, 확인일 2026-12-07
 - [Bespoke AI 에어드레서 DF90H24R4D](https://www.samsung.com/sec/airdresser/airdresser-df90h24r4d-d2c/DF90H24R4D/) — 삼성전자 공식 상품 페이지, 확인일 2026-12-07
-- 한국소비자원, [비교공감 제2026-15호 의류관리기](https://www.consumer.go.kr/user/ftc/consumer/cnsmrBBS/79/selectInfoRptDetail.do?infoId=A1081416&cntntsId=00000566) (2026년 9월 16일)
+- 한국소비자원, [비교공감 제2026-15호 의류관리기](https://www.consumer.go.kr/user/ftc/consumer/cnsmrBBS/79/selectInfoRptDetail.do?infoId=A1081416&cntntsId=00000566) (2026년 9월 16일) — 2026-12-21 재확인 시 사이트 접속이 되지 않아 아래 보도로 수치를 다시 맞춰 봄
+- [표준스타일링은 LG·건조는 삼성이 빨랐다…의류관리기 비교해보니](https://www.newsis.com/view/NISX20260916_0003791710) — 뉴시스, 2026-09-16 보도, 확인일 2026-12-21
 - 사진 일부: Pixabay (무료 이용 허가 이미지), 제품 이미지: 각 판매처 상품 페이지
+
+정보 기준일: 2026-12-21. 시험 가격은 2026년 2~3월 기준이며, 판매가와 모델 구성은 바뀔 수 있습니다.
