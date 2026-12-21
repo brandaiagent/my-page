@@ -1,11 +1,10 @@
 ---
 title: "겨울 실내 습도 40~50%, 가습기 켜고 끄는 기준"
 date: 2026-11-27T09:00:00
-updated: 2026-12-16T06:15:00
+updated: 2026-12-21T21:40:00
 category: "생활가전"
 description: "겨울철 실내는 온도 18~20℃, 습도 40~50%가 적정 기준입니다. 질병관리청 한파 건강수칙 기준과 함께 가습기를 켜고 끄는 시점, 환기 횟수, 습도를 잴 때 주의할 점을 정리했습니다."
 affiliate: false
-ad_notice: "이 글에는 제휴 링크가 포함되어 있으며, 링크를 통한 구매나 가입 등에 따라 Brand Ai Hub가 수수료를 받습니다."
 image: /images/winter-indoor-humidity-humidifier-thumb-v2.webp
 keyword: "겨울 실내 적정 습도"
 related: "겨울 적정 실내온도, 가습기 습도 설정, 습도 40 50, 겨울 환기 횟수, 온습도계"
@@ -52,6 +51,40 @@ basis: "질병관리청 국가건강정보포털 겨울철 건강수칙 원문, 
 | 20℃ | 약 6.0℃ | 약 7.7℃ | 약 9.3℃ | 약 12.0℃ |
 
 예를 들어 실내 20℃에서 습도를 50%에서 60%로 올리면, 결로가 생기는 표면 온도 기준이 약 9.3℃에서 약 12℃로 높아집니다. 한겨울 바깥에 닿은 창유리나 북쪽 벽 모서리는 이보다 차가운 경우가 많아, ==습도를 50% 위로 올릴수록 물이 맺히는 면적이 넓어집니다.== 창가 결로가 심한 집이라면 목표 습도를 40~45%로 낮추는 편이 낫습니다. 계산값이므로 실제 결로는 창호 단열 상태에 따라 달라집니다.
+
+### 우리 집 결로 기준 직접 계산
+
+실내 온도와 습도를 넣으면 이슬점(결로가 생기기 시작하는 표면 온도)을 위 표와 같은 마그누스 근사식으로 계산합니다. 창유리나 벽 모서리 온도를 알고 있다면 함께 넣어 보세요. 비접촉 온도계로 잰 값이면 됩니다.
+
+<div class="calc" id="dp-tool" style="border:1px solid #dbe3f0;background:#f5f7fb;border-radius:12px;padding:16px;margin:16px 0">
+<label>실내 온도(℃): <input id="dp-t" type="number" value="20" step="0.5" style="width:70px"></label><br>
+<label>실내 습도(%): <input id="dp-h" type="number" value="50" min="1" max="100" style="width:70px"></label><br>
+<label>창·벽 표면 온도(℃, 선택): <input id="dp-s" type="number" placeholder="예: 8" step="0.5" style="width:80px"></label><br>
+<button type="button" id="dp-b" style="margin-top:8px;border:1px solid #3b5bdb;background:#fff;color:#3b5bdb;border-radius:999px;padding:6px 14px">계산</button>
+<div id="dp-out" style="margin-top:10px"></div>
+</div>
+
+<script>
+(function(){
+function dew(tc,rh){var a=17.62,b=243.12;var g=Math.log(rh/100)+a*tc/(b+tc);return b*g/(a-g);}
+function run(){
+var tc=parseFloat(document.getElementById('dp-t').value);
+var rh=parseFloat(document.getElementById('dp-h').value);
+var sv=document.getElementById('dp-s').value;var o=document.getElementById('dp-out');
+if(isNaN(tc)||isNaN(rh)||rh<=0||rh>100){o.textContent='온도와 습도(1~100%)를 넣어 주세요.';return;}
+var d=Math.round(dew(tc,rh)*10)/10;
+var msg='<strong>이슬점 약 '+d+'℃</strong><br>표면 온도가 '+d+'℃보다 낮은 창·벽에는 물방울이 맺힙니다.';
+if(sv.length>0){var s=parseFloat(sv);
+if(!isNaN(s)){if(s<d){var ok=0;for(var h=Math.floor(rh);h>=1;h--){if(dew(tc,h)<s){ok=h;break;}}
+msg+='<br>표면 '+s+'℃는 이슬점보다 낮아 <strong>결로가 생기는 조건</strong>입니다.';
+if(ok>0){msg+=' 같은 실내 온도라면 습도를 약 '+ok+'% 이하로 낮춰야 이 표면에 결로가 생기지 않습니다.';}}
+else{msg+='<br>표면 '+s+'℃는 이슬점보다 높아 지금 조건에서는 결로가 생기지 않습니다.';}}}
+if(rh>50){msg+='<br>질병관리청 권장 범위(40~50%)보다 높습니다.';}else if(rh<40){msg+='<br>질병관리청 권장 범위(40~50%)보다 낮습니다.';}
+o.innerHTML=msg;
+}
+document.getElementById('dp-b').addEventListener('click',run);run();
+})();
+</script>
 
 ## 가습기 켜고 끄는 기준
 
@@ -147,14 +180,14 @@ basis: "질병관리청 국가건강정보포털 겨울철 건강수칙 원문, 
 
 ## 참고한 자료
 
-- [겨울철 건강수칙(실내 온도·습도·환기)](https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=2047) — 질병관리청 국가건강정보포털, 확인일 2026-12-11
-- [아이 방 난방, 몇 도가 좋을까요? 실내 18~20℃·습도 40~50%](https://www.ibabynews.com/news/articleView.html?idxno=156716) — 베이비뉴스, 2026-11-10 보도 (질병관리청 한파 건강수칙 인용), 확인일 2026-11-27
-- ['집콕' 늘어나는 겨울철…건강한 실내환경 조성 '꿀팁'](https://v.daum.net/v/20251118080015091) — 농민신문, 2025-11-18 보도, 확인일 2026-11-27
-- [적절한 실내온도 질병예방 첫걸음](https://knnews.co.kr/news/articleView.php?idxno=546442) — 경남신문, 2006-01-17, 확인일 2026-11-27
-- [한랭질환 감시체계 시작…지난겨울 한랭질환자 57%가 65세 이상](https://www.msn.com/ko-kr/news/national/%ED%95%9C%EB%9E%AD%EC%A7%88%ED%99%98-%EA%B0%90%EC%8B%9C%EC%B2%B4%EA%B3%84-%EC%8B%9C%EC%9E%91-%EC%A7%80%EB%82%9C%EA%B2%A8%EC%9A%B8-%ED%95%9C%EB%9E%AD%EC%A7%88%ED%99%98%EC%9E%90-57-%EA%B0%80-65%EC%84%B8-%EC%9D%B4%EC%83%81/ar-AA2izXus) — 연합뉴스(MSN), 2026-12-01 (질병관리청 발표), 확인일 2026-12-15
-- [지난 겨울 한랭질환 사망 14명⋯오늘부터 응급실 감시체계 가동](https://www.msn.com/ko-kr/news/other/%EC%A7%80%EB%82%9C-%EA%B2%A8%EC%9A%B8-%ED%95%9C%EB%9E%AD%EC%A7%88%ED%99%98-%EC%82%AC%EB%A7%9D-14%EB%AA%85-%EC%98%A4%EB%8A%98%EB%B6%80%ED%84%B0-%EC%9D%91%EA%B8%89%EC%8B%A4-%EA%B0%90%EC%8B%9C%EC%B2%B4%EA%B3%84-%EA%B0%80%EB%8F%99/ar-AA2iADHO) — 이투데이(MSN), 2026-12-01 (질병관리청 발표), 확인일 2026-12-15
+- [겨울철 건강수칙(실내 온도·습도·환기)](https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=2047) — 질병관리청 국가건강정보포털, 확인일 2026-12-21
+- [아이 방 난방, 몇 도가 좋을까요? 실내 18~20℃·습도 40~50%](https://www.ibabynews.com/news/articleView.html?idxno=156716) — 베이비뉴스, 2026-11-10 보도 (질병관리청 한파 건강수칙 인용), 확인일 2026-12-21
+- ['집콕' 늘어나는 겨울철…건강한 실내환경 조성 '꿀팁'](https://v.daum.net/v/20251118080015091) — 농민신문, 2025-11-18 보도, 확인일 2026-12-21
+- [적절한 실내온도 질병예방 첫걸음](https://knnews.co.kr/news/articleView.php?idxno=546442) — 경남신문, 2006-01-17, 확인일 2026-12-21
+- [한랭질환 감시체계 시작…지난겨울 한랭질환자 57%가 65세 이상](https://www.msn.com/ko-kr/news/national/%ED%95%9C%EB%9E%AD%EC%A7%88%ED%99%98-%EA%B0%90%EC%8B%9C%EC%B2%B4%EA%B3%84-%EC%8B%9C%EC%9E%91-%EC%A7%80%EB%82%9C%EA%B2%A8%EC%9A%B8-%ED%95%9C%EB%9E%AD%EC%A7%88%ED%99%98%EC%9E%90-57-%EA%B0%80-65%EC%84%B8-%EC%9D%B4%EC%83%81/ar-AA2izXus) — 연합뉴스(MSN), 2026-12-01 (질병관리청 발표), 확인일 2026-12-21
+- [지난 겨울 한랭질환 사망 14명⋯오늘부터 응급실 감시체계 가동](https://www.msn.com/ko-kr/news/other/%EC%A7%80%EB%82%9C-%EA%B2%A8%EC%9A%B8-%ED%95%9C%EB%9E%AD%EC%A7%88%ED%99%98-%EC%82%AC%EB%A7%9D-14%EB%AA%85-%EC%98%A4%EB%8A%98%EB%B6%80%ED%84%B0-%EC%9D%91%EA%B8%89%EC%8B%A4-%EA%B0%90%EC%8B%9C%EC%B2%B4%EA%B3%84-%EA%B0%80%EB%8F%99/ar-AA2iADHO) — 이투데이(MSN), 2026-12-01 (질병관리청 발표), 확인일 2026-12-21
 - 사진 일부: Pixabay (무료 이용 허가 이미지)
 
-정보 기준일: 2026-12-15. 아이나 호흡기 질환이 있는 가족이 있다면 담당 의사의 안내를 함께 따르세요.
+정보 기준일: 2026-12-21. 아이나 호흡기 질환이 있는 가족이 있다면 담당 의사의 안내를 함께 따르세요.
 
 개인 상황에 따라 다르니 전문가와 상담하세요.

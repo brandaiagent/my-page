@@ -1,7 +1,7 @@
 ---
 title: "꿀사과 진실, 꿀이 박혀도 맛없는 이유와 구별법"
 date: 2026-11-09T17:36:30
-updated: 2026-12-10T03:20:00
+updated: 2026-12-21T21:50:00
 category: "과일"
 description: "꿀사과의 투명한 '꿀'은 소르비톨이 모인 밀증상으로, 고온 스트레스로도 생겨 꿀이 박혔다고 꼭 맛있는 것은 아닙니다. 맛있는 사과 구별 기준, 끈적한 껍질의 정체, 맛없는 사과 활용·보관법을 농촌진흥청 자료와 연구로 정리했습니다."
 affiliate: false
@@ -9,7 +9,7 @@ image: /images/honey-apple-failure-guide-thumb-v2.webp
 keyword: "꿀사과"
 related: "꿀사과 진실, 꿀 사과 맛없음, 사과 밀증상, 사과 소르비톨, 맛있는 사과 고르는 법, 사과 보관"
 type: "정리"
-basis: "코메디닷컴 (농촌진흥청 협업)·한국농림기상학회지 자료, 경향신문 2026-08-23 (농촌진흥청 설명), 연합뉴스·로이슈 2026-11 (한국농촌경제연구원 농업관측·aT), YTN 2026-09-17 (농촌진흥청 보관 요령)"
+basis: "코메디닷컴 (농촌진흥청 협업)·한국농림기상학회지 자료, 경향신문 2026-08-23 (농촌진흥청 설명), 연합뉴스·충북일보 2026-11·KBC 2026-12 (한국농촌경제연구원 농업관측·aT·KAMIS), YTN 2026-09-17 (농촌진흥청 보관 요령)"
 intent: "문제 해결형"
 ---
 **꿀사과의 '꿀'은 당도 표시가 아니라 밀증상이라, 꿀이 박혀도 맛없을 수 있습니다.** '꿀사과'라는 말만 믿고 샀는데 밍밍하거나 푸석하다면, ==꿀이 박힌 것과 맛있는 것은 같은 말이 아니기 때문==일 수 있습니다. 사과 속 투명한 '꿀' 부분은 당 성분인 소르비톨이 모인 것이지만, 이 현상(밀증상)은 고온 스트레스로도 생깁니다. 아래에서 꿀사과의 정체와 구별법, 맛없는 사과를 살리는 방법, 다음에 실패하지 않게 사는 요령까지 정리했습니다.
@@ -65,7 +65,7 @@ intent: "문제 해결형"
 
 ## 2026년 사과 작황과 가격: 박스로 사기 전에
 
-한국농촌경제연구원 농업관측과 한국농수산식품유통공사(aT) 자료를 인용한 연합뉴스 11월 보도(생산량은 로이슈 보도와 일치)에서 확인한 숫자입니다.
+한국농촌경제연구원 농업관측과 한국농수산식품유통공사(aT) 자료를 인용한 연합뉴스 11월 보도(생산량은 충북일보 보도와 일치)에서 확인한 숫자입니다.
 
 | 항목 | 2026년 | 비교 |
 | --- | --- | --- |
@@ -73,10 +73,44 @@ intent: "문제 해결형"
 | 11월 출하량 (전망) | — | 전년 같은 달보다 13.8% 증가, 12월 이후에도 4.2% 증가 |
 | 후지 도매가격 (가락시장 상품 10kg, 11월 전망) | 4만 3천 원 | 전년 6만 2,500원보다 31.2% 낮음 |
 | 후지 10개 소비자가격 (aT, 11월 3일) | 2만 1,571원 | 1년 전보다 21.0% 낮음 |
+| 후지 도매가격 (상품 10kg, 12월 전망) | 5만 5천 원 | 전년 같은 달 8만 3,300원보다 약 34% 낮음 (KBC, 농촌경제연구원) |
+| 후지 10개 소비자가격 (KAMIS, 청주 유통업체, 11월 16일) | 1만 7,450원 | 1년 전보다 약 36% 낮음. 지역 한 곳의 값이라 전국 평균과 다를 수 있음 (충북일보) |
 
 **계산해 보면** 소비자가격 2만 1,571원 ÷ 10개 = ==한 개 약 2,160원==입니다. 도매가격 10kg 4만 3천 원에 연구에서 밀증상이 많았던 300g짜리 큰 사과를 기준으로 하면 10kg은 약 33개라 도매 단계에서 개당 약 1,300원꼴입니다(유통비 제외). 올해는 물량이 늘어 값이 내려간 만큼, 큰 과일·'꿀사과' 문구에 웃돈을 내기보다 ==품종과 수확 시기, 저장 기간==을 먼저 묻는 편이 실패를 줄입니다.
 
 **꿀 부분이 더 단 것도 아닙니다.** 경향신문이 전한 농촌진흥청 설명에 따르면 소르비톨은 설탕보다 단맛이 약한 당알코올이고, 과실에 들어온 뒤 대부분 다른 당으로 바뀝니다. 꿀이 보이는 사과는 충분히 익은 경우가 많아 전체적으로 달 확률이 높을 뿐, 투명한 부분 자체가 '농축 꿀'은 아닙니다. 반대로 꿀이 안 보인다고 덜 익은 사과라고 단정할 수도 없습니다.
+
+### 박스 사과 한 개 값 계산기
+
+박스 가격과 무게, 사과 한 개 무게를 넣으면 대략 몇 개가 들었는지와 한 개 값을 계산해, 위 소비자가격(10개 기준)과 비교합니다. 밀증상이 많았던 300g 이상 큰 과실인지도 함께 알려 줍니다.
+
+<div class="calc" id="ha-tool" style="border:1px solid #dbe3f0;background:#f5f7fb;border-radius:12px;padding:16px;margin:16px 0">
+<label>박스 가격(원): <input id="ha-p" type="number" value="30000" min="1" step="1000" style="width:100px"></label><br>
+<label>박스 무게(kg): <input id="ha-k" type="number" value="5" min="0.5" step="0.5" style="width:70px"></label><br>
+<label>사과 한 개 무게(g): <input id="ha-g" type="number" value="300" min="100" step="10" style="width:80px"></label><br>
+<button type="button" id="ha-b" style="margin-top:8px;border:1px solid #3b5bdb;background:#fff;color:#3b5bdb;border-radius:999px;padding:6px 14px">계산</button>
+<div id="ha-out" style="margin-top:10px"></div>
+</div>
+
+<script>
+(function(){
+function run(){
+var p=parseFloat(document.getElementById('ha-p').value);
+var k=parseFloat(document.getElementById('ha-k').value);
+var g=parseFloat(document.getElementById('ha-g').value);
+var o=document.getElementById('ha-out');
+if(!(p>0)||!(k>0)||!(g>0)){o.textContent='세 칸 모두 0보다 큰 숫자를 넣어 주세요.';return;}
+var n=Math.max(1,Math.round(k*1000/g));var each=Math.round(p/n/10)*10;
+var msg='<strong>약 '+n+'개 · 한 개 약 '+each.toLocaleString('ko-KR')+'원</strong>';
+msg+='<br>비교: aT 11월 3일 후지 10개 2만 1,571원(한 개 약 2,160원), KAMIS 청주 11월 16일 1만 7,450원(한 개 약 1,750원)';
+if(g>=300){msg+='<br>한 개 300g 이상인 큰 과실입니다. 홍로 연구에서 밀증상이 많았던 크기라, 꿀이 넓게 보이면 저장하지 말고 먼저 드세요.';}
+o.innerHTML=msg;
+}
+document.getElementById('ha-b').addEventListener('click',run);run();
+})();
+</script>
+
+예시 값(5kg 3만 원)은 계산 방법을 보여 주기 위한 임의의 숫자입니다.
 
 ## 꿀사과는 오래 두지 말고 빨리 드세요
 
@@ -135,12 +169,13 @@ A. 먼저 판매처의 교환·환불 기준을 확인하세요. 신선식품은
 
 ## 참고한 자료
 
-- [저녁에 먹으면 독? 사과에 대한 오해와 진실](https://kormedi.com/1216386/) — 코메디닷컴 (농촌진흥청 협업), 확인일 2026-11-26
-- [Influence of Air Temperature during the Growing Period on Water Core Occurrence in 'Hongro' Apple](https://koreascience.kr/article/JAKO200933063804024.page) — 한국농림기상학회지, 2009, 확인일 2026-11-26
-- [꿀사과 잘라보니 '노란 투명 부분' 꿀맛 당첨?···"진짜 꿀 아니다" 뜻밖의 정체](https://www.msn.com/ko-kr/money/topstories/%EA%BF%80%EC%82%AC%EA%B3%BC-%EC%9E%98%EB%9D%BC%EB%B3%B4%EB%8B%88-%EB%85%B8%EB%9E%80-%ED%88%AC%EB%AA%85-%EB%B6%80%EB%B6%84-%EA%BF%80%EB%A7%9B-%EB%8B%B9%EC%B2%A8-%EC%A7%84%EC%A7%9C-%EA%BF%80-%EC%95%84%EB%8B%88%EB%8B%A4-%EB%9C%BB%EB%B0%96%EC%9D%98-%EC%A0%95%EC%B2%B4/ar-AA2aJpSN) — 경향신문, 2026-08-23 보도, 확인일 2026-12-10
-- [사과·감귤 출하량 늘어 가격하락 전망…연말 과일값 부담 덜 듯](https://www.yna.co.kr/view/AKR20261104145500030) — 연합뉴스, 2026-11-05 보도 (한국농촌경제연구원·aT 자료), 확인일 2026-12-10
-- [NS홈쇼핑, 국산 사과 2.4톤 나눔으로 소비 촉진 활동](https://www.lawissue.co.kr/view.php?ud=202611241833085953204ead0791_12) — 로이슈, 2026-11-24 보도 (농업관측 생산량 인용), 확인일 2026-12-10
-- ["사과는 따로, 배·포도는 차갑게 보관해야"](https://www.ytn.co.kr/_ln/0115_202609170826518946) — YTN, 2026-09-17 보도 (농촌진흥청 보관 요령), 확인일 2026-12-10
+- [저녁에 먹으면 독? 사과에 대한 오해와 진실](https://kormedi.com/1216386/) — 코메디닷컴 (농촌진흥청 협업), 확인일 2026-12-21
+- [Influence of Air Temperature during the Growing Period on Water Core Occurrence in 'Hongro' Apple](https://koreascience.kr/article/JAKO200933063804024.page) — 한국농림기상학회지, 2009, 확인일 2026-12-21
+- [꿀사과 잘라보니 '노란 투명 부분' 꿀맛 당첨?···"진짜 꿀 아니다" 뜻밖의 정체](https://www.msn.com/ko-kr/money/topstories/%EA%BF%80%EC%82%AC%EA%B3%BC-%EC%9E%98%EB%9D%BC%EB%B3%B4%EB%8B%88-%EB%85%B8%EB%9E%80-%ED%88%AC%EB%AA%85-%EB%B6%80%EB%B6%84-%EA%BF%80%EB%A7%9B-%EB%8B%B9%EC%B2%A8-%EC%A7%84%EC%A7%9C-%EA%BF%80-%EC%95%84%EB%8B%88%EB%8B%A4-%EB%9C%BB%EB%B0%96%EC%9D%98-%EC%A0%95%EC%B2%B4/ar-AA2aJpSN) — 경향신문, 2026-08-23 보도, 확인일 2026-12-21
+- [사과·감귤 출하량 늘어 가격하락 전망…연말 과일값 부담 덜 듯](https://www.yna.co.kr/view/AKR20261104145500030) — 연합뉴스, 2026-11-05 보도 (한국농촌경제연구원·aT 자료), 확인일 2026-12-21
+- ['사과·배·감귤' 과일값 하락 전망, 장바구니 부담 덜어](https://www.inews365.com/news/article.html?no=943881) — 충북일보, 2026-11-16 보도 (농업관측센터 11월호·KAMIS), 확인일 2026-12-21
+- ['귤 17%·딸기 14%↓' 모처럼 저렴해진 겨울 과일](https://www.ikbc.co.kr/article/view/kbc202612090013) — KBC광주방송, 2026-12-09 보도 (한국농촌경제연구원 12월 전망), 확인일 2026-12-21
+- ["사과는 따로, 배·포도는 차갑게 보관해야"](https://www.ytn.co.kr/_ln/0115_202609170826518946) — YTN, 2026-09-17 보도 (농촌진흥청 보관 요령), 확인일 2026-12-21
 - 사진 일부: Pixabay (무료 이용 허가 이미지)
 
-정보 기준일: 2026-12-10. 가격과 판매 조건은 판매처와 시기에 따라 달라질 수 있으니 구매 전 판매 페이지에서 다시 확인하세요.
+정보 기준일: 2026-12-21. 가격과 판매 조건은 판매처와 시기에 따라 달라질 수 있으니 구매 전 판매 페이지에서 다시 확인하세요.
