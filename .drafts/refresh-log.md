@@ -24,3 +24,15 @@
 - 2026-12-21 쇼핑 /p/moisturizer-recommend-2026/ — 30초 요약 신설, 1만 원어치 용량·세타필 대비 배수 직접 계산 표, 개봉 후 사용기간 FAQ, KDI 원문 재확인
 - 2026-12-21 쇼핑 /p/induction-pot-recommend-2026/ — 물 1,500mL·만수 70% 담았을 때 무게 직접 계산 표와 냄비별 계산기, FAQ 1, 파이낸셜뉴스 재확인
 - 2026-12-21 쇼핑 /p/carbon-mat-recommend-2026/ — 시간당·하루 6시간·4개월 전기요금 직접 계산 표와 사용시간 계산기, FAQ 1, EBN·시사저널 재확인
+- 2026-12-21 교육 /p/2027-korean-history-exam-schedule/ — 내 마감일 전 볼 수 있는 회차 계산기(9급·5급·7급 칩), 9급은 제82회가 유일 FAQ, 누리집 접속 불가 명시, 국제뉴스 출처 추가
+- 2026-12-21 교육 /p/performance-assessment-ai-use-rules-2026/ — 12/16 교육분야 AI 윤리원칙(2026) 시안 반영, 관리방안·윤리원칙·가이드 3문서 비교표, AI 활용 표기 예시표, 강원교육청 가이드라인, FAQ 1·출처 4
+- 2026-12-21 교육 /p/2027-toeic-exam-schedule/ — 오늘 기준 접수 상태 자동 계산표(정기·특별추가·오픈 전), 12/21 공식 일정 재확인 표로 지난 회차 안내 교체
+- 2026-12-21 교육 /p/susi-pass-jeongsi-application-ban/ — 12/21 등록 시작 상황별 할 일 표, 주요 대학 등록 마감·1차 충원 발표 표, 문서등록도 이중등록 FAQ 등 2·출처 3, 대교협 원문 재확인
+- 2026-12-21 스포츠 /p/k-league-relegation-playoff-2026-gwangju-seoul-eland/ — 경기 전 일정 섹션을 PO 이후로 교체: 광주 3개년 재무개선 목표 직접 계산 표, 서울 이랜드 김도균 감독 결별, FAQ 2·출처 4
+- 2026-12-21 스포츠 /p/mls-2027-fall-spring-season-divisions/ — LAFC 2027 확정 일정표(코첼라 프리시즌·스프린트·리그스컵), 최소 54경기 계산, FAQ 1·출처 3
+- 2026-12-21 스포츠 /p/ulsan-whales-first-team-promotion-rules/ — 숫자로 본 첫해 직접 계산 표(선발 11.3%, 경기당 관중 1356명, 팀 ERA 1위), 선수 선발 FAQ, 출처 2
+- 2026-12-21 스포츠 /p/war-meaning-baseball/ — KBO 외국인 선수 누적 WAR 표(스탯티즈), 오스틴→로하스 2.1시즌 계산과 따라잡기 계산기, FAQ 1, 팬그래프 재확인
+- 2026-12-21 디지털 /p/claude-code-pro-plan-usage-tips/ — 공식 도움말 재확인: 요금제별 한도 구조 표(Pro·Max·Ultra, Fable 주간 한도), 마무리 허용(wrapping up) 설명·FAQ, 출처 URL 갱신
+- 2026-12-21 디지털 /p/chatgpt-dots-shopping-oliveyoung-musinsa/ — 닷츠 장바구니 vs 쿠폰 적용가 8.5% 차이 직접 계산, 플랫폼별 외부 AI 에이전트 대응표(산업연구원), FAQ 보강·출처 3
+- 2026-12-21 디지털 /p/samsung-ai-glasses-december-10-phone-compatibility/ — 12/18 개인정보위 스마트 안경 안내서 vs 삼성 장치 비교표, 출시 후 가격·다음 모델 보도, FAQ 1·출처 2
+- 2026-12-21 디지털 /p/google-ai-plans-gemini-free-plus-pro/ — 공식 페이지 재확인(모델명 Helium·Neon·Carbon), 사용량 1배당 월 요금 직접 계산 표, 무료 모델 자동 배정 변경, 모순 문장 삭제, FAQ 1

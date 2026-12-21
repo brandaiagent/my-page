@@ -21,7 +21,7 @@
 - ✅ 12-20 https://edu.brandaihub.com/p/public-agency-exam-ai-cheating-guideline/ (최종 크롤링 12-09)
 - ✅ 12-20 https://edu.brandaihub.com/p/school-visit-reservation-mandatory-2026/ (최종 크롤링 12-08)
 - ✅ 12-20 https://edu.brandaihub.com/p/2027-jeongsi-free-major-selection/ (최종 크롤링 12-08)
-- https://edu.brandaihub.com/p/2027-korean-history-exam-schedule/ (최종 크롤링 12-04)
+- ✅ 12-21 https://edu.brandaihub.com/p/2027-korean-history-exam-schedule/ (최종 크롤링 12-04)
 
 ## 스포츠
 - ✅ 12-19 https://sports.brandaihub.com/p/an-seyoung-world-tour-finals-2026/ (최종 크롤링 12-14)
@@ -29,10 +29,10 @@
 - ✅ 12-20 https://sports.brandaihub.com/p/basketball-all-star-2027-kbl-wkbl-fan-vote/ (최종 크롤링 12-09)
 - ✅ 12-20 https://sports.brandaihub.com/p/park-jisu-3000-rebounds-youngest-record/ (최종 크롤링 12-09)
 - ✅ 12-20 https://sports.brandaihub.com/p/babip-meaning-calculation/ (최종 크롤링 12-08)
-- https://sports.brandaihub.com/p/k-league-relegation-playoff-2026-gwangju-seoul-eland/ (최종 크롤링 12-08)
-- https://sports.brandaihub.com/p/mls-2027-fall-spring-season-divisions/ (최종 크롤링 12-08)
-- https://sports.brandaihub.com/p/ulsan-whales-first-team-promotion-rules/ (최종 크롤링 12-06)
-- https://sports.brandaihub.com/p/war-meaning-baseball/ (최종 크롤링 12-03)
+- ✅ 12-21 https://sports.brandaihub.com/p/k-league-relegation-playoff-2026-gwangju-seoul-eland/ (최종 크롤링 12-08)
+- ✅ 12-21 https://sports.brandaihub.com/p/mls-2027-fall-spring-season-divisions/ (최종 크롤링 12-08)
+- ✅ 12-21 https://sports.brandaihub.com/p/ulsan-whales-first-team-promotion-rules/ (최종 크롤링 12-06)
+- ✅ 12-21 https://sports.brandaihub.com/p/war-meaning-baseball/ (최종 크롤링 12-03)
 
 ## 디지털
 - ✅ 12-19 https://digital.brandaihub.com/p/prompt-injection-corporate-security-reasons/ (최종 크롤링 12-15)
@@ -40,4 +40,4 @@
 - ✅ 12-20 https://digital.brandaihub.com/p/gemini-student-free-ai-plus/ (최종 크롤링 12-10)
 - ✅ 12-20 https://digital.brandaihub.com/p/ai-assistant-call-kca-guideline/ (최종 크롤링 12-09)
 - ✅ 12-20 https://digital.brandaihub.com/p/ebs-ai-isop-free-chatgpt-claude-gemini/ (최종 크롤링 12-08)
-- https://digital.brandaihub.com/p/claude-code-pro-plan-usage-tips/ (최종 크롤링 12-04)
+- ✅ 12-21 https://digital.brandaihub.com/p/claude-code-pro-plan-usage-tips/ (최종 크롤링 12-04)
