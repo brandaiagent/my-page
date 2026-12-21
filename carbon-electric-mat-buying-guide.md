@@ -1,7 +1,7 @@
 ---
 title: "탄소매트 온도 39~64도 차이, 안 따뜻할 때 점검·잘 때 37도 이하"
 date: 2026-11-26T21:18:41
-updated: 2026-12-11T17:10:00
+updated: 2026-12-21T20:30:00
 category: "생활가전"
 description: "탄소매트 최고 온도는 제품마다 39~64도로 크게 달랐고, 잘 때는 표면온도 37도 이하가 권고됩니다. 한국소비자원 10개 제품 시험의 최대 표면온도, 발열속도, 온도 편차, 한 달 전기요금(2,200~4,300원), 탄소매트가 안 따뜻할 때 점검할 5가지와 저온화상 예방 수칙을 정리했습니다."
 keyword: "탄소매트 온도"
@@ -42,6 +42,48 @@ basis: "한국소비자원 비교공감 제2025-22호 탄소전기매트(2025-12
 **이럴 땐 고장을 의심하세요.** 한쪽 일부만 계속 차갑거나, 에러코드가 뜨거나, 전선·매트에 눌리고 접힌 자국이 있을 때입니다. 국가기술표준원과 소비자원은 오래 접어 보관하면 접힌 부위의 열선이 손상될 수 있다고 설명했습니다. 이런 경우 계속 쓰지 말고 제조사 AS로 확인하세요.
 
 제품별 최고 온도·발열 시간·온도 편차는 [탄소매트 10개 비교](/compare/carbon-mat/)에서 한 번에 볼 수 있습니다.
+
+## 내 매트는 몇 분 전에 켜고, 한 달 얼마일까
+
+소비자원이 시험한 10개 모델 중 내 제품을 고르고 하루 사용 시간을 넣으면, 20도에서 35도까지 데워지는 시간과 한 달 전기요금을 계산합니다. 월 요금은 소비자원 값(최대 온도·하루 8시간·30일)을 사용 시간에 비례해 바꾼 것이며, '취침·권장 온도'를 고르면 소비자원 설명대로 절반으로 잡습니다.
+
+<div class="calc" id="cm-tool" style="border:1px solid #dbe3f0;background:#f5f7fb;border-radius:12px;padding:16px;margin:16px 0">
+<label>모델: <select id="cm-m">
+<option value="12|3800|55">한일의료기 HL-S205</option>
+<option value="22|3600|56">곰표한일전자 MSP-C100GY</option>
+<option value="16|4300|64">듀플렉스 전기요SS</option>
+<option value="29|2300|48">일월 IW-KM59S-SP10</option>
+<option value="22|3500|51">장수돌침대 JSKH-1000SS</option>
+<option value="34|3800|53">신일전자 SEB-ECOP110SW</option>
+<option value="35|2700|49">보국전자 BKB-DC-221S</option>
+<option value="25|3200|51">경동나비엔 EME510-SP</option>
+<option value="49|2300|39">귀뚜라미 KDM-921</option>
+<option value="43|2200|43">셀리온 SPC-DCEM-C23-S</option>
+</select></label><br>
+<label>하루 사용 시간: <input id="cm-h" type="number" value="8" min="0" max="24" step="0.5" style="width:70px"></label><br>
+<label>온도: <select id="cm-t"><option value="1">최대 온도</option><option value="0.5">취침·권장 온도(절반)</option></select></label><br>
+<button type="button" id="cm-b" style="margin-top:8px;border:1px solid #3b5bdb;background:#fff;color:#3b5bdb;border-radius:999px;padding:6px 14px">계산</button>
+<div id="cm-out" style="margin-top:10px"></div>
+</div>
+
+<script>
+(function(){
+function run(){
+var v=document.getElementById('cm-m').value.split('|');
+var heat=parseInt(v[0],10),cost=parseInt(v[1],10),mx=parseInt(v[2],10);
+var h=parseFloat(document.getElementById('cm-h').value);
+var f=parseFloat(document.getElementById('cm-t').value);
+var o=document.getElementById('cm-out');
+if(isNaN(h)||h<0||h>24){o.textContent='하루 사용 시간을 0~24 사이로 넣어 주세요.';return;}
+var month=Math.round(cost*(h/8)*f/10)*10;
+var msg='<strong>잠들기 약 '+heat+'분 전에 켜 두세요.</strong><br>한 달(30일) 전기요금 약 '+month.toLocaleString('ko-KR')+'원';
+if(mx>37){msg+='<br>최고 단계 표면온도가 '+mx+'도인 제품입니다. 잘 때는 37도 이하로 낮추세요(소비자원 권고).';}
+else{msg+='<br>최고 단계 표면온도가 '+mx+'도로 낮은 편이라 원래 은은한 설계입니다.';}
+o.innerHTML=msg+'<br><small>소비자원 시험값을 비례 계산한 추정치이며 누진 구간·실내 온도에 따라 달라집니다.</small>';
+}
+document.getElementById('cm-b').addEventListener('click',run);run();
+})();
+</script>
 
 ## 저가형 vs 중·고가형, 무엇이 다른가
 
@@ -125,10 +167,10 @@ basis: "한국소비자원 비교공감 제2025-22호 탄소전기매트(2025-12
 
 ## 참고한 자료
 
-- [비교공감 제2025-22호 탄소전기매트](https://www.consumer.go.kr/user/ftc/consumer/cnsmrBBS/79/selectInfoRptDetail.do?infoId=A1081252&cntntsId=00000566&searchGbn=REGIST_DT) — 한국소비자원(소비자24), 2025-12-11 발표, 확인일 2026-12-11
-- [작년 전기장판 그냥 쓰면 위험…3초 점검만 해도 사고 확 준다](https://www.segye.com/newsView/20251127518563) — 세계일보, 2025-11-28 보도, 확인일 2026-11-26
-- [10월까지 전기매트류 화재 177건… 소비자 안전주의보 발령](https://www.metroseoul.co.kr/article/20231107500162) — 메트로신문, 2023-11-07 보도 (국가기술표준원·한국소비자원), 확인일 2026-11-26
-- [탄소전기매트 10개 제품 비교···최대온도·발열속도 '천차만별'](https://kbmaeil.com/article/20251212500134) — 경북매일, 2025-12-12 보도 (한국소비자원 2025-12-11 발표), 확인일 2026-11-26
+- [비교공감 제2025-22호 탄소전기매트](https://www.consumer.go.kr/user/ftc/consumer/cnsmrBBS/79/selectInfoRptDetail.do?infoId=A1081252&cntntsId=00000566&searchGbn=REGIST_DT) — 한국소비자원(소비자24), 2025-12-11 발표, 원문 표는 2026-12-04 대조. 2026-12-21에는 소비자24 사이트가 열리지 않아 경북매일 보도로 수치를 다시 맞춤
+- [작년 전기장판 그냥 쓰면 위험…3초 점검만 해도 사고 확 준다](https://www.segye.com/newsView/20251127518563) — 세계일보, 2025-11-28 보도, 확인일 2026-12-21
+- [10월까지 전기매트류 화재 177건… 소비자 안전주의보 발령](https://www.metroseoul.co.kr/article/20231107500162) — 메트로신문, 2023-11-07 보도 (국가기술표준원·한국소비자원), 확인일 2026-12-21
+- [탄소전기매트 10개 제품 비교···최대온도·발열속도 '천차만별'](https://kbmaeil.com/article/20251212500134) — 경북매일, 2025-12-12 보도 (한국소비자원 2025-12-11 발표), 확인일 2026-12-21
 - 사진 일부: Pixabay (무료 이용 허가 이미지)
 
-정보 기준일: 2026-12-10 (안 따뜻할 때 점검표 추가). 시험 결과는 2025년 12월 한국소비자원 발표 기준이며, 제품 사양과 가격은 바뀔 수 있으니 구매 전 제조사·판매처 페이지에서 다시 확인해 주세요.
+정보 기준일: 2026-12-21 (모델별 예열 시간·월 전기요금 계산기 추가). 시험 결과는 2025년 12월 한국소비자원 발표 기준이며, 제품 사양과 가격은 바뀔 수 있으니 구매 전 제조사·판매처 페이지에서 다시 확인해 주세요.

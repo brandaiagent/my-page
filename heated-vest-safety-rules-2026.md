@@ -1,7 +1,7 @@
 ---
 title: "발열 조끼 저온화상, 패딩 겹쳐 입으면 위험한 이유와 수칙 6가지"
 date: 2026-12-05T10:05:00
-updated: 2026-12-07T21:20:00
+updated: 2026-12-21T20:40:00
 category: "생활"
 description: "배터리로 데우는 발열 조끼는 낮은 온도라도 오래 닿으면 저온화상을 입을 수 있고, 위에 패딩을 여러 겹 입으면 위험이 커집니다. 국가기술표준원·한국소비자원이 2026년 12월 1일 발표한 안전수칙 6가지와 위해정보 60건을 정리했습니다."
 affiliate: false
@@ -10,7 +10,7 @@ keyword: "발열 조끼 저온화상"
 related: "발열조끼 안전수칙, 온열피복 화재, 열선 조끼 보관법, 발열 조끼 배터리, 온열 조끼 세탁"
 intent: "문제 해결형"
 type: "정리"
-basis: "뉴시스(파이낸셜뉴스 게재) 2026-11-23 수능 발열 조끼 퇴실 보도, 산업통상부 국가기술표준원·한국소비자원 '온열피복 안전사용 홍보 캠페인'(2026-12-01, 대한민국 정책브리핑 게재)·연합뉴스 2026-12-01 보도"
+basis: "뉴시스(파이낸셜뉴스 게재) 2026-11-23 수능 발열 조끼 퇴실 보도, 산업통상부 국가기술표준원·한국소비자원 '온열피복 안전사용 홍보 캠페인'(2026-12-01, 연합뉴스·뉴시스·중앙일보 보도)"
 ---
 ==발열 조끼처럼 배터리로 열을 내는 옷은 비교적 낮은 온도라도 피부에 오래 닿으면 저온화상을 입을 수 있고, 그 위에 패딩을 여러 겹 입으면 열이 빠져나가지 못해 위험이 더 커집니다.== 국가기술표준원과 한국소비자원은 2026년 12월 1일 '온열피복 안전사용 홍보 캠페인'을 시작하며 안전수칙 6가지를 내놓았습니다.
 
@@ -45,7 +45,7 @@ basis: "뉴시스(파이낸셜뉴스 게재) 2026-11-23 수능 발열 조끼 퇴
 
 ## 정부가 당부한 안전수칙 6가지
 
-정책브리핑에 실린 발표와 연합뉴스 보도를 맞춰 보면 수칙은 아래 6가지입니다.
+연합뉴스·뉴시스·중앙일보가 전한 두 기관의 발표를 맞춰 보면 수칙은 아래 6가지입니다.
 
 | 순서 | 수칙 | 이유 |
 |---|---|---|
@@ -55,6 +55,39 @@ basis: "뉴시스(파이낸셜뉴스 게재) 2026-11-23 수능 발열 조끼 퇴
 | 4 | 젖으면 전원 끄고 사용 중단 | 화재·감전 우려 |
 | 5 | 배터리에 충격 주지 않기 | 화재·폭발 우려 |
 | 6 | 구기거나 접어서 보관하지 않기 | 열선 손상 방지 |
+
+### 입기 전 6가지 점검
+
+오늘 입을 상황을 고르고, 지킨 수칙에 체크하면 빠진 수칙과 그 이유를 알려 줍니다.
+
+<div class="calc" id="hv-tool" style="border:1px solid #dbe3f0;background:#f5f7fb;border-radius:12px;padding:16px;margin:16px 0">
+<label>오늘 상황: <select id="hv-s"><option value="out">출퇴근·야외 활동</option><option value="exam">시험장</option><option value="sleep">잠잘 때</option><option value="kid">아이·어르신이 입음</option></select></label><br>
+<label><input type="checkbox" class="hv-c" data-t="맨살에 닿지 않게 안에 얇은 옷 입기(저온화상)"> 안에 얇은 옷을 입었다(맨살 접촉 X)</label><br>
+<label><input type="checkbox" class="hv-c" data-t="위에 두꺼운 옷 여러 겹 입지 않기(열이 갇힘)"> 위에 외투는 한 겹만 입는다</label><br>
+<label><input type="checkbox" class="hv-c" data-t="설명서의 권장 사용 시간 확인하기"> 설명서의 권장 사용 시간을 안다</label><br>
+<label><input type="checkbox" class="hv-c" data-t="젖었으면 마를 때까지 켜지 않기(화재·폭발 우려)"> 조끼가 젖어 있지 않다</label><br>
+<label><input type="checkbox" class="hv-c" data-t="배터리가 눌리거나 부딪히지 않게 넣기"> 배터리가 눌리지 않는 주머니에 있다</label><br>
+<label><input type="checkbox" class="hv-c" data-t="보관할 때 접거나 구기지 않기(열선 손상)"> 보관할 때 접지 않고 걸어 둔다</label><br>
+<button type="button" id="hv-b" style="margin-top:8px;border:1px solid #3b5bdb;background:#fff;color:#3b5bdb;border-radius:999px;padding:6px 14px">점검</button>
+<div id="hv-out" style="margin-top:10px"></div>
+</div>
+
+<script>
+(function(){
+function run(){
+var s=document.getElementById('hv-s').value;var o=document.getElementById('hv-out');
+var stop={exam:'<strong>시험장에는 입고 가지 않는 것이 안전합니다.</strong><br>2027학년도 수능에서 충전선이 보인 발열 조끼로 퇴실된 사례가 보도됐습니다. 전원이 없는 내복·플리스를 겹쳐 입으세요.',sleep:'<strong>잘 때는 입지 마세요.</strong><br>같은 부위가 오래 데워져 저온화상 위험이 커집니다.'};
+if(stop[s]){o.innerHTML=stop[s];return;}
+var cs=document.querySelectorAll('.hv-c');var n=0;var left=[];
+for(var i=0;i<cs.length;i++){if(cs[i].checked){n++;}else{left.push(cs[i].getAttribute('data-t'));}}
+var msg='<strong>6개 중 '+n+'개 지킴</strong>';
+if(left.length>0){msg+='<br>남은 수칙: '+left.join(' / ');}else{msg+='<br>정부 수칙 6가지를 모두 지켰습니다.';}
+if(s.indexOf('kid')>-1){msg+='<br>뜨거움을 바로 말하기 어려운 사람이 입으니 보호자가 중간에 피부 상태를 확인하고 낮은 단계로 쓰세요.';}
+o.innerHTML=msg;
+}
+document.getElementById('hv-b').addEventListener('click',run);run();
+})();
+</script>
 
 ## 상황별로 먼저 확인할 것
 
@@ -121,9 +154,11 @@ basis: "뉴시스(파이낸셜뉴스 게재) 2026-11-23 수능 발열 조끼 퇴
 
 ## 참고한 자료
 
-- [겨울철 온열피복, 안전 수칙 확인하고 따뜻하게 입으세요!(대한민국 정책브리핑 게재)](https://dazabi.com/insurance_magazine/article.php?id=48687) — 산업통상부 발표 원문을 옮겨 실은 기사, 2026-12-01, 확인일 2026-12-05
-- ["아빠가 챙겨준 발열 조끼 입었다가"…수능장서 퇴실된 안타까운 사연](https://www.fnnews.com/news/202611231502367068) — 뉴시스(파이낸셜뉴스 게재), 2026-11-23, 확인일 2026-12-07
-- [젖은 상태 사용·접어서 보관도 화재 위험](https://www.koreancenter.or.kr/news/articleView.html?idxno=1447524) — 연합뉴스, 2026-12-01, 확인일 2026-12-05
+- ["발열 조끼에 두꺼운 웃옷 피해야"…소비자원, 저온화상 주의보](https://www.yna.co.kr/view/AKR20261130136800030) — 연합뉴스(한국소비자원·국가기술표준원 발표), 2026-12-01, 확인일 2026-12-21
+- [기술표준원·소비자원, 발열조끼 등 온열피복 안전사용 캠페인](https://www.yna.co.kr/view/AKR20261201050500003) — 연합뉴스, 2026-12-01, 확인일 2026-12-21
+- [발열조끼에 패딩까지 껴입었다간…온열피복 '저온화상' 주의보](https://www.newsis.com/view/NISX20261201_0003890295) — 뉴시스, 2026-12-01, 확인일 2026-12-21
+- [발열조끼 위에 두꺼운 패딩 입었다간 화상…소비자원, 안전주의보](https://www.joongang.co.kr/article/25483524) — 중앙일보, 2026-12-01, 확인일 2026-12-21
+- ["아빠가 챙겨준 발열 조끼 입었다가"…수능장서 퇴실된 안타까운 사연](https://www.fnnews.com/news/202611231502367068) — 뉴시스(파이낸셜뉴스 게재), 2026-11-23, 확인일 2026-12-21
 - 사진 일부: Pixabay (무료 이용 허가 이미지)
 
-정보 기준일: 2026년 12월 7일. 제품마다 권장 사용 시간과 세탁 방법이 다르니 설명서를 함께 확인하세요.
+정보 기준일: 2026년 12월 21일. 제품마다 권장 사용 시간과 세탁 방법이 다르니 설명서를 함께 확인하세요.
