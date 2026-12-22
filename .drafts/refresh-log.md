@@ -76,3 +76,5 @@
 - 2026-12-22 디지털 /p/ai-subscription-price-comparison-2026/ — ChatGPT·Claude 공식 요금 재확인, 12/22 환율(1,340.3원)로 원화표 다시 계산, 구독 조합 월·연 총액 계산기, 조합 FAQ 추가
 - 2026-12-22 쇼핑 /p/sns-live-commerce-refund-checklist/ — 30초 요약, 받은 날별 청약철회 마감일 직접 계산표(7일·3개월), 기록 남기는 철회 요청 예시 문구, 마감 FAQ 추가, 소비자원 수치 재확인
 - 2026-12-22 쇼핑 /p/norovirus-home-disinfection-bleach/ — 질병청 표본감시 47~50주차 환자 추이 직접 모아 본 표(3주 새 2.2배, 사람 간 전파 68.6%), 락스 농도별 소독액 계산기, 농도 FAQ, 출처 2곳 추가
+- 2026-12-22 교육 /p/university-student-ai-subscription-support-2027/ — 교육부 공동구독 vs 서울시 청년 AI 성장권(12/21 접수 시작) 직접 모아 본 비교표, 30초 요약·FAQ 추가, 교육부 수치 재확인, 사학진흥재단 공고 미확인 명시
+- 2026-12-22 교육 /p/2026-career-education-survey-hope-jobs/ — 조사 속 고민별 커리어넷 공식 도구 연결표(흥미·적성·가치관 검사, 직업·학과정보), 꿈 없는 아이 FAQ, 출처 1곳 추가
