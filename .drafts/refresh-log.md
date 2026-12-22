@@ -70,3 +70,5 @@
 - 2026-12-22 쇼핑 /p/recliner-recommend-2026/ — 벽부터 필요한 총 길이 직접 계산표(164~209cm)와 공간 계산기, 설치 길이 FAQ 추가, 소비자원 게재 페이지 재확인
 - 2026-12-22 교육 /p/jeongsi-free-counseling-briefing-december-2027/ — 12/22 이후 남은 시도교육청 무료 1대1 상담 6곳 직접 모아 본 표(남은 날짜 계산), 정시 경쟁률 공개 시각 새 글 연결, 출처 1곳 추가
 - 2026-12-22 교육 /p/fss-kids-financial-school-8th-apply/ — 신청 마감 반영, 남은 날짜 직접 계산표(결과·개강 27일·활동 77일), 선발 확인·수업 전 준비 5단계, 마감 FAQ 추가
+- 2026-12-22 스포츠 /p/koo-jawook-ssg-samsung-compensation/ — 12/11 보상선수 박시후+10억 결과 반영(제목·요약·FAQ 갱신), 홍창기(LG→KIA, 박민) A등급 보상 결과 직접 모아 본 비교표(보상금÷계약 총액 3.2% vs 10.4%), 출처 4곳 추가
+- 2026-12-22 스포츠 /p/baseball-stats-dictionary/ — 타율·출루율·장타율·OPS·BABIP·WHIP 한 번에 계산기, 계산기 FAQ 추가, 참고 자료 재확인
