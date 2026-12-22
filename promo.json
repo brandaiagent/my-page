@@ -1,6 +1,16 @@
 {
  "items": [
   {
+   "name": "[박스특가]햇반 큰 공기 300g, 30개",
+   "photo": "https://img.cjthemarket.com/images/file/product/299/20260318163300573.jpg",
+   "mall": "CJ 더 마켓",
+   "sale": 45750,
+   "org": 91500,
+   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=f5ff7&url=https%3A%2F%2Fm.cjthemarket.com%2Fthe%2Fproduct%2Fproduct-main%3FprdCd%3D40182541",
+   "pin": "12/22 15시",
+   "until": "2026-12-25T15:42:12.340195+09:00"
+  },
+  {
    "name": "겨울 난방 실내복 특가 긴팔&칠부 + 이월특가",
    "photo": "https://cdn2.halfclub.com/cdn/product/SA001700/P345477256/2_P345477256_basic_1792995650107.jpg",
    "mall": "보리보리",
@@ -29,16 +39,6 @@
    "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=f5ff7&url=https%3A%2F%2Fwww.cjthemarket.com%2Fthe%2Fproduct%2Fproduct-main%3FprdCd%3D40214656",
    "pin": "12/19 15시",
    "until": "2026-12-22T15:42:30.924474+09:00"
-  },
-  {
-   "name": "이너비 콜렉티브 콜라겐 84정(4주), 2개+[사은품]이너비 PDRN 젤리 2포",
-   "photo": "https://img.cjthemarket.com/images/file/product/088/20261120075634501.jpg",
-   "mall": "CJ 더 마켓",
-   "sale": 32500,
-   "org": 130000,
-   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=f5ff7&url=https%3A%2F%2Fwww.cjthemarket.com%2Fthe%2Fproduct%2Fproduct-main%3FprdCd%3D40213803%26spclCtgrId%3D%26ctgrId%3D%26plnId%3D300001%26areaNum%3D10",
-   "pin": "12/18 15시",
-   "until": "2026-12-21T15:42:03.594781+09:00"
   },
   {
    "name": "바겐슈타이거 무타공 습기차단 스텐304 나이프 랙",
