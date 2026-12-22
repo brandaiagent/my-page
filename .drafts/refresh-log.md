@@ -79,3 +79,5 @@
 - 2026-12-22 교육 /p/university-student-ai-subscription-support-2027/ — 교육부 공동구독 vs 서울시 청년 AI 성장권(12/21 접수 시작) 직접 모아 본 비교표, 30초 요약·FAQ 추가, 교육부 수치 재확인, 사학진흥재단 공고 미확인 명시
 - 2026-12-22 교육 /p/2026-career-education-survey-hope-jobs/ — 조사 속 고민별 커리어넷 공식 도구 연결표(흥미·적성·가치관 검사, 직업·학과정보), 꿈 없는 아이 FAQ, 출처 1곳 추가
 - 2026-12-22 스포츠 /p/won-taein-samsung-195-contract-breakdown/ — FA 시장 총액 998억원(12/21) 기준 대형 계약 8건 연평균·비중 직접 계산표(원태인 19.5%, 연평균 1위), 30초 요약, 전병우 재계약 반영, FAQ·출처 2곳 추가
+- 2026-12-22 디지털 /p/claude-plans-free-pro-max-ultra/ — 요금제 페이지 재확인, 연간 결제·월간 API 크레딧 포함 1년 부담 직접 계산표, 우선 접속 표기 차이(도움말 vs 요금제 페이지) 명시, 연간 결제 FAQ
+- 2026-12-22 디지털 /p/chatgpt-training-off-memory-temporary-chat/ — 고객센터 3문서 재확인, 끄거나 지운 뒤 보관 기간 직접 모아 본 표(채팅 기록 참고 30일 등), 1분 설정 점검 체크리스트, 메모리 삭제 FAQ
