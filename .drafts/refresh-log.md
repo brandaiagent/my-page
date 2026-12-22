@@ -72,3 +72,5 @@
 - 2026-12-22 교육 /p/fss-kids-financial-school-8th-apply/ — 신청 마감 반영, 남은 날짜 직접 계산표(결과·개강 27일·활동 77일), 선발 확인·수업 전 준비 5단계, 마감 FAQ 추가
 - 2026-12-22 스포츠 /p/koo-jawook-ssg-samsung-compensation/ — 12/11 보상선수 박시후+10억 결과 반영(제목·요약·FAQ 갱신), 홍창기(LG→KIA, 박민) A등급 보상 결과 직접 모아 본 비교표(보상금÷계약 총액 3.2% vs 10.4%), 출처 4곳 추가
 - 2026-12-22 스포츠 /p/baseball-stats-dictionary/ — 타율·출루율·장타율·OPS·BABIP·WHIP 한 번에 계산기, 계산기 FAQ 추가, 참고 자료 재확인
+- 2026-12-22 디지털 /p/ai-agent-marketplace-travel-ai-nori/ — 발표 뒤 후속 소식 날짜표(닷츠 연동·모두의 AI·2027 오픈랩·커머스 실증), AI에 예약·결제 맡기기 전 4가지 점검표, 결제 FAQ, 출처 2곳 추가
+- 2026-12-22 디지털 /p/ai-subscription-price-comparison-2026/ — ChatGPT·Claude 공식 요금 재확인, 12/22 환율(1,340.3원)로 원화표 다시 계산, 구독 조합 월·연 총액 계산기, 조합 FAQ 추가
