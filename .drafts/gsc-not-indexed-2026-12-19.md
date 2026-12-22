@@ -13,7 +13,7 @@
 - ✅ 12-21 https://brandaihub.com/p/carbon-mat-recommend-2026/ (최종 크롤링 12-09)
 - ✅ 2026-12-22 https://brandaihub.com/p/trinity-airline-millies-library-promotion-benefits/ (최종 크롤링 12-08)
 - ✅ 2026-12-22 https://brandaihub.com/p/recliner-recommend-2026/ (최종 크롤링 12-08)
-- https://brandaihub.com/p/toeic-ai-glasses-cheating-reality/ (최종 크롤링 12-04)
+- ⏭ 2026-12-22 (noindex 글이라 보강 제외) https://brandaihub.com/p/toeic-ai-glasses-cheating-reality/ (최종 크롤링 12-04)
 
 ## 교육
 - ✅ 12-19 https://edu.brandaihub.com/p/2027-electrician-craftsman-exam-schedule/ (최종 크롤링 12-14)

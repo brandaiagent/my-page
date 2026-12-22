@@ -1,7 +1,7 @@
 ---
 title: "노로바이러스 가족 감염, 락스 희석 비율과 집안 소독 순서"
 date: 2026-12-05T19:45:00
-updated: 2026-12-05T19:45:00
+updated: 2026-12-22T18:35:00
 category: "생활"
 description: "가족 중 한 명이 노로바이러스에 걸렸을 때 구토물 치우는 순서, 가정용 락스(5%)로 1,000ppm 소독액 만드는 비율, 손 씻기·빨래·격리 기간을 식약처와 서울시 공식 안내로 정리했습니다."
 affiliate: false
@@ -30,6 +30,20 @@ basis: "식품의약품안전처 겨울철 노로바이러스 식중독 주의 �
 
 ![비누 거품을 내며 손을 씻는 두 손](/images/norovirus-home-disinfection-bleach-p1-soap.webp)
 
+
+### 직접 모아 본 표: 2026년 12월 노로바이러스 환자 추이
+
+질병관리청 감염병 표본감시 주간소식지(전국 병원급 이상 210곳 신고)를 보도한 기사에서 주별 환자 수를 모았습니다.
+
+| 주차(기간) | 신고 환자 | 3주 전 대비 |
+|---|---|---|
+| 47주차(11월 15~21일) | 129명 | — |
+| 48주차(11월 22~28일) | 179명 | — |
+| 49주차(11월 29일~12월 5일) | 214명(49주차 소식지 첫 집계 208명) | — |
+| 50주차(12월 6~12일) | **286명** | 47주차의 약 2.2배 |
+
+50주차는 지난해 같은 기간(190명)보다 50.5% 많습니다. 질병청이 2023~2025년 감염 경로가 확인된 집단감염 264건을 분석해 보니 **68.6%(181건)가 사람 간 전파**였고, 어린이집·유치원 등 영유아 시설에서는 88.5%(139건 중 123건)였습니다. 생굴을 안 먹어도 가족 한 명이 걸리면 집 안에서 옮을 수 있다는 뜻입니다.
+
 ## 가정용 락스로 소독액 만드는 비율
 
 서울시 안내는 유효염소 5% 제품(일명 가정용 락스)을 기준으로 합니다.
@@ -42,6 +56,26 @@ basis: "식품의약품안전처 겨울철 노로바이러스 식중독 주의 �
 5% 락스를 50배로 묽히면 0.1%(1,000ppm), 10배로 묽히면 0.5%(5,000ppm)가 됩니다(직접 계산). 서울시 페이지의 구토물용 칸에는 '락스 10mL + 물 990mL'로 적혀 있는데, 이 비율로는 500ppm이 되어 표에 적힌 농도와 맞지 않습니다. 그래서 위 표에는 농도에 맞춘 계산값을 적었습니다. ==락스 용기에 적힌 유효염소 농도가 5%가 아니면 비율이 달라지니 먼저 표시를 확인하세요.==
 
 소독액은 장갑과 마스크를 끼고 만들고, 쓰기 전에 락스 용기에 적힌 사용상 주의 문구를 먼저 읽으세요. 소독액을 바른 자리는 정해진 시간이 지난 뒤 일회용 타월이나 물걸레로 닦아 냅니다.
+
+### 직접 계산해 보기: 우리 집 락스로 소독액 만들기
+
+락스 제품마다 유효염소 농도가 다를 수 있어, 용기에 적힌 농도와 만들 양을 넣으면 필요한 락스 양을 계산합니다. 계산식은 '락스 양 = 만들 양 × 목표 농도 ÷ 락스 농도'입니다(1% = 10,000ppm).
+
+<div id="nv-tool" style="border:1px solid #d1d5db;border-radius:6px;padding:16px;margin:16px 0;background:#f4f8fb">
+<label style="display:block;margin-bottom:8px">락스 유효염소 농도 <input id="nv-c" type="number" value="5" step="0.1" min="0.1" style="width:70px;padding:4px"> % (용기 표시 확인)</label>
+<label style="display:block;margin-bottom:8px">만들 양 <input id="nv-v" type="number" value="1000" step="100" min="100" style="width:90px;padding:4px"> mL</label>
+<label style="display:block;margin-bottom:8px">용도 <select id="nv-t" style="padding:4px"><option value="1000">문고리·수도꼭지·변기 주변 (1,000ppm)</option><option value="5000">구토물·체액 묻은 곳 (5,000ppm)</option></select></label>
+<div id="nv-out" style="margin-top:10px;font-size:17px;line-height:1.7"></div>
+</div>
+<script>(function(){
+var out=document.getElementById('nv-out');if(!out)return;
+function draw(){var c=parseFloat(document.getElementById('nv-c').value),v=parseFloat(document.getElementById('nv-v').value),p=parseFloat(document.getElementById('nv-t').value);
+if(!(c>0)||!(v>0)){out.textContent='농도와 양을 넣어 주세요.';return;}
+var b=v*p/(c*10000);if(b>v){out.textContent='락스 농도가 목표 농도보다 낮아 만들 수 없습니다.';return;}
+out.innerHTML='락스 <b>'+(Math.round(b*10)/10)+'mL</b> + 물 <b>'+(Math.round((v-b)*10)/10)+'mL</b><br><span style="color:#555;font-size:14px">약 '+Math.round(c*10000/p)+'배로 묽히는 셈입니다. 종이컵 1컵은 보통 약 180mL입니다.</span>';}
+['nv-c','nv-v','nv-t'].forEach(function(id){document.getElementById(id).addEventListener('input',draw);});draw();})();</script>
+
+예를 들어 유효염소 4% 제품으로 1,000ppm 소독액 1L를 만들려면 락스 25mL + 물 975mL가 필요합니다(직접 계산). 소독액은 쓸 만큼만 그때그때 만드는 편이 좋습니다.
 
 ## 구토물 치우는 순서
 
@@ -81,6 +115,10 @@ basis: "식품의약품안전처 겨울철 노로바이러스 식중독 주의 �
 
 ## 자주 묻는 질문
 
+**락스 농도가 5%가 아니면 어떻게 하나요?**
+
+용기에 적힌 유효염소 농도를 위 계산기에 넣으면 필요한 양이 나옵니다. 농도가 낮을수록 락스를 더 많이 넣어야 합니다.
+
 **노로바이러스는 약을 먹으면 바로 낫나요?**
 
 노로바이러스는 항바이러스제가 없어 증상을 덜어 주는 치료가 원칙입니다(서울시 안내). 탈수를 막으려 물과 전해질을 충분히 보충하고, 지사제나 항생제는 의사와 상담 없이 먹지 말라고 안내합니다. 증상이 심하거나 탈수가 의심되면 의료기관에 가세요.
@@ -107,6 +145,8 @@ basis: "식품의약품안전처 겨울철 노로바이러스 식중독 주의 �
 
 - 식품의약품안전처, [식약처, 겨울철 노로바이러스 식중독 주의 당부(KDI 경제교육·정보센터 게재)](https://eiec.kdi.re.kr/policy/materialView.do?num=289866) (2026-11-20 보도자료 PDF 원문 확인) — 확인일 2026-12-05
 - 서울특별시 복지, [겨울철 식중독 노로바이러스 감염증 조심!](https://news.seoul.go.kr/welfare/archives/575626) (2026-01-23 게시, 2026-04-07 수정) — 확인일 2026-12-05
+- 농민신문, [생굴 안 먹었는데도 걸린다?…노로바이러스 환자 3주 새 2.2배로](https://www.nongmin.com/article/20261221500097) (2026-12-21, 질병관리청 감염병 표본감시 주간소식지 50주차 보도) — 확인일 2026-12-22
+- 베이비뉴스, [노로바이러스 환자 3주 새 98% 급증](https://www.ibabynews.com/news/articleView.html?idxno=158597) (2026-12-21, 질병관리청 49주차 소식지 보도) — 확인일 2026-12-22
 - 사진 일부: Pixabay (무료 이용 허가 이미지)
 
-정보 기준일: 2026년 12월 5일. 식약처 누리집은 이 환경에서 열리지 않아 같은 보도자료 원문을 KDI 경제교육·정보센터에서 확인했습니다. 증상이 심하거나 고위험군이라면 의료기관에 문의하세요.
+정보 기준일: 2026년 12월 22일(질병청 표본감시 12월 추이표·락스 농도별 계산기 추가, 서울시 소독 안내 재확인). 처음 작성 2026년 12월 5일. 식약처 누리집은 이 환경에서 열리지 않아 같은 보도자료 원문을 KDI 경제교육·정보센터에서 확인했습니다. 증상이 심하거나 고위험군이라면 의료기관에 문의하세요.
