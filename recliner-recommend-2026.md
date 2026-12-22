@@ -1,7 +1,7 @@
 ---
 title: "1인용 리클라이너 추천 TOP 5 (2026년), 소비자원 8개 제품 시험 점수표"
 date: 2026-12-08T14:21:04
-updated: 2026-12-08T14:21:04
+updated: 2026-12-22T14:40:00
 category: "생활"
 description: "1인용 리클라이너 추천 TOP 5를 한국소비자원 8개 전동 제품 시험 결과로 점수를 매겨 골랐습니다. 등받이 각도, 작동 소음·속도, 겉감·폼 내구성, 벽과 띄워야 하는 간격, 가격을 한 표로 비교하고 상황별 고르는 법을 정리했습니다."
 affiliate: true
@@ -66,6 +66,42 @@ basis: "한국소비자원 1인용 리클라이너 품질비교 시험평가(202
 
 펼친 길이는 151~174cm여서, 접었을 때보다 길이 방향으로 56~77cm가 더 필요합니다(직접 계산). 다리받침 지지력은 다리받침대 끝에 무게를 실었을 때 제품이 앞으로 움직이기 시작하는 무게로, 클수록 안정적입니다. 버겐은 지지력이 39kg으로 가장 컸지만 벽과 53cm를 띄워야 해 방이 좁다면 불리합니다. 반대로 디어는 9cm만 띄우면 되지만 지지력이 8kg으로 가장 작아, 다리받침대에 걸터앉거나 아이가 올라타지 않게 주의하는 편이 좋습니다.
 
+### 직접 계산해 보니: 벽부터 필요한 총 길이와 우리 집 공간 계산기
+
+위 표의 '펼친 길이'에 '벽과 최소 간격'을 더하면, 벽에서부터 다리받침 끝까지 실제로 비워 둬야 하는 길이가 나옵니다. 짧은 순서로 정리하면 다음과 같습니다.
+
+| 제품 | 펼친 길이 + 벽 간격 | 벽부터 필요한 총 길이 | 폭 |
+|---|---|---|---|
+| 썬퍼니처 EV7104 | 156 + 8 | **164cm** | 92cm |
+| 장인가구 코모아 | 160 + 7 | 167cm | 101cm |
+| 바네스데코 디어 | 160 + 9 | 169cm | 92cm |
+| 에보니아 이오 | 164 + 8 | 172cm | 89cm |
+| 클렙튼 K05M | 160 + 13 | 173cm | 84cm |
+| 라자가구 슬로우 | 151 + 26 | 177cm | 107cm |
+| 클라젠 R130 | 174 + 13 | 187cm | 101cm |
+| 삼익가구 버겐 | 156 + 53 | **209cm** | 89cm |
+
+펼친 길이가 가장 짧은 슬로우(151cm)도 벽 간격이 26cm라 총 길이는 177cm로 늘어납니다. 반대로 펼친 길이가 긴 이오(164cm)는 벽 간격이 8cm라 172cm면 됩니다. **펼친 길이만 보고 고르면 안 되는 이유**입니다. 아래에 놓을 자리의 길이와 폭을 넣으면 들어가는 제품만 골라 줍니다(소비자원 측정값 기준, 문 여닫는 공간·통로는 따로 계산하세요).
+
+<div id="rc-tool" style="border:1px solid #d8d2c4;border-radius:4px;padding:16px;margin:16px 0;background:#fbf8f2">
+<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+<label>벽부터 쓸 수 있는 길이 <input id="rc-l" type="number" min="100" max="300" value="175" style="width:80px;padding:6px;font-size:16px;border:1px solid #b58b55;border-radius:3px"> cm</label>
+<label>폭 <input id="rc-w" type="number" min="60" max="200" value="100" style="width:80px;padding:6px;font-size:16px;border:1px solid #b58b55;border-radius:3px"> cm</label>
+</div>
+<div id="rc-out" style="margin-top:12px;line-height:1.7"></div>
+</div>
+<script>(function(){
+var P=[['클렙튼 K05M',1,173,84],['바네스데코 디어',2,169,92],['장인가구 코모아',3,167,101],['에보니아 이오',4,172,89],['클라젠 R130',5,187,101],['삼익가구 버겐',6,209,89],['라자가구 슬로우',7,177,107],['썬퍼니처 EV7104',8,164,92]];
+var L=document.getElementById('rc-l'),Wd=document.getElementById('rc-w'),out=document.getElementById('rc-out');if(!L||!out)return;
+function draw(){var l=parseFloat(L.value)||0,w=parseFloat(Wd.value)||0,ok=[],no=[];
+P.forEach(function(p){if(p[2]<=l&&p[3]<=w){ok.push(p);}else{no.push(p);}});
+var h='';
+if(ok.length<1){h='<b>들어가는 제품이 없습니다.</b> 가장 짧은 EV7104도 164cm, 폭 92cm가 필요합니다.';}
+else{h='<b>들어가는 제품 '+ok.length+'개</b> (점수 순위 순)<br>'+ok.map(function(p){return p[1]+'위 '+p[0]+' — 필요 '+p[2]+'cm, 남는 길이 '+(l-p[2])+'cm';}).join('<br>');}
+if(no.length>0){h+='<div style="margin-top:8px;color:#6b6457;font-size:14px">안 들어감: '+no.map(function(p){return p[0];}).join(', ')+'</div>';}
+out.innerHTML=h;}
+L.addEventListener('input',draw);Wd.addEventListener('input',draw);draw();})();</script>
+
 ## 기준에 못 미친 항목과 업체 회신
 
 | 제품 | 확인된 문제 | 업체 회신 |
@@ -104,6 +140,9 @@ basis: "한국소비자원 1인용 리클라이너 품질비교 시험평가(202
 
 ## 자주 묻는 질문
 
+**Q. 리클라이너 놓으려면 벽에서 몇 cm가 필요한가요?**
+펼친 길이와 벽 간격을 더하면 8개 제품이 164~209cm입니다(직접 계산). 가장 짧은 썬퍼니처 EV7104가 164cm, 벽 간격이 53cm인 삼익가구 버겐이 209cm로 가장 깁니다. 위 계산기에 자리 길이와 폭을 넣어 보세요.
+
 **Q. 비싼 리클라이너가 더 좋은가요?**
 이번 시험에서는 아닙니다. 가장 비싼 클라젠 R130(65만5천원)은 내구성은 우수했지만 시험품 겉감 마찰견뢰도가 기준에 다소 미흡했고, 24만~30만원대 제품이 1~4위를 차지했습니다.
 
@@ -125,4 +164,4 @@ basis: "한국소비자원 1인용 리클라이너 품질비교 시험평가(202
 - 한국소비자원, [1인용 리클라이너 품질비교 결과 보도자료(KDI 경제교육·정보센터 게재)](https://eiec.kdi.re.kr/policy/materialView.do?num=273857) (2025년 11월 26일, 붙임1 시험결과·붙임2 종합평가표·붙임3 주의사항·붙임4 제품 사진 대조) — 확인일 2026-12-08
 - 사진: Pixabay (무료 이용 허가 이미지), 제품 이미지: 한국소비자원 보도자료 붙임4 제품 사진
 
-정보 기준일: 2026년 12월 8일. 시험 결과는 해당 시험 제품에 한하며, 가격은 2025년 4월 온라인 공식몰 구입가(배송료 제외)라 지금 판매가와 판매 여부는 다를 수 있습니다.
+정보 기준일: 2026년 12월 22일(소비자원 보도자료 게재 페이지 재확인, 시험 수치 변동 없음). 시험 결과는 해당 시험 제품에 한하며, 가격은 2025년 4월 온라인 공식몰 구입가(배송료 제외)라 지금 판매가와 판매 여부는 다를 수 있습니다.

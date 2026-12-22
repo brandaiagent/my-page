@@ -66,3 +66,5 @@
 - 2026-12-21 쇼핑 /p/winter-indoor-humidity-humidifier/ — #dp-tool 이슬점·창 표면 결로 판정 계산기(결로 안 생기는 습도 역산), 잘못 붙은 ad_notice 삭제, 질병청·베이비뉴스 등 재확인
 - 2026-12-21 쇼핑 /p/honey-apple-failure-guide/ — #ha-tool 박스 사과 개당 가격·300g 밀증상 크기 계산기, 12월 도매 전망(10kg 5.5만원, -34%)·KAMIS 청주 10개 17,450원(-36%) 추가, 홈쇼핑 홍보 출처(로이슈) 빼고 충북일보·KBC로 교체, 기존 출처 재확인
 - 2026-12-22 스포츠 /p/kbo-2027-foreign-player-contracts-tracker/ — KT 로렌젠(100만 달러·MLB 복귀 조항) 반영, 35/40·빈자리 5곳·새 얼굴 9명·KT 3명 합계 370만, 새 상한 규정 글 연결
+- 2026-12-22 쇼핑 /p/trinity-airline-millies-library-promotion-benefits/ — 12/22 기준 혜택 상태 점검표(끝남·진행 중·새로 생김) 추가, 부산~하네다 실제 운항(18·19일)·온라인 브랜드샵(12/21) 반영, 출처 2곳 추가
+- 2026-12-22 쇼핑 /p/recliner-recommend-2026/ — 벽부터 필요한 총 길이 직접 계산표(164~209cm)와 공간 계산기, 설치 길이 FAQ 추가, 소비자원 게재 페이지 재확인
