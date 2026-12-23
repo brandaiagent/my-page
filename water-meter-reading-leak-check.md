@@ -1,7 +1,7 @@
 ---
 title: "수도계량기 보는법, 사용량 계산과 별침으로 누수 확인·요금 감면까지"
 date: 2026-12-11T10:32:00
-updated: 2026-12-11T10:32:00
+updated: 2026-12-23T18:45:00
 category: "생활"
 description: "수도계량기는 이번 지침에서 지난 지침을 빼면 사용량(㎥)이 나오고, 물을 다 잠갔는데 붉은 별침이 돌면 누수입니다. 서울·부산 상수도 공식 기준으로 계산 예시, 누수 감면 계산표, 자가검침 600원 감면을 정리했습니다."
 affiliate: false
@@ -19,6 +19,7 @@ basis: "서울아리수본부 요금고객센터(요금감면제도·자가검�
 > - 누수 확인: 수도꼭지·변기·싱크대 밸브를 다 잠그고 붉은 별침이 도는지 봅니다.
 > - 서울 누수 감면: 누수량 = 검침량 − 직전 4개월 평균. 양변기 누수는 제외, 고지서 받은 날부터 90일 안.
 > - 서울 자가검침을 신청하면 1회 납기당 600원이 감면됩니다.
+> - 아래 계산기에 지침 두 개와 4개월 평균을 넣으면 누수 감면량(㎥)이 바로 나옵니다.
 
 ## 계량기 숫자, 어디까지 읽어야 하나
 
@@ -64,6 +65,34 @@ basis: "서울아리수본부 요금고객센터(요금감면제도·자가검�
 
 ![수도꼭지에서 물방울이 유리컵으로 떨어지는 모습](/images/water-meter-reading-leak-check-02-tap.webp)
 
+## 사용량·누수 감면량 계산기 (서울 기준으로 직접 계산해 보니)
+
+계량기 지침 두 개와 직전 4개월 평균 사용량을 넣으면 이번 사용량, 누수로 볼 양, 서울 기준 감면되는 양을 바로 계산합니다. 공식은 서울아리수본부 요금감면제도 안내(2026-12-23 다시 확인)를 그대로 썼습니다: **누수량 = 검침량 − 직전 4개월 평균**, 상수도요금·물이용부담금은 누수량의 50%, 하수도요금은 100% 감면.
+
+<div id="wm-tool" style="border:1px solid #d1d5db;border-radius:6px;padding:16px;margin:16px 0;background:#f7f8fb">
+<div style="font-weight:700;margin-bottom:10px">우리 집 사용량·누수 감면량</div>
+<label style="display:block;margin-bottom:8px">지난번 지침 <input type="number" data-a min="0" step="1" value="1200" style="width:100px;font-size:16px;padding:4px 6px;margin-left:6px"> ㎥</label>
+<label style="display:block;margin-bottom:8px">이번 지침 <input type="number" data-b min="0" step="1" value="1250" style="width:100px;font-size:16px;padding:4px 6px;margin-left:6px"> ㎥</label>
+<label style="display:block;margin-bottom:10px">직전 4개월 평균 사용량 <input type="number" data-c min="0" step="1" value="20" style="width:100px;font-size:16px;padding:4px 6px;margin-left:6px"> ㎥</label>
+<button type="button" data-go style="padding:7px 16px;font-size:15px;border-radius:16px;border:1px solid #1f4e8c;background:#1f4e8c;color:#fff">계산하기</button>
+<div data-res style="margin-top:14px;line-height:1.7">숫자를 넣고 계산하기를 눌러 주세요.</div>
+</div>
+<script>(function(){
+var box=document.getElementById('wm-tool');if(!box)return;
+function v(k){return parseFloat(box.querySelector('[data-'+k+']').value)||0;}
+function r(x){return Math.round(x*10)/10;}
+box.querySelector('[data-go]').addEventListener('click',function(){
+var a=v('a'),b=v('b'),c=v('c'),res=box.querySelector('[data-res]');
+if(b<a){res.innerHTML='<span style="color:#b42318">이번 지침이 지난번보다 작아요. 숫자를 다시 확인해 주세요(계량기 교체 직후라면 교체 때 지침부터 계산).</span>';return;}
+var use=b-a,leak=use-c,h='이번 사용량: <b>'+r(use)+'㎥</b> (약 '+Math.round(use*1000).toLocaleString('ko-KR')+'L)<br>';
+if(leak>0){h+='평소보다 더 나온 양(누수로 볼 양): <b>'+r(leak)+'㎥</b><br>서울 기준 감면: 상수도요금·물이용부담금 <b>'+r(leak/2)+'㎥분</b>, 하수도요금 <b>'+r(leak)+'㎥분</b><br><span style="font-size:14px;color:#555">지하·벽체 속 누수만 대상이고 양변기 누수는 빠집니다. 고지서 처음 받은 날부터 90일 안에 수리 영수증·전후 사진과 함께 신청하세요.</span>';}
+else{h+='직전 4개월 평균보다 많지 않아요. 누수 감면으로 줄어드는 양은 없습니다.';}
+res.innerHTML=h;
+});
+})();</script>
+
+계산기는 사용량(㎥)만 보여 주고 요금(원)은 계산하지 않습니다. 요금 단가는 지역과 사용 구간에 따라 달라서, 원 단위 금액은 고지서나 관할 수도사업소에서 확인해야 합니다. 부산은 직전 4개월 평균을 뺀 뒤 남은 금액의 1/2을 감면하는 방식이라 결과가 다릅니다.
+
 ## 누수가 아닌데 요금이 많이 나왔다면
 
 누수가 아닌데도 요금이 이상하게 많다면 계량기 자체 오차를 의심해 볼 수 있습니다. 부산광역시 상수도사업본부 FAQ(2019-07-09)는 이런 경우 수도계량기 성능검사를 의뢰할 수 있고, 검사 결과 계량기가 정상이면 수수료 7,000원(구경 25mm 이하) 또는 10,000원(32mm 이상)을 낸다고 안내합니다. 검사를 맡기기 전에 이번·지난 지침과 고지서 사용량이 맞는지부터 대조해 보세요.
@@ -104,7 +133,7 @@ basis: "서울아리수본부 요금고객센터(요금감면제도·자가검�
 
 ## 참고한 자료
 
-- [요금감면제도(누수요금 감면·자가검침 감면)](https://i121.seoul.go.kr/cyber/front/cgcalc/NR_chargeReduceInfo.do?_m=m1_6) — 서울아리수본부 요금고객센터, 확인일 2026-12-11
+- [요금감면제도(누수요금 감면·자가검침 감면)](https://i121.seoul.go.kr/cyber/front/cgcalc/NR_chargeReduceInfo.do?_m=m1_6) — 서울아리수본부 요금고객센터, 확인일 2026-12-23
 - [자가검침안내](https://i121.seoul.go.kr/cyber/front/owngc/NR_index.do?_m=m4_1) — 서울아리수본부 요금고객센터, 확인일 2026-12-11
 - [동파예보제 운영 안내](https://arisu.seoul.go.kr/home/sub?menukey=7201&mode=view&dsn=1764747054-657-169) — 서울아리수본부, 2025-12-03, 확인일 2026-12-11
 - [옥내누수 감면](http://www.busan.go.kr/water/rateinfo03) — 부산광역시 상수도사업본부, 확인일 2026-12-11
