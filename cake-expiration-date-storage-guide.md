@@ -80,7 +80,7 @@ var t='실온에 둔 시간: <b>'+Math.floor(e/60)+'시간 '+(e%60)+'분</b> (�
 if(left>30){t+='<span style="color:#2f6b3a"><b>아직 '+Math.floor(left/60)+'시간 '+(left%60)+'분 남음.</b></span> 먹을 만큼만 덜고 나머지는 바로 냉장고에 넣으면 더 안전해요.';}
 else if(left>0){t+='<span style="color:#9a6a00"><b>'+left+'분 남음.</b></span> 지금 냉장고 안쪽 선반으로 옮기세요.';}
 else{t+='<span style="color:#a33"><b>기준 시간을 '+(-left)+'분 넘겼어요.</b></span> 생크림·과일 케이크라면 먹지 않는 쪽이 안전해요. 다시 냉장고에 넣어도 이미 늘어난 균은 줄지 않아요.';}
-res.innerHTML=t+'<div style="font-size:14px;color:#6b6457;margin-top:6px">식약처 실온 2시간 안내 기준. 자정을 넘긴 경우도 계산돼요. 24시간 넘게 둔 경우는 계산하지 않아요.</div>';
+res.innerHTML=t+'<div style="font-size:14px;color:#6b6457;margin-top:6px">'+(hot.checked?'32℃ 넘는 곳 1시간(해외 식품안전 지침) 기준.':'식약처 실온 2시간 안내 기준.')+' 자정을 넘긴 경우도 계산돼요. 24시간 넘게 둔 경우는 계산하지 않아요.</div>';
 });
 })();</script>
 
