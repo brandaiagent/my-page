@@ -1,6 +1,16 @@
 {
  "items": [
   {
+   "name": "[특가할인]톰브라운 4-바 크루넥 풀오버 니트 MKA406A 055 그레이",
+   "photo": "https://d1clt9cvsv6atu.cloudfront.net/goods_s3/6053813062/small16cc5933b59bb437497684d63cb9184a8798df0.jpg?w=1200&fmt=auto",
+   "mall": "필웨이",
+   "sale": 999000,
+   "org": 1890000,
+   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=dae42&url=https%3A%2F%2Fwww.feelway.com%2Fview_goods.php%3Fg_no%3D6053813062",
+   "pin": "12/24 15시",
+   "until": "2026-12-27T15:41:56.390495+09:00"
+  },
+  {
    "name": "[아가방 겨울]제나샤인벨로아원피스(BLUE,PINK)_01Q734051",
    "photo": "https://cdn2.halfclub.com/cdn/product/A1586/P437553464/2_P437553464_basic_1788939566646.jpg",
    "mall": "보리보리",
@@ -49,16 +59,6 @@
    "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=f5ff7&url=https%3A%2F%2Fm.cjthemarket.com%2Fthe%2Fproduct%2Fproduct-main%3FprdCd%3D40182541",
    "pin": "12/22 15시",
    "until": "2026-12-25T15:42:12.340195+09:00"
-  },
-  {
-   "name": "겨울 난방 실내복 특가 긴팔&칠부 + 이월특가",
-   "photo": "https://cdn2.halfclub.com/cdn/product/SA001700/P345477256/2_P345477256_basic_1792995650107.jpg",
-   "mall": "보리보리",
-   "sale": 3650,
-   "org": 26000,
-   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=0c2d4&url=https%3A%2F%2Fm.boribori.co.kr%2Fdeal%2F391951262%3Fshare%3Dtrue",
-   "pin": "12/21 15시",
-   "until": "2026-12-24T15:41:38.258738+09:00"
   },
   {
    "name": "바겐슈타이거 무타공 습기차단 스텐304 나이프 랙",
