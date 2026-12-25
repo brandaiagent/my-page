@@ -116,29 +116,6 @@
           "글별 근거·출처·기준일·제휴 현황"
         ]
       ]
-    },
-    {
-      "h": "함께 운영하는 사이트",
-      "p": [
-        "분야별로 사이트를 나눠 운영합니다. 아래 세 사이트에는 제휴 링크를 넣지 않습니다."
-      ],
-      "links": [
-        [
-          "https://edu.brandaihub.com/",
-          "Brand Ai Edu",
-          "시험 일정·입시·교육 제도"
-        ],
-        [
-          "https://sports.brandaihub.com/",
-          "Brand Ai Sports",
-          "야구 기록 계산법·계약·리그 제도"
-        ],
-        [
-          "https://digital.brandaihub.com/",
-          "Brand Ai Digital",
-          "AI 서비스 요금제·개인정보 유출 대응"
-        ]
-      ]
     }
   ]
 }

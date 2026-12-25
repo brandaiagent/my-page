@@ -13,7 +13,7 @@ const crypto = require('crypto');
 const cp = require('child_process');
 
 const MARK = { shop: 'B', edu: 'E', sports: 'S', digital: 'D' }; // 사이트별 로고 글자(파비콘과 같음)
-const SITES = [
+const ALL_SITES = [
   { key: 'shop', en: 'SHOPPING', name: '쇼핑·생활', brand: 'Brand Ai Hub', url: 'https://brandaihub.com', dir: 'my-page', desc: '생활가전·식품·생활 안전을 공식 시험 자료로 비교' },
   { key: 'edu', en: 'EDUCATION', name: '교육', brand: 'Brand Ai Edu', url: 'https://edu.brandaihub.com', dir: 'brand-ai-edu', desc: '입시·자격증·장학금 일정과 제도 정리' },
   { key: 'sports', en: 'SPORTS', name: '스포츠', brand: 'Brand Ai Sports', url: 'https://sports.brandaihub.com', dir: 'brand-ai-sports', desc: '경기 결과·기록·규정·일정 정리' },
@@ -81,7 +81,9 @@ function summaryFromWeb(url) {
 
 module.exports = function hub(ctx) {
   const { OUT, SITE_URL, posts, esc, formatDate, getField } = ctx;
-  const me = SITES.find(s => s.url === SITE_URL) || SITES[0];
+  const me = ALL_SITES.find(s => s.url === SITE_URL) || ALL_SITES[0];
+  // 2026-12-25 사장님 "사이트 분리": 4개 사이트를 서로 독립시킴 — 홈·검색·신뢰 페이지에 다른 사이트 글·링크를 넣지 않음
+  const SITES = [me];
   const live = posts.filter(p => !p.noindex);
   const mySummary = {
     count: live.length,
@@ -107,7 +109,7 @@ module.exports = function hub(ctx) {
     for (const p of src) { const k = (getField(p.text, 'keyword') || '').trim(); if (k && k.length <= 16 && !out.includes(k)) out.push(k); if (out.length >= 3) break; }
     return out;
   })();
-  const heroExtra = `<form class="hero-search" action="/search/" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input name="q" type="search" placeholder="쇼핑·교육·스포츠·디지털 글을 한 번에 검색" aria-label="4개 분야 통합 검색"><button type="submit">검색</button></form>
+  const heroExtra = `<form class="hero-search" action="/search/" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input name="q" type="search" placeholder="${esc(me.name)} 글 검색" aria-label="사이트 검색"><button type="submit">검색</button></form>
 ${kw.length ? `<p class="hero-kw" aria-label="추천 검색어">${kw.map(k => `<a href="/search/?q=${encodeURIComponent(k)}">${esc(k)}</a>`).join('')}</p>` : ''}`;
 
   // 첫 화면 C안(2026-12-11): 오늘의 커버 글 + 검색 + 추천 검색어 3개. x = { u, t, d, i, c }
@@ -145,7 +147,7 @@ ${newList}</section>
   })();
 
   // 헤더 검색창(2026-12-11): 모든 페이지 상단 로고 옆에 통합 검색 입력칸. 빌드 마지막에 dist의 HTML을 한 번 훑어 넣습니다.
-  const GNB_Q = `<form class="gnb-q" action="/search/" role="search"><input name="q" type="search" placeholder="검색어를 입력하세요" aria-label="쇼핑·교육·스포츠·디지털 통합 검색" enterkeyhint="search"><button type="submit" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form>`;
+  const GNB_Q = `<form class="gnb-q" action="/search/" role="search"><input name="q" type="search" placeholder="검색어를 입력하세요" aria-label="사이트 검색" enterkeyhint="search"><button type="submit" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form>`;
   const headerSearch = () => {
     const rx = /(<div class="gnb-top">\s*<a class="logo"[^>]*>[^<]*<\/a>)(\s*<a class="gnb-search"[\s\S]*?<\/a>)?/;
     let n = 0;
@@ -160,7 +162,7 @@ ${newList}</section>
     walk(OUT);
   };
 
-  const services = `<section class="hub-sec" aria-labelledby="hub-svc-h"><div class="hub-h"><div><small>4 SITES</small><h2 id="hub-svc-h">분야별로 찾기</h2></div></div>
+  const services = SITES.length < 2 ? '' : `<section class="hub-sec" aria-labelledby="hub-svc-h"><div class="hub-h"><div><small>4 SITES</small><h2 id="hub-svc-h">분야별로 찾기</h2></div></div>
 <nav class="hub-svc">${SITES.map(s => { const d = data[s.key]; return `<a href="${s === me ? '/' : s.url + '/'}"${s === me ? ' class="on" aria-current="page"' : ''}><b><span class="svc-mk" aria-hidden="true">${MARK[s.key]}</span>${esc(s.name)}</b><span>${esc(s.desc)}</span><i>보러 가기 →</i></a>`; }).join('')}</nav></section>`;
 
   const insight = (() => {
@@ -171,7 +173,7 @@ ${newList}</section>
     for (const s of SITES) pick.push(...pool.filter(x => x.s === s).slice(0, 2));
     pick.sort((a, b) => String(b.d).localeCompare(String(a.d)));
     if (!pick.length) return '';
-    return `<section class="hub-sec" aria-labelledby="hub-ins-h"><div class="hub-h"><div><small>TODAY'S INSIGHT</small><h2 id="hub-ins-h">4개 분야 새 글</h2><p>분야마다 가장 최근에 올라온 글 2개씩입니다.</p></div></div>
+    return `<section class="hub-sec" aria-labelledby="hub-ins-h"><div class="hub-h"><div><small>TODAY'S INSIGHT</small><h2 id="hub-ins-h">최근 글</h2><p>가장 최근에 올라온 글입니다.</p></div></div>
 <ul class="hub-ins">${pick.slice(0, 8).map(x => `<li><a href="${x.s === me ? '' : x.s.url}${esc(x.u)}"><span class="tg">${esc(x.s.name)}<i>${esc(x.c || '')} · ${esc(formatDate(x.d))}</i></span><strong>${esc(x.t)}</strong></a></li>`).join('')}</ul></section>`;
   })();
 
@@ -224,14 +226,13 @@ ${sorted.map(r => `<tr><td><a href="/p/${esc(r.p.slug)}/">${esc(r.p.title)}</a><
 </tbody></table></div>
 <h2>광고·제휴 투명성</h2>
 <p>${affN ? `제휴 링크가 있는 글은 ${affN}편이며, 글 머리와 링크 옆에 표시합니다. 구매하면 수수료를 받지만 선정과 순위에는 영향을 주지 않습니다. 제품 협찬은 받지 않습니다.` : '이 사이트의 글에는 제휴 링크와 협찬이 없습니다.'} 자세한 기준은 ${others.map(([u, t]) => `<a href="${u}">${esc(t)}</a>`).join(' · ')}에 있습니다.</p>
-<h2>다른 분야의 신뢰 데이터</h2>
-<ul>${SITES.filter(s => s !== me).map(s => `<li><a href="${s.url}/trust/">${esc(s.brand)} (${esc(s.name)})</a></li>`).join('')}</ul>`;
+`;
   };
 
   // ---- /search/ 통합 검색 ----
   const searchBody = (hotdeal) => {
     const eg = kw.slice(0, 5);
-    return `<form class="sr-form" role="search" onsubmit="return false"><input id="sr-q" type="search" placeholder="쇼핑·교육·스포츠·디지털 글을 한 번에 검색" aria-label="4개 분야 통합 검색" autocomplete="off"></form>
+    return `<form class="sr-form" role="search" onsubmit="return false"><input id="sr-q" type="search" placeholder="${esc(me.name)} 글 검색" aria-label="사이트 검색" autocomplete="off"></form>
 <p class="sr-eg">${eg.length ? '예: ' + eg.map(e => `<button type="button" class="sr-chip">${esc(e)}</button>`).join('') : ''}</p>
 <p class="sr-scope" id="sr-scope"></p>
 <p class="sr-info" id="sr-info" aria-live="polite"></p><ul class="sr-list" id="sr-list"></ul>
@@ -256,4 +257,4 @@ var left=S.length;S.forEach(function(s){fetch((s.me?'':s.u)+'/search.json').then
 
   return { SITES, me, data, heroExtra, coverCard, cover, todayList, headerSearch, services, insight, labTeaser, trustHome, about, trustBody, searchBody, searchIndex, kindOf };
 };
-module.exports.SITES = SITES;
+module.exports.SITES = ALL_SITES;
