@@ -1,6 +1,16 @@
 {
  "items": [
   {
+   "name": "[박스특가]햇반 발아현미밥 210g, 36개",
+   "photo": "https://img.cjthemarket.com/images/file/product/840/20260318155412489.jpg",
+   "mall": "CJ 더 마켓",
+   "sale": 47520,
+   "org": 99000,
+   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=f5ff7&url=https%3A%2F%2Fwww.cjthemarket.com%2Fpc%2Fprod%2FprodDetail%3FprdCd%3D40189157",
+   "pin": "12/27 12시",
+   "until": "2026-12-30T12:14:01.396689+09:00"
+  },
+  {
    "name": "CP컴퍼니 Shell-R 후드 자켓 RFCMOW701A006097A999",
    "photo": "https://d1clt9cvsv6atu.cloudfront.net/goods_s3/7711278839/smallee127ccc4fa120e82f030abefd79e4ef8798df0.jpg?w=1200&fmt=auto",
    "mall": "필웨이",
@@ -169,26 +179,6 @@
    "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=dae42&url=https%3A%2F%2Fwww.feelway.com%2Fview_goods.php%3Fg_no%3D6053813062",
    "pin": "12/24 15시",
    "until": "2026-12-27T15:41:56.390495+09:00"
-  },
-  {
-   "name": "[아가방 겨울]제나샤인벨로아원피스(BLUE,PINK)_01Q734051",
-   "photo": "https://cdn2.halfclub.com/cdn/product/A1586/P437553464/2_P437553464_basic_1788939566646.jpg",
-   "mall": "보리보리",
-   "sale": 23310,
-   "org": 69000,
-   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=0c2d4&url=https%3A%2F%2Fm.boribori.co.kr%2Fproduct%2F437553464",
-   "pin": "12/24 12시",
-   "until": "2026-12-27T12:13:48.744719+09:00"
-  },
-  {
-   "name": "[당일발송] VALENTINO 발렌티노 원스터드 체인 숄더백 / 1W2B0K82ILK",
-   "photo": "https://img022.feelway.com/upfile019/GOODS/7142805716/small75773500178088938351803156d791cdb7ae09aec8fb0d5eea.jpeg",
-   "mall": "필웨이",
-   "sale": 700000,
-   "org": 4250000,
-   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=dae42&url=https%3A%2F%2Fwww.feelway.com%2Fview_goods.php%3Fg_no%3D7142805716",
-   "pin": "12/24 10시",
-   "until": "2026-12-27T10:14:34.291525+09:00"
   },
   {
    "name": "바겐슈타이거 무타공 습기차단 스텐304 나이프 랙",
