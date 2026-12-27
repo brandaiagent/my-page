@@ -1,6 +1,16 @@
 {
  "items": [
   {
+   "name": "[DC쿠폰] 에르메스 캐시미어 H 롱 슬리브 스웨터 H4H2611D39U36",
+   "photo": "https://s3.ap-northeast-2.amazonaws.com/oddm.img/2025/4b6dbfe8321747201209.png",
+   "mall": "필웨이",
+   "sale": 981000,
+   "org": 1850000,
+   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=dae42&url=https%3A%2F%2Fwww.feelway.com%2Fview_goods.php%3Fg_no%3D7539277409",
+   "pin": "12/27 15시",
+   "until": "2026-12-30T15:42:02.372422+09:00"
+  },
+  {
    "name": "[박스특가]햇반 발아현미밥 210g, 36개",
    "photo": "https://img.cjthemarket.com/images/file/product/840/20260318155412489.jpg",
    "mall": "CJ 더 마켓",
@@ -169,16 +179,6 @@
    "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=f5ff7&url=https%3A%2F%2Fm.cjthemarket.com%2Fthe%2Fproduct%2Fproduct-main%3FprdCd%3D40179154%26amp%253BspclCtgrId%3D%26amp%253BctgrId%3D%26amp%253BplnId%3D300002%26amp%253BareaNum%3D5",
    "pin": "12/24 16시",
    "until": "2026-12-27T16:13:48.785158+09:00"
-  },
-  {
-   "name": "[특가할인]톰브라운 4-바 크루넥 풀오버 니트 MKA406A 055 그레이",
-   "photo": "https://d1clt9cvsv6atu.cloudfront.net/goods_s3/6053813062/small16cc5933b59bb437497684d63cb9184a8798df0.jpg?w=1200&fmt=auto",
-   "mall": "필웨이",
-   "sale": 999000,
-   "org": 1890000,
-   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=dae42&url=https%3A%2F%2Fwww.feelway.com%2Fview_goods.php%3Fg_no%3D6053813062",
-   "pin": "12/24 15시",
-   "until": "2026-12-27T15:41:56.390495+09:00"
   },
   {
    "name": "바겐슈타이거 무타공 습기차단 스텐304 나이프 랙",
