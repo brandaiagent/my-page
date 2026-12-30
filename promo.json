@@ -1,6 +1,16 @@
 {
  "items": [
   {
+   "name": "[박스특가]햇반 잡곡밥 210g, 36개",
+   "photo": "https://img.cjthemarket.com/images/file/product/877/20260318163116369.jpg",
+   "mall": "CJ 더 마켓",
+   "sale": 45540,
+   "org": 99000,
+   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=f5ff7&url=https%3A%2F%2Fwww.cjthemarket.com%2Fthe%2Fproduct%2Fproduct-main%3FprdCd%3D40189153",
+   "pin": "12/30 12시",
+   "until": "2027-01-02T12:14:02.244639+09:00"
+  },
+  {
    "name": "[무료배송]고메 샤오롱바오 141g, 3개+고메 새우하가우 135g, 3개 (총6개)",
    "photo": "https://img.cjthemarket.com/images/file/product/665/20261008103936151.png",
    "mall": "CJ 더 마켓",
@@ -79,16 +89,6 @@
    "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=dae42&url=https%3A%2F%2Fwww.feelway.com%2Fview_goods.php%3Fg_no%3D7539277409",
    "pin": "12/27 15시",
    "until": "2026-12-30T15:42:02.372422+09:00"
-  },
-  {
-   "name": "[박스특가]햇반 발아현미밥 210g, 36개",
-   "photo": "https://img.cjthemarket.com/images/file/product/840/20260318155412489.jpg",
-   "mall": "CJ 더 마켓",
-   "sale": 47520,
-   "org": 99000,
-   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=f5ff7&url=https%3A%2F%2Fwww.cjthemarket.com%2Fpc%2Fprod%2FprodDetail%3FprdCd%3D40189157",
-   "pin": "12/27 12시",
-   "until": "2026-12-30T12:14:01.396689+09:00"
   },
   {
    "name": "바겐슈타이거 무타공 습기차단 스텐304 나이프 랙",
