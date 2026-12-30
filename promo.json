@@ -1,6 +1,16 @@
 {
  "items": [
   {
+   "name": "[무료배송]고메 샤오롱바오 141g, 3개+고메 새우하가우 135g, 3개 (총6개)",
+   "photo": "https://img.cjthemarket.com/images/file/product/665/20261008103936151.png",
+   "mall": "CJ 더 마켓",
+   "sale": 27361,
+   "org": 55840,
+   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=f5ff7&url=https%3A%2F%2Fwww.cjthemarket.com%2Fthe%2Fproduct%2Fproduct-main%3FprdCd%3D40227864",
+   "pin": "12/30 10시",
+   "until": "2027-01-02T10:13:53.039686+09:00"
+  },
+  {
    "name": "백설 멸치디포리 육수에는 1분링 200g",
    "photo": "https://asset.cjthemarket.com/images/file/product/20260311/374_211374_1.jpg",
    "mall": "CJ 더 마켓",
@@ -79,46 +89,6 @@
    "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=f5ff7&url=https%3A%2F%2Fwww.cjthemarket.com%2Fpc%2Fprod%2FprodDetail%3FprdCd%3D40189157",
    "pin": "12/27 12시",
    "until": "2026-12-30T12:14:01.396689+09:00"
-  },
-  {
-   "name": "CP컴퍼니 Shell-R 후드 자켓 RFCMOW701A006097A999",
-   "photo": "https://d1clt9cvsv6atu.cloudfront.net/goods_s3/7711278839/smallee127ccc4fa120e82f030abefd79e4ef8798df0.jpg?w=1200&fmt=auto",
-   "mall": "필웨이",
-   "sale": 542000,
-   "org": 1015000,
-   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=dae42&url=https%3A%2F%2Fwww.feelway.com%2Fview_goods.php%3Fg_no%3D7711278839",
-   "pin": "12/27 10시",
-   "until": "2026-12-30T10:13:52.077934+09:00"
-  },
-  {
-   "name": "[당일발송] GUCCI 구찌 인터로킹 GG 체인 숄더백 / 510304",
-   "photo": "https://d1clt9cvsv6atu.cloudfront.net/goods_s3/9693763162/smallg88-17882509115460.jpg?w=1200&fmt=auto",
-   "mall": "필웨이",
-   "sale": 450000,
-   "org": 1830000,
-   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=dae42&url=https%3A%2F%2Fwww.feelway.com%2Fview_goods.php%3Fg_no%3D9693763162",
-   "pin": "12/26 22시",
-   "until": "2026-12-29T22:13:42.444473+09:00"
-  },
-  {
-   "name": "미정당 밀 국물떡볶이 401.2g",
-   "photo": "https://img.cjthemarket.com/images/file/product/839/20261110114335644.jpg",
-   "mall": "CJ 더 마켓",
-   "sale": 3452,
-   "org": 5480,
-   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=f5ff7&url=https%3A%2F%2Fwww.cjthemarket.com%2Fpc%2Fprod%2FprodDetail%3FprdCd%3D40187662%26ctgrId%3D%26plnId%3D300001%26giftSetEvntId%3D%26areaNum%3D4",
-   "pin": "12/26 19시",
-   "until": "2026-12-29T19:14:15.622517+09:00"
-  },
-  {
-   "name": "[UPCYCLE]햇반 윤기가득쌀밥 210g, 36개",
-   "photo": "https://img.cjthemarket.com/images/file/product/987/20260318155658787.jpg",
-   "mall": "CJ 더 마켓",
-   "sale": 40824,
-   "org": 75600,
-   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=f5ff7&url=https%3A%2F%2Fwww.cjthemarket.com%2Fthe%2Fproduct%2Fproduct-main%3FprdCd%3D40213293%26spclCtgrId%3D%26ctgrId%3D%26plnId%3D400132%26areaNum%3D1",
-   "pin": "12/26 16시",
-   "until": "2026-12-29T16:13:42.419055+09:00"
   },
   {
    "name": "바겐슈타이거 무타공 습기차단 스텐304 나이프 랙",
