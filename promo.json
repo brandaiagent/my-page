@@ -1,6 +1,16 @@
 {
  "items": [
   {
+   "name": "[박스특가]맛콩 검은콩 50g, 40개",
+   "photo": "https://img.cjthemarket.com/images/file/product/798/20260325175145673.jpg",
+   "mall": "CJ 더 마켓",
+   "sale": 39336,
+   "org": 119200,
+   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=f5ff7&url=https%3A%2F%2Fwww.cjthemarket.com%2Fthe%2Fproduct%2Fproduct-main%3FprdCd%3D40227217",
+   "pin": "12/30 22시",
+   "until": "2027-01-02T22:13:52.307189+09:00"
+  },
+  {
    "name": "베르사체 빅로고 레터링 남성 반팔 블랙",
    "photo": "https://img015.feelway.com/upfile008/GOODS/5702533302/small4313f66a67f3aab4adeb059b733977d31640560747034606300.jpeg",
    "mall": "필웨이",
