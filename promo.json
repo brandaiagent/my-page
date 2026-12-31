@@ -1,6 +1,16 @@
 {
  "items": [
   {
+   "name": "[박스특가]햇반 흑미밥 210g, 36개",
+   "photo": "https://asset.cjthemarket.com/images/file/product/810/20260318154946394.jpg",
+   "mall": "CJ 더 마켓",
+   "sale": 45540,
+   "org": 99000,
+   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=f5ff7&url=https%3A%2F%2Fm.cjthemarket.com%2Fthe%2Fproduct%2Fproduct-main%3FprdCd%3D40189151",
+   "pin": "12/31 19시",
+   "until": "2027-01-03T19:13:46.482079+09:00"
+  },
+  {
    "name": "GAP 햅번 키즈 방한화",
    "photo": "https://cdn2.halfclub.com/cdn/product/A4205/P441151772/2_P441151772_basic_1792044630493.jpg",
    "mall": "보리보리",
