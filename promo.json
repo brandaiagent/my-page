@@ -1,6 +1,16 @@
 {
  "items": [
   {
+   "name": "GAP 이즈 패딩 방한부츠",
+   "photo": "https://cdn2.halfclub.com/cdn/product/A4205/P409676059/2_P409676059_basic_1762224155978.jpg",
+   "mall": "보리보리",
+   "sale": 35180,
+   "org": 99000,
+   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=0c2d4&url=https%3A%2F%2Fm.boribori.co.kr%2Fproduct%2F409676059",
+   "pin": "12/31 10시",
+   "until": "2027-01-03T10:14:04.167127+09:00"
+  },
+  {
    "name": "[박스특가]맛콩 검은콩 50g, 40개",
    "photo": "https://img.cjthemarket.com/images/file/product/798/20260325175145673.jpg",
    "mall": "CJ 더 마켓",
@@ -89,26 +99,6 @@
    "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=dae42&url=https%3A%2F%2Fwww.feelway.com%2Fgv_HERMES_7903126671.html",
    "pin": "12/28 15시",
    "until": "2026-12-31T15:41:55.953153+09:00"
-  },
-  {
-   "name": "[박스특가]맛군밤 60g, 40개",
-   "photo": "https://img.cjthemarket.com/images/file/product/20260212/642_213642_1.jpg",
-   "mall": "CJ 더 마켓",
-   "sale": 67920,
-   "org": 113200,
-   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=f5ff7&url=https%3A%2F%2Fwww.cjthemarket.com%2Fthe%2Fproduct%2Fproduct-main%3FprdCd%3D40187845",
-   "pin": "12/28 10시",
-   "until": "2026-12-31T10:13:48.465795+09:00"
-  },
-  {
-   "name": "25ss 아미 스몰 하트 로고 카라티 블랙 BFUPL001 760 001 [당일발송]",
-   "photo": "https://img020.feelway.com/upfile008/GOODS/7150378755/small107304001740722175f5d5e4ce1efbfb4011e19bed5d6102be.jpeg",
-   "mall": "필웨이",
-   "sale": 190000,
-   "org": 335000,
-   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=dae42&url=https%3A%2F%2Fwww.feelway.com%2Fview_goods.php%3Fg_no%3D7150378755",
-   "pin": "12/27 22시",
-   "until": "2026-12-30T22:13:56.907185+09:00"
   },
   {
    "name": "바겐슈타이거 무타공 습기차단 스텐304 나이프 랙",
