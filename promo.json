@@ -1,6 +1,16 @@
 {
  "items": [
   {
+   "name": "[박스특가]햇반 작은공기 130g, 36개",
+   "photo": "https://s3.ap-northeast-2.amazonaws.com/oddm.img/2026/8b5deaedc31789708692.png",
+   "mall": "CJ 더 마켓",
+   "sale": 35496,
+   "org": 61200,
+   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=f5ff7&url=https%3A%2F%2Fwww.cjthemarket.com%2Fthe%2Fproduct%2Fproduct-main%3Fprdcd%3D40182540",
+   "pin": "1/1 12시",
+   "until": "2027-01-04T12:13:41.297744+09:00"
+  },
+  {
    "name": "[박스특가]햇반 현미귀리 곤약밥 150g, 24개",
    "photo": "https://img.cjthemarket.com/images/file/product/155/20261103232051206.jpg",
    "mall": "CJ 더 마켓",
