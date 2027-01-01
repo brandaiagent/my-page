@@ -1,6 +1,16 @@
 {
  "items": [
   {
+   "name": "[박스특가]햇반 귀리흑미 곤약밥 150g, 24개",
+   "photo": "https://asset.cjthemarket.com/images/file/product/597/20261103234646969.png",
+   "mall": "CJ 더 마켓",
+   "sale": 40766,
+   "org": 71520,
+   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=f5ff7&url=https%3A%2F%2Fwww.cjthemarket.com%2Fthe%2Fproduct%2Fproduct-main%3FprdCd%3D40189184",
+   "pin": "1/1 15시",
+   "until": "2027-01-04T15:41:56.927845+09:00"
+  },
+  {
    "name": "[박스특가]햇반 작은공기 130g, 36개",
    "photo": "https://s3.ap-northeast-2.amazonaws.com/oddm.img/2026/8b5deaedc31789708692.png",
    "mall": "CJ 더 마켓",
