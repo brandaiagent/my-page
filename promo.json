@@ -1,6 +1,16 @@
 {
  "items": [
   {
+   "name": "[무료배송]비비고 통새우만두 200g, 6개",
+   "photo": "https://img.cjthemarket.com/images/file/product/20260204/353_211353_1.jpg",
+   "mall": "CJ 더 마켓",
+   "sale": 26340,
+   "org": 52680,
+   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=f5ff7&url=https%3A%2F%2Fwww.cjthemarket.com%2Fthe%2Fproduct%2Fproduct-main%3FprdCd%3D40214656%26amp%253Bamp%253BctgrId%3D%26amp%253Bamp%253BplnId%3D300001%26amp%253Bamp%253BgiftSetEvntId%3D%26amp%253Bamp%253BareaNum%3D4",
+   "pin": "1/2 16시",
+   "until": "2027-01-05T16:13:35.766858+09:00"
+  },
+  {
    "name": "[박스특가]햇반 라이스플랜 100%통곡물밥 130g, 36개",
    "photo": "https://img.cjthemarket.com/images/file/product/027/20260828163722050.jpg",
    "mall": "CJ 더 마켓",
@@ -179,16 +189,6 @@
    "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=f5ff7&url=https%3A%2F%2Fwww.cjthemarket.com%2Fthe%2Fproduct%2Fproduct-main%3FprdCd%3D40228523%26ctgrId%3D%26plnId%3D300001%26giftSetEvntId%3D%26areaNum%3D4",
    "pin": "12/30 16시",
    "until": "2027-01-02T16:13:47.690343+09:00"
-  },
-  {
-   "name": "키즈 코티드 네오 부츠 AS3106K _b",
-   "photo": "https://cdn2.halfclub.com/cdn/product/SA004862/P415169617/2_P415169617_basic_1768463554688.png",
-   "mall": "보리보리",
-   "sale": 68490,
-   "org": 190000,
-   "buyurl": "https://adpick.co.kr/apis/goshopping.php?affid=d41325&offer=0c2d4&url=https%3A%2F%2Fm.boribori.co.kr%2Fproduct%2F415169617",
-   "pin": "12/30 15시",
-   "until": "2027-01-02T15:42:01.600782+09:00"
   },
   {
    "name": "바겐슈타이거 무타공 습기차단 스텐304 나이프 랙",
